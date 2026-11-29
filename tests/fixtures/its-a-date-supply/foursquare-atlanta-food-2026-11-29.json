@@ -1,0 +1,247 @@
+{
+ "_about": "Atlanta cell 33.75,-84.39, kind food, as on the build 11 shelf (shots-b11 p5-15-shelf-2). American Deli, Atlanta Underground Market and 2 Peachtree Cafe were counter or non-venue food on the shelf and must drop; Roti Modern Mediterranean is a fast-casual chain (v5). RECONSTRUCTED in the live Places API response shape (X-Places-Api-Version 2025-06-17, Pro fields), not a raw recording: FOURSQUARE_API_KEY is a Production-only sensitive Vercel variable. Names, categories and outcomes are from the build 11 playtest (PLAYTEST-BUILD11.md); ids are synthetic, points approximate, category ids from the official taxonomy.",
+ "results": [
+  {
+   "fsq_place_id": "4c0d7f2a7e3fc9283ec6b5a1",
+   "name": "American Deli",
+   "latitude": 33.7541,
+   "longitude": -84.3897,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d14e941735",
+     "name": "American Restaurant",
+     "short_name": "American",
+     "plural_name": "American Restaurants",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/americanrestaurant_",
+      "suffix": ".png"
+     }
+    },
+    {
+     "fsq_category_id": "4bf58dd8d48988d14c941735",
+     "name": "Wings Joint",
+     "short_name": "Wings",
+     "plural_name": "Wings Joints",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/wingsjoint_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [
+    {
+     "id": "c-americandeli",
+     "name": "American Deli"
+    }
+   ],
+   "location": {
+    "address": "56 Peachtree St NW",
+    "locality": "Atlanta",
+    "region": "GA",
+    "postcode": "30303",
+    "country": "US",
+    "formatted_address": "56 Peachtree St NW, Atlanta, GA 30303",
+    "neighborhood": [
+     "Downtown"
+    ]
+   },
+   "distance": 210
+  },
+  {
+   "fsq_place_id": "4ad4c05ef964a5202cf820e3",
+   "name": "Atlanta Underground Market",
+   "latitude": 33.7522,
+   "longitude": -84.3902,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d14e941735",
+     "name": "American Restaurant",
+     "short_name": "American",
+     "plural_name": "American Restaurants",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/americanrestaurant_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [],
+   "location": {
+    "address": "50 Upper Alabama St",
+    "locality": "Atlanta",
+    "region": "GA",
+    "postcode": "30303",
+    "country": "US",
+    "formatted_address": "50 Upper Alabama St, Atlanta, GA 30303",
+    "neighborhood": [
+     "Downtown"
+    ]
+   },
+   "distance": 340
+  },
+  {
+   "fsq_place_id": "4b6c3e1af964a520c7262ce3",
+   "name": "2 Peachtree Cafe",
+   "latitude": 33.7553,
+   "longitude": -84.3889,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d14e941735",
+     "name": "American Restaurant",
+     "short_name": "American",
+     "plural_name": "American Restaurants",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/americanrestaurant_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [],
+   "location": {
+    "address": "2 Peachtree St NW",
+    "locality": "Atlanta",
+    "region": "GA",
+    "postcode": "30303",
+    "country": "US",
+    "formatted_address": "2 Peachtree St NW, Atlanta, GA 30303",
+    "neighborhood": [
+     "Downtown"
+    ]
+   },
+   "distance": 120
+  },
+  {
+   "fsq_place_id": "5d2b8a1e3f4c5b6a7d8e9f01",
+   "name": "Roti Modern Mediterranean",
+   "latitude": 33.7586,
+   "longitude": -84.3878,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d14e941735",
+     "name": "American Restaurant",
+     "short_name": "American",
+     "plural_name": "American Restaurants",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/americanrestaurant_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [
+    {
+     "id": "c-roti",
+     "name": "Roti"
+    }
+   ],
+   "location": {
+    "address": "191 Peachtree St NE",
+    "locality": "Atlanta",
+    "region": "GA",
+    "postcode": "30303",
+    "country": "US",
+    "formatted_address": "191 Peachtree St NE, Atlanta, GA 30303",
+    "neighborhood": [
+     "Downtown"
+    ]
+   },
+   "distance": 480
+  },
+  {
+   "fsq_place_id": "4a7c9e55f964a5209bea1fe3",
+   "name": "Paschal's Restaurant",
+   "latitude": 33.7537,
+   "longitude": -84.4029,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d14e941735",
+     "name": "American Restaurant",
+     "short_name": "American",
+     "plural_name": "American Restaurants",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/americanrestaurant_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [],
+   "location": {
+    "address": "180 Northside Dr SW",
+    "locality": "Atlanta",
+    "region": "GA",
+    "postcode": "30313",
+    "country": "US",
+    "formatted_address": "180 Northside Dr SW, Atlanta, GA 30313",
+    "neighborhood": [
+     "Castleberry Hill"
+    ]
+   },
+   "distance": 1150
+  },
+  {
+   "fsq_place_id": "4b8e1c3af964a520e8de32e3",
+   "name": "Ray's In the City",
+   "latitude": 33.76,
+   "longitude": -84.3869,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d1ce941735",
+     "name": "Seafood Restaurant",
+     "short_name": "Seafood",
+     "plural_name": "Seafood Restaurants",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/seafoodrestaurant_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [],
+   "location": {
+    "address": "240 Peachtree St NW",
+    "locality": "Atlanta",
+    "region": "GA",
+    "postcode": "30303",
+    "country": "US",
+    "formatted_address": "240 Peachtree St NW, Atlanta, GA 30303",
+    "neighborhood": [
+     "Downtown"
+    ]
+   },
+   "distance": 620
+  },
+  {
+   "fsq_place_id": "4d9b2b5e8d7e6f5a4b3c2d1e",
+   "name": "Ruth's Chris Steak House",
+   "latitude": 33.7615,
+   "longitude": -84.3876,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d1cc941735",
+     "name": "Steakhouse",
+     "short_name": "Steakhouse",
+     "plural_name": "Steakhouses",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/steakhouse_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [
+    {
+     "id": "c-ruthschrissteakhouse",
+     "name": "Ruth's Chris Steak House"
+    }
+   ],
+   "location": {
+    "address": "267 Marietta St NW",
+    "locality": "Atlanta",
+    "region": "GA",
+    "postcode": "30313",
+    "country": "US",
+    "formatted_address": "267 Marietta St NW, Atlanta, GA 30313",
+    "neighborhood": [
+     "Downtown"
+    ]
+   },
+   "distance": 700
+  }
+ ]
+}

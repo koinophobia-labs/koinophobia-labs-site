@@ -1,0 +1,463 @@
+{
+ "_about": "Denver downtown, /leads?lat=39.75&lng=-104.99&kind=dinner&daypart=evening (Foursquare search with the sit-down categories). Sit-down places build 11 verified keep + yes (Stellar Jay, FIRE) and well-known downtown dining rooms, mixed with counter, fast-casual and non-venue places. RECONSTRUCTED in the live Places API response shape (X-Places-Api-Version 2025-06-17, Pro fields), not a raw recording: FOURSQUARE_API_KEY is a Production-only sensitive Vercel variable. Names, categories and outcomes are from the build 11 playtest (PLAYTEST-BUILD11.md); ids are synthetic, points approximate, category ids from the official taxonomy.",
+ "results": [
+  {
+   "fsq_place_id": "5f9a1b2c3d4e5f6a7b8c9d01",
+   "name": "Illegal Pete's",
+   "latitude": 39.7489,
+   "longitude": -104.9967,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d153941735",
+     "name": "Burrito Restaurant",
+     "short_name": "Burrito",
+     "plural_name": "Burrito Restaurants",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/burritorestaurant_",
+      "suffix": ".png"
+     }
+    },
+    {
+     "fsq_category_id": "4bf58dd8d48988d14e941735",
+     "name": "American Restaurant",
+     "short_name": "American",
+     "plural_name": "American Restaurants",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/americanrestaurant_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [
+    {
+     "id": "c-illegalpetes",
+     "name": "Illegal Pete's"
+    }
+   ],
+   "location": {
+    "address": "1530 16th St",
+    "locality": "Denver",
+    "region": "CO",
+    "postcode": "80202",
+    "country": "US",
+    "formatted_address": "1530 16th St, Denver, CO 80202",
+    "neighborhood": [
+     "LoDo"
+    ]
+   },
+   "distance": 520
+  },
+  {
+   "fsq_place_id": "5e8a7b6c5d4e3f2a1b0c9d02",
+   "name": "Stellar Jay",
+   "latitude": 39.7491,
+   "longitude": -104.9982,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d157941735",
+     "name": "New American Restaurant",
+     "short_name": "New American",
+     "plural_name": "New American Restaurants",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/newamericanrestaurant_",
+      "suffix": ".png"
+     }
+    },
+    {
+     "fsq_category_id": "4bf58dd8d48988d11e941735",
+     "name": "Cocktail Bar",
+     "short_name": "Cocktail Bar",
+     "plural_name": "Cocktail Bars",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/cocktailbar_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [],
+   "location": {
+    "address": "1801 Wewatta St",
+    "locality": "Denver",
+    "region": "CO",
+    "postcode": "80202",
+    "country": "US",
+    "formatted_address": "1801 Wewatta St, Denver, CO 80202",
+    "neighborhood": [
+     "Union Station"
+    ]
+   },
+   "distance": 640
+  },
+  {
+   "fsq_place_id": "5d7c6b5a4e3f2d1c0b9a8e03",
+   "name": "Milk Market",
+   "latitude": 39.7589,
+   "longitude": -104.9986,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d120951735",
+     "name": "Food Court",
+     "short_name": "Food Court",
+     "plural_name": "Food Courts",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/foodcourt_",
+      "suffix": ".png"
+     }
+    },
+    {
+     "fsq_category_id": "4bf58dd8d48988d14e941735",
+     "name": "American Restaurant",
+     "short_name": "American",
+     "plural_name": "American Restaurants",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/americanrestaurant_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [],
+   "location": {
+    "address": "1800 Wazee St",
+    "locality": "Denver",
+    "region": "CO",
+    "postcode": "80202",
+    "country": "US",
+    "formatted_address": "1800 Wazee St, Denver, CO 80202",
+    "neighborhood": [
+     "LoDo"
+    ]
+   },
+   "distance": 980
+  },
+  {
+   "fsq_place_id": "4b9e5f7af964a5208c2a33e3",
+   "name": "FIRE Restaurant",
+   "latitude": 39.7372,
+   "longitude": -104.9875,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d157941735",
+     "name": "New American Restaurant",
+     "short_name": "New American",
+     "plural_name": "New American Restaurants",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/newamericanrestaurant_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [],
+   "location": {
+    "address": "1201 Broadway",
+    "locality": "Denver",
+    "region": "CO",
+    "postcode": "80203",
+    "country": "US",
+    "formatted_address": "1201 Broadway, Denver, CO 80203",
+    "neighborhood": [
+     "Golden Triangle"
+    ]
+   },
+   "distance": 1430
+  },
+  {
+   "fsq_place_id": "5c6b5a4f3e2d1c0b9a8f7e04",
+   "name": "Guard and Grace",
+   "latitude": 39.7455,
+   "longitude": -104.9923,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d1cc941735",
+     "name": "Steakhouse",
+     "short_name": "Steakhouse",
+     "plural_name": "Steakhouses",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/steakhouse_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [],
+   "location": {
+    "address": "1801 California St",
+    "locality": "Denver",
+    "region": "CO",
+    "postcode": "80202",
+    "country": "US",
+    "formatted_address": "1801 California St, Denver, CO 80202",
+    "neighborhood": [
+     "Downtown"
+    ]
+   },
+   "distance": 90
+  },
+  {
+   "fsq_place_id": "4ab3c2d1f964a5203e7d1fe3",
+   "name": "16th Street Deli",
+   "latitude": 39.7446,
+   "longitude": -104.9915,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d14e941735",
+     "name": "American Restaurant",
+     "short_name": "American",
+     "plural_name": "American Restaurants",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/americanrestaurant_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [],
+   "location": {
+    "address": "1600 Glenarm Pl",
+    "locality": "Denver",
+    "region": "CO",
+    "postcode": "80202",
+    "country": "US",
+    "formatted_address": "1600 Glenarm Pl, Denver, CO 80202",
+    "neighborhood": [
+     "Downtown"
+    ]
+   },
+   "distance": 160
+  },
+  {
+   "fsq_place_id": "4a1b2c3df964a520a1e41fe3",
+   "name": "Rioja",
+   "latitude": 39.7478,
+   "longitude": -104.9989,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d1db931735",
+     "name": "Tapas Restaurant",
+     "short_name": "Tapas",
+     "plural_name": "Tapas Restaurants",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/tapasrestaurant_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [],
+   "location": {
+    "address": "1431 Larimer St",
+    "locality": "Denver",
+    "region": "CO",
+    "postcode": "80202",
+    "country": "US",
+    "formatted_address": "1431 Larimer St, Denver, CO 80202",
+    "neighborhood": [
+     "Larimer Square"
+    ]
+   },
+   "distance": 590
+  },
+  {
+   "fsq_place_id": "5b4a3f2e1d0c9b8a7f6e5d05",
+   "name": "Roti Modern Mediterranean",
+   "latitude": 39.7462,
+   "longitude": -104.9939,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d14e941735",
+     "name": "American Restaurant",
+     "short_name": "American",
+     "plural_name": "American Restaurants",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/americanrestaurant_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [
+    {
+     "id": "c-roti",
+     "name": "Roti"
+    }
+   ],
+   "location": {
+    "address": "1600 California St",
+    "locality": "Denver",
+    "region": "CO",
+    "postcode": "80202",
+    "country": "US",
+    "formatted_address": "1600 California St, Denver, CO 80202",
+    "neighborhood": [
+     "Downtown"
+    ]
+   },
+   "distance": 200
+  },
+  {
+   "fsq_place_id": "5a3f2e1d0c9b8a7f6e5d4c06",
+   "name": "Earls Kitchen + Bar",
+   "latitude": 39.7473,
+   "longitude": -104.9967,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d157941735",
+     "name": "New American Restaurant",
+     "short_name": "New American",
+     "plural_name": "New American Restaurants",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/newamericanrestaurant_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [
+    {
+     "id": "c-earls",
+     "name": "Earls"
+    }
+   ],
+   "location": {
+    "address": "1600 Glenarm Pl",
+    "locality": "Denver",
+    "region": "CO",
+    "postcode": "80202",
+    "country": "US",
+    "formatted_address": "1600 Glenarm Pl, Denver, CO 80202",
+    "neighborhood": [
+     "Downtown"
+    ]
+   },
+   "distance": 380
+  },
+  {
+   "fsq_place_id": "59f2e1d0c9b8a7f6e5d4c3b7",
+   "name": "Tavernetta",
+   "latitude": 39.7537,
+   "longitude": -105.0003,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d110941735",
+     "name": "Italian Restaurant",
+     "short_name": "Italian",
+     "plural_name": "Italian Restaurants",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/italianrestaurant_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [],
+   "location": {
+    "address": "1889 16th St",
+    "locality": "Denver",
+    "region": "CO",
+    "postcode": "80202",
+    "country": "US",
+    "formatted_address": "1889 16th St, Denver, CO 80202",
+    "neighborhood": [
+     "Union Station"
+    ]
+   },
+   "distance": 1180
+  },
+  {
+   "fsq_place_id": "58e1d0c9b8a7f6e5d4c3b2a8",
+   "name": "Mercantile Dining & Provision",
+   "latitude": 39.753,
+   "longitude": -104.9999,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d157941735",
+     "name": "New American Restaurant",
+     "short_name": "New American",
+     "plural_name": "New American Restaurants",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/newamericanrestaurant_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [],
+   "location": {
+    "address": "1701 Wynkoop St",
+    "locality": "Denver",
+    "region": "CO",
+    "postcode": "80202",
+    "country": "US",
+    "formatted_address": "1701 Wynkoop St, Denver, CO 80202",
+    "neighborhood": [
+     "Union Station"
+    ]
+   },
+   "distance": 1090
+  },
+  {
+   "fsq_place_id": "57d0c9b8a7f6e5d4c3b2a1f9",
+   "name": "Stellar Jay - The Jacquard",
+   "latitude": 39.7491,
+   "longitude": -104.9982,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d157941735",
+     "name": "New American Restaurant",
+     "short_name": "New American",
+     "plural_name": "New American Restaurants",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/newamericanrestaurant_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [],
+   "location": {
+    "address": "1801 Wewatta St",
+    "locality": "Denver",
+    "region": "CO",
+    "postcode": "80202",
+    "country": "US",
+    "formatted_address": "1801 Wewatta St, Denver, CO 80202",
+    "neighborhood": [
+     "Union Station"
+    ]
+   },
+   "distance": 640
+  },
+  {
+   "fsq_place_id": "56c9b8a7f6e5d4c3b2a1f0e0",
+   "name": "Republic Plaza",
+   "latitude": 39.7449,
+   "longitude": -104.9898,
+   "categories": [
+    {
+     "fsq_category_id": "63be6904847c3692a84b9b76",
+     "name": "Office Building",
+     "short_name": "Office Building",
+     "plural_name": "Office Buildings",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/officebuilding_",
+      "suffix": ".png"
+     }
+    },
+    {
+     "fsq_category_id": "4bf58dd8d48988d14e941735",
+     "name": "American Restaurant",
+     "short_name": "American",
+     "plural_name": "American Restaurants",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/americanrestaurant_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [],
+   "location": {
+    "address": "370 17th St",
+    "locality": "Denver",
+    "region": "CO",
+    "postcode": "80202",
+    "country": "US",
+    "formatted_address": "370 17th St, Denver, CO 80202",
+    "neighborhood": [
+     "Downtown"
+    ]
+   },
+   "distance": 300
+  }
+ ]
+}

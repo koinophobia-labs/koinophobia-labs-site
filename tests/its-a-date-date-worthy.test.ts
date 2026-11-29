@@ -12,6 +12,7 @@ import {
   CATEGORY_IDS, CHAIN_DROP_CATEGORY_IDS, DATE_WORTHY_VERSION, DROP_CATEGORY_IDS, FSQ, KIND_CATEGORY_IDS, UNSURE_CATEGORY_IDS,
   isBlockedChain, isSecondTierChain, judgeFoursquarePlace, matchesNamePattern, normalizeName,
 } from "../lib/its-a-date-supply/date-worthy";
+import { FSQ_V5_CATEGORY_IDS } from "../lib/its-a-date-supply/fsq-categories";
 import { FOURSQUARE_FIELDS, placeNameKey, shelfTier } from "../lib/its-a-date-supply/foursquare";
 import { handleSupplyRequest } from "../lib/its-a-date-supply/supply";
 import type { FetchLike, SupplyResponse } from "../lib/its-a-date-supply/types";
@@ -22,15 +23,19 @@ const PLACES = fs.readFileSync(path.join(__dirname, "fixtures", "its-a-date-supp
 const places = JSON.parse(PLACES).results as Record<string, unknown>[];
 const byName = (name: string) => places.find((p) => p.name === name) as Record<string, unknown>;
 
-test("the rules copy is v4 and matches the shared copy when it is on this machine", (t) => {
-  assert.equal(DATE_WORTHY_VERSION, 4);
+test("the rules copy is v5 and matches the shared copy when it is on this machine", (t) => {
+  assert.equal(DATE_WORTHY_VERSION, 5);
   const copy = JSON.parse(fs.readFileSync(COPY, "utf8"));
   assert.ok(copy.secondTierChains.includes("Buffalo Wild Wings") && !copy.chains.includes("Buffalo Wild Wings"), "v4");
   assert.ok(copy.secondTierChains.includes("Starbucks"), "v2: coffee chains are second tier");
   assert.ok(!copy.chains.includes("Starbucks"));
   assert.ok(!copy.foursquareCategories.unsureNotLead.includes("Coffee Shop"), "v2: coffee shops are fine");
   assert.ok(!copy.foursquareCategories.drop.some((n: string) => n.startsWith("Coffee Shop")));
-  assert.deepEqual(copy.chainsExactOnly, ["Target", "Casey's", "Speedway", "Costco", "CVS"], "v3");
+  assert.deepEqual(copy.chainsExactOnly, ["Target", "Casey's", "Speedway", "Costco", "CVS", "Roti", "Dig", "Lemonade"], "v3, v5");
+  for (const chain of ["Roti", "Roti Modern Mediterranean", "American Deli"]) assert.ok(copy.chains.includes(chain), `v5: ${chain}`);
+  assert.ok(copy.foursquareCategories.adult.includes("Strip Club"), "v5: adult");
+  assert.ok(copy.foursquareCategories.notAVenue.includes("Structure"), "v5: not a venue");
+  for (const p of [...copy.adultNamePatterns, ...copy.broadSitDown.counterNamePatterns]) assert.ok(!p.includes(""), "v5: real \b escapes");
   assert.ok(copy.namePatterns.every((p: string) => !p.includes("")), "v3: real \b escapes");
   if (!fs.existsSync(SHARED)) {
     t.skip("shared date-planner folder not on this machine");
@@ -41,9 +46,11 @@ test("the rules copy is v4 and matches the shared copy when it is on this machin
 
 test("every shared Foursquare category resolves to an official id", () => {
   const copy = JSON.parse(fs.readFileSync(COPY, "utf8"));
-  for (const name of [...copy.foursquareCategories.drop, ...copy.foursquareCategories.unsureNotLead]) {
+  const fc = copy.foursquareCategories;
+  for (const name of [...fc.drop, ...fc.unsureNotLead, ...fc.adult, ...fc.adultUnlessDining, ...fc.notAVenue]) {
     const bare = name.replace(/\s*\(chain only\)\s*$/i, "");
-    assert.ok(CATEGORY_IDS[bare]?.every((id) => /^[0-9a-f]{24}$/.test(id)), name);
+    const ids = CATEGORY_IDS[bare] ?? FSQ_V5_CATEGORY_IDS[bare];
+    assert.ok(ids?.length && ids.every((id) => /^[0-9a-f]{24}$/.test(id)), name);
   }
   assert.ok(DROP_CATEGORY_IDS.has(FSQ.fastFood));
   assert.ok(DROP_CATEGORY_IDS.has(FSQ.organicGrocery), "children of Grocery Store are dropped too");

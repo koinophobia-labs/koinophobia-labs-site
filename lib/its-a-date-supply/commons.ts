@@ -36,6 +36,12 @@ export const PARK_BEACH_NEAR_M = 40;
  * music, comedy, theatre and film, uses the strict 60 m name rule.
  */
 const LANDMARK_KINDS = new Set<SupplyKind>(["outdoors", "arts", "festival", "sports"]);
+/**
+ * v5 (FIXES-BUILD-12 S5): food and drinks venues need their full name in the file title, as one
+ * run of words. The description never counts: "Denver, Colorado (2025) - 156" (a skyline) was
+ * Stellar Jay's photo and "Seattle - Bottom of Yesler Way, 1916" was Al Boccalino's.
+ */
+export const FULL_NAME_KINDS = new Set<SupplyKind>(["food", "drinks"]);
 
 export interface PhotoResult { img: string | null; imgCredit: ImgCredit | null }
 export interface PhotoQuery {
@@ -290,6 +296,49 @@ export function subjectWords(title: string): string[] {
   return from > 0 ? all.slice(0, from) : all;
 }
 
+/** Leading articles and "and"/"&" don't have to appear ("Girl & the Goat" = "Girl and the Goat"). */
+const LEADING_ARTICLES = new Set(["the", "a", "an"]);
+const FULL_NAME_SKIP = new Set(["and", "n"]);
+
+/**
+ * The venue's full name as title words: the name before any location suffix (", 181 W Madison",
+ * " - Wicker Park"), without a leading article or "and". Empty when nothing in it is distinctive
+ * ("The Bar"), so such a name never matches.
+ */
+export function fullNameWords(name: string, area?: string | null): string[] {
+  const base = name.split(/\s*(?:,|\s[-–—]\s|\()/)[0] || name;
+  if (!distinctiveWords(base, area).length) return [];
+  const all = words(base).filter((w) => !FULL_NAME_SKIP.has(w));
+  while (all.length > 1 && LEADING_ARTICLES.has(all[0])) all.shift();
+  return all;
+}
+
+/** The title's subject words contain the full name as one run ("Stellar Jay bar interior.jpg"). */
+export function titleHasFullName(title: string, name: string, area?: string | null): boolean {
+  const need = fullNameWords(name, area);
+  if (!need.length) return false;
+  const have = subjectWords(title).filter((w) => !FULL_NAME_SKIP.has(w));
+  for (let i = 0; i + need.length <= have.length; i += 1) {
+    if (need.every((w, j) => have[i + j] === w)) return true;
+  }
+  return false;
+}
+
+/** Skylines, city views and street scenes are never a food or drinks venue's photo. */
+const SCENE_WORDS = new Set([
+  "skyline", "skylines", "cityscape", "cityscapes", "panorama", "panoramic", "aerial", "aerials", "overview", "vista",
+  "streetscape", "streetscapes", "intersection", "looking", "view", "views",
+]);
+/** A year before 1990 in the title is a historic photo ("…Yesler Way, 1916"), not the venue today. */
+const HISTORIC_YEAR = /(?:^|[^0-9])(1[5-8][0-9]{2}|19[0-8][0-9])(?:[^0-9]|$)/;
+
+export function looksLikeSceneOrHistoric(title: string, placeName: string): boolean {
+  const own = new Set(words(placeName));
+  const bare = title.replace(/^File:/i, "").replace(/\.[a-z0-9]{2,5}$/i, "");
+  if (HISTORIC_YEAR.test(bare.replace(/\(\d{6,}\)/g, ""))) return true;
+  return titleWords(title).some((w) => !own.has(w) && SCENE_WORDS.has(w));
+}
+
 // ---------------------------------------------------------------------------------------------
 // Licenses and credit
 
@@ -419,8 +468,9 @@ function geoHits(body: unknown): GeoHit[] {
 // ---------------------------------------------------------------------------------------------
 // Matching
 
-type Rule = "strict" | "landmark";
-export const ruleFor = (kind: SupplyKind | null): Rule => (kind && LANDMARK_KINDS.has(kind) ? "landmark" : "strict");
+type Rule = "fullName" | "strict" | "landmark";
+export const ruleFor = (kind: SupplyKind | null): Rule =>
+  kind && FULL_NAME_KINDS.has(kind) ? "fullName" : kind && LANDMARK_KINDS.has(kind) ? "landmark" : "strict";
 
 interface Candidate extends GeoHit { titleMatch: boolean; nearOnly: boolean }
 
@@ -434,7 +484,10 @@ export function screen(hits: GeoHit[], query: PhotoQuery): Candidate[] {
   for (const hit of hits) {
     if (suggestsPeopleLogoOrMap(hit.title, query.name)) continue;
     const t = new Set(subjectWords(hit.title));
-    if (rule === "strict") {
+    if (rule === "fullName") {
+      if (hit.dist > STRICT_RADIUS_M || looksLikeSceneOrHistoric(hit.title, query.name)) continue;
+      if (titleHasFullName(hit.title, query.name, query.area)) out.push({ ...hit, titleMatch: true, nearOnly: false });
+    } else if (rule === "strict") {
       if (!distinct.length || hit.dist > STRICT_RADIUS_M) continue;
       // The description can supply the words, so every file in range goes to imageinfo.
       out.push({ ...hit, titleMatch: distinct.every((w) => t.has(w)), nearOnly: false });
@@ -499,7 +552,9 @@ export function choose(candidates: Candidate[], infos: Map<number, FileInfo>, qu
     return !!info && acceptable(info);
   }).sort((a, b) => a.dist - b.dist);
   let pick: Candidate | undefined;
-  if (rule === "strict") {
+  if (rule === "fullName") {
+    pick = usable.find((c) => c.titleMatch);
+  } else if (rule === "strict") {
     pick = usable.find((c) => c.titleMatch || distinct.every((w) => (infos.get(c.pageid) as FileInfo).text.includes(w)));
   } else {
     pick = usable.find((c) => c.titleMatch) ?? usable.find((c) => c.nearOnly);
@@ -520,9 +575,10 @@ export async function findCommonsPhoto(query: PhotoQuery, ctx: CommonsContext): 
   const deadline = now() + timeoutMs;
   const rule = ruleFor(query.kind);
   if (rule === "strict" && !strictWords(query.name, query.area).length) return { ...NO_PHOTO, status: "ok" };
+  if (rule === "fullName" && !fullNameWords(query.name, query.area).length) return { ...NO_PHOTO, status: "ok" };
   const gate = ctx.gate ?? COMMONS_GATE;
   try {
-    const radius = rule === "strict" ? STRICT_RADIUS_M : LANDMARK_RADIUS_M;
+    const radius = rule === "landmark" ? LANDMARK_RADIUS_M : STRICT_RADIUS_M;
     const hits = geoHits(await callCommons(geosearchUrl(query.lat, query.lng, radius), ctx, gate, deadline, now));
     const candidates = screen(hits, query);
     if (!candidates.length) return { ...NO_PHOTO, status: "ok" };
