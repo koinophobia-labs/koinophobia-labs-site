@@ -1,7 +1,8 @@
 import { tagUrl } from "./affiliate";
-import { KIND_CATEGORY_IDS, judgeFoursquarePlace } from "./date-worthy";
+import { KIND_CATEGORY_IDS, judgeFoursquarePlace, normalizeName } from "./date-worthy";
 import { arr, getJson, num, obj, round4, statusOf, str } from "./http";
 import type { AdapterContext, AdapterResult, SourceStatus, SupplyItem, SupplyKind, SupplyQuery } from "./types";
+import { classifyPlace } from "./verify";
 
 /**
  * Foursquare Places API (places-api.foursquare.com), GET /places/search.
@@ -15,6 +16,8 @@ export const FOURSQUARE_API_VERSION = "2025-06-17";
 export const FOURSQUARE_ATTR = "Powered by Foursquare";
 const RADIUS_METERS = "3000";
 const LIMIT = "10";
+/** Food asks for more, since only sit-down places survive the /verify rules. */
+const FOOD_LIMIT = "20";
 const MAX_CALLS = 3;
 /**
  * Places Pro fields only (the free tier). Price, rating, photos, hours and tips are Premium,
@@ -44,7 +47,7 @@ export function foursquareUrl(query: SupplyQuery, kind: SupplyKind): string {
     ll: `${query.lat.toFixed(2)},${query.lng.toFixed(2)}`,
     radius: RADIUS_METERS,
     query: VENUE_QUERIES[kind] ?? kind,
-    limit: LIMIT,
+    limit: kind === "food" ? FOOD_LIMIT : LIMIT,
     fields: FOURSQUARE_FIELDS,
   });
   const categories = KIND_CATEGORY_IDS[kind];
@@ -83,6 +86,30 @@ export function mapFoursquarePlace(raw: unknown, kind: SupplyKind, env: AdapterC
   };
 }
 
+/**
+ * Shelf tier for a place, or null when it never goes on the shelf. Food uses the /verify rules:
+ * it needs a sit-down category (tableService "yes") and `keep` (tier 0) or `second` (a sit-down
+ * or second-tier chain, tier 2). Counter or unsure food never goes on the shelf. Other kinds keep
+ * the shelf filter: 0 independent, 1 unlisted chain, 2 second-tier chain.
+ */
+export function shelfTier(place: Record<string, unknown>, kind: SupplyKind): number | null {
+  if (kind === "food") {
+    const verdict = classifyPlace(place);
+    if (verdict.tableService !== "yes") return null;
+    return verdict.dateWorthy === "keep" ? 0 : verdict.dateWorthy === "second" ? 2 : null;
+  }
+  const verdict = judgeFoursquarePlace(place);
+  return verdict.keep ? verdict.tier : null;
+}
+
+/**
+ * One tile per place name: "Goddess and the Baker, 181 W Madison" and "Goddess and the Baker"
+ * are the same place. The location suffix after a comma, dash or bracket is ignored.
+ */
+export function placeNameKey(name: string): string {
+  return normalizeName(name.split(/\s*(?:,|\s[-–—]\s|\()/)[0] || name);
+}
+
 export async function fetchFoursquare(query: SupplyQuery, ctx: AdapterContext): Promise<AdapterResult> {
   const apiKey = ctx.env.FOURSQUARE_API_KEY?.trim();
   if (!apiKey) return { status: "no_key", items: [] };
@@ -95,10 +122,10 @@ export async function fetchFoursquare(query: SupplyQuery, ctx: AdapterContext): 
       const body = obj(await getJson(ctx, foursquareUrl(query, kind), headers));
       const items = arr(body?.results).flatMap((raw): Ranked[] => {
         const place = obj(raw);
-        // DATE-WORTHY.md: takeout, fast food and counter chains never reach the shelf.
-        const verdict = place ? judgeFoursquarePlace(place) : null;
-        const item = verdict?.keep ? mapFoursquarePlace(place, kind, ctx.env) : null;
-        return item && verdict?.keep ? [{ item, tier: verdict.tier }] : [];
+        // DATE-WORTHY.md: takeout, fast food and counter places never reach the shelf.
+        const tier = place ? shelfTier(place, kind) : null;
+        const item = tier === null ? null : mapFoursquarePlace(place, kind, ctx.env);
+        return item && tier !== null ? [{ item, tier }] : [];
       });
       return { status: "ok" as SourceStatus, items };
     } catch (error) {
@@ -106,10 +133,16 @@ export async function fetchFoursquare(query: SupplyQuery, ctx: AdapterContext): 
     }
   }));
   const seen = new Set<string>();
+  const once = (key: string) => (seen.has(key) ? false : (seen.add(key), true));
   // Independents first, then other chains, then second-tier chains; Foursquare's order within each.
+  // One tile per place: the same id, or the same name with a location suffix.
   const items = results
     .flatMap((r) => r.items)
-    .filter(({ item }) => (seen.has(item.id) ? false : (seen.add(item.id), true)))
+    .filter(({ item }) => {
+      const id = once(item.id);
+      const name = once(`name:${placeNameKey(item.name)}`);
+      return id && name;
+    })
     .sort((a, b) => a.tier - b.tier)
     .map(({ item }) => item);
   const ok = results.some((r) => r.status === "ok");

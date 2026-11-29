@@ -12,7 +12,7 @@ import {
   CATEGORY_IDS, CHAIN_DROP_CATEGORY_IDS, DATE_WORTHY_VERSION, DROP_CATEGORY_IDS, FSQ, KIND_CATEGORY_IDS, UNSURE_CATEGORY_IDS,
   isBlockedChain, isSecondTierChain, judgeFoursquarePlace, matchesNamePattern, normalizeName,
 } from "../lib/its-a-date-supply/date-worthy";
-import { FOURSQUARE_FIELDS } from "../lib/its-a-date-supply/foursquare";
+import { FOURSQUARE_FIELDS, placeNameKey, shelfTier } from "../lib/its-a-date-supply/foursquare";
 import { handleSupplyRequest } from "../lib/its-a-date-supply/supply";
 import type { FetchLike, SupplyResponse } from "../lib/its-a-date-supply/types";
 
@@ -142,10 +142,60 @@ test("supply: only date-ish categories and Pro fields are requested; the shelf r
   const food = calls.find((c) => c.searchParams.get("query") === "restaurant") as URL;
   const drinks = calls.find((c) => c.searchParams.get("query") === "cocktail bar") as URL;
   assert.equal(food.searchParams.get("fsq_category_ids"), (KIND_CATEGORY_IDS.food as string[]).join(","));
-  assert.ok((food.searchParams.get("fsq_category_ids") as string).includes(FSQ.restaurant));
-  assert.ok((food.searchParams.get("fsq_category_ids") as string).includes(FSQ.cafeCoffeeTea), "v2: coffee is fine");
+  // WO-0360: food asks for sit-down dining only, not the whole Restaurant tree or cafés.
+  for (const id of [FSQ.gastropub, FSQ.newAmerican, FSQ.steakhouse, FSQ.seafood, FSQ.italian]) assert.ok((food.searchParams.get("fsq_category_ids") as string).includes(id), id);
+  for (const id of [FSQ.restaurant, FSQ.cafeCoffeeTea, FSQ.dessertShop]) assert.ok(!(food.searchParams.get("fsq_category_ids") as string).split(",").includes(id), id);
+  assert.equal(food.searchParams.get("limit"), "20");
   for (const id of [FSQ.bar, FSQ.lounge, FSQ.wineBar]) assert.ok((drinks.searchParams.get("fsq_category_ids") as string).includes(id));
   for (const call of calls) {
     for (const id of DROP_CATEGORY_IDS) assert.ok(!(call.searchParams.get("fsq_category_ids") ?? "").includes(id), "never asks for a dropped category");
   }
+});
+
+// WO-0360 regression: the live Chicago shelf after #99 led food with counter spots (Native Foods,
+// BenjYehuda, Bien MeSabe, Goddess and the Baker twice, Roti) and lost the sit-down places.
+const CHICAGO_FOOD = fs.readFileSync(path.join(__dirname, "fixtures", "its-a-date-supply", "foursquare-chicago-food-2026-11-29.json"), "utf8");
+
+async function shelf(kinds: string, body: string) {
+  const fetch: FetchLike = async () => new Response(body, { status: 200 });
+  const response = await handleSupplyRequest(
+    new Request(`https://koinophobialabs.com/api/its-a-date/supply?lat=41.88&lng=-87.63&from=2026-12-04&to=2026-12-06&kinds=${kinds}`, { headers: { "x-real-ip": "203.0.113.9" } }),
+    { fetch, env: { FOURSQUARE_API_KEY: "fsq-test-key" }, now: () => 0, cache: new SupplyCache<SupplyResponse>(), limiter: new RateLimiter(), log: () => {} },
+  );
+  return (await response.json()) as SupplyResponse;
+}
+
+test("Chicago food shelf: sit-down places only, independents first, sit-down chains after", async () => {
+  const data = await shelf("food", CHICAGO_FOOD);
+  assert.deepEqual(data.items.map((i) => i.name), [
+    "The Gage", "Cindy's", "Siena Tavern",
+    "RPM Seafood", "The Smith", "Gibsons Italia",
+  ]);
+  for (const counter of ["Native Foods", "BenjYehuda", "Bien MeSabe Arepa Bar", "Goddess and the Baker", "Roti Modern Mediterranean"]) {
+    assert.ok(!data.items.some((i) => i.name.startsWith(counter)), counter);
+  }
+});
+
+test("one tile per place: a name with a location suffix is the same place", async () => {
+  assert.equal(placeNameKey("Goddess and the Baker, 181 W Madison"), placeNameKey("Goddess and the Baker"));
+  assert.equal(placeNameKey("Siena Tavern - River North"), "siena tavern");
+  assert.equal(placeNameKey("Gibsons Italia (Riverfront)"), "gibsons italia");
+  assert.notEqual(placeNameKey("Gibsons Italia"), placeNameKey("Gibsons Bar & Steakhouse"));
+  // Drinks keep the shelf filter (a bakery-café is fine), but the two Goddess entries are one tile.
+  const goddess = JSON.parse(CHICAGO_FOOD).results.filter((p: { name: string }) => p.name.startsWith("Goddess"));
+  assert.equal(goddess.length, 2);
+  const data = await shelf("drinks", JSON.stringify({ results: goddess }));
+  assert.deepEqual(data.items.map((i) => i.name), ["Goddess and the Baker"]);
+});
+
+test("food tiles use the /verify rules; drinks keep the shelf filter", () => {
+  const place = (ids: string[], chains: string[] = []) => ({ name: "X", categories: ids.map((id) => ({ fsq_category_id: id })), chains: chains.map((name) => ({ name })) });
+  assert.equal(shelfTier(place([FSQ.gastropub]), "food"), 0);
+  assert.equal(shelfTier(place([FSQ.seafood], ["RPM Restaurants"]), "food"), 2, "sit-down chain: second, after independents");
+  assert.equal(shelfTier(place([FSQ.taco]), "food"), null);
+  assert.equal(shelfTier(place(["4bf58dd8d48988d1c0941735"]), "food"), null, "Mediterranean has no sit-down signal");
+  assert.equal(shelfTier(place([FSQ.american, FSQ.burgerJoint]), "food"), null, "American plus a counter category is not sit-down");
+  assert.equal(shelfTier(place([FSQ.american]), "food"), 0);
+  assert.equal(shelfTier(place([FSQ.cocktailBar]), "drinks"), 0);
+  assert.equal(shelfTier(place([FSQ.brewery], ["Goose Island"]), "drinks"), 1);
 });

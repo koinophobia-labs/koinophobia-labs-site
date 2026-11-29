@@ -89,6 +89,8 @@ export const FSQ = {
   brasserie: "57558b36e4b065ecebd306b0",
   bistro: "52e81612bcbc57f1066b79f1",
   tapas: "4bf58dd8d48988d1db931735",
+  newAmerican: "4bf58dd8d48988d157941735",
+  american: "4bf58dd8d48988d14e941735",
 } as const;
 
 /** Shared category names (not-date-worthy.json) to ids, with every child in the taxonomy. */
@@ -141,12 +143,14 @@ export const CHAIN_DROP_CATEGORY_IDS = idsFor(drop.filter((n) => CHAIN_ONLY.test
 export const UNSURE_CATEGORY_IDS = idsFor(rules.foursquareCategories.unsureNotLead);
 
 /**
- * Only date-ish categories are requested: sit-down dining, cafés and dessert, bars and lounges,
- * arts, entertainment and the outdoors. Restaurant also covers fast food, so the hard filter
- * still runs on every result.
+ * Only date-ish categories are requested. Food asks for sit-down dining only (each id covers its
+ * children): asking for the whole Restaurant tree plus cafés and dessert (#99) filled the ten
+ * results with counter spots and pushed The Gage, Cindy's, RPM Seafood and Siena Tavern out.
+ * Food results are then judged with the /verify rules (a sit-down category is required); every
+ * other kind keeps the shelf filter below.
  */
 export const KIND_CATEGORY_IDS: Partial<Record<SupplyKind, string[]>> = {
-  food: [FSQ.restaurant, FSQ.dessertShop, FSQ.cafeCoffeeTea],
+  food: [FSQ.newAmerican, FSQ.american, FSQ.gastropub, FSQ.steakhouse, FSQ.seafood, FSQ.italian, FSQ.french, FSQ.bistro, FSQ.tapas],
   drinks: [FSQ.bar, FSQ.lounge, FSQ.wineBar, FSQ.cocktailBar, FSQ.speakeasy, FSQ.rooftopBar, FSQ.brewery],
   class: [FSQ.culinarySchool, FSQ.artSchool, FSQ.artStudio, FSQ.danceStudio],
   outdoors: [FSQ.landmarksAndOutdoors],

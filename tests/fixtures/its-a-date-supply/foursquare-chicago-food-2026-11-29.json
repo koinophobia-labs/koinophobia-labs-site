@@ -1,0 +1,282 @@
+{
+ "_about": "Chicago cell 41.88,-87.63, food, 2026-11-29. RECONSTRUCTED, not a raw recording: the first 7 places (ids, names, points) are the food items on the live supply response that day; The Gage, Cindy's, RPM Seafood, Siena Tavern, The Smith and Gibsons Italia were on the shelf before #99 (synthetic ids, approximate points). Categories and chains are assigned from the official taxonomy. FOURSQUARE_API_KEY is a production-only sensitive Vercel variable, so the raw response could not be pulled; replace this file with a real recording (no key, no headers) when one is made.",
+ "results": [
+  {
+   "fsq_place_id": "4ee52bf2b634710b8ba59fa2",
+   "name": "Native Foods",
+   "latitude": 41.8789,
+   "longitude": -87.631,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d1d3941735",
+     "name": "Vegan and Vegetarian Restaurant"
+    }
+   ],
+   "chains": [],
+   "location": {
+    "locality": "Chicago",
+    "region": "IL",
+    "country": "US"
+   }
+  },
+  {
+   "fsq_place_id": "4b2bedd4f964a520e6bd24e3",
+   "name": "The Berghoff Restaurant",
+   "latitude": 41.8793,
+   "longitude": -87.6284,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d10d941735",
+     "name": "German Restaurant"
+    }
+   ],
+   "chains": [],
+   "location": {
+    "locality": "Chicago",
+    "region": "IL",
+    "country": "US"
+   }
+  },
+  {
+   "fsq_place_id": "50c0f3cce4b00a170e2828c1",
+   "name": "BenjYehuda",
+   "latitude": 41.8814,
+   "longitude": -87.6324,
+   "categories": [
+    {
+     "fsq_category_id": "56aa371be4b08b9a8d573529",
+     "name": "Israeli Restaurant"
+    },
+    {
+     "fsq_category_id": "4bf58dd8d48988d10b941735",
+     "name": "Falafel Restaurant"
+    }
+   ],
+   "chains": [],
+   "location": {
+    "locality": "Chicago",
+    "region": "IL",
+    "country": "US"
+   }
+  },
+  {
+   "fsq_place_id": "5ad627896bdee62101e85460",
+   "name": "Bien MeSabe Arepa Bar",
+   "latitude": 41.8793,
+   "longitude": -87.6265,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d152941735",
+     "name": "Arepa Restaurant"
+    },
+    {
+     "fsq_category_id": "56aa371be4b08b9a8d573558",
+     "name": "Venezuelan Restaurant"
+    }
+   ],
+   "chains": [],
+   "location": {
+    "locality": "Chicago",
+    "region": "IL",
+    "country": "US"
+   }
+  },
+  {
+   "fsq_place_id": "553977b7498eb9779dcb0592",
+   "name": "Goddess and the Baker",
+   "latitude": 41.8813,
+   "longitude": -87.6261,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d16a941735",
+     "name": "Bakery"
+    },
+    {
+     "fsq_category_id": "4bf58dd8d48988d1e0931735",
+     "name": "Coffee Shop"
+    }
+   ],
+   "chains": [],
+   "location": {
+    "locality": "Chicago",
+    "region": "IL",
+    "country": "US"
+   }
+  },
+  {
+   "fsq_place_id": "5ef37bd59625a90008414229",
+   "name": "Goddess and the Baker, 181 W Madison",
+   "latitude": 41.8817,
+   "longitude": -87.6331,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d16a941735",
+     "name": "Bakery"
+    },
+    {
+     "fsq_category_id": "4bf58dd8d48988d1e0931735",
+     "name": "Coffee Shop"
+    }
+   ],
+   "chains": [],
+   "location": {
+    "locality": "Chicago",
+    "region": "IL",
+    "country": "US"
+   }
+  },
+  {
+   "fsq_place_id": "4cc0803b1c6c6dcbe7cc755e",
+   "name": "Roti Modern Mediterranean",
+   "latitude": 41.8831,
+   "longitude": -87.629,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d1c0941735",
+     "name": "Mediterranean Restaurant"
+    }
+   ],
+   "chains": [],
+   "location": {
+    "locality": "Chicago",
+    "region": "IL",
+    "country": "US"
+   }
+  },
+  {
+   "fsq_place_id": "5f00000000000000000c0001",
+   "name": "The Gage",
+   "latitude": 41.8814,
+   "longitude": -87.6247,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d155941735",
+     "name": "Gastropub"
+    },
+    {
+     "fsq_category_id": "4bf58dd8d48988d157941735",
+     "name": "New American Restaurant"
+    }
+   ],
+   "chains": [],
+   "location": {
+    "locality": "Chicago",
+    "region": "IL",
+    "country": "US"
+   }
+  },
+  {
+   "fsq_place_id": "5f00000000000000000c0002",
+   "name": "Cindy's",
+   "latitude": 41.8816,
+   "longitude": -87.6249,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d157941735",
+     "name": "New American Restaurant"
+    },
+    {
+     "fsq_category_id": "5f2c224bb6d05514c70440a3",
+     "name": "Rooftop Bar"
+    }
+   ],
+   "chains": [],
+   "location": {
+    "locality": "Chicago",
+    "region": "IL",
+    "country": "US"
+   }
+  },
+  {
+   "fsq_place_id": "5f00000000000000000c0003",
+   "name": "RPM Seafood",
+   "latitude": 41.8887,
+   "longitude": -87.6324,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d1ce941735",
+     "name": "Seafood Restaurant"
+    }
+   ],
+   "chains": [
+    {
+     "fsq_chain_id": "chain-rpm-restaurants",
+     "name": "RPM Restaurants"
+    }
+   ],
+   "location": {
+    "locality": "Chicago",
+    "region": "IL",
+    "country": "US"
+   }
+  },
+  {
+   "fsq_place_id": "5f00000000000000000c0004",
+   "name": "Siena Tavern",
+   "latitude": 41.8891,
+   "longitude": -87.6286,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d110941735",
+     "name": "Italian Restaurant"
+    }
+   ],
+   "chains": [],
+   "location": {
+    "locality": "Chicago",
+    "region": "IL",
+    "country": "US"
+   }
+  },
+  {
+   "fsq_place_id": "5f00000000000000000c0005",
+   "name": "The Smith",
+   "latitude": 41.8889,
+   "longitude": -87.6296,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d14e941735",
+     "name": "American Restaurant"
+    }
+   ],
+   "chains": [
+    {
+     "fsq_chain_id": "chain-the-smith",
+     "name": "The Smith"
+    }
+   ],
+   "location": {
+    "locality": "Chicago",
+    "region": "IL",
+    "country": "US"
+   }
+  },
+  {
+   "fsq_place_id": "5f00000000000000000c0006",
+   "name": "Gibsons Italia",
+   "latitude": 41.8869,
+   "longitude": -87.6364,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d1cc941735",
+     "name": "Steakhouse"
+    },
+    {
+     "fsq_category_id": "4bf58dd8d48988d110941735",
+     "name": "Italian Restaurant"
+    }
+   ],
+   "chains": [
+    {
+     "fsq_chain_id": "chain-gibsons-restaurant-group",
+     "name": "Gibsons Restaurant Group"
+    }
+   ],
+   "location": {
+    "locality": "Chicago",
+    "region": "IL",
+    "country": "US"
+   }
+  }
+ ]
+}

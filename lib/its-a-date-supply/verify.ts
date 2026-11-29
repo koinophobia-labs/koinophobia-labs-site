@@ -61,12 +61,17 @@ const FRENCH_CHILDREN = [
 /**
  * Sit-down signals: table service or a bar you sit at. Steakhouse, Seafood Restaurant, Italian
  * (and its regional children, Trattoria included), French (and Brasserie etc.), Bistro, Tapas,
- * Wine Bar, Cocktail Bar and Speakeasy.
+ * New American, Gastropub, Wine Bar, Cocktail Bar and Speakeasy.
  */
 export const SIT_DOWN_IDS = new Set<string>([
   FSQ.steakhouse, FSQ.seafood, FSQ.italian, ...ITALIAN_CHILDREN, FSQ.french, ...FRENCH_CHILDREN,
-  FSQ.bistro, FSQ.tapas, FSQ.wineBar, FSQ.cocktailBar, FSQ.speakeasy,
+  FSQ.bistro, FSQ.tapas, FSQ.newAmerican, FSQ.gastropub, FSQ.wineBar, FSQ.cocktailBar, FSQ.speakeasy,
 ]);
+/**
+ * American Restaurant is broad (diners and burger counters use it too): it counts as sit-down
+ * only when the place lists no counter category.
+ */
+export const BROAD_SIT_DOWN_IDS = new Set<string>([FSQ.american]);
 
 /** Counter service (tableService "no"): every unsure and dropped dining category, plus coffee shops. */
 export const COUNTER_IDS = new Set<string>([...VERIFY_UNSURE_IDS, ...DROP_CATEGORY_IDS, ...CHAIN_DROP_CATEGORY_IDS, FSQ.coffeeShop]);
@@ -183,8 +188,8 @@ export function classifyPlace(place: Json): VerifyResult {
   const chain = arr(place.chains).length > 0;
   const chainName = chainNames[0] ?? null;
 
-  const sitDown = ids.some((id) => SIT_DOWN_IDS.has(id));
   const counter = ids.some((id) => COUNTER_IDS.has(id));
+  const sitDown = ids.some((id) => SIT_DOWN_IDS.has(id)) || (!counter && ids.some((id) => BROAD_SIT_DOWN_IDS.has(id)));
   const tableService: TableService = sitDown ? "yes" : counter ? "no" : "unknown";
   const result = (dateWorthy: DateWorthy, reason: VerifyReason): VerifyResult =>
     ({ v: 1, match: true, name: name || null, categories, chain, chainName, tableService, dateWorthy, reason });

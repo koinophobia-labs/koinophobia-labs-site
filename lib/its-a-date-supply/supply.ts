@@ -12,8 +12,11 @@ export const PROVIDER_TIMEOUT_MS = 4000;
 export const MAX_ITEMS = 100;
 export const EDGE_CACHE_CONTROL = "s-maxage=21600, stale-while-revalidate";
 export const DEGRADED_CACHE_CONTROL = "s-maxage=300, stale-while-revalidate";
-/** Free Commons photos for venues without an image: at most 8 per response. */
-export const MAX_PHOTO_LOOKUPS = 8;
+/**
+ * Free Commons photos for venues without an image: up to 20 per response, so every venue tile
+ * is covered (with 8, tiles further down, like The Berghoff, were never looked up).
+ */
+export const MAX_PHOTO_LOOKUPS = 20;
 
 /**
  * Photos stay off the supply path: the response carries cached photos only, and a miss starts
