@@ -8,6 +8,7 @@
     "lib/its-a-date-supply/*.json",
     "tests/its-a-date-supply.test.ts",
     "tests/its-a-date-photos.test.ts",
+    "tests/its-a-date-date-worthy.test.ts",
     "tests/fixtures/its-a-date-supply/*.json",
     "tests/fixtures/its-a-date-photos/*.json",
     "package.json",

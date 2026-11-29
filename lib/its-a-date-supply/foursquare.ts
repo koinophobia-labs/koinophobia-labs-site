@@ -1,4 +1,5 @@
 import { tagUrl } from "./affiliate";
+import { KIND_CATEGORY_IDS, judgeFoursquarePlace } from "./date-worthy";
 import { arr, getJson, num, obj, round4, statusOf, str } from "./http";
 import type { AdapterContext, AdapterResult, SourceStatus, SupplyItem, SupplyKind, SupplyQuery } from "./types";
 
@@ -15,6 +16,11 @@ export const FOURSQUARE_ATTR = "Powered by Foursquare";
 const RADIUS_METERS = "3000";
 const LIMIT = "10";
 const MAX_CALLS = 3;
+/**
+ * Places Pro fields only (the free tier). Price, rating, photos, hours and tips are Premium,
+ * so they are never requested: we pay nothing for photos or premium fields.
+ */
+export const FOURSQUARE_FIELDS = "fsq_place_id,name,latitude,longitude,categories,chains,location";
 
 /** Venue kinds and the search text for each. Event-only kinds never call Foursquare. */
 const VENUE_QUERIES: Partial<Record<SupplyKind, string>> = {
@@ -39,7 +45,10 @@ export function foursquareUrl(query: SupplyQuery, kind: SupplyKind): string {
     radius: RADIUS_METERS,
     query: VENUE_QUERIES[kind] ?? kind,
     limit: LIMIT,
+    fields: FOURSQUARE_FIELDS,
   });
+  const categories = KIND_CATEGORY_IDS[kind];
+  if (categories?.length) params.set("fsq_category_ids", categories.join(","));
   return `${FOURSQUARE_ENDPOINT}?${params}`;
 }
 
@@ -80,17 +89,29 @@ export async function fetchFoursquare(query: SupplyQuery, ctx: AdapterContext): 
   const kinds = foursquareKinds(query);
   if (!kinds.length) return { status: "ok", items: [] };
   const headers = { authorization: `Bearer ${apiKey}`, "x-places-api-version": FOURSQUARE_API_VERSION };
+  type Ranked = { item: SupplyItem; tier: number };
   const results = await Promise.all(kinds.map(async (kind) => {
     try {
       const body = obj(await getJson(ctx, foursquareUrl(query, kind), headers));
-      const items = arr(body?.results).map((place) => mapFoursquarePlace(place, kind, ctx.env)).filter((i): i is SupplyItem => !!i);
+      const items = arr(body?.results).flatMap((raw): Ranked[] => {
+        const place = obj(raw);
+        // DATE-WORTHY.md: takeout, fast food and counter chains never reach the shelf.
+        const verdict = place ? judgeFoursquarePlace(place) : null;
+        const item = verdict?.keep ? mapFoursquarePlace(place, kind, ctx.env) : null;
+        return item && verdict?.keep ? [{ item, tier: verdict.tier }] : [];
+      });
       return { status: "ok" as SourceStatus, items };
     } catch (error) {
-      return { status: statusOf(error) as SourceStatus, items: [] as SupplyItem[] };
+      return { status: statusOf(error) as SourceStatus, items: [] as Ranked[] };
     }
   }));
   const seen = new Set<string>();
-  const items = results.flatMap((r) => r.items).filter((item) => (seen.has(item.id) ? false : (seen.add(item.id), true)));
+  // Independents first, then other chains, then second-tier chains; Foursquare's order within each.
+  const items = results
+    .flatMap((r) => r.items)
+    .filter(({ item }) => (seen.has(item.id) ? false : (seen.add(item.id), true)))
+    .sort((a, b) => a.tier - b.tier)
+    .map(({ item }) => item);
   const ok = results.some((r) => r.status === "ok");
   return { status: ok ? "ok" : results[0].status, items };
 }
