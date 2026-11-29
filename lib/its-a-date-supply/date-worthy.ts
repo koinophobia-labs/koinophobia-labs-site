@@ -3,11 +3,14 @@
  *
  * Source of truth: the date-planner project, shared/DATE-WORTHY.md and
  * shared/not-date-worthy.json (C:\Users\koino\OneDrive\Home Base\projects\date-planner\shared\).
- * ./not-date-worthy.json is a byte-for-byte copy of v4 (v3: fixed escapes, no express/gas/mart
+ * ./not-date-worthy.json is a byte-for-byte copy of v5 (v3: fixed escapes, no express/gas/mart
  * patterns, "gas station" added, chainsExactOnly; v4: Buffalo Wild Wings is second tier, the
- * liquor pattern only means liquor stores, CVS Pharmacy and Target Store). Re-copy it when the
- * shared file changes; the test compares the two when the shared folder is on this machine.
+ * liquor pattern only means liquor stores, CVS Pharmacy and Target Store; v5: adult venues and
+ * non-venues, markets and wings joints as counter, the broad American Restaurant name rule and
+ * fast-casual chains such as Roti). Re-copy it when the shared file changes; the test compares
+ * the two when the shared folder is on this machine.
  */
+import { DINING_AND_DRINKING_IDS, FSQ_V5_CATEGORY_IDS } from "./fsq-categories";
 import rules from "./not-date-worthy.json";
 import { arr, obj, str, type Json } from "./http";
 import type { SupplyKind } from "./types";
@@ -128,7 +131,8 @@ const CHAIN_ONLY = /\s*\(chain only\)\s*$/i;
 
 function idsFor(names: string[]): Set<string> {
   return new Set(names.flatMap((name) => {
-    const ids = CATEGORY_IDS[name.replace(CHAIN_ONLY, "")];
+    const bare = name.replace(CHAIN_ONLY, "");
+    const ids = CATEGORY_IDS[bare] ?? FSQ_V5_CATEGORY_IDS[bare];
     if (!ids) throw new Error(`not-date-worthy.json: no Foursquare id for category "${name}"`);
     return ids;
   }));
@@ -141,6 +145,59 @@ export const DROP_CATEGORY_IDS = idsFor(drop.filter((n) => !CHAIN_ONLY.test(n)))
 export const CHAIN_DROP_CATEGORY_IDS = idsFor(drop.filter((n) => CHAIN_ONLY.test(n)));
 /** Can't be told apart from takeout: never on the shelf. */
 export const UNSURE_CATEGORY_IDS = idsFor(rules.foursquareCategories.unsureNotLead);
+
+// v5 (FIXES-BUILD-12 S1): adult venues and non-venues are never a date stop.
+/** Strip clubs, adult stores, casinos and betting, smoke and vape shops: dropped whatever else is listed. */
+export const ADULT_CATEGORY_IDS = idsFor(rules.foursquareCategories.adult);
+/** Hookah bars: dropped as adult unless the place also lists another dining or drinks category. */
+export const ADULT_UNLESS_DINING_IDS = idsFor(rules.foursquareCategories.adultUnlessDining);
+/** Buildings, structures, offices, banks, parking: dropped unless a dining or drinks category is also listed. */
+export const NOT_A_VENUE_CATEGORY_IDS = idsFor(rules.foursquareCategories.notAVenue);
+export { DINING_AND_DRINKING_IDS };
+
+/** Category names also count, in case Foursquare moves an id (names are stable in its responses). */
+const nameSet = (names: string[]) => new Set(names.map((n) => n.toLowerCase()));
+const ADULT_NAMES = nameSet(rules.foursquareCategories.adult);
+const ADULT_UNLESS_DINING_NAMES = nameSet(rules.foursquareCategories.adultUnlessDining);
+const NOT_A_VENUE_NAMES = nameSet(rules.foursquareCategories.notAVenue);
+
+export const ADULT_NAME_PATTERNS = rules.adultNamePatterns.map((p) => new RegExp(p, "i"));
+/** v5: "American Restaurant" alone isn't sit-down when the name says deli, cafe, market, bagel… */
+export const COUNTER_NAME_PATTERNS = rules.broadSitDown.counterNamePatterns.map((p) => new RegExp(p, "i"));
+export const hasCounterName = (name: string) => COUNTER_NAME_PATTERNS.some((re) => re.test(normalizeName(name)));
+export const matchesAdultName = (name: string) => ADULT_NAME_PATTERNS.some((re) => re.test(name) || re.test(normalizeName(name)));
+
+export interface CategoryRef { id: string | null; name: string | null }
+
+/** A place's categories as (id, name) pairs, from untrusted Foursquare JSON. */
+export function categoryRefs(place: Json): CategoryRef[] {
+  return arr(place.categories).map(obj).filter((c): c is Json => !!c)
+    .map((c) => ({ id: str(c.fsq_category_id) ?? str(c.id), name: str(c.name) }));
+}
+
+const inSet = (c: CategoryRef, ids: ReadonlySet<string>, names: Set<string>) =>
+  (!!c.id && ids.has(c.id)) || (!!c.name && names.has(c.name.toLowerCase()));
+
+/**
+ * v5 hard drops before any other rule: "adult" (Magic City lists Strip Club and Cocktail Bar and
+ * is still dropped) or "not_a_venue" (the Roanoke Building, "Structure"). A hookah bar counts
+ * only when nothing else it lists is dining or drinks, and a building only when nothing else is
+ * dining or drinks apart from the broad American Restaurant.
+ */
+export function hardDropReason(name: string, cats: CategoryRef[]): "adult" | "not_a_venue" | null {
+  if (matchesAdultName(name)) return "adult";
+  if (cats.some((c) => inSet(c, ADULT_CATEGORY_IDS, ADULT_NAMES))) return "adult";
+  const hookah = (c: CategoryRef) => inSet(c, ADULT_UNLESS_DINING_IDS, ADULT_UNLESS_DINING_NAMES);
+  const dining = (c: CategoryRef) => !!c.id && DINING_AND_DRINKING_IDS.has(c.id) && !hookah(c);
+  if (cats.some(hookah) && !cats.some(dining)) return "adult";
+  // The broad American Restaurant doesn't rescue a building ("Republic Plaza": Office Building, American).
+  const venueDining = (c: CategoryRef) => dining(c) && c.id !== FSQ.american;
+  if (cats.some((c) => inSet(c, NOT_A_VENUE_CATEGORY_IDS, NOT_A_VENUE_NAMES)) && !cats.some(venueDining)) return "not_a_venue";
+  return null;
+}
+
+/** A dining or drinks category (the v5 one-word-name rule in /verify). */
+export const hasDiningCategory = (cats: CategoryRef[]) => cats.some((c) => !!c.id && DINING_AND_DRINKING_IDS.has(c.id));
 
 /**
  * Only date-ish categories are requested. Food asks for sit-down dining only (each id covers its
@@ -209,7 +266,7 @@ export const matchesNamePattern = (name: string) => NAME_PATTERNS.some((re) => r
 
 export type Verdict =
   | { keep: true; tier: 0 | 1 | 2 }
-  | { keep: false; reason: "chain_counter" | "fast_food" | "takeout_only" | "not_a_venue" | "unsure_not_lead" };
+  | { keep: false; reason: "adult" | "chain_counter" | "fast_food" | "takeout_only" | "not_a_venue" | "unsure_not_lead" };
 
 /** Tier 0 is independent, 1 a chain that isn't listed, 2 a second-tier chain (ranked last). */
 export function judgeFoursquarePlace(place: Json): Verdict {
@@ -219,6 +276,8 @@ export function judgeFoursquarePlace(place: Json): Verdict {
   const chains = arr(place.chains).map(obj).map((c) => str(c?.name)).filter((n): n is string => !!n);
   const isChain = arr(place.chains).length > 0;
 
+  const hard = hardDropReason(name, categoryRefs(place));
+  if (hard) return { keep: false, reason: hard };
   if (isBlockedChain(name) || chains.some(isBlockedChain)) return { keep: false, reason: "chain_counter" };
   if (matchesNamePattern(name)) return { keep: false, reason: "takeout_only" };
   if (categories.some((id) => DROP_CATEGORY_IDS.has(id))) {

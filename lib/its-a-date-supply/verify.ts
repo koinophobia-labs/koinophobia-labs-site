@@ -1,6 +1,10 @@
 import { trustedClientKey } from "@/lib/acquisition/intake-abuse";
 import { DEGRADED_MS, RateLimiter, SupplyCache } from "./cache";
-import { CHAIN_DROP_CATEGORY_IDS, DROP_CATEGORY_IDS, FSQ, UNSURE_CATEGORY_IDS, isBlockedChain, isSecondTierChain, matchesNamePattern, normalizeName } from "./date-worthy";
+import { distinctiveWords, words } from "./commons";
+import {
+  CHAIN_DROP_CATEGORY_IDS, DROP_CATEGORY_IDS, FSQ, UNSURE_CATEGORY_IDS, categoryRefs, hardDropReason, hasCounterName, hasDiningCategory,
+  isBlockedChain, isSecondTierChain, matchesNamePattern, normalizeName,
+} from "./date-worthy";
 import { FOURSQUARE_API_VERSION, FOURSQUARE_ENDPOINT } from "./foursquare";
 import { arr, getJson, num, obj, statusOf, str, type Json } from "./http";
 import { cleanName, round4 } from "./photo";
@@ -22,8 +26,11 @@ export const VERIFY_TIMEOUT_MS = 4000;
 export const VERIFY_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 export const VERIFY_CACHE_CONTROL = "s-maxage=2592000, stale-while-revalidate";
 export const VERIFY_DEGRADED_CACHE_CONTROL = "s-maxage=300, stale-while-revalidate";
-/** A Foursquare result counts as the same place at this name similarity (0..1) or more. */
-export const MIN_NAME_SIMILARITY = 0.5;
+/**
+ * v5 (FIXES-BUILD-12 S2): a Foursquare result is the same place only when its name has every
+ * distinctive word of the asked name, or the two names are at least this similar (0..1).
+ */
+export const MIN_NAME_SIMILARITY = 0.8;
 
 // ---------------------------------------------------------------------------------------------
 // Categories (official Foursquare ids; Place Search returns only the most granular ones)
@@ -68,8 +75,9 @@ export const SIT_DOWN_IDS = new Set<string>([
   FSQ.bistro, FSQ.tapas, FSQ.newAmerican, FSQ.gastropub, FSQ.wineBar, FSQ.cocktailBar, FSQ.speakeasy,
 ]);
 /**
- * American Restaurant is broad (diners and burger counters use it too): it counts as sit-down
- * only when the place lists no counter category.
+ * American Restaurant is broad (diners, delis and burger counters use it too): it counts as
+ * sit-down only when the place lists no counter category and (v5) its name has no counter word
+ * (deli, cafe, market, bagel, grill & go…: 2 Peachtree Cafe, Atlanta Underground Market).
  */
 export const BROAD_SIT_DOWN_IDS = new Set<string>([FSQ.american]);
 
@@ -128,11 +136,30 @@ export function nameSimilarity(a: string, b: string): number {
 }
 
 /**
- * The best result by name similarity, then distance. Results without a distance count as at
- * the edge of the radius; anything beyond 150 m or under the similarity floor is no match.
+ * Every distinctive word of the asked name (no venue-type, city or region words) is in the
+ * result's name: "Elliotts Oyster House" -> "elliotts", "oyster"; "Roanoke" -> "roanoke".
+ */
+export function hasDistinctiveWords(asked: string, placeName: string): boolean {
+  const need = distinctiveWords(asked);
+  if (!need.length) return false;
+  const have = new Set(words(placeName));
+  return need.every((w) => have.has(w));
+}
+
+/** A one-word name ("Roanoke", "Kumiko") also needs a food or drinks category to match. */
+export const isOneWordName = (name: string) => distinctiveWords(name).length <= 1;
+
+/**
+ * The best result by name, then distance. A result matches when its name has every distinctive
+ * word of the asked name or a similarity of 0.8 or more, within 150 m (no distance counts as the
+ * edge). For a one-word name, a result with no food or drinks category is passed over; if that
+ * is all there is and it is a hard drop (the Roanoke Building, a Structure), it comes back so the
+ * answer is `drop`, never a lead. Otherwise it is no match.
  */
 export function pickMatch(name: string, results: unknown[]): Json | null {
+  const oneWord = isOneWordName(name);
   let best: { place: Json; score: number } | null = null;
+  let hardDrop: { place: Json; score: number } | null = null;
   for (const raw of results) {
     const place = obj(raw);
     const placeName = str(place?.name);
@@ -140,11 +167,16 @@ export function pickMatch(name: string, results: unknown[]): Json | null {
     const distance = num(place.distance) ?? VERIFY_RADIUS_METERS;
     if (distance > VERIFY_RADIUS_METERS) continue;
     const similarity = nameSimilarity(name, placeName);
-    if (similarity < MIN_NAME_SIMILARITY) continue;
+    if (similarity < MIN_NAME_SIMILARITY && !hasDistinctiveWords(name, placeName)) continue;
     const score = similarity * 0.8 + (1 - distance / VERIFY_RADIUS_METERS) * 0.2;
+    const cats = categoryRefs(place);
+    if (oneWord && !hasDiningCategory(cats)) {
+      if (hardDropReason(placeName, cats) && (!hardDrop || score > hardDrop.score)) hardDrop = { place, score };
+      continue;
+    }
     if (!best || score > best.score) best = { place, score };
   }
-  return best?.place ?? null;
+  return best?.place ?? hardDrop?.place ?? null;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -154,7 +186,7 @@ export type DateWorthy = "keep" | "second" | "drop" | "unsure";
 export type TableService = "yes" | "no" | "unknown";
 export type VerifyReason =
   | "sit_down" | "date_worthy" | "second_tier_chain" | "chain_unconfirmed" | "unsure_not_lead" | "no_category"
-  | "chain_counter" | "fast_food" | "takeout_only" | "not_a_venue"
+  | "adult" | "chain_counter" | "fast_food" | "takeout_only" | "not_a_venue"
   | "no_match" | "no_key" | "timeout" | "error";
 
 export interface VerifyResult {
@@ -174,7 +206,8 @@ export function noMatch(reason: VerifyReason): VerifyResult {
 }
 
 /**
- * Order: hard chains, takeout names and dropped categories are `drop`; second-tier chains are
+ * Order: adult venues and non-venues (v5) are `drop`; hard chains, takeout names and dropped
+ * categories are `drop`; second-tier chains are
  * `second`; counter categories with no sit-down category are `unsure`; a Foursquare chain that
  * isn't second tier is `second` when it has a sit-down category, otherwise `unsure`
  * (chain_unconfirmed); everything else is `keep`.
@@ -188,11 +221,19 @@ export function classifyPlace(place: Json): VerifyResult {
   const chain = arr(place.chains).length > 0;
   const chainName = chainNames[0] ?? null;
 
-  const counter = ids.some((id) => COUNTER_IDS.has(id));
-  const sitDown = ids.some((id) => SIT_DOWN_IDS.has(id)) || (!counter && ids.some((id) => BROAD_SIT_DOWN_IDS.has(id)));
+  const strictSitDown = ids.some((id) => SIT_DOWN_IDS.has(id));
+  const broad = ids.some((id) => BROAD_SIT_DOWN_IDS.has(id));
+  // v5: "American Deli", "2 Peachtree Cafe": the broad category with a counter name is counter food.
+  const counterName = !strictSitDown && broad && hasCounterName(name);
+  const counter = ids.some((id) => COUNTER_IDS.has(id)) || counterName;
+  const sitDown = strictSitDown || (!counter && broad);
   const tableService: TableService = sitDown ? "yes" : counter ? "no" : "unknown";
   const result = (dateWorthy: DateWorthy, reason: VerifyReason): VerifyResult =>
     ({ v: 1, match: true, name: name || null, categories, chain, chainName, tableService, dateWorthy, reason });
+
+  const hard = hardDropReason(name, categoryRefs(place));
+  // Never a lead in any role, so no table-service claim either.
+  if (hard) return { ...result("drop", hard), tableService: "unknown" };
 
   if (isBlockedChain(name) || chainNames.some(isBlockedChain)) return result("drop", "chain_counter");
   if (matchesNamePattern(name)) return result("drop", "takeout_only");
@@ -201,7 +242,7 @@ export function classifyPlace(place: Json): VerifyResult {
   if ((chain || secondTier) && ids.some((id) => CHAIN_DROP_CATEGORY_IDS.has(id))) return result("drop", "chain_counter");
   if (secondTier) return result("second", "second_tier_chain");
   if (!ids.length) return result("unsure", "no_category");
-  if (!sitDown && ids.some((id) => VERIFY_UNSURE_IDS.has(id))) return result("unsure", "unsure_not_lead");
+  if (!sitDown && (counterName || ids.some((id) => VERIFY_UNSURE_IDS.has(id)))) return result("unsure", "unsure_not_lead");
   // A sit-down chain (Gibsons, RPM) is a real date, but ranked behind independents.
   if (chain) return sitDown ? result("second", "second_tier_chain") : result("unsure", "chain_unconfirmed");
   return result("keep", sitDown ? "sit_down" : "date_worthy");

@@ -1,0 +1,67 @@
+{
+ "_about": "Chicago, /verify?name=Roanoke (the app's MapKit name). Foursquare's nearest name match was the Roanoke Building, a Structure. RECONSTRUCTED in the live Places API response shape (X-Places-Api-Version 2025-06-17, Pro fields), not a raw recording: FOURSQUARE_API_KEY is a Production-only sensitive Vercel variable. Names, categories and outcomes are from the build 11 playtest (PLAYTEST-BUILD11.md); ids are synthetic, points approximate, category ids from the official taxonomy.",
+ "results": [
+  {
+   "fsq_place_id": "4b5f6e4af964a520dfbb29e3",
+   "name": "Roanoke Building",
+   "latitude": 41.8796,
+   "longitude": -87.6321,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d130941735",
+     "name": "Structure",
+     "short_name": "Structure",
+     "plural_name": "Structures",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/structure_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [],
+   "location": {
+    "address": "11 S La Salle St",
+    "locality": "Chicago",
+    "region": "IL",
+    "postcode": "60603",
+    "country": "US",
+    "formatted_address": "11 S La Salle St, Chicago, IL 60603",
+    "neighborhood": [
+     "The Loop"
+    ]
+   },
+   "distance": 18
+  },
+  {
+   "fsq_place_id": "5a8f1a2b9deb7d5c1d4e6f70",
+   "name": "Roanoke Tower Garage",
+   "latitude": 41.8794,
+   "longitude": -87.6325,
+   "categories": [
+    {
+     "fsq_category_id": "4c38df4de52ce0d596b336e1",
+     "name": "Parking",
+     "short_name": "Parking",
+     "plural_name": "Parkings",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/parking_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [],
+   "location": {
+    "address": "135 S La Salle St",
+    "locality": "Chicago",
+    "region": "IL",
+    "postcode": "60603",
+    "country": "US",
+    "formatted_address": "135 S La Salle St, Chicago, IL 60603",
+    "neighborhood": [
+     "The Loop"
+    ]
+   },
+   "distance": 44
+  }
+ ]
+}

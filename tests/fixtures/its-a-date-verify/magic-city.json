@@ -1,0 +1,46 @@
+{
+ "_about": "Atlanta, /verify?name=Magic City. RECONSTRUCTED in the live Places API response shape (X-Places-Api-Version 2025-06-17, Pro fields), not a raw recording: FOURSQUARE_API_KEY is a Production-only sensitive Vercel variable. Names, categories and outcomes are from the build 11 playtest (PLAYTEST-BUILD11.md); ids are synthetic, points approximate, category ids from the official taxonomy.",
+ "results": [
+  {
+   "fsq_place_id": "4b0ab1b2f964a520e72423e3",
+   "name": "Magic City",
+   "latitude": 33.7516,
+   "longitude": -84.3963,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d1d6941735",
+     "name": "Strip Club",
+     "short_name": "Strip Club",
+     "plural_name": "Strip Clubs",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/stripclub_",
+      "suffix": ".png"
+     }
+    },
+    {
+     "fsq_category_id": "4bf58dd8d48988d11e941735",
+     "name": "Cocktail Bar",
+     "short_name": "Cocktail Bar",
+     "plural_name": "Cocktail Bars",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/cocktailbar_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [],
+   "location": {
+    "address": "241 Forsyth St SW",
+    "locality": "Atlanta",
+    "region": "GA",
+    "postcode": "30303",
+    "country": "US",
+    "formatted_address": "241 Forsyth St SW, Atlanta, GA 30303",
+    "neighborhood": [
+     "Castleberry Hill"
+    ]
+   },
+   "distance": 6
+  }
+ ]
+}

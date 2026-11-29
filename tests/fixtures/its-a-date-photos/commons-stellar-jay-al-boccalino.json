@@ -1,0 +1,480 @@
+{
+ "_about": "Wikimedia Commons Action API (formatversion=2) answers around Stellar Jay (Denver) and Al Boccalino (Seattle), shaped like the live geosearch and imageinfo/extmetadata responses. 201 is the file the build 11 playtest saw as Stellar Jay's photo (a skyline) and 301 the one it saw as Al Boccalino's (a 1916 street scene); the others are near misses written for the v5 rules. Canon (401) is the control that still matches. Handwritten, not a recording.",
+ "places": {
+  "stellar-jay": {
+   "geosearch": {
+    "batchcomplete": true,
+    "query": {
+     "geosearch": [
+      {
+       "pageid": 201,
+       "ns": 6,
+       "title": "File:Denver, Colorado (2025) - 156.jpg",
+       "lat": 39.7491,
+       "lon": -104.9982,
+       "dist": 14,
+       "primary": true
+      },
+      {
+       "pageid": 202,
+       "ns": 6,
+       "title": "File:Denver skyline at night from Stellar Jay.jpg",
+       "lat": 39.7491,
+       "lon": -104.9982,
+       "dist": 20,
+       "primary": true
+      },
+      {
+       "pageid": 203,
+       "ns": 6,
+       "title": "File:Union Station Denver 2019.jpg",
+       "lat": 39.7491,
+       "lon": -104.9982,
+       "dist": 41,
+       "primary": true
+      }
+     ]
+    }
+   },
+   "imageinfo": {
+    "batchcomplete": true,
+    "query": {
+     "pages": [
+      {
+       "pageid": 201,
+       "ns": 6,
+       "title": "File:Denver, Colorado (2025) - 156.jpg",
+       "imagerepository": "local",
+       "imageinfo": [
+        {
+         "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/x/xx/Denver,_Colorado_(2025)_-_156.jpg/800px-Denver,_Colorado_(2025)_-_156.jpg",
+         "thumbwidth": 800,
+         "thumbheight": 533,
+         "url": "https://upload.wikimedia.org/wikipedia/commons/x/xx/Denver,_Colorado_(2025)_-_156.jpg",
+         "descriptionurl": "https://commons.wikimedia.org/wiki/Denver,_Colorado_(2025)_-_156.jpg",
+         "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=201",
+         "mime": "image/jpeg",
+         "extmetadata": {
+          "LicenseShortName": {
+           "value": "CC BY-SA 4.0",
+           "source": "commons-desc-page",
+           "hidden": ""
+          },
+          "License": {
+           "value": "cc-by-sa-4.0",
+           "source": "commons-templates",
+           "hidden": ""
+          },
+          "ImageDescription": {
+           "value": "Denver skyline at night, seen from the terrace by Stellar Jay at The Jacquard hotel",
+           "source": "commons-desc-page"
+          },
+          "ObjectName": {
+           "value": "Denver, Colorado (2025) - 156",
+           "source": "mediawiki-metadata",
+           "hidden": ""
+          },
+          "Categories": {
+           "value": "Self-published work",
+           "source": "commons-categories",
+           "hidden": ""
+          },
+          "Restrictions": {
+           "value": "",
+           "source": "commons-desc-page",
+           "hidden": ""
+          },
+          "Artist": {
+           "value": "<a href=\"//commons.wikimedia.org/wiki/User:Example photographer\" title=\"User:Example photographer\">Example photographer</a>",
+           "source": "commons-desc-page"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "pageid": 202,
+       "ns": 6,
+       "title": "File:Denver skyline at night from Stellar Jay.jpg",
+       "imagerepository": "local",
+       "imageinfo": [
+        {
+         "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/x/xx/Denver_skyline_at_night_from_Stellar_Jay.jpg/800px-Denver_skyline_at_night_from_Stellar_Jay.jpg",
+         "thumbwidth": 800,
+         "thumbheight": 533,
+         "url": "https://upload.wikimedia.org/wikipedia/commons/x/xx/Denver_skyline_at_night_from_Stellar_Jay.jpg",
+         "descriptionurl": "https://commons.wikimedia.org/wiki/Denver_skyline_at_night_from_Stellar_Jay.jpg",
+         "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=202",
+         "mime": "image/jpeg",
+         "extmetadata": {
+          "LicenseShortName": {
+           "value": "CC BY-SA 4.0",
+           "source": "commons-desc-page",
+           "hidden": ""
+          },
+          "License": {
+           "value": "cc-by-sa-4.0",
+           "source": "commons-templates",
+           "hidden": ""
+          },
+          "ImageDescription": {
+           "value": "The view west from the Stellar Jay terrace",
+           "source": "commons-desc-page"
+          },
+          "ObjectName": {
+           "value": "Denver skyline at night from Stellar Jay",
+           "source": "mediawiki-metadata",
+           "hidden": ""
+          },
+          "Categories": {
+           "value": "Self-published work",
+           "source": "commons-categories",
+           "hidden": ""
+          },
+          "Restrictions": {
+           "value": "",
+           "source": "commons-desc-page",
+           "hidden": ""
+          },
+          "Artist": {
+           "value": "<a href=\"//commons.wikimedia.org/wiki/User:Example photographer\" title=\"User:Example photographer\">Example photographer</a>",
+           "source": "commons-desc-page"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "pageid": 203,
+       "ns": 6,
+       "title": "File:Union Station Denver 2019.jpg",
+       "imagerepository": "local",
+       "imageinfo": [
+        {
+         "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/x/xx/Union_Station_Denver_2019.jpg/800px-Union_Station_Denver_2019.jpg",
+         "thumbwidth": 800,
+         "thumbheight": 533,
+         "url": "https://upload.wikimedia.org/wikipedia/commons/x/xx/Union_Station_Denver_2019.jpg",
+         "descriptionurl": "https://commons.wikimedia.org/wiki/Union_Station_Denver_2019.jpg",
+         "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=203",
+         "mime": "image/jpeg",
+         "extmetadata": {
+          "LicenseShortName": {
+           "value": "CC BY-SA 4.0",
+           "source": "commons-desc-page",
+           "hidden": ""
+          },
+          "License": {
+           "value": "cc-by-sa-4.0",
+           "source": "commons-templates",
+           "hidden": ""
+          },
+          "ImageDescription": {
+           "value": "Union Station, a block from Stellar Jay",
+           "source": "commons-desc-page"
+          },
+          "ObjectName": {
+           "value": "Union Station Denver 2019",
+           "source": "mediawiki-metadata",
+           "hidden": ""
+          },
+          "Categories": {
+           "value": "Self-published work",
+           "source": "commons-categories",
+           "hidden": ""
+          },
+          "Restrictions": {
+           "value": "",
+           "source": "commons-desc-page",
+           "hidden": ""
+          },
+          "Artist": {
+           "value": "<a href=\"//commons.wikimedia.org/wiki/User:Example photographer\" title=\"User:Example photographer\">Example photographer</a>",
+           "source": "commons-desc-page"
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "al-boccalino": {
+   "geosearch": {
+    "batchcomplete": true,
+    "query": {
+     "geosearch": [
+      {
+       "pageid": 301,
+       "ns": 6,
+       "title": "File:Seattle - Bottom of Yesler Way, 1916.jpg",
+       "lat": 47.602,
+       "lon": -122.3355,
+       "dist": 22,
+       "primary": true
+      },
+      {
+       "pageid": 302,
+       "ns": 6,
+       "title": "File:Yesler Way, 1916 (Al Boccalino corner).jpg",
+       "lat": 47.602,
+       "lon": -122.3355,
+       "dist": 25,
+       "primary": true
+      },
+      {
+       "pageid": 303,
+       "ns": 6,
+       "title": "File:Pioneer Square street view looking toward Al Boccalino.jpg",
+       "lat": 47.602,
+       "lon": -122.3355,
+       "dist": 30,
+       "primary": true
+      }
+     ]
+    }
+   },
+   "imageinfo": {
+    "batchcomplete": true,
+    "query": {
+     "pages": [
+      {
+       "pageid": 301,
+       "ns": 6,
+       "title": "File:Seattle - Bottom of Yesler Way, 1916.jpg",
+       "imagerepository": "local",
+       "imageinfo": [
+        {
+         "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/x/xx/Seattle_-_Bottom_of_Yesler_Way,_1916.jpg/800px-Seattle_-_Bottom_of_Yesler_Way,_1916.jpg",
+         "thumbwidth": 800,
+         "thumbheight": 533,
+         "url": "https://upload.wikimedia.org/wikipedia/commons/x/xx/Seattle_-_Bottom_of_Yesler_Way,_1916.jpg",
+         "descriptionurl": "https://commons.wikimedia.org/wiki/Seattle_-_Bottom_of_Yesler_Way,_1916.jpg",
+         "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=301",
+         "mime": "image/jpeg",
+         "extmetadata": {
+          "LicenseShortName": {
+           "value": "CC BY-SA 4.0",
+           "source": "commons-desc-page",
+           "hidden": ""
+          },
+          "License": {
+           "value": "cc-by-sa-4.0",
+           "source": "commons-templates",
+           "hidden": ""
+          },
+          "ImageDescription": {
+           "value": "Bottom of Yesler Way, 1916; the corner building is now Al Boccalino",
+           "source": "commons-desc-page"
+          },
+          "ObjectName": {
+           "value": "Seattle - Bottom of Yesler Way, 1916",
+           "source": "mediawiki-metadata",
+           "hidden": ""
+          },
+          "Categories": {
+           "value": "Self-published work",
+           "source": "commons-categories",
+           "hidden": ""
+          },
+          "Restrictions": {
+           "value": "",
+           "source": "commons-desc-page",
+           "hidden": ""
+          },
+          "Artist": {
+           "value": "<a href=\"//commons.wikimedia.org/wiki/User:Example photographer\" title=\"User:Example photographer\">Example photographer</a>",
+           "source": "commons-desc-page"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "pageid": 302,
+       "ns": 6,
+       "title": "File:Yesler Way, 1916 (Al Boccalino corner).jpg",
+       "imagerepository": "local",
+       "imageinfo": [
+        {
+         "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/x/xx/Yesler_Way,_1916_(Al_Boccalino_corner).jpg/800px-Yesler_Way,_1916_(Al_Boccalino_corner).jpg",
+         "thumbwidth": 800,
+         "thumbheight": 533,
+         "url": "https://upload.wikimedia.org/wikipedia/commons/x/xx/Yesler_Way,_1916_(Al_Boccalino_corner).jpg",
+         "descriptionurl": "https://commons.wikimedia.org/wiki/Yesler_Way,_1916_(Al_Boccalino_corner).jpg",
+         "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=302",
+         "mime": "image/jpeg",
+         "extmetadata": {
+          "LicenseShortName": {
+           "value": "CC BY-SA 4.0",
+           "source": "commons-desc-page",
+           "hidden": ""
+          },
+          "License": {
+           "value": "cc-by-sa-4.0",
+           "source": "commons-templates",
+           "hidden": ""
+          },
+          "ImageDescription": {
+           "value": "Al Boccalino's corner on Yesler Way in 1916",
+           "source": "commons-desc-page"
+          },
+          "ObjectName": {
+           "value": "Yesler Way, 1916 (Al Boccalino corner)",
+           "source": "mediawiki-metadata",
+           "hidden": ""
+          },
+          "Categories": {
+           "value": "Self-published work",
+           "source": "commons-categories",
+           "hidden": ""
+          },
+          "Restrictions": {
+           "value": "",
+           "source": "commons-desc-page",
+           "hidden": ""
+          },
+          "Artist": {
+           "value": "<a href=\"//commons.wikimedia.org/wiki/User:Example photographer\" title=\"User:Example photographer\">Example photographer</a>",
+           "source": "commons-desc-page"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "pageid": 303,
+       "ns": 6,
+       "title": "File:Pioneer Square street view looking toward Al Boccalino.jpg",
+       "imagerepository": "local",
+       "imageinfo": [
+        {
+         "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/x/xx/Pioneer_Square_street_view_looking_toward_Al_Boccalino.jpg/800px-Pioneer_Square_street_view_looking_toward_Al_Boccalino.jpg",
+         "thumbwidth": 800,
+         "thumbheight": 533,
+         "url": "https://upload.wikimedia.org/wikipedia/commons/x/xx/Pioneer_Square_street_view_looking_toward_Al_Boccalino.jpg",
+         "descriptionurl": "https://commons.wikimedia.org/wiki/Pioneer_Square_street_view_looking_toward_Al_Boccalino.jpg",
+         "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=303",
+         "mime": "image/jpeg",
+         "extmetadata": {
+          "LicenseShortName": {
+           "value": "CC BY-SA 4.0",
+           "source": "commons-desc-page",
+           "hidden": ""
+          },
+          "License": {
+           "value": "cc-by-sa-4.0",
+           "source": "commons-templates",
+           "hidden": ""
+          },
+          "ImageDescription": {
+           "value": "Street view in Pioneer Square",
+           "source": "commons-desc-page"
+          },
+          "ObjectName": {
+           "value": "Pioneer Square street view looking toward Al Boccalino",
+           "source": "mediawiki-metadata",
+           "hidden": ""
+          },
+          "Categories": {
+           "value": "Self-published work",
+           "source": "commons-categories",
+           "hidden": ""
+          },
+          "Restrictions": {
+           "value": "",
+           "source": "commons-desc-page",
+           "hidden": ""
+          },
+          "Artist": {
+           "value": "<a href=\"//commons.wikimedia.org/wiki/User:Example photographer\" title=\"User:Example photographer\">Example photographer</a>",
+           "source": "commons-desc-page"
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "canon": {
+   "geosearch": {
+    "batchcomplete": true,
+    "query": {
+     "geosearch": [
+      {
+       "pageid": 401,
+       "ns": 6,
+       "title": "File:Canon whiskey and bitters emporium Seattle.jpg",
+       "lat": 47.6133,
+       "lon": -122.3164,
+       "dist": 8,
+       "primary": true
+      }
+     ]
+    }
+   },
+   "imageinfo": {
+    "batchcomplete": true,
+    "query": {
+     "pages": [
+      {
+       "pageid": 401,
+       "ns": 6,
+       "title": "File:Canon whiskey and bitters emporium Seattle.jpg",
+       "imagerepository": "local",
+       "imageinfo": [
+        {
+         "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/x/xx/Canon_whiskey_and_bitters_emporium_Seattle.jpg/800px-Canon_whiskey_and_bitters_emporium_Seattle.jpg",
+         "thumbwidth": 800,
+         "thumbheight": 533,
+         "url": "https://upload.wikimedia.org/wikipedia/commons/x/xx/Canon_whiskey_and_bitters_emporium_Seattle.jpg",
+         "descriptionurl": "https://commons.wikimedia.org/wiki/Canon_whiskey_and_bitters_emporium_Seattle.jpg",
+         "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=401",
+         "mime": "image/jpeg",
+         "extmetadata": {
+          "LicenseShortName": {
+           "value": "CC BY-SA 4.0",
+           "source": "commons-desc-page",
+           "hidden": ""
+          },
+          "License": {
+           "value": "cc-by-sa-4.0",
+           "source": "commons-templates",
+           "hidden": ""
+          },
+          "ImageDescription": {
+           "value": "The back bar at Canon",
+           "source": "commons-desc-page"
+          },
+          "ObjectName": {
+           "value": "Canon whiskey and bitters emporium Seattle",
+           "source": "mediawiki-metadata",
+           "hidden": ""
+          },
+          "Categories": {
+           "value": "Self-published work",
+           "source": "commons-categories",
+           "hidden": ""
+          },
+          "Restrictions": {
+           "value": "",
+           "source": "commons-desc-page",
+           "hidden": ""
+          },
+          "Artist": {
+           "value": "<a href=\"//commons.wikimedia.org/wiki/User:Example photographer\" title=\"User:Example photographer\">Example photographer</a>",
+           "source": "commons-desc-page"
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

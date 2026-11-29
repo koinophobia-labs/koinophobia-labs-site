@@ -1,0 +1,77 @@
+{
+ "_about": "Chicago, /verify?name=Roanoke when Foursquare also returns the restaurant in the building. RECONSTRUCTED in the live Places API response shape (X-Places-Api-Version 2025-06-17, Pro fields), not a raw recording: FOURSQUARE_API_KEY is a Production-only sensitive Vercel variable. Names, categories and outcomes are from the build 11 playtest (PLAYTEST-BUILD11.md); ids are synthetic, points approximate, category ids from the official taxonomy.",
+ "results": [
+  {
+   "fsq_place_id": "4b5f6e4af964a520dfbb29e3",
+   "name": "Roanoke Building",
+   "latitude": 41.8796,
+   "longitude": -87.6321,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d130941735",
+     "name": "Structure",
+     "short_name": "Structure",
+     "plural_name": "Structures",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/structure_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [],
+   "location": {
+    "address": "11 S La Salle St",
+    "locality": "Chicago",
+    "region": "IL",
+    "postcode": "60603",
+    "country": "US",
+    "formatted_address": "11 S La Salle St, Chicago, IL 60603",
+    "neighborhood": [
+     "The Loop"
+    ]
+   },
+   "distance": 18
+  },
+  {
+   "fsq_place_id": "5c1e2d3f4a5b6c7d8e9f0a1b",
+   "name": "The Roanoke",
+   "latitude": 41.8797,
+   "longitude": -87.6323,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d14e941735",
+     "name": "American Restaurant",
+     "short_name": "American",
+     "plural_name": "American Restaurants",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/americanrestaurant_",
+      "suffix": ".png"
+     }
+    },
+    {
+     "fsq_category_id": "4bf58dd8d48988d11e941735",
+     "name": "Cocktail Bar",
+     "short_name": "Cocktail Bar",
+     "plural_name": "Cocktail Bars",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/cocktailbar_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [],
+   "location": {
+    "address": "135 S La Salle St",
+    "locality": "Chicago",
+    "region": "IL",
+    "postcode": "60603",
+    "country": "US",
+    "formatted_address": "135 S La Salle St, Chicago, IL 60603",
+    "neighborhood": [
+     "The Loop"
+    ]
+   },
+   "distance": 25
+  }
+ ]
+}

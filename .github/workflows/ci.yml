@@ -80,6 +80,9 @@ jobs:
       - name: Test It's a Date place verify
         run: npm run test:its-a-date-verify
 
+      - name: Test It's a Date trusted leads (adult and non-venue drops, names, shelf food, photos)
+        run: npm run test:its-a-date-leads
+
       - name: Test migrations
         run: npm run test:migrations
 
