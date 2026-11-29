@@ -1,0 +1,919 @@
+{
+ "batchcomplete": true,
+ "query": {
+  "pages": [
+   {
+    "pageid": 101,
+    "ns": 6,
+    "title": "File:Reflections in Chicago (2639698358).jpg",
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Reflections_in_Chicago_(2639698358).jpg/800px-Reflections_in_Chicago_(2639698358).jpg",
+      "thumbwidth": 800,
+      "thumbheight": 600,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Reflections_in_Chicago_(2639698358).jpg",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Reflections_in_Chicago_(2639698358).jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=101",
+      "mime": "image/jpeg",
+      "extmetadata": {
+       "LicenseShortName": {
+        "value": "CC BY 2.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc-by-2.0",
+        "source": "commons-templates",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "Reflections",
+        "source": "commons-desc-page"
+       },
+       "Categories": {
+        "value": "Flickr images reviewed by FlickreviewR",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Artist": {
+        "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/0000@N00\">Reading Tom</a> from Reading, UK",
+        "source": "commons-desc-page"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "pageid": 102,
+    "ns": 6,
+    "title": "File:Michigan Avenue, Chicago, Illinois from Cloud Gate (11004325284).jpg",
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Michigan_Avenue%2C_Chicago%2C_Illinois_from_Cloud_Gate_(11004325284).jpg/800px-Michigan_Avenue%2C_Chicago%2C_Illinois_from_Cloud_Gate_(11004325284).jpg",
+      "thumbwidth": 800,
+      "thumbheight": 600,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Michigan_Avenue%2C_Chicago%2C_Illinois_from_Cloud_Gate_(11004325284).jpg",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Michigan_Avenue%2C_Chicago%2C_Illinois_from_Cloud_Gate_(11004325284).jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=102",
+      "mime": "image/jpeg",
+      "extmetadata": {
+       "LicenseShortName": {
+        "value": "CC BY 2.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc-by-2.0",
+        "source": "commons-templates",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "Michigan Avenue seen from Cloud Gate",
+        "source": "commons-desc-page"
+       },
+       "Categories": {
+        "value": "Michigan Avenue (Chicago)",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Artist": {
+        "value": "Ken Lund",
+        "source": "commons-desc-page"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "pageid": 103,
+    "ns": 6,
+    "title": "File:Selfie at Cloud Gate.jpg",
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Selfie_at_Cloud_Gate.jpg/800px-Selfie_at_Cloud_Gate.jpg",
+      "thumbwidth": 800,
+      "thumbheight": 600,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Selfie_at_Cloud_Gate.jpg",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Selfie_at_Cloud_Gate.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=103",
+      "mime": "image/jpeg",
+      "extmetadata": {
+       "LicenseShortName": {
+        "value": "CC BY-SA 4.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc-by-sa-4.0",
+        "source": "commons-templates",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "Me at the Bean",
+        "source": "commons-desc-page"
+       },
+       "Categories": {
+        "value": "Cloud Gate",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Artist": {
+        "value": "Example Visitor",
+        "source": "commons-desc-page"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "pageid": 104,
+    "ns": 6,
+    "title": "File:Cloud Gate logo.svg",
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Cloud_Gate_logo.svg/800px-Cloud_Gate_logo.svg",
+      "thumbwidth": 800,
+      "thumbheight": 600,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Cloud_Gate_logo.svg",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Cloud_Gate_logo.svg",
+      "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=104",
+      "mime": "image/svg+xml",
+      "extmetadata": {
+       "LicenseShortName": {
+        "value": "CC0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc0",
+        "source": "commons-templates",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "Logo",
+        "source": "commons-desc-page"
+       },
+       "Categories": {
+        "value": "Cloud Gate",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Artist": {
+        "value": "Example Designer",
+        "source": "commons-desc-page"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "pageid": 105,
+    "ns": 6,
+    "title": "File:Cloud Gate at night.jpg",
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Cloud_Gate_at_night.jpg/800px-Cloud_Gate_at_night.jpg",
+      "thumbwidth": 800,
+      "thumbheight": 600,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Cloud_Gate_at_night.jpg",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Cloud_Gate_at_night.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=105",
+      "mime": "image/jpeg",
+      "extmetadata": {
+       "LicenseShortName": {
+        "value": "CC BY-NC 2.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc-by-nc-2.0",
+        "source": "commons-templates",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "Cloud Gate at night",
+        "source": "commons-desc-page"
+       },
+       "Categories": {
+        "value": "Cloud Gate",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Artist": {
+        "value": "Night Shooter",
+        "source": "commons-desc-page"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "pageid": 106,
+    "ns": 6,
+    "title": "File:Cloud Gate, Chicago (2019).jpg",
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Cloud_Gate%2C_Chicago_(2019).jpg/800px-Cloud_Gate%2C_Chicago_(2019).jpg",
+      "thumbwidth": 800,
+      "thumbheight": 600,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Cloud_Gate%2C_Chicago_(2019).jpg",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Cloud_Gate%2C_Chicago_(2019).jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=106",
+      "mime": "image/jpeg",
+      "extmetadata": {
+       "LicenseShortName": {
+        "value": "CC BY-SA 4.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc-by-sa-4.0",
+        "source": "commons-templates",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "<p>Cloud Gate by Anish Kapoor in <a href=\"/wiki/Millennium_Park\">Millennium Park</a></p>",
+        "source": "commons-desc-page"
+       },
+       "Categories": {
+        "value": "Cloud Gate|Millennium Park",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/wiki/User:Example\" title=\"User:Example\">Jane &amp; Co <b>Photo</b></a>",
+        "source": "commons-desc-page"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "pageid": 107,
+    "ns": 6,
+    "title": "File:Cloud Gate from below.jpg",
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Cloud_Gate_from_below.jpg/800px-Cloud_Gate_from_below.jpg",
+      "thumbwidth": 800,
+      "thumbheight": 600,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Cloud_Gate_from_below.jpg",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Cloud_Gate_from_below.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=107",
+      "mime": "image/jpeg",
+      "extmetadata": {
+       "LicenseShortName": {
+        "value": "CC0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc0",
+        "source": "commons-templates",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "Looking up",
+        "source": "commons-desc-page"
+       },
+       "Categories": {
+        "value": "Cloud Gate",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       }
+      }
+     }
+    ]
+   },
+   {
+    "pageid": 108,
+    "ns": 6,
+    "title": "File:DSC 0001.jpg",
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/DSC_0001.jpg/800px-DSC_0001.jpg",
+      "thumbwidth": 800,
+      "thumbheight": 600,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/DSC_0001.jpg",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:DSC_0001.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=108",
+      "mime": "image/jpeg",
+      "extmetadata": {
+       "LicenseShortName": {
+        "value": "CC BY-SA 4.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc-by-sa-4.0",
+        "source": "commons-templates",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "Friends visiting",
+        "source": "commons-desc-page"
+       },
+       "Categories": {
+        "value": "Living people|Cloud Gate",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Artist": {
+        "value": "Some Photographer",
+        "source": "commons-desc-page"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "pageid": 109,
+    "ns": 6,
+    "title": "File:Park map.png",
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Park_map.png/800px-Park_map.png",
+      "thumbwidth": 800,
+      "thumbheight": 600,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Park_map.png",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Park_map.png",
+      "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=109",
+      "mime": "image/png",
+      "extmetadata": {
+       "LicenseShortName": {
+        "value": "CC BY-SA 4.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc-by-sa-4.0",
+        "source": "commons-templates",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "Map",
+        "source": "commons-desc-page"
+       },
+       "Categories": {
+        "value": "Maps of parks in Chicago",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Artist": {
+        "value": "Mapper",
+        "source": "commons-desc-page"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "pageid": 110,
+    "ns": 6,
+    "title": "File:Portrait of a stranger.jpg",
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Portrait_of_a_stranger.jpg/800px-Portrait_of_a_stranger.jpg",
+      "thumbwidth": 800,
+      "thumbheight": 600,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Portrait_of_a_stranger.jpg",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_stranger.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=110",
+      "mime": "image/jpeg",
+      "extmetadata": {
+       "LicenseShortName": {
+        "value": "CC BY 4.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc-by-4.0",
+        "source": "commons-templates",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "",
+        "source": "commons-desc-page"
+       },
+       "Categories": {
+        "value": "Portraits",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Artist": {
+        "value": "Portraitist",
+        "source": "commons-desc-page"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "pageid": 111,
+    "ns": 6,
+    "title": "File:Busker 42.jpg",
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Busker_42.jpg/800px-Busker_42.jpg",
+      "thumbwidth": 800,
+      "thumbheight": 600,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Busker_42.jpg",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Busker_42.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=111",
+      "mime": "image/jpeg",
+      "extmetadata": {
+       "LicenseShortName": {
+        "value": "CC BY 4.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc-by-4.0",
+        "source": "commons-templates",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "A busker",
+        "source": "commons-desc-page"
+       },
+       "Categories": {
+        "value": "Street musicians",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "personality",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Artist": {
+        "value": "Street Shooter",
+        "source": "commons-desc-page"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "pageid": 201,
+    "ns": 6,
+    "title": "File:IMG 4410.jpg",
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/IMG_4410.jpg/800px-IMG_4410.jpg",
+      "thumbwidth": 800,
+      "thumbheight": 600,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/IMG_4410.jpg",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:IMG_4410.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=201",
+      "mime": "image/jpeg",
+      "extmetadata": {
+       "LicenseShortName": {
+        "value": "Public domain",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "pd",
+        "source": "commons-templates",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "Interior of <i>Lantern Arcade</i> on Milwaukee Avenue",
+        "source": "commons-desc-page"
+       },
+       "Categories": {
+        "value": "Arcades in Chicago",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       }
+      }
+     }
+    ]
+   },
+   {
+    "pageid": 202,
+    "ns": 6,
+    "title": "File:Lantern Bar sign.jpg",
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Lantern_Bar_sign.jpg/800px-Lantern_Bar_sign.jpg",
+      "thumbwidth": 800,
+      "thumbheight": 600,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Lantern_Bar_sign.jpg",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Lantern_Bar_sign.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=202",
+      "mime": "image/jpeg",
+      "extmetadata": {
+       "LicenseShortName": {
+        "value": "CC BY-SA 3.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc-by-sa-3.0",
+        "source": "commons-templates",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "The Lantern Bar sign",
+        "source": "commons-desc-page"
+       },
+       "Categories": {
+        "value": "Bars in Chicago",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Artist": {
+        "value": "Sign Fan",
+        "source": "commons-desc-page"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "pageid": 203,
+    "ns": 6,
+    "title": "File:Lantern Arcade (2020).jpg",
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Lantern_Arcade_(2020).jpg/800px-Lantern_Arcade_(2020).jpg",
+      "thumbwidth": 800,
+      "thumbheight": 600,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Lantern_Arcade_(2020).jpg",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Lantern_Arcade_(2020).jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=203",
+      "mime": "image/jpeg",
+      "extmetadata": {
+       "LicenseShortName": {
+        "value": "CC BY 4.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc-by-4.0",
+        "source": "commons-templates",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "Lantern Arcade",
+        "source": "commons-desc-page"
+       },
+       "Categories": {
+        "value": "Arcades in Chicago",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Artist": {
+        "value": "Far Away",
+        "source": "commons-desc-page"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "pageid": 204,
+    "ns": 6,
+    "title": "File:Lantern Arcade gfdl.jpg",
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Lantern_Arcade_gfdl.jpg/800px-Lantern_Arcade_gfdl.jpg",
+      "thumbwidth": 800,
+      "thumbheight": 600,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Lantern_Arcade_gfdl.jpg",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Lantern_Arcade_gfdl.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=204",
+      "mime": "image/jpeg",
+      "extmetadata": {
+       "LicenseShortName": {
+        "value": "GFDL",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "gfdl",
+        "source": "commons-templates",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "Lantern Arcade",
+        "source": "commons-desc-page"
+       },
+       "Categories": {
+        "value": "Arcades in Chicago",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Artist": {
+        "value": "Old Uploader",
+        "source": "commons-desc-page"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "pageid": 301,
+    "ns": 6,
+    "title": "File:Billy Joel at Wrigley (28981016550).jpg",
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Billy_Joel_at_Wrigley_(28981016550).jpg/800px-Billy_Joel_at_Wrigley_(28981016550).jpg",
+      "thumbwidth": 800,
+      "thumbheight": 600,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Billy_Joel_at_Wrigley_(28981016550).jpg",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Billy_Joel_at_Wrigley_(28981016550).jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=301",
+      "mime": "image/jpeg",
+      "extmetadata": {
+       "LicenseShortName": {
+        "value": "CC BY 2.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc-by-2.0",
+        "source": "commons-templates",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "Concert",
+        "source": "commons-desc-page"
+       },
+       "Categories": {
+        "value": "Billy Joel|Concerts at Wrigley Field",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Artist": {
+        "value": "Cole Camplese",
+        "source": "commons-desc-page"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "pageid": 302,
+    "ns": 6,
+    "title": "File:Wrigley Field (21173279894).jpg",
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Wrigley_Field_(21173279894).jpg/800px-Wrigley_Field_(21173279894).jpg",
+      "thumbwidth": 800,
+      "thumbheight": 600,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Wrigley_Field_(21173279894).jpg",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Wrigley_Field_(21173279894).jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=302",
+      "mime": "image/jpeg",
+      "extmetadata": {
+       "LicenseShortName": {
+        "value": "CC BY 2.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc-by-2.0",
+        "source": "commons-templates",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "Scoreboard",
+        "source": "commons-desc-page"
+       },
+       "Categories": {
+        "value": "Wrigley Field center field scoreboard",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Artist": {
+        "value": "Cole Camplese",
+        "source": "commons-desc-page"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "pageid": 401,
+    "ns": 6,
+    "title": "File:The Violet Hour, Wicker Park.jpg",
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/The_Violet_Hour%2C_Wicker_Park.jpg/800px-The_Violet_Hour%2C_Wicker_Park.jpg",
+      "thumbwidth": 800,
+      "thumbheight": 600,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/The_Violet_Hour%2C_Wicker_Park.jpg",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:The_Violet_Hour%2C_Wicker_Park.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=401",
+      "mime": "image/jpeg",
+      "extmetadata": {
+       "LicenseShortName": {
+        "value": "CC BY-SA 3.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc-by-sa-3.0",
+        "source": "commons-templates",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "Entrance",
+        "source": "commons-desc-page"
+       },
+       "Categories": {
+        "value": "Bars in Chicago",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Artist": {
+        "value": "Bar Fan",
+        "source": "commons-desc-page"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "pageid": 112,
+    "ns": 6,
+    "title": "File:Cloud formations, Chicago.jpg",
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Cloud_formations%2C_Chicago.jpg/800px-Cloud_formations%2C_Chicago.jpg",
+      "thumbwidth": 800,
+      "thumbheight": 600,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Cloud_formations%2C_Chicago.jpg",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Cloud_formations%2C_Chicago.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=112",
+      "mime": "image/jpeg",
+      "extmetadata": {
+       "LicenseShortName": {
+        "value": "CC BY 4.0"
+       },
+       "License": {
+        "value": "cc-by-4.0"
+       },
+       "Artist": {
+        "value": "Sky Watcher"
+       },
+       "ImageDescription": {
+        "value": "Clouds over the lake"
+       },
+       "Categories": {
+        "value": "Clouds"
+       },
+       "Restrictions": {
+        "value": ""
+       }
+      }
+     }
+    ]
+   },
+   {
+    "pageid": 113,
+    "ns": 6,
+    "title": "File:Untitled (Strange Music), Art Inst Chicago 2.jpg",
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Untitled_(Strange_Music)%2C_Art_Inst_Chicago_2.jpg/800px-Untitled_(Strange_Music)%2C_Art_Inst_Chicago_2.jpg",
+      "thumbwidth": 800,
+      "thumbheight": 600,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Untitled_(Strange_Music)%2C_Art_Inst_Chicago_2.jpg",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Untitled_(Strange_Music)%2C_Art_Inst_Chicago_2.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=113",
+      "mime": "image/jpeg",
+      "extmetadata": {
+       "LicenseShortName": {
+        "value": "Public domain"
+       },
+       "License": {
+        "value": "pd"
+       },
+       "Artist": {
+        "value": "Mark B. Schlemmer on Flickr"
+       },
+       "ImageDescription": {
+        "value": "A work in the collection"
+       },
+       "Categories": {
+        "value": "Felix Gonzalez-Torres"
+       },
+       "Restrictions": {
+        "value": ""
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

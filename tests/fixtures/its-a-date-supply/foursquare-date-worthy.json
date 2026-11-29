@@ -1,0 +1,434 @@
+{
+ "results": [
+  {
+   "fsq_place_id": "5f0000000000000000000001",
+   "name": "Garrett Popcorn Shops",
+   "latitude": 41.881,
+   "longitude": -87.641,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d1c7941735",
+     "name": "Snack Place"
+    }
+   ],
+   "chains": [
+    {
+     "fsq_chain_id": "c-garrett",
+     "name": "Garrett Popcorn"
+    }
+   ],
+   "location": {
+    "locality": "Chicago"
+   }
+  },
+  {
+   "fsq_place_id": "5f0000000000000000000002",
+   "name": "Kumiko",
+   "latitude": 41.882000000000005,
+   "longitude": -87.642,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d11e941735",
+     "name": "Cocktail Bar"
+    }
+   ],
+   "chains": [],
+   "location": {
+    "locality": "Chicago"
+   }
+  },
+  {
+   "fsq_place_id": "5f0000000000000000000003",
+   "name": "Starbucks Reserve",
+   "latitude": 41.883,
+   "longitude": -87.643,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d1e0931735",
+     "name": "Coffee Shop"
+    }
+   ],
+   "chains": [
+    {
+     "fsq_chain_id": "c-sbux",
+     "name": "Starbucks"
+    }
+   ],
+   "location": {
+    "locality": "Chicago"
+   }
+  },
+  {
+   "fsq_place_id": "5f0000000000000000000004",
+   "name": "sweetgreen West Loop",
+   "latitude": 41.884,
+   "longitude": -87.644,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d1bd941735",
+     "name": "Salad Restaurant"
+    }
+   ],
+   "chains": [
+    {
+     "fsq_chain_id": "c-sg",
+     "name": "sweetgreen"
+    }
+   ],
+   "location": {
+    "locality": "Chicago"
+   }
+  },
+  {
+   "fsq_place_id": "5f0000000000000000000005",
+   "name": "The Gage",
+   "latitude": 41.885000000000005,
+   "longitude": -87.645,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d155941735",
+     "name": "Gastropub"
+    }
+   ],
+   "chains": [],
+   "location": {
+    "locality": "Chicago"
+   }
+  },
+  {
+   "fsq_place_id": "5f0000000000000000000006",
+   "name": "Small Cheval",
+   "latitude": 41.886,
+   "longitude": -87.646,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d16c941735",
+     "name": "Burger Joint"
+    }
+   ],
+   "chains": [],
+   "location": {
+    "locality": "Chicago"
+   }
+  },
+  {
+   "fsq_place_id": "5f0000000000000000000007",
+   "name": "Olive Garden Italian Kitchen",
+   "latitude": 41.887,
+   "longitude": -87.647,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d110941735",
+     "name": "Italian Restaurant"
+    }
+   ],
+   "chains": [
+    {
+     "fsq_chain_id": "c-og",
+     "name": "Olive Garden"
+    }
+   ],
+   "location": {
+    "locality": "Chicago"
+   }
+  },
+  {
+   "fsq_place_id": "5f0000000000000000000008",
+   "name": "Chipotle Mexican Grill",
+   "latitude": 41.888000000000005,
+   "longitude": -87.648,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d153941735",
+     "name": "Burrito Restaurant"
+    },
+    {
+     "fsq_category_id": "4bf58dd8d48988d16e941735",
+     "name": "Fast Food Restaurant"
+    }
+   ],
+   "chains": [
+    {
+     "fsq_chain_id": "c-chip",
+     "name": "Chipotle"
+    }
+   ],
+   "location": {
+    "locality": "Chicago"
+   }
+  },
+  {
+   "fsq_place_id": "5f0000000000000000000009",
+   "name": "McDonald's",
+   "latitude": 41.889,
+   "longitude": -87.649,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d16e941735",
+     "name": "Fast Food Restaurant"
+    }
+   ],
+   "chains": [
+    {
+     "fsq_chain_id": "c-mcd",
+     "name": "McDonald's"
+    }
+   ],
+   "location": {
+    "locality": "Chicago"
+   }
+  },
+  {
+   "fsq_place_id": "5f0000000000000000000010",
+   "name": "Lazy Bird",
+   "latitude": 41.89,
+   "longitude": -87.65,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d121941735",
+     "name": "Lounge"
+    },
+    {
+     "fsq_category_id": "4bf58dd8d48988d11e941735",
+     "name": "Cocktail Bar"
+    }
+   ],
+   "chains": [],
+   "location": {
+    "locality": "Chicago"
+   }
+  },
+  {
+   "fsq_place_id": "5f0000000000000000000011",
+   "name": "Gibsons Bar & Steakhouse",
+   "latitude": 41.891000000000005,
+   "longitude": -87.651,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d1cc941735",
+     "name": "Steakhouse"
+    }
+   ],
+   "chains": [
+    {
+     "fsq_chain_id": "c-gib",
+     "name": "Gibsons Restaurant Group"
+    }
+   ],
+   "location": {
+    "locality": "Chicago"
+   }
+  },
+  {
+   "fsq_place_id": "5f0000000000000000000012",
+   "name": "Taqueria El Gran",
+   "latitude": 41.892,
+   "longitude": -87.652,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d151941735",
+     "name": "Taco Restaurant"
+    }
+   ],
+   "chains": [],
+   "location": {
+    "locality": "Chicago"
+   }
+  },
+  {
+   "fsq_place_id": "5f0000000000000000000013",
+   "name": "La Casa de Samuel",
+   "latitude": 41.893,
+   "longitude": -87.653,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d1c1941735",
+     "name": "Mexican Restaurant"
+    }
+   ],
+   "chains": [],
+   "location": {
+    "locality": "Chicago"
+   }
+  },
+  {
+   "fsq_place_id": "5f0000000000000000000014",
+   "name": "Pequod's Pizza",
+   "latitude": 41.894000000000005,
+   "longitude": -87.654,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d1ca941735",
+     "name": "Pizzeria"
+    }
+   ],
+   "chains": [],
+   "location": {
+    "locality": "Chicago"
+   }
+  },
+  {
+   "fsq_place_id": "5f0000000000000000000015",
+   "name": "Piece Brewery and Pizzeria",
+   "latitude": 41.895,
+   "longitude": -87.655,
+   "categories": [
+    {
+     "fsq_category_id": "50327c8591d4c4b30a586d5d",
+     "name": "Brewery"
+    },
+    {
+     "fsq_category_id": "4bf58dd8d48988d1ca941735",
+     "name": "Pizzeria"
+    }
+   ],
+   "chains": [],
+   "location": {
+    "locality": "Chicago"
+   }
+  },
+  {
+   "fsq_place_id": "5f0000000000000000000016",
+   "name": "Domino's",
+   "latitude": 41.896,
+   "longitude": -87.656,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d1ca941735",
+     "name": "Pizzeria"
+    }
+   ],
+   "chains": [
+    {
+     "fsq_chain_id": "c-dom",
+     "name": "Domino's Pizza"
+    }
+   ],
+   "location": {
+    "locality": "Chicago"
+   }
+  },
+  {
+   "fsq_place_id": "5f0000000000000000000017",
+   "name": "Lou's Burgers",
+   "latitude": 41.897000000000006,
+   "longitude": -87.657,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d16c941735",
+     "name": "Burger Joint"
+    }
+   ],
+   "chains": [
+    {
+     "fsq_chain_id": "c-lou",
+     "name": "Lou's Burger Co"
+    }
+   ],
+   "location": {
+    "locality": "Chicago"
+   }
+  },
+  {
+   "fsq_place_id": "5f0000000000000000000018",
+   "name": "Shell",
+   "latitude": 41.898,
+   "longitude": -87.658,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d113951735",
+     "name": "Fuel Station"
+    }
+   ],
+   "chains": [
+    {
+     "fsq_chain_id": "c-shell",
+     "name": "Shell"
+    }
+   ],
+   "location": {
+    "locality": "Chicago"
+   }
+  },
+  {
+   "fsq_place_id": "5f0000000000000000000019",
+   "name": "Wok To Go",
+   "latitude": 41.899,
+   "longitude": -87.659,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d145941735",
+     "name": "Chinese Restaurant"
+    }
+   ],
+   "chains": [],
+   "location": {
+    "locality": "Chicago"
+   }
+  },
+  {
+   "fsq_place_id": "5f0000000000000000000020",
+   "name": "Mystery Spot",
+   "latitude": 41.900000000000006,
+   "longitude": -87.66,
+   "categories": [],
+   "chains": [],
+   "location": {
+    "locality": "Chicago"
+   }
+  },
+  {
+   "fsq_place_id": "5f0000000000000000000021",
+   "name": "Merchandise Mart",
+   "latitude": 41.89,
+   "longitude": -87.635,
+   "categories": [
+    {
+     "fsq_category_id": "4deefb944765f83613cdba6e",
+     "name": "Historic and Protected Site"
+    }
+   ],
+   "chains": [],
+   "location": {
+    "locality": "Chicago"
+   }
+  },
+  {
+   "fsq_place_id": "5f0000000000000000000022",
+   "name": "Target Field",
+   "latitude": 41.89,
+   "longitude": -87.635,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d18c941735",
+     "name": "Baseball Stadium"
+    }
+   ],
+   "chains": [],
+   "location": {
+    "locality": "Chicago"
+   }
+  },
+  {
+   "fsq_place_id": "5f0000000000000000000023",
+   "name": "Target",
+   "latitude": 41.89,
+   "longitude": -87.635,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d1f6941735",
+     "name": "Department Store"
+    }
+   ],
+   "chains": [
+    {
+     "fsq_chain_id": "c-target",
+     "name": "Target"
+    }
+   ],
+   "location": {
+    "locality": "Chicago"
+   }
+  }
+ ]
+}

@@ -74,6 +74,9 @@ jobs:
       - name: Test the It's a Date supply proxy
         run: npm run test:its-a-date-supply
 
+      - name: Test It's a Date place photos
+        run: npm run test:its-a-date-photos
+
       - name: Test migrations
         run: npm run test:migrations
 

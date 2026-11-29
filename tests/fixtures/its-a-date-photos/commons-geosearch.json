@@ -1,0 +1,187 @@
+{
+ "batchcomplete": true,
+ "query": {
+  "geosearch": [
+   {
+    "pageid": 101,
+    "ns": 6,
+    "title": "File:Reflections in Chicago (2639698358).jpg",
+    "lat": 41.8827,
+    "lon": -87.6233,
+    "dist": 3,
+    "primary": true
+   },
+   {
+    "pageid": 102,
+    "ns": 6,
+    "title": "File:Michigan Avenue, Chicago, Illinois from Cloud Gate (11004325284).jpg",
+    "lat": 41.8827,
+    "lon": -87.6233,
+    "dist": 7,
+    "primary": true
+   },
+   {
+    "pageid": 103,
+    "ns": 6,
+    "title": "File:Selfie at Cloud Gate.jpg",
+    "lat": 41.8827,
+    "lon": -87.6233,
+    "dist": 9,
+    "primary": true
+   },
+   {
+    "pageid": 104,
+    "ns": 6,
+    "title": "File:Cloud Gate logo.svg",
+    "lat": 41.8827,
+    "lon": -87.6233,
+    "dist": 10,
+    "primary": true
+   },
+   {
+    "pageid": 105,
+    "ns": 6,
+    "title": "File:Cloud Gate at night.jpg",
+    "lat": 41.8827,
+    "lon": -87.6233,
+    "dist": 12,
+    "primary": true
+   },
+   {
+    "pageid": 106,
+    "ns": 6,
+    "title": "File:Cloud Gate, Chicago (2019).jpg",
+    "lat": 41.8827,
+    "lon": -87.6233,
+    "dist": 25,
+    "primary": true
+   },
+   {
+    "pageid": 107,
+    "ns": 6,
+    "title": "File:Cloud Gate from below.jpg",
+    "lat": 41.8827,
+    "lon": -87.6233,
+    "dist": 30,
+    "primary": true
+   },
+   {
+    "pageid": 108,
+    "ns": 6,
+    "title": "File:DSC 0001.jpg",
+    "lat": 41.8827,
+    "lon": -87.6233,
+    "dist": 1,
+    "primary": true
+   },
+   {
+    "pageid": 109,
+    "ns": 6,
+    "title": "File:Park map.png",
+    "lat": 41.8827,
+    "lon": -87.6233,
+    "dist": 5,
+    "primary": true
+   },
+   {
+    "pageid": 110,
+    "ns": 6,
+    "title": "File:Portrait of a stranger.jpg",
+    "lat": 41.8827,
+    "lon": -87.6233,
+    "dist": 2,
+    "primary": true
+   },
+   {
+    "pageid": 111,
+    "ns": 6,
+    "title": "File:Busker 42.jpg",
+    "lat": 41.8827,
+    "lon": -87.6233,
+    "dist": 4,
+    "primary": true
+   },
+   {
+    "pageid": 201,
+    "ns": 6,
+    "title": "File:IMG 4410.jpg",
+    "lat": 41.8827,
+    "lon": -87.6233,
+    "dist": 20,
+    "primary": true
+   },
+   {
+    "pageid": 202,
+    "ns": 6,
+    "title": "File:Lantern Bar sign.jpg",
+    "lat": 41.8827,
+    "lon": -87.6233,
+    "dist": 15,
+    "primary": true
+   },
+   {
+    "pageid": 203,
+    "ns": 6,
+    "title": "File:Lantern Arcade (2020).jpg",
+    "lat": 41.8827,
+    "lon": -87.6233,
+    "dist": 70,
+    "primary": true
+   },
+   {
+    "pageid": 204,
+    "ns": 6,
+    "title": "File:Lantern Arcade gfdl.jpg",
+    "lat": 41.8827,
+    "lon": -87.6233,
+    "dist": 18,
+    "primary": true
+   },
+   {
+    "pageid": 301,
+    "ns": 6,
+    "title": "File:Billy Joel at Wrigley (28981016550).jpg",
+    "lat": 41.8827,
+    "lon": -87.6233,
+    "dist": 26,
+    "primary": true
+   },
+   {
+    "pageid": 302,
+    "ns": 6,
+    "title": "File:Wrigley Field (21173279894).jpg",
+    "lat": 41.8827,
+    "lon": -87.6233,
+    "dist": 40,
+    "primary": true
+   },
+   {
+    "pageid": 401,
+    "ns": 6,
+    "title": "File:The Violet Hour, Wicker Park.jpg",
+    "lat": 41.8827,
+    "lon": -87.6233,
+    "dist": 10,
+    "primary": true
+   },
+   {
+    "pageid": 112,
+    "ns": 6,
+    "title": "File:Cloud formations, Chicago.jpg",
+    "lat": 41.8827,
+    "lon": -87.6233,
+    "dist": 6,
+    "primary": true
+   },
+   {
+    "pageid": 113,
+    "ns": 6,
+    "title": "File:Untitled (Strange Music), Art Inst Chicago 2.jpg",
+    "lat": 41.8827,
+    "lon": -87.6233,
+    "dist": 8,
+    "primary": true
+   }
+  ]
+ }
+}

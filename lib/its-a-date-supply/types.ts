@@ -14,6 +14,8 @@ export type SourceName = "ticketmaster" | "seatgeek" | "foursquare";
 /** `ok` and `no_key` and `timeout` come from the contract; `error` covers any other provider failure. */
 export type SourceStatus = "ok" | "no_key" | "timeout" | "error";
 
+export interface ImgCredit { author: string; license: string; url: string }
+
 export interface SupplyPrice { min: number | null; max: number | null; cur: string }
 
 export interface SupplyItem {
@@ -31,6 +33,8 @@ export interface SupplyItem {
   end: string | null;
   price: SupplyPrice | null;
   img: string | null;
+  /** Credit for a free Commons photo (SUPPLY-API.md "Place photos"). Null for event images and no photo. */
+  imgCredit: ImgCredit | null;
   url: string;
   attr: string;
 }

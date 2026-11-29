@@ -115,7 +115,7 @@ test("maps all three providers, dedupes SeatGeek against Ticketmaster and sets e
   assert.deepEqual(lsd, {
     id: "tm:G5vYZ9fixture1", src: "ticketmaster", type: "event", name: "Lake Street Dive", kind: "music",
     venue: "The Riviera Theatre", area: "Chicago", lat: 41.9679, lng: -87.6578, start: "2026-12-05T20:00", end: null,
-    price: { min: 45, max: 101, cur: "USD" }, img: "https://s1.ticketm.net/dam/a/fixture/lsd_RETINA_LANDSCAPE_16_9.jpg",
+    price: { min: 45, max: 101, cur: "USD" }, img: "https://s1.ticketm.net/dam/a/fixture/lsd_RETINA_LANDSCAPE_16_9.jpg", imgCredit: null,
     url: "https://www.ticketmaster.com/lake-street-dive-chicago-illinois-12-05-2026/event/04006F00FIXTURE1", attr: TICKETMASTER_ATTR,
   });
   const revue = data.items.find((i) => i.id === "tm:G5vYZ9fixture2") as SupplyItem;
@@ -127,7 +127,7 @@ test("maps all three providers, dedupes SeatGeek against Ticketmaster and sets e
   assert.deepEqual(laughs, {
     id: "sg:7000002", src: "seatgeek", type: "event", name: "Late Night Laughs", kind: "comedy", venue: "Zanies Comedy Club",
     area: "Chicago", lat: 41.9105, lng: -87.6347, start: "2026-12-06T21:30", end: null, price: null,
-    img: "https://seatgeek.com/images/performers-landscape/late-night-laughs/huge.jpg",
+    img: "https://seatgeek.com/images/performers-landscape/late-night-laughs/huge.jpg", imgCredit: null,
     url: "https://seatgeek.com/late-night-laughs-tickets/chicago-illinois-zanies-2026-12-06-9-30-pm/comedy/7000002", attr: SEATGEEK_ATTR,
   });
 
@@ -264,7 +264,7 @@ test("logs never contain coordinates, the cell, query strings, IPs or keys", asy
 });
 
 test("dedupe matches name + venue + start within 30 minutes", () => {
-  const base: SupplyItem = { id: "tm:1", src: "ticketmaster", type: "event", name: "The Nutcracker", kind: "theatre", venue: "Auditorium Theatre", area: null, lat: null, lng: null, start: "2026-12-05T19:30", end: null, price: null, img: null, url: "https://www.ticketmaster.com/x", attr: "Ticketmaster" };
+  const base: SupplyItem = { id: "tm:1", src: "ticketmaster", type: "event", name: "The Nutcracker", kind: "theatre", venue: "Auditorium Theatre", area: null, lat: null, lng: null, start: "2026-12-05T19:30", end: null, price: null, img: null, imgCredit: null, url: "https://www.ticketmaster.com/x", attr: "Ticketmaster" };
   const other = (start: string, name = "Nutcracker", venue = "Auditorium Theater"): SupplyItem => ({ ...base, id: `sg:${start}`, src: "seatgeek", name, venue, start, attr: "SeatGeek" });
   assert.ok(sameEvent(base, other("2026-12-05T20:00")));
   assert.ok(sameEvent(base, other("2026-12-05T19:00")));

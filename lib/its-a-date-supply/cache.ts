@@ -34,6 +34,15 @@ export class SupplyCache<T> {
     return { value: await this.refresh(key, load), cache: "miss" };
   }
 
+  /** Reads without loading: the value and whether it is still fresh, or undefined on a miss. */
+  peek(key: string): { value: T; fresh: boolean } | undefined {
+    const entry = this.entries.get(key);
+    if (!entry) return undefined;
+    const age = this.now() - entry.storedAt;
+    if (age < entry.ttl) return { value: entry.value, fresh: true };
+    return age < MAX_STALE_MS ? { value: entry.value, fresh: false } : undefined;
+  }
+
   private refresh(key: string, load: () => Promise<{ value: T; ttl: number }>): Promise<T> {
     const running = this.inflight.get(key);
     if (running) return running;
