@@ -68,6 +68,12 @@ const PTC_INVITE_HEADERS = [
   { source: "/ptc/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }, { key: "Referrer-Policy", value: "no-referrer" }] },
 ];
 
+/** It's a Date shared plans and replies (/its-a-date/p#…, /its-a-date/r#…): the data is in the fragment; keep both out of search. */
+const ITS_A_DATE_SHARE_HEADERS = ["/its-a-date/p", "/its-a-date/r"].map(source => ({
+  source,
+  headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }, { key: "Referrer-Policy", value: "no-referrer" }],
+}));
+
 const nextConfig: NextConfig = {
   serverExternalPackages: ['@koinophobia/site-auditor','playwright-core','@sparticuz/chromium'],
   // External browser packages load runtime assets through dynamic paths. Trace them explicitly.
@@ -85,7 +91,7 @@ const nextConfig: NextConfig = {
       './node_modules/@sparticuz/chromium/bin/**/*',
     ],
   },
-  async headers() { return [...["/team/:path*", "/go/:path*", "/pay/:path*", "/start/:path*", "/payment/:path*"].map(source => ({ source, headers: [{key:"X-Robots-Tag",value:"noindex, nofollow, noarchive"},{key:"Cache-Control",value:"private, no-store"},{key:"Referrer-Policy",value:"no-referrer"}] })), ...PTC_INVITE_HEADERS]; },
+  async headers() { return [...["/team/:path*", "/go/:path*", "/pay/:path*", "/start/:path*", "/payment/:path*"].map(source => ({ source, headers: [{key:"X-Robots-Tag",value:"noindex, nofollow, noarchive"},{key:"Cache-Control",value:"private, no-store"},{key:"Referrer-Policy",value:"no-referrer"}] })), ...PTC_INVITE_HEADERS, ...ITS_A_DATE_SHARE_HEADERS]; },
 
   images: {
     // App screenshots use responsive next/image optimization.

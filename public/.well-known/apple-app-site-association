@@ -9,6 +9,15 @@
         ],
         "appID": "3TY4W55YC5.com.koinophobialabs.preachingtothechoir",
         "paths": ["/ptc/join*"]
+      },
+      {
+        "appIDs": ["3TY4W55YC5.com.koinophobialabs.itsadate"],
+        "components": [
+          { "/": "/its-a-date/p*", "comment": "It's a Date shared plans; the plan is in the fragment" },
+          { "/": "/its-a-date/r*", "comment": "It's a Date replies (hearts and words); the reply is in the fragment" }
+        ],
+        "appID": "3TY4W55YC5.com.koinophobialabs.itsadate",
+        "paths": ["/its-a-date/p*", "/its-a-date/r*"]
       }
     ]
   }

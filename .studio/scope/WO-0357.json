@@ -1,0 +1,14 @@
+{
+  "wo": "WO-0357",
+  "owned": [
+    ".studio/scope/WO-0357.json",
+    "app/its-a-date/**",
+    "lib/its-a-date-share.ts",
+    "public/its-a-date/art/*.webp",
+    "public/.well-known/apple-app-site-association",
+    "components/team/PrivateAwareAnalytics.tsx",
+    "next.config.ts",
+    "package.json",
+    "tests/its-a-date-share.test.ts"
+  ]
+}
