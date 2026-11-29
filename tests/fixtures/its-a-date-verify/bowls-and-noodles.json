@@ -1,0 +1,28 @@
+{
+ "results": [
+  {
+   "name": "Bowls & Noodles",
+   "categories": [
+    {
+     "fsq_category_id": "55a59bace4b013909087cb24",
+     "name": "Ramen Restaurant"
+    }
+   ],
+   "chains": [
+    {
+     "id": "c-bowls",
+     "name": "Bowls and Noodles"
+    }
+   ],
+   "location": {
+    "address": "",
+    "locality": "Seattle",
+    "region": "WA",
+    "neighborhood": [
+     "Capitol Hill"
+    ]
+   },
+   "distance": 35
+  }
+ ]
+}

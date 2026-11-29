@@ -3,8 +3,9 @@
  *
  * Source of truth: the date-planner project, shared/DATE-WORTHY.md and
  * shared/not-date-worthy.json (C:\Users\koino\OneDrive\Home Base\projects\date-planner\shared\).
- * ./not-date-worthy.json is a byte-for-byte copy of v3 (fixed escapes, no express/gas/mart
- * patterns, "gas station" added, chainsExactOnly). Re-copy it when the
+ * ./not-date-worthy.json is a byte-for-byte copy of v4 (v3: fixed escapes, no express/gas/mart
+ * patterns, "gas station" added, chainsExactOnly; v4: Buffalo Wild Wings is second tier, the
+ * liquor pattern only means liquor stores, CVS Pharmacy and Target Store). Re-copy it when the
  * shared file changes; the test compares the two when the shared folder is on this machine.
  */
 import rules from "./not-date-worthy.json";
@@ -73,6 +74,23 @@ export const FSQ = {
   artSchool: "63be6904847c3692a84b9b9f",
   artStudio: "58daa1558bbb0b01f18ec1d6",
   danceStudio: "4bf58dd8d48988d134941735",
+  // Counter-style restaurants the /verify endpoint treats as unsure (FIXES-BUILD-11 A3).
+  dumpling: "4bf58dd8d48988d108941735",
+  ramen: "55a59bace4b013909087cb24",
+  noodle: "4bf58dd8d48988d1d1941735",
+  poke: "5bae9231bedf3950379f89d4",
+  acaiHouse: "5294c7523cf9994f4e043a62",
+  // Sit-down signals for /verify. The taxonomy has no "Fine Dining" category.
+  steakhouse: "4bf58dd8d48988d1cc941735",
+  seafood: "4bf58dd8d48988d1ce941735",
+  italian: "4bf58dd8d48988d110941735",
+  trattoria: "55a5a1ebe4b013909087cb7f",
+  french: "4bf58dd8d48988d10c941735",
+  brasserie: "57558b36e4b065ecebd306b0",
+  bistro: "52e81612bcbc57f1066b79f1",
+  tapas: "4bf58dd8d48988d1db931735",
+  newAmerican: "4bf58dd8d48988d157941735",
+  american: "4bf58dd8d48988d14e941735",
 } as const;
 
 /** Shared category names (not-date-worthy.json) to ids, with every child in the taxonomy. */
@@ -125,12 +143,14 @@ export const CHAIN_DROP_CATEGORY_IDS = idsFor(drop.filter((n) => CHAIN_ONLY.test
 export const UNSURE_CATEGORY_IDS = idsFor(rules.foursquareCategories.unsureNotLead);
 
 /**
- * Only date-ish categories are requested: sit-down dining, cafés and dessert, bars and lounges,
- * arts, entertainment and the outdoors. Restaurant also covers fast food, so the hard filter
- * still runs on every result.
+ * Only date-ish categories are requested. Food asks for sit-down dining only (each id covers its
+ * children): asking for the whole Restaurant tree plus cafés and dessert (#99) filled the ten
+ * results with counter spots and pushed The Gage, Cindy's, RPM Seafood and Siena Tavern out.
+ * Food results are then judged with the /verify rules (a sit-down category is required); every
+ * other kind keeps the shelf filter below.
  */
 export const KIND_CATEGORY_IDS: Partial<Record<SupplyKind, string[]>> = {
-  food: [FSQ.restaurant, FSQ.dessertShop, FSQ.cafeCoffeeTea],
+  food: [FSQ.newAmerican, FSQ.american, FSQ.gastropub, FSQ.steakhouse, FSQ.seafood, FSQ.italian, FSQ.french, FSQ.bistro, FSQ.tapas],
   drinks: [FSQ.bar, FSQ.lounge, FSQ.wineBar, FSQ.cocktailBar, FSQ.speakeasy, FSQ.rooftopBar, FSQ.brewery],
   class: [FSQ.culinarySchool, FSQ.artSchool, FSQ.artStudio, FSQ.danceStudio],
   outdoors: [FSQ.landmarksAndOutdoors],

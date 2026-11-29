@@ -1,0 +1,271 @@
+import { trustedClientKey } from "@/lib/acquisition/intake-abuse";
+import { DEGRADED_MS, RateLimiter, SupplyCache } from "./cache";
+import { CHAIN_DROP_CATEGORY_IDS, DROP_CATEGORY_IDS, FSQ, UNSURE_CATEGORY_IDS, isBlockedChain, isSecondTierChain, matchesNamePattern, normalizeName } from "./date-worthy";
+import { FOURSQUARE_API_VERSION, FOURSQUARE_ENDPOINT } from "./foursquare";
+import { arr, getJson, num, obj, statusOf, str, type Json } from "./http";
+import { cleanName, round4 } from "./photo";
+import type { Env, FetchLike } from "./types";
+
+/**
+ * GET /api/its-a-date/verify?name=…&lat=…&lng=…  (date-planner playtest/FIXES-BUILD-11.md, A3)
+ *
+ * Can this place lead a dinner, drinks or "Our pick" plan? The apps send a candidate lead stop
+ * (a MapKit or OSM place: its name and its own public point, rounded to 4 decimals). The proxy
+ * looks it up on Foursquare and judges it with the shared date-worthy rules
+ * (shared/DATE-WORTHY.md, shared/not-date-worthy.json). Nothing about the user is sent or logged.
+ */
+export const VERIFY_RADIUS_METERS = 150;
+export const VERIFY_LIMIT = 5;
+/** Places Pro fields only (no Premium): the name plus categories, chains, location, distance. */
+export const VERIFY_FIELDS = "name,categories,chains,location,distance";
+export const VERIFY_TIMEOUT_MS = 4000;
+export const VERIFY_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+export const VERIFY_CACHE_CONTROL = "s-maxage=2592000, stale-while-revalidate";
+export const VERIFY_DEGRADED_CACHE_CONTROL = "s-maxage=300, stale-while-revalidate";
+/** A Foursquare result counts as the same place at this name similarity (0..1) or more. */
+export const MIN_NAME_SIMILARITY = 0.5;
+
+// ---------------------------------------------------------------------------------------------
+// Categories (official Foursquare ids; Place Search returns only the most granular ones)
+
+/**
+ * Counter-style categories that can't lead: the shared `unsureNotLead` list plus taco, dumpling,
+ * ramen, noodle, burger, pizza, sandwich, bowl (poke, acai) and food-court places. Sandwich Spot
+ * and Food Court are on the shared drop list, so they come out `drop` first. The taxonomy has no
+ * "fast casual" category; Fast Food Restaurant is dropped.
+ */
+export const VERIFY_UNSURE_IDS = new Set<string>([
+  ...UNSURE_CATEGORY_IDS,
+  FSQ.taco, FSQ.burrito, FSQ.dumpling, FSQ.ramen, FSQ.noodle, FSQ.burgerJoint, FSQ.pizzeria,
+  FSQ.sandwichSpot, FSQ.poke, FSQ.acaiHouse, FSQ.foodCourt,
+]);
+
+/** Italian Restaurant's children, minus Piadineria (a flatbread counter). */
+const ITALIAN_CHILDREN = [
+  "55a5a1ebe4b013909087cbb6", "55a5a1ebe4b013909087cb7c", "55a5a1ebe4b013909087cba7", "55a5a1ebe4b013909087cba1",
+  "55a5a1ebe4b013909087cba4", "55a5a1ebe4b013909087cb95", "55a5a1ebe4b013909087cb89", "55a5a1ebe4b013909087cb9b",
+  "55a5a1ebe4b013909087cb98", "55a5a1ebe4b013909087cbbf", "55a5a1ebe4b013909087cb79", "55a5a1ebe4b013909087cbb0",
+  "55a5a1ebe4b013909087cbb3", "55a5a1ebe4b013909087cbaa", "55a5a1ebe4b013909087cb83", "55a5a1ebe4b013909087cb8c",
+  "55a5a1ebe4b013909087cb92", "55a5a1ebe4b013909087cb8f", "55a5a1ebe4b013909087cb86", "55a5a1ebe4b013909087cbb9",
+  FSQ.trattoria, "55a5a1ebe4b013909087cbbc", "55a5a1ebe4b013909087cb9e", "55a5a1ebe4b013909087cbc2",
+  "55a5a1ebe4b013909087cbad",
+];
+/** French Restaurant's children, minus Labour Canteen. */
+const FRENCH_CHILDREN = [
+  "57558b36e4b065ecebd306b6", "57558b36e4b065ecebd306b8", "57558b36e4b065ecebd306bc", FSQ.brasserie,
+  "57558b36e4b065ecebd306c5", "57558b36e4b065ecebd306c0", "57558b36e4b065ecebd306cb", "57558b36e4b065ecebd306ce",
+  "57558b36e4b065ecebd306d1", "57558b36e4b065ecebd306b4", "57558b35e4b065ecebd306ad", "57558b36e4b065ecebd306d4",
+  "57558b36e4b065ecebd306d7", "57558b36e4b065ecebd306da", "57558b36e4b065ecebd306ba",
+];
+
+/**
+ * Sit-down signals: table service or a bar you sit at. Steakhouse, Seafood Restaurant, Italian
+ * (and its regional children, Trattoria included), French (and Brasserie etc.), Bistro, Tapas,
+ * New American, Gastropub, Wine Bar, Cocktail Bar and Speakeasy.
+ */
+export const SIT_DOWN_IDS = new Set<string>([
+  FSQ.steakhouse, FSQ.seafood, FSQ.italian, ...ITALIAN_CHILDREN, FSQ.french, ...FRENCH_CHILDREN,
+  FSQ.bistro, FSQ.tapas, FSQ.newAmerican, FSQ.gastropub, FSQ.wineBar, FSQ.cocktailBar, FSQ.speakeasy,
+]);
+/**
+ * American Restaurant is broad (diners and burger counters use it too): it counts as sit-down
+ * only when the place lists no counter category.
+ */
+export const BROAD_SIT_DOWN_IDS = new Set<string>([FSQ.american]);
+
+/** Counter service (tableService "no"): every unsure and dropped dining category, plus coffee shops. */
+export const COUNTER_IDS = new Set<string>([...VERIFY_UNSURE_IDS, ...DROP_CATEGORY_IDS, ...CHAIN_DROP_CATEGORY_IDS, FSQ.coffeeShop]);
+
+// ---------------------------------------------------------------------------------------------
+// Input
+
+export interface VerifyQuery { name: string; lat: number; lng: number }
+export type VerifyParse = { ok: true; query: VerifyQuery } | { ok: false; error: string };
+const NUMBER_RE = /^-?\d{1,3}(\.\d+)?$/;
+
+export function parseVerifyQuery(params: URLSearchParams): VerifyParse {
+  const latRaw = params.get("lat")?.trim() ?? "";
+  const lngRaw = params.get("lng")?.trim() ?? "";
+  if (!NUMBER_RE.test(latRaw) || !NUMBER_RE.test(lngRaw)) return { ok: false, error: "lat and lng must be decimal numbers." };
+  const lat = round4(Number(latRaw));
+  const lng = round4(Number(lngRaw));
+  if (!(lat >= -90 && lat <= 90) || !(lng >= -180 && lng <= 180)) return { ok: false, error: "lat or lng is out of range." };
+  const name = cleanName(params.get("name") ?? "");
+  if (!name) return { ok: false, error: "name is required." };
+  return { ok: true, query: { name, lat, lng } };
+}
+
+/** Cached per (normalised name, rounded point). */
+export function verifyKey(query: VerifyQuery): string {
+  return `${normalizeName(query.name)}|${query.lat.toFixed(4)},${query.lng.toFixed(4)}`;
+}
+
+export function verifyUrl(query: VerifyQuery): string {
+  const params = new URLSearchParams({
+    query: query.name,
+    ll: `${query.lat.toFixed(4)},${query.lng.toFixed(4)}`,
+    radius: String(VERIFY_RADIUS_METERS),
+    limit: String(VERIFY_LIMIT),
+    fields: VERIFY_FIELDS,
+  });
+  return `${FOURSQUARE_ENDPOINT}?${params}`;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Matching
+
+/** Dice similarity of the normalised word sets; 1 when one name is the other plus a suffix. */
+export function nameSimilarity(a: string, b: string): number {
+  const na = normalizeName(a);
+  const nb = normalizeName(b);
+  if (!na || !nb) return 0;
+  if (na === nb || na.startsWith(`${nb} `) || nb.startsWith(`${na} `)) return 1;
+  const wa = new Set(na.split(" "));
+  const wb = new Set(nb.split(" "));
+  let shared = 0;
+  for (const w of wa) if (wb.has(w)) shared += 1;
+  return (2 * shared) / (wa.size + wb.size);
+}
+
+/**
+ * The best result by name similarity, then distance. Results without a distance count as at
+ * the edge of the radius; anything beyond 150 m or under the similarity floor is no match.
+ */
+export function pickMatch(name: string, results: unknown[]): Json | null {
+  let best: { place: Json; score: number } | null = null;
+  for (const raw of results) {
+    const place = obj(raw);
+    const placeName = str(place?.name);
+    if (!place || !placeName) continue;
+    const distance = num(place.distance) ?? VERIFY_RADIUS_METERS;
+    if (distance > VERIFY_RADIUS_METERS) continue;
+    const similarity = nameSimilarity(name, placeName);
+    if (similarity < MIN_NAME_SIMILARITY) continue;
+    const score = similarity * 0.8 + (1 - distance / VERIFY_RADIUS_METERS) * 0.2;
+    if (!best || score > best.score) best = { place, score };
+  }
+  return best?.place ?? null;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Classification
+
+export type DateWorthy = "keep" | "second" | "drop" | "unsure";
+export type TableService = "yes" | "no" | "unknown";
+export type VerifyReason =
+  | "sit_down" | "date_worthy" | "second_tier_chain" | "chain_unconfirmed" | "unsure_not_lead" | "no_category"
+  | "chain_counter" | "fast_food" | "takeout_only" | "not_a_venue"
+  | "no_match" | "no_key" | "timeout" | "error";
+
+export interface VerifyResult {
+  v: 1;
+  match: boolean;
+  name: string | null;
+  categories: string[];
+  chain: boolean;
+  chainName: string | null;
+  tableService: TableService;
+  dateWorthy: DateWorthy;
+  reason: VerifyReason;
+}
+
+export function noMatch(reason: VerifyReason): VerifyResult {
+  return { v: 1, match: false, name: null, categories: [], chain: false, chainName: null, tableService: "unknown", dateWorthy: "unsure", reason };
+}
+
+/**
+ * Order: hard chains, takeout names and dropped categories are `drop`; second-tier chains are
+ * `second`; counter categories with no sit-down category are `unsure`; a Foursquare chain that
+ * isn't second tier is `second` when it has a sit-down category, otherwise `unsure`
+ * (chain_unconfirmed); everything else is `keep`.
+ */
+export function classifyPlace(place: Json): VerifyResult {
+  const name = str(place.name) ?? "";
+  const cats = arr(place.categories).map(obj).filter((c): c is Json => !!c);
+  const ids = cats.map((c) => str(c.fsq_category_id) ?? str(c.id)).filter((id): id is string => !!id);
+  const categories = cats.map((c) => str(c.name)).filter((n): n is string => !!n);
+  const chainNames = arr(place.chains).map(obj).map((c) => str(c?.name)).filter((n): n is string => !!n);
+  const chain = arr(place.chains).length > 0;
+  const chainName = chainNames[0] ?? null;
+
+  const counter = ids.some((id) => COUNTER_IDS.has(id));
+  const sitDown = ids.some((id) => SIT_DOWN_IDS.has(id)) || (!counter && ids.some((id) => BROAD_SIT_DOWN_IDS.has(id)));
+  const tableService: TableService = sitDown ? "yes" : counter ? "no" : "unknown";
+  const result = (dateWorthy: DateWorthy, reason: VerifyReason): VerifyResult =>
+    ({ v: 1, match: true, name: name || null, categories, chain, chainName, tableService, dateWorthy, reason });
+
+  if (isBlockedChain(name) || chainNames.some(isBlockedChain)) return result("drop", "chain_counter");
+  if (matchesNamePattern(name)) return result("drop", "takeout_only");
+  if (ids.some((id) => DROP_CATEGORY_IDS.has(id))) return result("drop", ids.includes(FSQ.fastFood) ? "fast_food" : "not_a_venue");
+  const secondTier = isSecondTierChain(name) || chainNames.some(isSecondTierChain);
+  if ((chain || secondTier) && ids.some((id) => CHAIN_DROP_CATEGORY_IDS.has(id))) return result("drop", "chain_counter");
+  if (secondTier) return result("second", "second_tier_chain");
+  if (!ids.length) return result("unsure", "no_category");
+  if (!sitDown && ids.some((id) => VERIFY_UNSURE_IDS.has(id))) return result("unsure", "unsure_not_lead");
+  // A sit-down chain (Gibsons, RPM) is a real date, but ranked behind independents.
+  if (chain) return sitDown ? result("second", "second_tier_chain") : result("unsure", "chain_unconfirmed");
+  return result("keep", sitDown ? "sit_down" : "date_worthy");
+}
+
+// ---------------------------------------------------------------------------------------------
+// Lookup and handler
+
+export interface VerifyOutcome { result: VerifyResult; status: "ok" | "no_key" | "timeout" | "error" }
+
+export async function lookupPlace(query: VerifyQuery, deps: { fetch: FetchLike; env: Env; timeoutMs?: number }): Promise<VerifyOutcome> {
+  const apiKey = deps.env.FOURSQUARE_API_KEY?.trim();
+  if (!apiKey) return { result: noMatch("no_key"), status: "no_key" };
+  try {
+    const body = obj(await getJson(
+      { fetch: deps.fetch, env: deps.env, timeoutMs: deps.timeoutMs ?? VERIFY_TIMEOUT_MS },
+      verifyUrl(query),
+      { authorization: `Bearer ${apiKey}`, "x-places-api-version": FOURSQUARE_API_VERSION },
+    ));
+    const place = pickMatch(query.name, arr(body?.results));
+    return { result: place ? classifyPlace(place) : noMatch("no_match"), status: "ok" };
+  } catch (error) {
+    const status = statusOf(error);
+    return { result: noMatch(status), status };
+  }
+}
+
+export interface VerifyDeps {
+  fetch: FetchLike;
+  env: Env;
+  cache: SupplyCache<VerifyOutcome>;
+  limiter: RateLimiter;
+  log: (line: string) => void;
+  timeoutMs?: number;
+}
+
+function json(body: unknown, status: number, headers: Record<string, string>): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8", "x-content-type-options": "nosniff", ...headers },
+  });
+}
+
+/** Logs carry only the outcome: never names, coordinates, the query string or the client address. */
+export async function handleVerifyRequest(request: Request, deps: VerifyDeps): Promise<Response> {
+  const retryAfter = deps.limiter.consume(trustedClientKey(request));
+  if (retryAfter) {
+    deps.log(JSON.stringify({ scope: "its-a-date-verify", event: "rate_limited" }));
+    return json({ v: 1, error: "Too many requests." }, 429, { "cache-control": "no-store", "retry-after": String(retryAfter) });
+  }
+  const parsed = parseVerifyQuery(new URL(request.url).searchParams);
+  if (!parsed.ok) {
+    deps.log(JSON.stringify({ scope: "its-a-date-verify", event: "bad_input" }));
+    return json({ v: 1, error: parsed.error }, 400, { "cache-control": "no-store" });
+  }
+  // No key: answer at once, never cached, so the endpoint works as soon as Blake adds the key.
+  if (!deps.env.FOURSQUARE_API_KEY?.trim()) {
+    deps.log(JSON.stringify({ scope: "its-a-date-verify", event: "served", status: "no_key" }));
+    return json(noMatch("no_key"), 200, { "cache-control": "no-store" });
+  }
+  const { value, cache } = await deps.cache.get(verifyKey(parsed.query), async () => {
+    const outcome = await lookupPlace(parsed.query, deps);
+    return { value: outcome, ttl: outcome.status === "ok" ? VERIFY_TTL_MS : DEGRADED_MS };
+  });
+  deps.log(JSON.stringify({ scope: "its-a-date-verify", event: "served", cache, status: value.status, match: value.result.match, dateWorthy: value.result.dateWorthy }));
+  return json(value.result, 200, { "cache-control": value.status === "ok" ? VERIFY_CACHE_CONTROL : VERIFY_DEGRADED_CACHE_CONTROL });
+}

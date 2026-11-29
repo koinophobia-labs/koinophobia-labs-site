@@ -1,0 +1,28 @@
+{
+ "results": [
+  {
+   "name": "Starbucks",
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d1e0931735",
+     "name": "Coffee Shop"
+    }
+   ],
+   "chains": [
+    {
+     "id": "c-sbux",
+     "name": "Starbucks"
+    }
+   ],
+   "location": {
+    "address": "",
+    "locality": "Seattle",
+    "region": "WA",
+    "neighborhood": [
+     "Pike Place"
+    ]
+   },
+   "distance": 15
+  }
+ ]
+}

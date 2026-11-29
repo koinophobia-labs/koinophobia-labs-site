@@ -363,8 +363,8 @@ const venue = (i: number, name: string, kind: SupplyItem["kind"] = "drinks"): Su
   start: null, end: null, price: null, img: null, imgCredit: null, url: `https://foursquare.com/v/x/${i}`, attr: "Powered by Foursquare",
 });
 
-test("supply: reads the photo cache only; up to 8 misses go to the background fill", () => {
-  assert.equal(MAX_PHOTO_LOOKUPS, 8);
+test("supply: reads the photo cache only; up to 20 misses go to the background fill", () => {
+  assert.equal(MAX_PHOTO_LOOKUPS, 20, "every venue tile is covered");
   const looked: string[] = [];
   const photos: SupplyPhotos = {
     cached(query) {
@@ -379,13 +379,13 @@ test("supply: reads the photo cache only; up to 8 misses go to the background fi
   };
   const event: SupplyItem = { ...venue(0, "Show"), id: "tm:1", src: "ticketmaster", type: "event", img: "https://s1.ticketm.net/x.jpg" };
   const noPoint: SupplyItem = { ...venue(99, "Nowhere"), lat: null, lng: null };
-  const items = [event, noPoint, venue(1, "The Violet Hour"), ...Array.from({ length: 10 }, (_, i) => venue(i + 2, `Spot ${i}`))];
+  const items = [event, noPoint, venue(1, "The Violet Hour"), ...Array.from({ length: 30 }, (_, i) => venue(i + 2, `Spot ${i}`))];
   const { items: out, pending, matched } = attachPhotos(items, photos);
-  assert.equal(looked.length, 8);
+  assert.equal(looked.length, 20);
   assert.ok(!looked.includes("Show") && !looked.includes("Nowhere"));
   assert.equal(matched, 2);
   // Spot 1 is stale: served, and refreshed in the background. Spot 0 is a fresh no-match.
-  assert.deepEqual(pending.map((p) => p.name), ["Spot 1", "Spot 2", "Spot 3", "Spot 4", "Spot 5", "Spot 6"]);
+  assert.deepEqual(pending.map((p) => p.name), Array.from({ length: 18 }, (_, i) => `Spot ${i + 1}`));
   assert.equal(out[0].img, "https://s1.ticketm.net/x.jpg");
   assert.equal(out[0].imgCredit, null);
   assert.equal(out[2].imgCredit?.license, "CC0");
