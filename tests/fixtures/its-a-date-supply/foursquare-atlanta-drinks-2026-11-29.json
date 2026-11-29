@@ -1,0 +1,85 @@
+{
+ "_about": "Atlanta cell 33.75,-84.39, supply kind drinks (FIXES-BUILD-13 S14). Atlanta Underground Market is a street-food market event that Foursquare also lists as a beer garden, so the v5 bar filter kept it as a shelf tile; v6 drops every Event category. Sister Louisa's Church is a real bar and stays. RECONSTRUCTED in the live Places API response shape (X-Places-Api-Version 2025-06-17, Pro fields), not a raw recording: FOURSQUARE_API_KEY is a Production-only sensitive Vercel variable, and the build 12 leads logs (p*-leads.txt) are not on this machine. Names and outcomes are from PLAYTEST-BUILD12.md; ids are synthetic, points approximate, category ids from the official taxonomy (fsq-places-os-categories.csv).",
+ "results": [
+  {
+   "fsq_place_id": "4ad4c05ef964a5202cf820e9",
+   "name": "Atlanta Underground Market",
+   "latitude": 33.7522,
+   "longitude": -84.3902,
+   "categories": [
+    {
+     "fsq_category_id": "53e0feef498e5aac066fd8a9",
+     "name": "Street Food Gathering",
+     "short_name": "Street Food Gathering",
+     "plural_name": "Street Food Gatherings",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/event/streetfood_",
+      "suffix": ".png"
+     }
+    },
+    {
+     "fsq_category_id": "4bf58dd8d48988d117941735",
+     "name": "Beer Garden",
+     "short_name": "Beer Garden",
+     "plural_name": "Beer Gardens",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/nightlife/beergarden_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [],
+   "location": {
+    "address": "50 Upper Alabama St",
+    "locality": "Atlanta",
+    "region": "GA",
+    "country": "US",
+    "formatted_address": "50 Upper Alabama St, Atlanta, GA",
+    "neighborhood": [
+     "Underground Atlanta"
+    ]
+   },
+   "distance": 300
+  },
+  {
+   "fsq_place_id": "4ad4c05ef964a5202cf820ea",
+   "name": "Sister Louisa's Church of the Living Room & Ping Pong Emporium",
+   "latitude": 33.7553,
+   "longitude": -84.3725,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d116941735",
+     "name": "Bar",
+     "short_name": "Bar",
+     "plural_name": "Bars",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/nightlife/pub_",
+      "suffix": ".png"
+     }
+    },
+    {
+     "fsq_category_id": "4bf58dd8d48988d11e941735",
+     "name": "Cocktail Bar",
+     "short_name": "Cocktail",
+     "plural_name": "Cocktail Bars",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/nightlife/cocktails_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [],
+   "location": {
+    "address": "466 Edgewood Ave SE",
+    "locality": "Atlanta",
+    "region": "GA",
+    "country": "US",
+    "formatted_address": "466 Edgewood Ave SE, Atlanta, GA",
+    "neighborhood": [
+     "Old Fourth Ward"
+    ]
+   },
+   "distance": 1600
+  }
+ ]
+}

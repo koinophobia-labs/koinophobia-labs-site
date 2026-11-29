@@ -1,0 +1,84 @@
+{
+ "_about": "Austin cell 30.27,-97.74, /leads kind=dinner&daypart=evening (FIXES-BUILD-13 S14). Happy Chicks is a counter chicken spot that reached the v5 pool. It is shown here with its Fried Chicken Joint category named but carrying no id our taxonomy table knows, the one shape under which v5 (drop by id only) kept it; v6 also reads category names. Taverna led both Austin dinners in build 12 and must stay. RECONSTRUCTED in the live Places API response shape (X-Places-Api-Version 2025-06-17, Pro fields), not a raw recording: FOURSQUARE_API_KEY is a Production-only sensitive Vercel variable, and the build 12 leads logs (p*-leads.txt) are not on this machine. Names and outcomes are from PLAYTEST-BUILD12.md; ids are synthetic, points approximate, category ids from the official taxonomy (fsq-places-os-categories.csv).",
+ "results": [
+  {
+   "fsq_place_id": "5f9a1b2c3d4e5f6a7b8ca001",
+   "name": "Happy Chicks",
+   "latitude": 30.2672,
+   "longitude": -97.7431,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d14e941735",
+     "name": "American Restaurant",
+     "short_name": "American",
+     "plural_name": "American Restaurants",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/americanrestaurant_",
+      "suffix": ".png"
+     }
+    },
+    {
+     "name": "Fried Chicken Joint",
+     "short_name": "Fried Chicken",
+     "plural_name": "Fried Chicken Joints",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/friedchicken_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [],
+   "location": {
+    "address": "201 W 5th St",
+    "locality": "Austin",
+    "region": "TX",
+    "country": "US",
+    "formatted_address": "201 W 5th St, Austin, TX",
+    "neighborhood": [
+     "Downtown"
+    ]
+   },
+   "distance": 120
+  },
+  {
+   "fsq_place_id": "5f9a1b2c3d4e5f6a7b8ca002",
+   "name": "Taverna",
+   "latitude": 30.2655,
+   "longitude": -97.7461,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d110941735",
+     "name": "Italian Restaurant",
+     "short_name": "Italian",
+     "plural_name": "Italian Restaurants",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/italian_",
+      "suffix": ".png"
+     }
+    },
+    {
+     "fsq_category_id": "4bf58dd8d48988d121941735",
+     "name": "Lounge",
+     "short_name": "Lounge",
+     "plural_name": "Lounges",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/nightlife/default_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [],
+   "location": {
+    "address": "258 W 2nd St",
+    "locality": "Austin",
+    "region": "TX",
+    "country": "US",
+    "formatted_address": "258 W 2nd St, Austin, TX",
+    "neighborhood": [
+     "2nd Street District"
+    ]
+   },
+   "distance": 300
+  }
+ ]
+}

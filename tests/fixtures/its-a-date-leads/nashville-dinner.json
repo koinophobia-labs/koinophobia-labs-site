@@ -1,0 +1,185 @@
+{
+ "_about": "Nashville cell 36.16,-86.78, /leads kind=dinner&daypart=evening (FIXES-BUILD-13 S14). Martin's Bar-B-Que Joint is a counter BBQ place the v5 pool marked tableService yes (BBQ Joint plus the broad American Restaurant); Prince's Hot Chicken Shack and I Dream of Weenie are counter food. Oak & Ember Smokehouse is a synthetic sit-down BBQ room (BBQ Joint with New American Restaurant) that must stay; Jeff Ruby's Steakhouse led two Nashville dinners in build 12. RECONSTRUCTED in the live Places API response shape (X-Places-Api-Version 2025-06-17, Pro fields), not a raw recording: FOURSQUARE_API_KEY is a Production-only sensitive Vercel variable, and the build 12 leads logs (p*-leads.txt) are not on this machine. Names and outcomes are from PLAYTEST-BUILD12.md; ids are synthetic, points approximate, category ids from the official taxonomy (fsq-places-os-categories.csv).",
+ "results": [
+  {
+   "fsq_place_id": "5f9a1b2c3d4e5f6a7b8c9e01",
+   "name": "Martin's Bar-B-Que Joint",
+   "latitude": 36.1556,
+   "longitude": -86.7787,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d1df931735",
+     "name": "BBQ Joint",
+     "short_name": "BBQ",
+     "plural_name": "BBQ Joints",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/bbq_",
+      "suffix": ".png"
+     }
+    },
+    {
+     "fsq_category_id": "4bf58dd8d48988d14e941735",
+     "name": "American Restaurant",
+     "short_name": "American",
+     "plural_name": "American Restaurants",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/americanrestaurant_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [],
+   "location": {
+    "address": "410 4th Ave S",
+    "locality": "Nashville",
+    "region": "TN",
+    "country": "US",
+    "formatted_address": "410 4th Ave S, Nashville, TN",
+    "neighborhood": [
+     "SoBro"
+    ]
+   },
+   "distance": 640
+  },
+  {
+   "fsq_place_id": "5f9a1b2c3d4e5f6a7b8c9e02",
+   "name": "Jeff Ruby's Steakhouse",
+   "latitude": 36.159,
+   "longitude": -86.7781,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d1cc941735",
+     "name": "Steakhouse",
+     "short_name": "Steakhouse",
+     "plural_name": "Steakhouses",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/steakhouse_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [],
+   "location": {
+    "address": "300 4th Ave N",
+    "locality": "Nashville",
+    "region": "TN",
+    "country": "US",
+    "formatted_address": "300 4th Ave N, Nashville, TN",
+    "neighborhood": [
+     "Downtown"
+    ]
+   },
+   "distance": 210
+  },
+  {
+   "fsq_place_id": "5f9a1b2c3d4e5f6a7b8c9e03",
+   "name": "Oak & Ember Smokehouse",
+   "latitude": 36.1612,
+   "longitude": -86.776,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d1df931735",
+     "name": "BBQ Joint",
+     "short_name": "BBQ",
+     "plural_name": "BBQ Joints",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/bbq_",
+      "suffix": ".png"
+     }
+    },
+    {
+     "fsq_category_id": "4bf58dd8d48988d157941735",
+     "name": "New American Restaurant",
+     "short_name": "New American",
+     "plural_name": "New American Restaurants",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/newamericanrestaurant_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [],
+   "location": {
+    "address": "212 Printers Alley",
+    "locality": "Nashville",
+    "region": "TN",
+    "country": "US",
+    "formatted_address": "212 Printers Alley, Nashville, TN",
+    "neighborhood": [
+     "Printers Alley"
+    ]
+   },
+   "distance": 380
+  },
+  {
+   "fsq_place_id": "5f9a1b2c3d4e5f6a7b8c9e04",
+   "name": "Prince's Hot Chicken Shack",
+   "latitude": 36.158,
+   "longitude": -86.7745,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d14e941735",
+     "name": "American Restaurant",
+     "short_name": "American",
+     "plural_name": "American Restaurants",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/americanrestaurant_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [],
+   "location": {
+    "address": "123 3rd Ave S",
+    "locality": "Nashville",
+    "region": "TN",
+    "country": "US",
+    "formatted_address": "123 3rd Ave S, Nashville, TN",
+    "neighborhood": [
+     "Downtown"
+    ]
+   },
+   "distance": 450
+  },
+  {
+   "fsq_place_id": "5f9a1b2c3d4e5f6a7b8c9e05",
+   "name": "I Dream of Weenie",
+   "latitude": 36.164,
+   "longitude": -86.782,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d16f941735",
+     "name": "Hot Dog Joint",
+     "short_name": "Hot Dogs",
+     "plural_name": "Hot Dog Joints",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/hotdog_",
+      "suffix": ".png"
+     }
+    },
+    {
+     "fsq_category_id": "4bf58dd8d48988d14e941735",
+     "name": "American Restaurant",
+     "short_name": "American",
+     "plural_name": "American Restaurants",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/americanrestaurant_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [],
+   "location": {
+    "address": "113 S 11th St",
+    "locality": "Nashville",
+    "region": "TN",
+    "country": "US",
+    "formatted_address": "113 S 11th St, Nashville, TN",
+    "neighborhood": [
+     "Germantown"
+    ]
+   },
+   "distance": 900
+  }
+ ]
+}

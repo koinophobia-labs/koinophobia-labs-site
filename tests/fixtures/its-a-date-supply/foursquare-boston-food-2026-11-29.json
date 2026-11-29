@@ -1,0 +1,84 @@
+{
+ "_about": "Boston cell 42.36,-71.06, supply kind food (FIXES-BUILD-13 S14). Casa Razdora is an Italian lunch counter (a deli) that was a build 12 Boston shelf tile; shown with Deli named but carrying no id our table knows, plus the broad American Restaurant. Union Oyster House led Boston dinners in build 12 and stays. RECONSTRUCTED in the live Places API response shape (X-Places-Api-Version 2025-06-17, Pro fields), not a raw recording: FOURSQUARE_API_KEY is a Production-only sensitive Vercel variable, and the build 12 leads logs (p*-leads.txt) are not on this machine. Names and outcomes are from PLAYTEST-BUILD12.md; ids are synthetic, points approximate, category ids from the official taxonomy (fsq-places-os-categories.csv).",
+ "results": [
+  {
+   "fsq_place_id": "4b0a1c2df964a520a1f022e1",
+   "name": "Casa Razdora",
+   "latitude": 42.3571,
+   "longitude": -71.0547,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d14e941735",
+     "name": "American Restaurant",
+     "short_name": "American",
+     "plural_name": "American Restaurants",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/americanrestaurant_",
+      "suffix": ".png"
+     }
+    },
+    {
+     "name": "Deli",
+     "short_name": "Deli / Bodega",
+     "plural_name": "Delis",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/deli_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [],
+   "location": {
+    "address": "115 Water St",
+    "locality": "Boston",
+    "region": "MA",
+    "country": "US",
+    "formatted_address": "115 Water St, Boston, MA",
+    "neighborhood": [
+     "Financial District"
+    ]
+   },
+   "distance": 350
+  },
+  {
+   "fsq_place_id": "4b0a1c2df964a520a1f022e2",
+   "name": "Union Oyster House",
+   "latitude": 42.3613,
+   "longitude": -71.0569,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d1ce941735",
+     "name": "Seafood Restaurant",
+     "short_name": "Seafood",
+     "plural_name": "Seafood Restaurants",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/seafood_",
+      "suffix": ".png"
+     }
+    },
+    {
+     "fsq_category_id": "4bf58dd8d48988d14e941735",
+     "name": "American Restaurant",
+     "short_name": "American",
+     "plural_name": "American Restaurants",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/americanrestaurant_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [],
+   "location": {
+    "address": "41 Union St",
+    "locality": "Boston",
+    "region": "MA",
+    "country": "US",
+    "formatted_address": "41 Union St, Boston, MA",
+    "neighborhood": [
+     "Faneuil Hall"
+    ]
+   },
+   "distance": 150
+  }
+ ]
+}

@@ -3,11 +3,12 @@
  *
  * Source of truth: the date-planner project, shared/DATE-WORTHY.md and
  * shared/not-date-worthy.json (C:\Users\koino\OneDrive\Home Base\projects\date-planner\shared\).
- * ./not-date-worthy.json is a byte-for-byte copy of v5 (v3: fixed escapes, no express/gas/mart
+ * ./not-date-worthy.json is a byte-for-byte copy of v6 (v3: fixed escapes, no express/gas/mart
  * patterns, "gas station" added, chainsExactOnly; v4: Buffalo Wild Wings is second tier, the
  * liquor pattern only means liquor stores, CVS Pharmacy and Target Store; v5: adult venues and
  * non-venues, markets and wings joints as counter, the broad American Restaurant name rule and
- * fast-casual chains such as Roti). Re-copy it when the shared file changes; the test compares
+ * fast-casual chains such as Roti; v6: counter joints such as BBQ Joint, events and festivals
+ * never a bar, counter categories by name, and joint, shack, stand and truck as counter names). Re-copy it when the shared file changes; the test compares
  * the two when the shared folder is on this machine.
  */
 import { DINING_AND_DRINKING_IDS, FSQ_V5_CATEGORY_IDS } from "./fsq-categories";
@@ -37,6 +38,7 @@ export const FSQ = {
   donutShop: "4bf58dd8d48988d148941735",
   friedChicken: "4d4ae6fc7a7b7dea34424761",
   hotDog: "4bf58dd8d48988d16f941735",
+  bbqJoint: "4bf58dd8d48988d1df931735",
   burgerJoint: "4bf58dd8d48988d16c941735",
   pizzeria: "4bf58dd8d48988d1ca941735",
   saladRestaurant: "4bf58dd8d48988d1bd941735",
@@ -155,13 +157,25 @@ export const ADULT_UNLESS_DINING_IDS = idsFor(rules.foursquareCategories.adultUn
 export const NOT_A_VENUE_CATEGORY_IDS = idsFor(rules.foursquareCategories.notAVenue);
 export { DINING_AND_DRINKING_IDS };
 
+// v6 (FIXES-BUILD-13 S14): events and festivals are never a bar or a restaurant.
+/** The whole Event tree (festivals, parades, street fairs, markets, conferences): dropped whatever else is listed. */
+export const EVENT_CATEGORY_IDS = idsFor(rules.foursquareCategories.event);
+
 /** Category names also count, in case Foursquare moves an id (names are stable in its responses). */
-const nameSet = (names: string[]) => new Set(names.map((n) => n.toLowerCase()));
+const nameSet = (names: string[]) => new Set(names.map((n) => n.replace(CHAIN_ONLY, "").toLowerCase()));
 const ADULT_NAMES = nameSet(rules.foursquareCategories.adult);
 const ADULT_UNLESS_DINING_NAMES = nameSet(rules.foursquareCategories.adultUnlessDining);
 const NOT_A_VENUE_NAMES = nameSet(rules.foursquareCategories.notAVenue);
+const EVENT_NAMES = nameSet(rules.foursquareCategories.event);
+/** v6: counter and dropped categories count by name too (a "Fried Chicken Joint" whose id we don't know). */
+const DROP_CATEGORY_NAMES = nameSet(drop.filter((n) => !CHAIN_ONLY.test(n)));
+const CHAIN_DROP_CATEGORY_NAMES = nameSet(drop.filter((n) => CHAIN_ONLY.test(n)));
+const UNSURE_CATEGORY_NAMES = nameSet(rules.foursquareCategories.unsureNotLead);
 
 export const ADULT_NAME_PATTERNS = rules.adultNamePatterns.map((p) => new RegExp(p, "i"));
+/** v6: "Live On The Green Music Festival" listed as a bar is an event, not a bar. */
+export const EVENT_NAME_PATTERNS = rules.eventNamePatterns.map((p) => new RegExp(p, "i"));
+export const matchesEventName = (name: string) => EVENT_NAME_PATTERNS.some((re) => re.test(normalizeName(name)));
 /** v5: "American Restaurant" alone isn't sit-down when the name says deli, cafe, market, bagel… */
 export const COUNTER_NAME_PATTERNS = rules.broadSitDown.counterNamePatterns.map((p) => new RegExp(p, "i"));
 export const hasCounterName = (name: string) => COUNTER_NAME_PATTERNS.some((re) => re.test(normalizeName(name)));
@@ -175,14 +189,22 @@ export function categoryRefs(place: Json): CategoryRef[] {
     .map((c) => ({ id: str(c.fsq_category_id) ?? str(c.id), name: str(c.name) }));
 }
 
-const inSet = (c: CategoryRef, ids: ReadonlySet<string>, names: Set<string>) =>
+const inSet = (c: CategoryRef, ids: ReadonlySet<string>, names: ReadonlySet<string>) =>
   (!!c.id && ids.has(c.id)) || (!!c.name && names.has(c.name.toLowerCase()));
+
+/** v6: dropped, chain-only dropped and counter (unsure) categories, by id or by name. */
+export const isDropCategory = (c: CategoryRef) => inSet(c, DROP_CATEGORY_IDS, DROP_CATEGORY_NAMES);
+export const isChainDropCategory = (c: CategoryRef) => inSet(c, CHAIN_DROP_CATEGORY_IDS, CHAIN_DROP_CATEGORY_NAMES);
+export const isUnsureCategory = (c: CategoryRef) => inSet(c, UNSURE_CATEGORY_IDS, UNSURE_CATEGORY_NAMES);
+export const isFastFoodCategory = (c: CategoryRef) => c.id === FSQ.fastFood || c.name?.toLowerCase() === "fast food restaurant";
 
 /**
  * v5 hard drops before any other rule: "adult" (Magic City lists Strip Club and Cocktail Bar and
  * is still dropped) or "not_a_venue" (the Roanoke Building, "Structure"). A hookah bar counts
  * only when nothing else it lists is dining or drinks, and a building only when nothing else is
- * dining or drinks apart from the broad American Restaurant.
+ * dining or drinks apart from the broad American Restaurant. v6: an Event category (a festival,
+ * street fair or market) is `not_a_venue` whatever else it lists, and so is a festival-style name
+ * on a place that lists a dining or drinks category ("Live On The Green Music Festival", "Bar").
  */
 export function hardDropReason(name: string, cats: CategoryRef[]): "adult" | "not_a_venue" | null {
   if (matchesAdultName(name)) return "adult";
@@ -190,6 +212,8 @@ export function hardDropReason(name: string, cats: CategoryRef[]): "adult" | "no
   const hookah = (c: CategoryRef) => inSet(c, ADULT_UNLESS_DINING_IDS, ADULT_UNLESS_DINING_NAMES);
   const dining = (c: CategoryRef) => !!c.id && DINING_AND_DRINKING_IDS.has(c.id) && !hookah(c);
   if (cats.some(hookah) && !cats.some(dining)) return "adult";
+  if (cats.some((c) => inSet(c, EVENT_CATEGORY_IDS, EVENT_NAMES))) return "not_a_venue";
+  if (matchesEventName(name) && cats.some(dining)) return "not_a_venue";
   // The broad American Restaurant doesn't rescue a building ("Republic Plaza": Office Building, American).
   const venueDining = (c: CategoryRef) => dining(c) && c.id !== FSQ.american;
   if (cats.some((c) => inSet(c, NOT_A_VENUE_CATEGORY_IDS, NOT_A_VENUE_NAMES)) && !cats.some(venueDining)) return "not_a_venue";
@@ -271,22 +295,20 @@ export type Verdict =
 /** Tier 0 is independent, 1 a chain that isn't listed, 2 a second-tier chain (ranked last). */
 export function judgeFoursquarePlace(place: Json): Verdict {
   const name = str(place.name) ?? "";
-  const categories = arr(place.categories).map(obj).map((c) => str(c?.fsq_category_id) ?? str(c?.id)).filter((id): id is string => !!id);
+  const refs = categoryRefs(place).filter((c) => c.id || c.name);
   // `chains` is a Places Pro field (free tier). Its names count like the shared list.
   const chains = arr(place.chains).map(obj).map((c) => str(c?.name)).filter((n): n is string => !!n);
   const isChain = arr(place.chains).length > 0;
 
-  const hard = hardDropReason(name, categoryRefs(place));
+  const hard = hardDropReason(name, refs);
   if (hard) return { keep: false, reason: hard };
   if (isBlockedChain(name) || chains.some(isBlockedChain)) return { keep: false, reason: "chain_counter" };
   if (matchesNamePattern(name)) return { keep: false, reason: "takeout_only" };
-  if (categories.some((id) => DROP_CATEGORY_IDS.has(id))) {
-    return { keep: false, reason: categories.includes(FSQ.fastFood) ? "fast_food" : "not_a_venue" };
-  }
+  if (refs.some(isDropCategory)) return { keep: false, reason: refs.some(isFastFoodCategory) ? "fast_food" : "not_a_venue" };
   const secondTier = isSecondTierChain(name) || chains.some(isSecondTierChain);
-  if ((isChain || secondTier) && categories.some((id) => CHAIN_DROP_CATEGORY_IDS.has(id))) return { keep: false, reason: "chain_counter" };
+  if ((isChain || secondTier) && refs.some(isChainDropCategory)) return { keep: false, reason: "chain_counter" };
   // Unsure: no category, or only categories that can't be told apart from takeout. A bar that
   // also lists Pizzeria is still a bar.
-  if (!categories.length || categories.every((id) => UNSURE_CATEGORY_IDS.has(id))) return { keep: false, reason: "unsure_not_lead" };
+  if (!refs.length || refs.every(isUnsureCategory)) return { keep: false, reason: "unsure_not_lead" };
   return { keep: true, tier: secondTier ? 2 : isChain ? 1 : 0 };
 }
