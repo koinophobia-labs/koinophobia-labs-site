@@ -1,0 +1,68 @@
+{
+  "_embedded": {
+    "events": [
+      {
+        "name": "Lake Street Dive",
+        "type": "event",
+        "id": "G5vYZ9fixture1",
+        "test": false,
+        "url": "https://www.ticketmaster.com/lake-street-dive-chicago-illinois-12-05-2026/event/04006F00FIXTURE1",
+        "locale": "en-us",
+        "images": [
+          { "ratio": "3_2", "url": "https://s1.ticketm.net/dam/a/fixture/lsd_RETINA_PORTRAIT_3_2.jpg", "width": 640, "height": 427, "fallback": false },
+          { "ratio": "16_9", "url": "https://s1.ticketm.net/dam/a/fixture/lsd_RETINA_LANDSCAPE_16_9.jpg", "width": 1136, "height": 639, "fallback": false },
+          { "ratio": "16_9", "url": "https://s1.ticketm.net/dam/c/fixture/fallback_16_9.jpg", "width": 1024, "height": 576, "fallback": true }
+        ],
+        "dates": {
+          "start": { "localDate": "2026-12-05", "localTime": "20:00:00", "dateTime": "2026-12-06T02:00:00Z", "dateTBD": false, "dateTBA": false, "timeTBA": false, "noSpecificTime": false },
+          "timezone": "America/Chicago",
+          "status": { "code": "onsale" }
+        },
+        "classifications": [
+          { "primary": true, "segment": { "id": "KZFzniwnSyZfZ7v7nJ", "name": "Music" }, "genre": { "id": "KnvZfZ7vAeA", "name": "Rock" }, "subGenre": { "id": "KZazBEonSMnZfZ7v6F1", "name": "Pop" } }
+        ],
+        "priceRanges": [
+          { "type": "standard", "currency": "USD", "min": 45.0, "max": 89.5 },
+          { "type": "standard including fees", "currency": "USD", "min": 52.25, "max": 101.0 }
+        ],
+        "_embedded": {
+          "venues": [
+            { "name": "The Riviera Theatre", "type": "venue", "id": "KovZpZAFFIEA", "city": { "name": "Chicago" }, "state": { "stateCode": "IL" }, "country": { "countryCode": "US" }, "address": { "line1": "4746 N Racine Ave" }, "location": { "longitude": "-87.65780300", "latitude": "41.96785100" } }
+          ]
+        }
+      },
+      {
+        "name": "Second City: Holiday Revue",
+        "type": "event",
+        "id": "G5vYZ9fixture2",
+        "url": "https://www.ticketmaster.com/second-city-holiday-revue/event/04006F00FIXTURE2",
+        "images": [],
+        "dates": { "start": { "localDate": "2026-12-04", "localTime": "19:30:00", "dateTime": "2026-12-05T01:30:00Z", "noSpecificTime": false }, "status": { "code": "onsale" } },
+        "classifications": [
+          { "primary": true, "segment": { "name": "Arts & Theatre" }, "genre": { "name": "Comedy" }, "subGenre": { "name": "Comedy" } }
+        ],
+        "_embedded": { "venues": [ { "name": "The Second City", "city": { "name": "Chicago" }, "location": { "longitude": "-87.635412", "latitude": "41.911402" } } ] }
+      },
+      {
+        "name": "Cancelled Show",
+        "type": "event",
+        "id": "G5vYZ9fixture3",
+        "url": "https://www.ticketmaster.com/cancelled/event/04006F00FIXTURE3",
+        "dates": { "start": { "localDate": "2026-12-05", "localTime": "21:00:00" }, "status": { "code": "cancelled" } },
+        "classifications": [ { "primary": true, "segment": { "name": "Music" }, "genre": { "name": "Rock" } } ],
+        "_embedded": { "venues": [ { "name": "Metro", "city": { "name": "Chicago" }, "location": { "longitude": "-87.6588", "latitude": "41.9496" } } ] }
+      },
+      {
+        "name": "Bulls vs. Knicks",
+        "type": "event",
+        "id": "G5vYZ9fixture4",
+        "url": "https://www.ticketmaster.com/bulls-knicks/event/04006F00FIXTURE4",
+        "dates": { "start": { "localDate": "2026-12-08", "localTime": "19:00:00" }, "status": { "code": "onsale" } },
+        "classifications": [ { "primary": true, "segment": { "name": "Sports" }, "genre": { "name": "Basketball" } } ],
+        "_embedded": { "venues": [ { "name": "United Center", "city": { "name": "Chicago" }, "location": { "longitude": "-87.6742", "latitude": "41.8807" } } ] }
+      }
+    ]
+  },
+  "_links": { "self": { "href": "/discovery/v2/events.json?size=100&page=0" } },
+  "page": { "size": 100, "totalElements": 4, "totalPages": 1, "number": 0 }
+}

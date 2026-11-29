@@ -71,6 +71,9 @@ jobs:
       - name: Test the product registry
         run: npm run test:products
 
+      - name: Test the It's a Date supply proxy
+        run: npm run test:its-a-date-supply
+
       - name: Test migrations
         run: npm run test:migrations
 
