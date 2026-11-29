@@ -1,0 +1,42 @@
+{
+ "results": [
+  {
+   "name": "Pike Place Chowder",
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d1ce941735",
+     "name": "Seafood Restaurant"
+    }
+   ],
+   "chains": [],
+   "location": {
+    "address": "",
+    "locality": "Seattle",
+    "region": "WA",
+    "neighborhood": [
+     "Pike Place"
+    ]
+   },
+   "distance": 60
+  },
+  {
+   "name": "Lantern Tavern",
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d1ce941735",
+     "name": "Seafood Restaurant"
+    }
+   ],
+   "chains": [],
+   "location": {
+    "address": "",
+    "locality": "Seattle",
+    "region": "WA",
+    "neighborhood": [
+     "Pike Place"
+    ]
+   },
+   "distance": 900
+  }
+ ]
+}

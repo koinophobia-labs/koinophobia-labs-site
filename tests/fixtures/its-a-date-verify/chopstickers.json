@@ -1,0 +1,42 @@
+{
+ "results": [
+  {
+   "name": "Chopstickers",
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d108941735",
+     "name": "Dumpling Restaurant"
+    }
+   ],
+   "chains": [],
+   "location": {
+    "address": "",
+    "locality": "Seattle",
+    "region": "WA",
+    "neighborhood": [
+     "Capitol Hill"
+    ]
+   },
+   "distance": 20
+  },
+  {
+   "name": "Elliott's Oyster House",
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d1ce941735",
+     "name": "Seafood Restaurant"
+    }
+   ],
+   "chains": [],
+   "location": {
+    "address": "",
+    "locality": "Seattle",
+    "region": "WA",
+    "neighborhood": [
+     "Waterfront"
+    ]
+   },
+   "distance": 140
+  }
+ ]
+}

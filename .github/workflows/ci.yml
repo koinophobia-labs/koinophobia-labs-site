@@ -77,6 +77,9 @@ jobs:
       - name: Test It's a Date place photos
         run: npm run test:its-a-date-photos
 
+      - name: Test It's a Date place verify
+        run: npm run test:its-a-date-verify
+
       - name: Test migrations
         run: npm run test:migrations
 

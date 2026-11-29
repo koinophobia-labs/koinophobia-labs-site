@@ -17,6 +17,7 @@
     "test:seo": "tsx --test tests/seo-discovery.test.ts",
     "test:its-a-date-supply": "tsx --test tests/its-a-date-supply.test.ts tests/its-a-date-date-worthy.test.ts",
     "test:its-a-date-photos": "tsx --test tests/its-a-date-photos.test.ts",
+    "test:its-a-date-verify": "tsx --test tests/its-a-date-verify.test.ts",
     "test:concierge": "tsx --test tests/concierge-routing.test.ts tests/concierge-isolation.test.ts tests/concierge-intake.test.ts",
     "verify:founder-packets": "node --import tsx scripts/capture-founder-packet-evidence.ts",
     "test:release-qa": "node scripts/blake-release-qa.mjs",

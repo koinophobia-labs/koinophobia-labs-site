@@ -1,6 +1,6 @@
 {
- "version": 3,
- "about": "Places that are never a date stop (hard) or never lead (secondTier). See DATE-WORTHY.md. Match names case-insensitively after removing punctuation; a chain matches if the place name equals it or starts with it followed by a space or location suffix. v2 (Blake 2026-11-29: 'coffee is fine'): coffee shops are date stops; coffee chains are allowed as second tier (independents preferred). v3: removed express/gas/mart patterns (they caught Merchandise Mart etc.), added 'gas station'; chainsExactOnly lists chain names that only match the whole name (so Target Field and Speedway-named venues survive).",
+ "version": 4,
+ "about": "Places that are never a date stop (hard) or never lead (secondTier). See DATE-WORTHY.md. Match names case-insensitively after removing punctuation; a chain matches if the place name equals it or starts with it followed by a space or location suffix. v2 (Blake 2026-11-29: 'coffee is fine'): coffee shops are date stops; coffee chains are allowed as second tier (independents preferred). v3: removed express/gas/mart patterns (they caught Merchandise Mart etc.), added 'gas station'; chainsExactOnly lists chain names that only match the whole name (so Target Field and Speedway-named venues survive). v4: Buffalo Wild Wings -> secondTier; liquor pattern narrowed to liquor stores; CVS Pharmacy/Target Store added; OSM coffee exception (coffee is fine).",
  "chains": [
   "&pizza",
   "7-Eleven",
@@ -12,7 +12,6 @@
   "Blaze Pizza",
   "Bojangles",
   "Buc-ee's",
-  "Buffalo Wild Wings",
   "Buffalo Wild Wings GO",
   "Burger King",
   "CVS",
@@ -117,13 +116,16 @@
   "White Castle",
   "Whole Foods",
   "Wingstop",
-  "Zaxby's"
+  "Zaxby's",
+  "CVS Pharmacy",
+  "Target Store"
  ],
  "secondTierChains": [
   "Applebee's",
   "Biggby",
   "Bowlero",
   "Buca di Beppo",
+  "Buffalo Wild Wings",
   "Caribou Coffee",
   "Cheesecake Factory",
   "Chili's",
@@ -159,9 +161,10 @@
   "\\bcafeteria\\b",
   "\\bmini ?mart\\b",
   "\\bconvenience\\b",
-  "\\bliquor\\b",
   "\\bby the slice\\b",
-  "\\bgas station\\b"
+  "\\bgas station\\b",
+  "\\bliquor (store|mart|depot|barn)\\b",
+  "\\bwine (and|&) spirits\\b"
  ],
  "osm": {
   "dropAmenity": [
@@ -180,7 +183,8 @@
   ],
   "deliveryOnly": [
    "delivery=only"
-  ]
+  ],
+  "coffeeException": "amenity=fast_food is NOT dropped when cuisine contains coffee_shop/coffee or the brand is a coffee chain in secondTierChains; treat it as a cafe (second tier if a chain)."
  },
  "foursquareCategories": {
   "note": "Resolve to Foursquare category ids from the official taxonomy (docs.foursquare.com categories). Drop these and all their children.",

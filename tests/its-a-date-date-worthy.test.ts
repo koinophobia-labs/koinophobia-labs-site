@@ -22,9 +22,10 @@ const PLACES = fs.readFileSync(path.join(__dirname, "fixtures", "its-a-date-supp
 const places = JSON.parse(PLACES).results as Record<string, unknown>[];
 const byName = (name: string) => places.find((p) => p.name === name) as Record<string, unknown>;
 
-test("the rules copy is v3 and matches the shared copy when it is on this machine", (t) => {
-  assert.equal(DATE_WORTHY_VERSION, 3);
+test("the rules copy is v4 and matches the shared copy when it is on this machine", (t) => {
+  assert.equal(DATE_WORTHY_VERSION, 4);
   const copy = JSON.parse(fs.readFileSync(COPY, "utf8"));
+  assert.ok(copy.secondTierChains.includes("Buffalo Wild Wings") && !copy.chains.includes("Buffalo Wild Wings"), "v4");
   assert.ok(copy.secondTierChains.includes("Starbucks"), "v2: coffee chains are second tier");
   assert.ok(!copy.chains.includes("Starbucks"));
   assert.ok(!copy.foursquareCategories.unsureNotLead.includes("Coffee Shop"), "v2: coffee shops are fine");
@@ -66,8 +67,9 @@ test("names: punctuation-insensitive chain matching, and the name patterns reall
   assert.ok(!isBlockedChain("Subwaystation Bar"), "a prefix must end at a word");
   // chainsExactOnly: only the whole name.
   assert.ok(isBlockedChain("Target") && isBlockedChain("CVS") && isBlockedChain("Caseys"));
-  for (const name of ["Target Field", "Speedway Lanes", "Costco Theater", "CVS Pharmacy Lounge"]) assert.ok(!isBlockedChain(name), name);
+  for (const name of ["Target Field", "Speedway Lanes", "Costco Theater", "CVS Theater"]) assert.ok(!isBlockedChain(name), name);
   assert.ok(isBlockedChain("Walgreens Michigan Ave"), "other chains still match with a suffix");
+  assert.ok(isBlockedChain("CVS Pharmacy") && isBlockedChain("Target Store"), "v4");
   assert.ok(isSecondTierChain("Starbucks Reserve Roastery"));
   assert.ok(isSecondTierChain("PF Chang's"));
   // The shared JSON spells \b with one backslash (a backspace in JSON); it must still mean a word boundary.

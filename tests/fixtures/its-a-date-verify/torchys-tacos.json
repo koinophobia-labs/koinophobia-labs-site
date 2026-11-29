@@ -1,0 +1,28 @@
+{
+ "results": [
+  {
+   "name": "Torchy's Tacos",
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d151941735",
+     "name": "Taco Restaurant"
+    }
+   ],
+   "chains": [
+    {
+     "id": "c-torchys",
+     "name": "Torchy's Tacos"
+    }
+   ],
+   "location": {
+    "address": "",
+    "locality": "Seattle",
+    "region": "WA",
+    "neighborhood": [
+     "Capitol Hill"
+    ]
+   },
+   "distance": 12
+  }
+ ]
+}
