@@ -3,7 +3,8 @@
  *
  * Source of truth: the date-planner project, shared/DATE-WORTHY.md and
  * shared/not-date-worthy.json (C:\Users\koino\OneDrive\Home Base\projects\date-planner\shared\).
- * ./not-date-worthy.json is a byte-for-byte copy of v2 ("coffee is fine"). Re-copy it when the
+ * ./not-date-worthy.json is a byte-for-byte copy of v3 (fixed escapes, no express/gas/mart
+ * patterns, "gas station" added, chainsExactOnly). Re-copy it when the
  * shared file changes; the test compares the two when the shared folder is on this machine.
  */
 import rules from "./not-date-worthy.json";
@@ -162,17 +163,23 @@ function chainList(names: string[]): string[] {
 const CHAINS = chainList(rules.chains);
 const SECOND_TIER = chainList(rules.secondTierChains);
 
-/** The place name equals the chain or starts with it followed by a space (a location suffix). */
+/** v3: these match only the whole name, so "Target Field" and "Speedway"-named venues survive. */
+const EXACT_ONLY = new Set(chainList(rules.chainsExactOnly ?? []));
+
+/**
+ * The place name equals the chain or starts with it followed by a space (a location suffix),
+ * except chainsExactOnly names, which must be the whole name.
+ */
 function onList(name: string, list: string[]): boolean {
   const n = normalizeName(name);
-  return list.some((chain) => n === chain || n.startsWith(`${chain} `));
+  return list.some((chain) => n === chain || (!EXACT_ONLY.has(chain) && n.startsWith(`${chain} `)));
 }
 export const isBlockedChain = (name: string) => onList(name, CHAINS);
 export const isSecondTierChain = (name: string) => onList(name, SECOND_TIER);
 
 /**
- * The shared JSON writes "\bdrive..." with a single backslash, which JSON reads as a backspace
- * (U+0008), not a regex word boundary. Read it back as \b so the patterns match as intended.
+ * v2 of the shared JSON wrote "\bdrive..." with a single backslash, which JSON reads as a backspace
+ * (U+0008). v3 fixed the escapes; a stray backspace is still read back as \b to be safe.
  */
 export const NAME_PATTERNS = rules.namePatterns.map((p) => new RegExp(p.replace(/\u0008/g, "\\b"), "i"));
 export const matchesNamePattern = (name: string) => NAME_PATTERNS.some((re) => re.test(name));

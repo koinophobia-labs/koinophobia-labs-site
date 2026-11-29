@@ -163,6 +163,24 @@
     "lon": -87.6233,
     "dist": 10,
     "primary": true
+   },
+   {
+    "pageid": 112,
+    "ns": 6,
+    "title": "File:Cloud formations, Chicago.jpg",
+    "lat": 41.8827,
+    "lon": -87.6233,
+    "dist": 6,
+    "primary": true
+   },
+   {
+    "pageid": 113,
+    "ns": 6,
+    "title": "File:Untitled (Strange Music), Art Inst Chicago 2.jpg",
+    "lat": 41.8827,
+    "lon": -87.6233,
+    "dist": 8,
+    "primary": true
    }
   ]
  }

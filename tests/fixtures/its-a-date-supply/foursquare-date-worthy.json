@@ -352,7 +352,7 @@
   },
   {
    "fsq_place_id": "5f0000000000000000000019",
-   "name": "Wok Express",
+   "name": "Wok To Go",
    "latitude": 41.899,
    "longitude": -87.659,
    "categories": [
@@ -373,6 +373,59 @@
    "longitude": -87.66,
    "categories": [],
    "chains": [],
+   "location": {
+    "locality": "Chicago"
+   }
+  },
+  {
+   "fsq_place_id": "5f0000000000000000000021",
+   "name": "Merchandise Mart",
+   "latitude": 41.89,
+   "longitude": -87.635,
+   "categories": [
+    {
+     "fsq_category_id": "4deefb944765f83613cdba6e",
+     "name": "Historic and Protected Site"
+    }
+   ],
+   "chains": [],
+   "location": {
+    "locality": "Chicago"
+   }
+  },
+  {
+   "fsq_place_id": "5f0000000000000000000022",
+   "name": "Target Field",
+   "latitude": 41.89,
+   "longitude": -87.635,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d18c941735",
+     "name": "Baseball Stadium"
+    }
+   ],
+   "chains": [],
+   "location": {
+    "locality": "Chicago"
+   }
+  },
+  {
+   "fsq_place_id": "5f0000000000000000000023",
+   "name": "Target",
+   "latitude": 41.89,
+   "longitude": -87.635,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d1f6941735",
+     "name": "Department Store"
+    }
+   ],
+   "chains": [
+    {
+     "fsq_chain_id": "c-target",
+     "name": "Target"
+    }
+   ],
    "location": {
     "locality": "Chicago"
    }

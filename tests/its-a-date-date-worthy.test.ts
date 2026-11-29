@@ -22,13 +22,15 @@ const PLACES = fs.readFileSync(path.join(__dirname, "fixtures", "its-a-date-supp
 const places = JSON.parse(PLACES).results as Record<string, unknown>[];
 const byName = (name: string) => places.find((p) => p.name === name) as Record<string, unknown>;
 
-test("the rules copy is v2 and matches the shared copy when it is on this machine", (t) => {
-  assert.equal(DATE_WORTHY_VERSION, 2);
+test("the rules copy is v3 and matches the shared copy when it is on this machine", (t) => {
+  assert.equal(DATE_WORTHY_VERSION, 3);
   const copy = JSON.parse(fs.readFileSync(COPY, "utf8"));
   assert.ok(copy.secondTierChains.includes("Starbucks"), "v2: coffee chains are second tier");
   assert.ok(!copy.chains.includes("Starbucks"));
   assert.ok(!copy.foursquareCategories.unsureNotLead.includes("Coffee Shop"), "v2: coffee shops are fine");
   assert.ok(!copy.foursquareCategories.drop.some((n: string) => n.startsWith("Coffee Shop")));
+  assert.deepEqual(copy.chainsExactOnly, ["Target", "Casey's", "Speedway", "Costco", "CVS"], "v3");
+  assert.ok(copy.namePatterns.every((p: string) => !p.includes("")), "v3: real \b escapes");
   if (!fs.existsSync(SHARED)) {
     t.skip("shared date-planner folder not on this machine");
     return;
@@ -62,17 +64,23 @@ test("names: punctuation-insensitive chain matching, and the name patterns reall
   assert.ok(!isBlockedChain("Pizza Friendly Pizza"), "&pizza is not every pizza place");
   assert.ok(!isBlockedChain("Au Cheval"), "Small Cheval is listed, Au Cheval is not");
   assert.ok(!isBlockedChain("Subwaystation Bar"), "a prefix must end at a word");
+  // chainsExactOnly: only the whole name.
+  assert.ok(isBlockedChain("Target") && isBlockedChain("CVS") && isBlockedChain("Caseys"));
+  for (const name of ["Target Field", "Speedway Lanes", "Costco Theater", "CVS Pharmacy Lounge"]) assert.ok(!isBlockedChain(name), name);
+  assert.ok(isBlockedChain("Walgreens Michigan Ave"), "other chains still match with a suffix");
   assert.ok(isSecondTierChain("Starbucks Reserve Roastery"));
   assert.ok(isSecondTierChain("PF Chang's"));
   // The shared JSON spells \b with one backslash (a backspace in JSON); it must still mean a word boundary.
   assert.ok(matchesNamePattern("Taco Drive-Thru"));
-  assert.ok(matchesNamePattern("Wok Express"));
+  assert.ok(matchesNamePattern("Wok To Go"));
+  assert.ok(matchesNamePattern("Shell Gas Station"), "v3 adds gas station");
+  for (const name of ["Merchandise Mart", "Wok Express", "Gaslight Bar", "Gas Light Lounge"]) assert.ok(!matchesNamePattern(name), `v3 drops express/gas/mart: ${name}`);
   assert.ok(matchesNamePattern("Pizza By The Slice"));
   assert.ok(!matchesNamePattern("Expressway Diner"));
   assert.ok(!matchesNamePattern("Kumiko"));
 });
 
-test("DATE-WORTHY.md cases: drop Garrett Popcorn, Sweetgreen, Small Cheval; keep Kumiko and The Gage; Starbucks is second tier", () => {
+test("DATE-WORTHY.md cases: drop Garrett Popcorn, Sweetgreen, Small Cheval; keep Kumiko, The Gage, Merchandise Mart and Target Field; Starbucks is second tier", () => {
   const expected: Record<string, ReturnType<typeof judgeFoursquarePlace>> = {
     "Garrett Popcorn Shops": { keep: false, reason: "chain_counter" },
     "sweetgreen West Loop": { keep: false, reason: "chain_counter" },
@@ -82,7 +90,10 @@ test("DATE-WORTHY.md cases: drop Garrett Popcorn, Sweetgreen, Small Cheval; keep
     "Domino's": { keep: false, reason: "chain_counter" },
     "Lou's Burgers": { keep: false, reason: "chain_counter" },
     "Shell": { keep: false, reason: "not_a_venue" },
-    "Wok Express": { keep: false, reason: "takeout_only" },
+    "Wok To Go": { keep: false, reason: "takeout_only" },
+    "Target": { keep: false, reason: "chain_counter" },
+    "Merchandise Mart": { keep: true, tier: 0 },
+    "Target Field": { keep: true, tier: 0 },
     "Taqueria El Gran": { keep: false, reason: "unsure_not_lead" },
     "Pequod's Pizza": { keep: false, reason: "unsure_not_lead" },
     "Mystery Spot": { keep: false, reason: "unsure_not_lead" },
@@ -113,7 +124,7 @@ test("supply: only date-ish categories and Pro fields are requested; the shelf r
   );
   const data = (await response.json()) as SupplyResponse;
   assert.deepEqual(data.items.map((i) => i.name), [
-    "Kumiko", "The Gage", "Lazy Bird", "La Casa de Samuel", "Piece Brewery and Pizzeria",
+    "Kumiko", "The Gage", "Lazy Bird", "La Casa de Samuel", "Piece Brewery and Pizzeria", "Merchandise Mart", "Target Field",
     "Gibsons Bar & Steakhouse",
     "Starbucks Reserve", "Olive Garden Italian Kitchen",
   ]);

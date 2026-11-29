@@ -1,4 +1,4 @@
-import { ProviderError, arr, getJson, num, obj, str, statusOf, type Json } from "./http";
+import { ProviderError, ProviderTimeout, arr, getJson, num, obj, str, statusOf, type Json } from "./http";
 import type { FetchLike, ImgCredit, SupplyKind } from "./types";
 
 export type { ImgCredit };
@@ -13,7 +13,8 @@ export type { ImgCredit };
 export const COMMONS_API = "https://commons.wikimedia.org/w/api.php";
 /** Wikimedia API etiquette: a descriptive User-Agent with a contact. Generic site contact only. */
 export const COMMONS_USER_AGENT = "ItsADatePhotoProxy/1.0 (https://koinophobialabs.com/its-a-date; place photos for the It's a Date app)";
-export const PHOTO_TIMEOUT_MS = 3000;
+/** Photos are fetched off the supply path (background fill) and by /photo, so 6 s is affordable. */
+export const PHOTO_TIMEOUT_MS = 6000;
 export const THUMB_WIDTH = 800;
 /** Dense landmarks have dozens of skyline shots taken from them; 100 reaches the files of them. */
 const GEOSEARCH_LIMIT = 100;
@@ -24,16 +25,108 @@ const IMAGEINFO_BATCH = 50;
 export const STRICT_RADIUS_M = 60;
 /** Landmark kinds take the nearest file within 100 m whose title shares a name word. */
 export const LANDMARK_RADIUS_M = 100;
-/** Outdoors only: with no name match, a file this close is still used. */
-export const OUTDOORS_NEAR_M = 40;
+/**
+ * Parks and beaches only: with no name match, a file this close is still used. Commons
+ * coordinates are usually where the camera stood, so near a landmark this picks views taken
+ * *from* it; in a park or on a beach the view from the spot is the place.
+ */
+export const PARK_BEACH_NEAR_M = 40;
+/**
+ * Outdoors, arts, festival and sports use the landmark rule. Everything else, including
+ * music, comedy, theatre and film, uses the strict 60 m name rule.
+ */
 const LANDMARK_KINDS = new Set<SupplyKind>(["outdoors", "arts", "festival", "sports"]);
 
 export interface PhotoResult { img: string | null; imgCredit: ImgCredit | null }
-export interface PhotoQuery { lat: number; lng: number; name: string; kind: SupplyKind | null }
+export interface PhotoQuery {
+  lat: number;
+  lng: number;
+  name: string;
+  kind: SupplyKind | null;
+  /** The place's city or neighbourhood when known (supply items); its words are not name words. */
+  area?: string | null;
+}
 export type PhotoOutcome = PhotoResult & { status: "ok" | "timeout" | "error" };
 export const NO_PHOTO: PhotoResult = { img: null, imgCredit: null };
 
-export interface CommonsContext { fetch: FetchLike; timeoutMs?: number; now?: () => number }
+export interface CommonsContext { fetch: FetchLike; timeoutMs?: number; now?: () => number; gate?: CommonsGate }
+
+// ---------------------------------------------------------------------------------------------
+// Load: at most 3 concurrent Commons calls per instance, and a shared back-off on "too busy"
+
+export const MAX_CONCURRENT = 3;
+/** Back-offs of 0.5, 1 and 2 s still fit the 6 s budget. */
+const BUSY_RETRIES = 3;
+const BUSY_CODES = new Set(["cirrussearch-too-busy-error", "ratelimited", "maxlag", "readonly"]);
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+export class CommonsGate {
+  private active = 0;
+  private peakActive = 0;
+  private readonly waiting: (() => void)[] = [];
+  private busyUntil = 0;
+
+  constructor(readonly max = MAX_CONCURRENT, readonly backoffMs = 500, private readonly now: () => number = Date.now) {}
+
+  /** The most calls that were ever in flight at once (for tests). */
+  get peak(): number { return this.peakActive; }
+
+  /** Runs one call when a slot frees up; waiting past the deadline is a timeout. */
+  async run<T>(deadline: number, task: () => Promise<T>): Promise<T> {
+    await this.acquire(deadline);
+    try {
+      return await task();
+    } finally {
+      this.release();
+    }
+  }
+
+  /** Every lookup waits out the cool-down after any "too busy" answer. */
+  async cooldown(deadline: number): Promise<void> {
+    const wait = this.busyUntil - this.now();
+    if (wait <= 0) return;
+    if (this.now() + wait >= deadline) throw new ProviderTimeout();
+    await sleep(wait);
+  }
+
+  /** Exponential: backoffMs, then twice that. */
+  backoff(attempt: number): void {
+    this.busyUntil = Math.max(this.busyUntil, this.now() + this.backoffMs * 2 ** attempt);
+  }
+
+  private acquire(deadline: number): Promise<void> {
+    if (this.active < this.max) {
+      this.take();
+      return Promise.resolve();
+    }
+    return new Promise((resolve, reject) => {
+      const start = () => {
+        clearTimeout(timer);
+        this.take();
+        resolve();
+      };
+      const timer = setTimeout(() => {
+        const index = this.waiting.indexOf(start);
+        if (index >= 0) this.waiting.splice(index, 1);
+        reject(new ProviderTimeout());
+      }, Math.max(0, deadline - this.now()));
+      this.waiting.push(start);
+    });
+  }
+
+  private take() {
+    this.active += 1;
+    this.peakActive = Math.max(this.peakActive, this.active);
+  }
+
+  private release() {
+    this.active -= 1;
+    this.waiting.shift()?.();
+  }
+}
+
+/** One gate per server instance, shared by the supply fill and /photo. */
+export const COMMONS_GATE = new CommonsGate();
 
 // ---------------------------------------------------------------------------------------------
 // Words
@@ -75,19 +168,60 @@ const GENERIC = new Set([
   "street", "st", "avenue", "ave", "road", "rd", "boulevard", "blvd", "north", "south", "east", "west",
 ]);
 
-/** Landmark kinds: the words that pick this place out, without venue-type words ("park", "museum"). */
-export function distinctiveWords(name: string): string[] {
-  return [...new Set(words(name).filter((w) => w.length > 1 && !GENERIC.has(w)))];
+/**
+ * City and region words: half the files near the Art Institute of Chicago say "Chicago", so
+ * "chicago" never makes a name match. US states, large cities, "downtown" and the like, plus
+ * the place's own area when the caller knows it.
+ */
+const REGION = new Set([
+  "downtown", "uptown", "midtown", "city", "county", "state", "states", "united", "usa", "us", "america", "american",
+  "metro", "district", "neighborhood", "neighbourhood", "greater", "historic", "town", "village",
+  // states
+  "alabama", "alaska", "arizona", "arkansas", "california", "colorado", "connecticut", "delaware", "florida", "georgia",
+  "hawaii", "idaho", "illinois", "indiana", "iowa", "kansas", "kentucky", "louisiana", "maine", "maryland",
+  "massachusetts", "michigan", "minnesota", "mississippi", "missouri", "montana", "nebraska", "nevada", "hampshire",
+  "jersey", "mexico", "york", "carolina", "dakota", "ohio", "oklahoma", "oregon", "pennsylvania", "rhode", "tennessee",
+  "texas", "utah", "vermont", "virginia", "washington", "wisconsin", "wyoming",
+  // large cities and boroughs
+  "chicago", "houston", "phoenix", "philadelphia", "dallas", "austin", "jacksonville", "columbus", "charlotte",
+  "indianapolis", "seattle", "denver", "boston", "nashville", "detroit", "portland", "memphis", "louisville",
+  "baltimore", "milwaukee", "albuquerque", "tucson", "fresno", "sacramento", "atlanta", "omaha", "raleigh", "miami",
+  "oakland", "minneapolis", "tulsa", "cleveland", "wichita", "orleans", "tampa", "honolulu", "pittsburgh", "cincinnati",
+  "brooklyn", "manhattan", "queens", "bronx", "nyc", "francisco", "angeles", "diego", "vegas", "toronto", "london",
+  "paris", "evanston",
+]);
+
+function regionOf(area?: string | null): Set<string> {
+  return area ? new Set([...REGION, ...words(area)]) : REGION;
 }
 
 /**
- * How a landmark title must match: any distinctive word, or, for a name made only of
- * venue-type words ("Field Museum"), all of its words.
+ * Landmark kinds: the words that pick this place out, without venue-type words ("park",
+ * "museum") or city and region words ("chicago", "downtown", the place's area).
  */
-export function landmarkMatch(name: string): { words: string[]; all: boolean } {
-  const distinct = distinctiveWords(name);
-  if (distinct.length) return { words: distinct, all: false };
-  return { words: [...new Set(words(name).filter((w) => w.length > 1 && !STOPWORDS.has(w)))], all: true };
+export function distinctiveWords(name: string, area?: string | null): string[] {
+  const region = regionOf(area);
+  return [...new Set(words(name).filter((w) => w.length > 1 && !GENERIC.has(w) && !region.has(w)))];
+}
+
+/**
+ * How a landmark title must match:
+ * - one distinctive word ("Wrigley Field"): that word;
+ * - two or more ("Cloud Gate", "Jay Pritzker Pavilion"): at least two of them, so a file that
+ *   only says "cloud" never stands in;
+ * - none ("Field Museum", "Chicago Theatre"): every word of the name.
+ */
+export function landmarkMatch(name: string, area?: string | null): { words: string[]; need: number } {
+  const distinct = distinctiveWords(name, area);
+  if (distinct.length === 1) return { words: distinct, need: 1 };
+  if (distinct.length >= 2) return { words: distinct, need: 2 };
+  const all = [...new Set(words(name).filter((w) => w.length > 1 && !STOPWORDS.has(w)))];
+  return { words: all, need: all.length };
+}
+
+/** Parks and beaches, by name ("Maggie Daley Park", "Oak Street Beach"). */
+export function isParkOrBeach(name: string): boolean {
+  return words(name).some((w) => w === "park" || w === "parks" || w === "beach" || w === "beaches");
 }
 
 /**
@@ -95,8 +229,8 @@ export function landmarkMatch(name: string): { words: string[]; all: boolean } {
  * "arcade" and a "Lantern Bar" photo next door never stands in. A name made only of
  * venue-type words ("The Bar") has nothing distinctive and never matches.
  */
-export function strictWords(name: string): string[] {
-  if (!distinctiveWords(name).length) return [];
+export function strictWords(name: string, area?: string | null): string[] {
+  if (!distinctiveWords(name, area).length) return [];
   return [...new Set(words(name).filter((w) => w.length > 1 && !STOPWORDS.has(w)))];
 }
 
@@ -250,10 +384,28 @@ const HEADERS = { "user-agent": COMMONS_USER_AGENT, "api-user-agent": COMMONS_US
 
 interface GeoHit { pageid: number; title: string; dist: number }
 
-/** The Action API reports failures (e.g. "cirrussearch-too-busy-error") as HTTP 200 + {error}. */
-function checkBody(body: unknown): unknown {
-  if (obj(obj(body)?.error)) throw new ProviderError(200);
-  return body;
+/**
+ * One Action API call through the gate. The API reports failures as HTTP 200 + {error}; a
+ * "too busy" answer (or HTTP 429/503) backs off every lookup on this instance and retries while
+ * the deadline allows.
+ */
+async function callCommons(url: string, ctx: CommonsContext, gate: CommonsGate, deadline: number, now: () => number): Promise<unknown> {
+  for (let attempt = 0; ; attempt += 1) {
+    await gate.cooldown(deadline);
+    if (deadline - now() <= 0) throw new ProviderTimeout();
+    let busy: boolean;
+    try {
+      const body = await gate.run(deadline, () => getJson({ fetch: ctx.fetch, env: {}, timeoutMs: Math.max(1, deadline - now()) }, url, HEADERS));
+      const error = obj(obj(body)?.error);
+      if (!error) return body;
+      busy = BUSY_CODES.has(str(error.code) ?? "");
+    } catch (error) {
+      if (!(error instanceof ProviderError)) throw error;
+      busy = error.httpStatus === 429 || error.httpStatus === 503;
+    }
+    if (!busy || attempt >= BUSY_RETRIES) throw new ProviderError(200);
+    gate.backoff(attempt);
+  }
 }
 
 function geoHits(body: unknown): GeoHit[] {
@@ -275,8 +427,9 @@ interface Candidate extends GeoHit { titleMatch: boolean; nearOnly: boolean }
 /** Title-level screening before imageinfo, so the batch only carries files that could win. */
 export function screen(hits: GeoHit[], query: PhotoQuery): Candidate[] {
   const rule = ruleFor(query.kind);
-  const distinct = strictWords(query.name);
-  const landmark = landmarkMatch(query.name);
+  const distinct = strictWords(query.name, query.area);
+  const landmark = landmarkMatch(query.name, query.area);
+  const nearFallback = query.kind === "outdoors" && isParkOrBeach(query.name);
   const out: Candidate[] = [];
   for (const hit of hits) {
     if (suggestsPeopleLogoOrMap(hit.title, query.name)) continue;
@@ -287,12 +440,12 @@ export function screen(hits: GeoHit[], query: PhotoQuery): Candidate[] {
       out.push({ ...hit, titleMatch: distinct.every((w) => t.has(w)), nearOnly: false });
     } else {
       if (hit.dist > LANDMARK_RADIUS_M) continue;
-      const titleMatch = landmark.words.length > 0 && (landmark.all ? landmark.words.every((w) => t.has(w)) : landmark.words.some((w) => t.has(w)));
-      const nearOnly = !titleMatch && query.kind === "outdoors" && hit.dist <= OUTDOORS_NEAR_M;
+      const titleMatch = landmark.words.length > 0 && landmark.words.filter((w) => t.has(w)).length >= landmark.need;
+      const nearOnly = !titleMatch && nearFallback && hit.dist <= PARK_BEACH_NEAR_M;
       if (titleMatch || nearOnly) out.push({ ...hit, titleMatch, nearOnly });
     }
   }
-  // Name matches first so the 40 m fallback files never crowd them out of the one batch.
+  // Name matches first so the park/beach fallback files never crowd them out of the one batch.
   return [...out.filter((c) => c.titleMatch), ...out.filter((c) => !c.titleMatch)].slice(0, IMAGEINFO_BATCH);
 }
 
@@ -340,7 +493,7 @@ function acceptable(info: FileInfo): boolean {
 /** Picks the winning file, or null. Exported for tests. */
 export function choose(candidates: Candidate[], infos: Map<number, FileInfo>, query: PhotoQuery): PhotoResult {
   const rule = ruleFor(query.kind);
-  const distinct = strictWords(query.name);
+  const distinct = strictWords(query.name, query.area);
   const usable = candidates.filter((c) => {
     const info = infos.get(c.pageid);
     return !!info && acceptable(info);
@@ -358,21 +511,22 @@ export function choose(candidates: Candidate[], infos: Map<number, FileInfo>, qu
 
 /**
  * Looks up one place. Never throws: a slow Commons gives `timeout`, anything else `error`,
- * and both come back with nulls. The whole lookup (both calls) shares one deadline.
+ * and both come back with nulls. The whole lookup (both calls, queueing for the gate and any
+ * back-off) shares one deadline.
  */
 export async function findCommonsPhoto(query: PhotoQuery, ctx: CommonsContext): Promise<PhotoOutcome> {
   const timeoutMs = ctx.timeoutMs ?? PHOTO_TIMEOUT_MS;
   const now = ctx.now ?? Date.now;
   const deadline = now() + timeoutMs;
-  const left = () => Math.max(1, deadline - now());
   const rule = ruleFor(query.kind);
-  if (rule === "strict" && !strictWords(query.name).length) return { ...NO_PHOTO, status: "ok" };
+  if (rule === "strict" && !strictWords(query.name, query.area).length) return { ...NO_PHOTO, status: "ok" };
+  const gate = ctx.gate ?? COMMONS_GATE;
   try {
     const radius = rule === "strict" ? STRICT_RADIUS_M : LANDMARK_RADIUS_M;
-    const hits = geoHits(checkBody(await getJson({ fetch: ctx.fetch, env: {}, timeoutMs: left() }, geosearchUrl(query.lat, query.lng, radius), HEADERS)));
+    const hits = geoHits(await callCommons(geosearchUrl(query.lat, query.lng, radius), ctx, gate, deadline, now));
     const candidates = screen(hits, query);
     if (!candidates.length) return { ...NO_PHOTO, status: "ok" };
-    const infos = fileInfos(checkBody(await getJson({ fetch: ctx.fetch, env: {}, timeoutMs: left() }, imageinfoUrl(candidates.map((c) => c.pageid)), HEADERS)));
+    const infos = fileInfos(await callCommons(imageinfoUrl(candidates.map((c) => c.pageid)), ctx, gate, deadline, now));
     return { ...choose(candidates, infos, query), status: "ok" };
   } catch (error) {
     return { ...NO_PHOTO, status: statusOf(error) };

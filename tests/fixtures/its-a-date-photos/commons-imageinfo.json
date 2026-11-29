@@ -839,6 +839,80 @@
       }
      }
     ]
+   },
+   {
+    "pageid": 112,
+    "ns": 6,
+    "title": "File:Cloud formations, Chicago.jpg",
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Cloud_formations%2C_Chicago.jpg/800px-Cloud_formations%2C_Chicago.jpg",
+      "thumbwidth": 800,
+      "thumbheight": 600,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Cloud_formations%2C_Chicago.jpg",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Cloud_formations%2C_Chicago.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=112",
+      "mime": "image/jpeg",
+      "extmetadata": {
+       "LicenseShortName": {
+        "value": "CC BY 4.0"
+       },
+       "License": {
+        "value": "cc-by-4.0"
+       },
+       "Artist": {
+        "value": "Sky Watcher"
+       },
+       "ImageDescription": {
+        "value": "Clouds over the lake"
+       },
+       "Categories": {
+        "value": "Clouds"
+       },
+       "Restrictions": {
+        "value": ""
+       }
+      }
+     }
+    ]
+   },
+   {
+    "pageid": 113,
+    "ns": 6,
+    "title": "File:Untitled (Strange Music), Art Inst Chicago 2.jpg",
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Untitled_(Strange_Music)%2C_Art_Inst_Chicago_2.jpg/800px-Untitled_(Strange_Music)%2C_Art_Inst_Chicago_2.jpg",
+      "thumbwidth": 800,
+      "thumbheight": 600,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Untitled_(Strange_Music)%2C_Art_Inst_Chicago_2.jpg",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Untitled_(Strange_Music)%2C_Art_Inst_Chicago_2.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=113",
+      "mime": "image/jpeg",
+      "extmetadata": {
+       "LicenseShortName": {
+        "value": "Public domain"
+       },
+       "License": {
+        "value": "pd"
+       },
+       "Artist": {
+        "value": "Mark B. Schlemmer on Flickr"
+       },
+       "ImageDescription": {
+        "value": "A work in the collection"
+       },
+       "Categories": {
+        "value": "Felix Gonzalez-Torres"
+       },
+       "Restrictions": {
+        "value": ""
+       }
+      }
+     }
+    ]
    }
   ]
  }

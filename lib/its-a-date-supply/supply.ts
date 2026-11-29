@@ -12,10 +12,17 @@ export const PROVIDER_TIMEOUT_MS = 4000;
 export const MAX_ITEMS = 100;
 export const EDGE_CACHE_CONTROL = "s-maxage=21600, stale-while-revalidate";
 export const DEGRADED_CACHE_CONTROL = "s-maxage=300, stale-while-revalidate";
-/** Free Commons photos for venues without an image: at most 8 lookups per response, in parallel. */
+/** Free Commons photos for venues without an image: at most 8 per response. */
 export const MAX_PHOTO_LOOKUPS = 8;
 
-export type SupplyPhotoFinder = (query: PhotoQuery) => Promise<PhotoResult>;
+/**
+ * Photos stay off the supply path: the response carries cached photos only, and a miss starts
+ * a background fill (6 s per place) that warms the 7-day photo cache for the next request.
+ */
+export interface SupplyPhotos {
+  cached(query: PhotoQuery): { value: PhotoResult; fresh: boolean } | undefined;
+  warm(queries: PhotoQuery[]): Promise<void>;
+}
 
 export interface SupplyDeps {
   fetch: FetchLike;
@@ -25,8 +32,10 @@ export interface SupplyDeps {
   limiter: RateLimiter;
   log: (line: string) => void;
   timeoutMs?: number;
-  /** Commons lookup (each with its own 3 s timeout). Without it, venues keep `img: null`. */
-  photos?: SupplyPhotoFinder;
+  /** Cached Commons photos. Without it, venues keep `img: null`. */
+  photos?: SupplyPhotos;
+  /** Runs work after the response is sent (Next's `after`, i.e. waitUntil on Vercel). */
+  defer?: (task: () => Promise<unknown>) => void;
 }
 
 export function cacheKey(query: SupplyQuery): string {
@@ -39,35 +48,31 @@ function byStart(a: SupplyItem, b: SupplyItem): number {
 
 /**
  * Order of `img` (SUPPLY-API.md): the event's own image, then a strictly matched Commons photo,
- * then null (the apps show the painting). A lookup that times out or fails leaves nulls.
+ * then null (the apps show the painting). Reads the photo cache only and never calls Commons;
+ * returns a copy of the items plus the places (up to 8) that still need a lookup.
  */
-export async function attachPhotos(items: SupplyItem[], photos: SupplyPhotoFinder): Promise<number> {
-  const wanted = items.filter((i) => i.type === "venue" && !i.img && i.lat !== null && i.lng !== null).slice(0, MAX_PHOTO_LOOKUPS);
-  const found = await Promise.all(wanted.map(async (item) => {
-    try {
-      return await photos({ lat: item.lat as number, lng: item.lng as number, name: item.name, kind: item.kind });
-    } catch {
-      return null;
-    }
-  }));
+export function attachPhotos(items: SupplyItem[], photos: SupplyPhotos): { items: SupplyItem[]; pending: PhotoQuery[]; matched: number } {
+  const pending: PhotoQuery[] = [];
+  let candidates = 0;
   let matched = 0;
-  wanted.forEach((item, index) => {
-    const photo = found[index];
-    if (photo?.img) {
-      item.img = photo.img;
-      item.imgCredit = photo.imgCredit;
-      matched += 1;
-    }
+  const out = items.map((item) => {
+    if (item.type !== "venue" || item.img || item.lat === null || item.lng === null || candidates >= MAX_PHOTO_LOOKUPS) return item;
+    candidates += 1;
+    const query: PhotoQuery = { lat: item.lat, lng: item.lng, name: item.name, kind: item.kind, area: item.area };
+    const hit = photos.cached(query);
+    if (!hit || !hit.fresh) pending.push(query);
+    if (!hit?.value.img) return item;
+    matched += 1;
+    return { ...item, img: hit.value.img, imgCredit: hit.value.imgCredit };
   });
-  return matched;
+  return { items: out, pending, matched };
 }
 
-export async function buildSupply(query: SupplyQuery, deps: Pick<SupplyDeps, "fetch" | "env" | "now" | "timeoutMs" | "photos">): Promise<SupplyResponse> {
+export async function buildSupply(query: SupplyQuery, deps: Pick<SupplyDeps, "fetch" | "env" | "now" | "timeoutMs">): Promise<SupplyResponse> {
   const ctx = { fetch: deps.fetch, env: deps.env, timeoutMs: deps.timeoutMs ?? PROVIDER_TIMEOUT_MS };
   const [tm, sg, fsq] = await Promise.all([fetchTicketmaster(query, ctx), fetchSeatgeek(query, ctx), fetchFoursquare(query, ctx)]);
   const events = dedupeEvents(tm.items, sg.items).sort(byStart);
   const items = [...events, ...fsq.items].slice(0, MAX_ITEMS);
-  if (deps.photos) await attachPhotos(items, deps.photos);
   return {
     v: 1,
     cell: query.cell,
@@ -109,6 +114,21 @@ export async function handleSupplyRequest(request: Request, deps: SupplyDeps): P
     const response = await buildSupply(parsed.query, deps);
     return { value: response, ttl: degraded(response) ? DEGRADED_MS : FRESH_MS };
   });
-  deps.log(JSON.stringify({ scope: "its-a-date-supply", event: "served", cache, sources: value.sources, items: value.items.length }));
-  return json(value, 200, { "cache-control": degraded(value) ? DEGRADED_CACHE_CONTROL : EDGE_CACHE_CONTROL });
+  let body = value;
+  let pending = 0;
+  if (deps.photos) {
+    const photos = deps.photos;
+    const attached = attachPhotos(value.items, photos);
+    body = { ...value, items: attached.items };
+    pending = attached.pending.length;
+    if (pending) {
+      const fill = () => photos.warm(attached.pending);
+      if (deps.defer) deps.defer(fill);
+      else void fill().catch(() => { /* background fill never fails the response */ });
+    }
+  }
+  deps.log(JSON.stringify({ scope: "its-a-date-supply", event: "served", cache, sources: value.sources, items: value.items.length, photosPending: pending }));
+  // While photos are still filling, keep the edge copy short so the next request picks them up.
+  const short = degraded(value) || pending > 0;
+  return json(body, 200, { "cache-control": short ? DEGRADED_CACHE_CONTROL : EDGE_CACHE_CONTROL });
 }
