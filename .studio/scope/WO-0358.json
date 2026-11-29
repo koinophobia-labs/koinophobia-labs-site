@@ -1,0 +1,13 @@
+{
+  "wo": "WO-0358",
+  "owned": [
+    ".studio/scope/WO-0358.json",
+    "app/api/its-a-date/supply/route.ts",
+    "lib/its-a-date-supply/*.ts",
+    "tests/its-a-date-supply.test.ts",
+    "tests/fixtures/its-a-date-supply/*.json",
+    ".env.example",
+    "package.json",
+    ".github/workflows/ci.yml"
+  ]
+}

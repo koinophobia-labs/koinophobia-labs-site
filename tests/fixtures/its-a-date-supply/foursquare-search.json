@@ -1,0 +1,25 @@
+{
+  "results": [
+    {
+      "fsq_place_id": "4b0586d0f964a5203f6b22e3",
+      "name": "The Violet Hour",
+      "latitude": 41.908548,
+      "longitude": -87.677528,
+      "categories": [ { "fsq_category_id": "4bf58dd8d48988d11e941735", "name": "Cocktail Bar", "short_name": "Cocktail", "plural_name": "Cocktail Bars", "icon": { "prefix": "https://ss3.4sqi.net/img/categories_v2/nightlife/cocktails_", "suffix": ".png" } } ],
+      "chains": [],
+      "distance": 1820,
+      "link": "/places/4b0586d0f964a5203f6b22e3",
+      "location": { "address": "1520 N Damen Ave", "locality": "Chicago", "region": "IL", "postcode": "60622", "country": "US", "formatted_address": "1520 N Damen Ave, Chicago, IL 60622" }
+    },
+    {
+      "fsq_place_id": "5a1f00aa1234567890abcdef",
+      "name": "Café Ombré",
+      "latitude": 41.9101,
+      "longitude": -87.6772,
+      "categories": [ { "fsq_category_id": "4bf58dd8d48988d116941735", "name": "Bar" } ],
+      "location": { "locality": "Chicago", "formatted_address": "1600 N Milwaukee Ave, Chicago, IL 60647" }
+    },
+    { "name": "No id, dropped", "latitude": 41.9, "longitude": -87.6 }
+  ],
+  "context": { "geo_bounds": { "circle": { "center": { "latitude": 41.88, "longitude": -87.63 }, "radius": 3000 } } }
+}

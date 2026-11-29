@@ -1,0 +1,47 @@
+{
+  "meta": { "total": 3, "took": 4, "page": 1, "per_page": 100, "geolocation": { "lat": 41.88, "lon": -87.63, "range": "15mi", "display_name": "Chicago" } },
+  "events": [
+    {
+      "id": 7000001,
+      "type": "concert",
+      "title": "Lake Street Dive",
+      "short_title": "Lake Street Dive",
+      "url": "https://seatgeek.com/lake-street-dive-tickets/chicago-illinois-riviera-theatre-2026-12-05-8-pm/concert/7000001",
+      "datetime_local": "2026-12-05T20:15:00",
+      "datetime_utc": "2026-12-06T02:15:00",
+      "datetime_tbd": false,
+      "time_tbd": false,
+      "taxonomies": [ { "id": 2000000, "name": "concert", "parent_id": null } ],
+      "performers": [ { "id": 1, "name": "Lake Street Dive", "image": "https://seatgeek.com/images/performers-landscape/lake-street-dive-fixture/huge.jpg" } ],
+      "venue": { "id": 100, "name": "Riviera Theatre", "city": "Chicago", "state": "IL", "extended_address": "Chicago, IL 60640", "location": { "lat": 41.9679, "lon": -87.6578 } },
+      "stats": { "lowest_price": 58, "highest_price": 240, "average_price": 110, "listing_count": 312 }
+    },
+    {
+      "id": 7000002,
+      "type": "comedy",
+      "title": "Late Night Laughs",
+      "short_title": "Late Night Laughs",
+      "url": "https://seatgeek.com/late-night-laughs-tickets/chicago-illinois-zanies-2026-12-06-9-30-pm/comedy/7000002",
+      "datetime_local": "2026-12-06T21:30:00",
+      "datetime_tbd": false,
+      "time_tbd": false,
+      "taxonomies": [ { "id": 3000000, "name": "comedy", "parent_id": null } ],
+      "performers": [ { "id": 2, "name": "Late Night Laughs", "image": null, "images": { "huge": "https://seatgeek.com/images/performers-landscape/late-night-laughs/huge.jpg" } } ],
+      "venue": { "id": 101, "name": "Zanies Comedy Club", "city": "Chicago", "location": { "lat": 41.9105, "lon": -87.6347 } },
+      "stats": { "lowest_price": null, "highest_price": null }
+    },
+    {
+      "id": 7000003,
+      "type": "nba",
+      "title": "Chicago Bulls at New York Knicks",
+      "url": "https://seatgeek.com/bulls-at-knicks-tickets/2026-12-20/nba/7000003",
+      "datetime_local": "2026-12-20T19:00:00",
+      "datetime_tbd": false,
+      "time_tbd": false,
+      "taxonomies": [ { "id": 1000000, "name": "sports" }, { "id": 1030000, "name": "nba", "parent_id": 1000000 } ],
+      "performers": [],
+      "venue": { "id": 102, "name": "United Center", "city": "Chicago", "location": { "lat": 41.8807, "lon": -87.6742 } },
+      "stats": { "lowest_price": 35, "highest_price": 900 }
+    }
+  ]
+}
