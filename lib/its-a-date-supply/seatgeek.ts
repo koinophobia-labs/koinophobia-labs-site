@@ -83,6 +83,7 @@ export function mapSeatgeekEvent(raw: unknown, env: AdapterContext["env"]): Supp
     end: null,
     price: min === null && max === null ? null : { min, max, cur: "USD" },
     img: pickImage(event),
+    imgCredit: null,
     url: tagUrl(url, env),
     attr: SEATGEEK_ATTR,
   };

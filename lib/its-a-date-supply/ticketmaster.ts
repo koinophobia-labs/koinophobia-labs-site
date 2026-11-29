@@ -135,6 +135,7 @@ export function mapTicketmasterEvent(raw: unknown, env: AdapterContext["env"]): 
     end: null,
     price: price(event),
     img: pickImage(event),
+    imgCredit: null,
     url: tagUrl(url, env),
     attr: TICKETMASTER_ATTR,
   };

@@ -1,5 +1,6 @@
 import { trustedClientKey } from "@/lib/acquisition/intake-abuse";
 import { DEGRADED_MS, FRESH_MS, RateLimiter, SupplyCache } from "./cache";
+import type { PhotoQuery, PhotoResult } from "./commons";
 import { dedupeEvents } from "./dedupe";
 import { fetchFoursquare } from "./foursquare";
 import { parseSupplyQuery } from "./input";
@@ -11,6 +12,10 @@ export const PROVIDER_TIMEOUT_MS = 4000;
 export const MAX_ITEMS = 100;
 export const EDGE_CACHE_CONTROL = "s-maxage=21600, stale-while-revalidate";
 export const DEGRADED_CACHE_CONTROL = "s-maxage=300, stale-while-revalidate";
+/** Free Commons photos for venues without an image: at most 8 lookups per response, in parallel. */
+export const MAX_PHOTO_LOOKUPS = 8;
+
+export type SupplyPhotoFinder = (query: PhotoQuery) => Promise<PhotoResult>;
 
 export interface SupplyDeps {
   fetch: FetchLike;
@@ -20,6 +25,8 @@ export interface SupplyDeps {
   limiter: RateLimiter;
   log: (line: string) => void;
   timeoutMs?: number;
+  /** Commons lookup (each with its own 3 s timeout). Without it, venues keep `img: null`. */
+  photos?: SupplyPhotoFinder;
 }
 
 export function cacheKey(query: SupplyQuery): string {
@@ -30,15 +37,42 @@ function byStart(a: SupplyItem, b: SupplyItem): number {
   return (a.start ?? "").localeCompare(b.start ?? "") || a.name.localeCompare(b.name);
 }
 
-export async function buildSupply(query: SupplyQuery, deps: Pick<SupplyDeps, "fetch" | "env" | "now" | "timeoutMs">): Promise<SupplyResponse> {
+/**
+ * Order of `img` (SUPPLY-API.md): the event's own image, then a strictly matched Commons photo,
+ * then null (the apps show the painting). A lookup that times out or fails leaves nulls.
+ */
+export async function attachPhotos(items: SupplyItem[], photos: SupplyPhotoFinder): Promise<number> {
+  const wanted = items.filter((i) => i.type === "venue" && !i.img && i.lat !== null && i.lng !== null).slice(0, MAX_PHOTO_LOOKUPS);
+  const found = await Promise.all(wanted.map(async (item) => {
+    try {
+      return await photos({ lat: item.lat as number, lng: item.lng as number, name: item.name, kind: item.kind });
+    } catch {
+      return null;
+    }
+  }));
+  let matched = 0;
+  wanted.forEach((item, index) => {
+    const photo = found[index];
+    if (photo?.img) {
+      item.img = photo.img;
+      item.imgCredit = photo.imgCredit;
+      matched += 1;
+    }
+  });
+  return matched;
+}
+
+export async function buildSupply(query: SupplyQuery, deps: Pick<SupplyDeps, "fetch" | "env" | "now" | "timeoutMs" | "photos">): Promise<SupplyResponse> {
   const ctx = { fetch: deps.fetch, env: deps.env, timeoutMs: deps.timeoutMs ?? PROVIDER_TIMEOUT_MS };
   const [tm, sg, fsq] = await Promise.all([fetchTicketmaster(query, ctx), fetchSeatgeek(query, ctx), fetchFoursquare(query, ctx)]);
   const events = dedupeEvents(tm.items, sg.items).sort(byStart);
+  const items = [...events, ...fsq.items].slice(0, MAX_ITEMS);
+  if (deps.photos) await attachPhotos(items, deps.photos);
   return {
     v: 1,
     cell: query.cell,
     fetched: new Date(deps.now()).toISOString().replace(/\.\d{3}Z$/, "Z"),
-    items: [...events, ...fsq.items].slice(0, MAX_ITEMS),
+    items,
     sources: { ticketmaster: tm.status, seatgeek: sg.status, foursquare: fsq.status },
   };
 }

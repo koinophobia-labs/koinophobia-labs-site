@@ -68,6 +68,7 @@ export function mapFoursquarePlace(raw: unknown, kind: SupplyKind, env: AdapterC
     end: null,
     price: null,
     img: null,
+    imgCredit: null,
     url: tagUrl(`https://foursquare.com/v/${slug(name)}/${id}`, env),
     attr: FOURSQUARE_ATTR,
   };
