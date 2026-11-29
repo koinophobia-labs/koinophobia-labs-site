@@ -28,3 +28,57 @@
 .iad-page__button--primary:hover { background: color-mix(in srgb, var(--iad-wine) 88%, black); }
 .iad-page__studio { margin: 24px 0 0; font-size: 0.9rem; color: var(--iad-muted); }
 .iad-page__studio a { color: var(--iad-wine); }
+
+/* Shared plan (/its-a-date/p): full-bleed paintings are the cards, text sits inside the art. */
+.iad-page--plan { place-items: start center; }
+.iad-page__title, .iad-stop__name { font-family: "Inter Tight", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.iad-plan { width: 100%; max-width: 520px; text-align: center; }
+.iad-plan__status { margin: 40vh 0 0; color: var(--iad-muted); }
+.iad-plan__head { margin: 8px 0 24px; }
+.iad-plan__date { margin: -6px 0 12px; font-weight: 600; color: var(--iad-wine); }
+.iad-plan__empty { margin-top: 18vh; }
+.iad-plan__stops { margin: 0 0 28px; padding: 0; list-style: none; display: grid; gap: 18px; text-align: left; }
+.iad-stop { background: var(--iad-surface); border-radius: 20px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--iad-ink) 10%, transparent); }
+.iad-stop__art { position: relative; aspect-ratio: 4 / 3; background: color-mix(in srgb, var(--iad-wine) 12%, var(--iad-cream)); }
+.iad-stop__art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.iad-stop__text {
+  position: absolute; inset: auto 0 0 0; padding: 48px 72px 16px 18px; color: var(--iad-cream);
+  background: linear-gradient(to top, color-mix(in srgb, var(--iad-wine) 88%, black) 0%, color-mix(in srgb, var(--iad-wine) 55%, transparent) 55%, transparent 100%);
+}
+.iad-stop__time { color: var(--iad-cream); margin: 0 0 2px; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.9; }
+.iad-stop__name { margin: 0; font-size: 1.35rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.iad-stop__area { color: var(--iad-cream); margin: 2px 0 0; font-size: 0.95rem; opacity: 0.9; overflow-wrap: anywhere; }
+.iad-stop__heart {
+  position: absolute; right: 14px; bottom: 14px; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+  border: 1px solid color-mix(in srgb, var(--iad-cream) 70%, transparent); background: color-mix(in srgb, var(--iad-cream) 22%, transparent);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); cursor: pointer; outline-color: var(--iad-cream);
+  transition: transform 160ms ease, background 160ms ease;
+}
+.iad-stop__heart svg { fill: none; stroke: var(--iad-cream); stroke-width: 1.8; }
+.iad-stop__heart[aria-pressed="true"] { background: var(--iad-cream); transform: scale(1.06); }
+.iad-stop__heart[aria-pressed="true"] svg { fill: var(--iad-wine); stroke: var(--iad-wine); }
+.iad-stop__add {
+  display: block; width: 100%; padding: 14px 18px; border: 0; background: transparent; text-align: left;
+  font: inherit; font-weight: 600; color: var(--iad-wine); cursor: pointer; outline-color: var(--iad-wine);
+}
+.iad-stop__said { font-weight: 500; font-style: italic; color: var(--iad-ink); overflow-wrap: anywhere; }
+.iad-stop__word { display: flex; align-items: center; gap: 10px; padding: 10px 14px; }
+.iad-stop__word input, .iad-plan__name input, .iad-plan__note input {
+  flex: 1; min-width: 0; padding: 10px 12px; border-radius: 10px; font: inherit; color: var(--iad-ink); background: var(--iad-cream);
+  border: 1px solid color-mix(in srgb, var(--iad-ink) 18%, transparent); outline-color: var(--iad-wine);
+}
+.iad-stop__count { font-size: 0.8rem; color: var(--iad-muted); font-variant-numeric: tabular-nums; }
+.iad-plan__send { display: grid; gap: 12px; text-align: left; }
+.iad-plan__name { display: grid; gap: 6px; font-weight: 600; font-size: 0.95rem; }
+.iad-plan__optional { font-weight: 400; color: var(--iad-muted); }
+.iad-plan__send .iad-page__button { font: inherit; font-weight: 600; cursor: pointer; text-align: center; }
+.iad-plan__send .iad-page__button:disabled { opacity: 0.45; cursor: default; }
+.iad-plan__hint { margin: 0; text-align: center; font-size: 0.9rem; color: var(--iad-muted); }
+.iad-plan__note { padding: 12px 14px; border-radius: 12px; background: var(--iad-surface); border: 1px dashed color-mix(in srgb, var(--iad-wine) 45%, transparent); }
+.iad-plan__note p { margin: 0 0 8px; color: var(--iad-wine); font-weight: 600; }
+.iad-plan__note p:last-child { margin: 0; }
+.iad-plan__note input { width: 100%; font-size: 0.85rem; }
+.iad-plan__app { margin: 28px 0 0; color: var(--iad-muted); }
+.iad-plan__app-link { margin-left: 6px; color: var(--iad-wine); font-weight: 700; }
+.iad-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .iad-stop__heart { transition: none; } }
