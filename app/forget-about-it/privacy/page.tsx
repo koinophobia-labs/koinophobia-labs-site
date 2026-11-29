@@ -96,11 +96,65 @@ export default function ForgetAboutItPrivacyPage() {
       <section>
         <h2>Accounts, advertising and tracking</h2>
         <p>
-          ForgetAboutIt has no accounts, no sign-in, no analytics or
-          crash-reporting SDKs, no advertising and no tracking. Optional AI day
-          story shares the information described above only after you turn it on.
+          ForgetAboutIt has no accounts, no sign-in, no third-party analytics or
+          crash-reporting SDKs, no advertising and no tracking. It sends the
+          anonymous usage counts described below. Optional AI day story shares the
+          information described above only after you turn it on.
           Anything you choose to share or export from the app goes only where you
           send it.
+        </p>
+      </section>
+
+      <section>
+        <h2>Location, calendar and nearby stores (optional)</h2>
+        <p>
+          These features are off until you turn them on, and the app asks first,
+          in the moment you need them.
+        </p>
+        <ul>
+          <li>
+            <strong>Remind me when I&apos;m back.</strong> If you turn it on, the
+            app keeps the place where each thought was saved, sealed on your
+            phone, and uses it only to remind you when you return to that place
+            or leave it, including when the app is closed. It keeps one point per
+            saved thought, never a trail of where you go. Places are deleted with
+            their thought, stop reminding after about 30 days, and never leave your
+            phone. On Android this uses background location, which you can switch
+            off in Settings at any time.
+          </li>
+          <li>
+            <strong>Any pharmacy, grocery or hardware store.</strong> For a thought
+            like &ldquo;next time I&apos;m at any pharmacy&rdquo;, the app looks up
+            nearby stores of that kind. Only the kind of store and your area,
+            rounded to about 1 km, are sent: to Apple Maps on iPhone, and to an
+            OpenStreetMap server on Android. The results are kept on your phone.
+          </li>
+          <li>
+            <strong>Calendar cues.</strong> If you allow calendar access, the app
+            reads your calendar on your phone to remind you after a meeting,
+            before an event or when you next see someone. It keeps only an event
+            identifier and a reminder time, never the event itself, and it never
+            adds or changes events.
+          </li>
+        </ul>
+        <p>
+          None of this location or calendar information is sent to Koinophobia
+          Labs, shared with third parties for their own use, or used for
+          advertising or analytics.
+        </p>
+      </section>
+
+      <section>
+        <h2>Anonymous usage counts</h2>
+        <p>
+          To learn which features actually help, the app sends a small number of
+          anonymous counts to Koinophobia Labs, such as that a reminder arrived and
+          was answered, or that a feature was used. They never include your words,
+          places, calendar, names or any account or device identifier. Each phone
+          uses a random identifier that changes every day, so counts from
+          different days can&apos;t be linked. The raw counts are deleted after
+          35 days. In the EU, EEA and Switzerland this is off unless you turn it
+          on. Everywhere else you can turn it off in Settings.
         </p>
       </section>
 
