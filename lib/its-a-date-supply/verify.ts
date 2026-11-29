@@ -171,7 +171,8 @@ export function noMatch(reason: VerifyReason): VerifyResult {
 /**
  * Order: hard chains, takeout names and dropped categories are `drop`; second-tier chains are
  * `second`; counter categories with no sit-down category are `unsure`; a Foursquare chain that
- * isn't second tier is `unsure` (chain_unconfirmed); everything else is `keep`.
+ * isn't second tier is `second` when it has a sit-down category, otherwise `unsure`
+ * (chain_unconfirmed); everything else is `keep`.
  */
 export function classifyPlace(place: Json): VerifyResult {
   const name = str(place.name) ?? "";
@@ -196,7 +197,8 @@ export function classifyPlace(place: Json): VerifyResult {
   if (secondTier) return result("second", "second_tier_chain");
   if (!ids.length) return result("unsure", "no_category");
   if (!sitDown && ids.some((id) => VERIFY_UNSURE_IDS.has(id))) return result("unsure", "unsure_not_lead");
-  if (chain) return result("unsure", "chain_unconfirmed");
+  // A sit-down chain (Gibsons, RPM) is a real date, but ranked behind independents.
+  if (chain) return sitDown ? result("second", "second_tier_chain") : result("unsure", "chain_unconfirmed");
   return result("keep", sitDown ? "sit_down" : "date_worthy");
 }
 

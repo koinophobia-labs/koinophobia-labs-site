@@ -78,6 +78,14 @@ test("Starbucks is second tier", async () => {
   assert.equal(body.chainName, "Starbucks");
 });
 
+test("Gibsons (a sit-down steakhouse chain, not on secondTierChains) is second, with table service", async () => {
+  const { body } = await harness("gibsons.json").ask("Gibsons Bar & Steakhouse", "41.9004", "-87.6280");
+  assert.deepEqual(body, {
+    v: 1, match: true, name: "Gibsons Bar & Steakhouse", categories: ["Steakhouse"], chain: true, chainName: "Gibsons Restaurant Group",
+    tableService: "yes", dateWorthy: "second", reason: "second_tier_chain",
+  });
+});
+
 test("no match within 150 m (or no similar name) is match:false and unsure", async () => {
   const { response, body } = await harness("no-match.json").ask("Lantern Tavern");
   assert.equal(response.status, 200);
@@ -167,9 +175,14 @@ test("classification rules: hard chains drop, sit-down beats counter, unlisted c
   assert.deepEqual([pizza.dateWorthy, pizza.tableService], ["keep", "yes"]);
   assert.equal(place("Pequod's Pizza", [FSQ.pizzeria]).dateWorthy, "unsure");
   assert.equal(place("Poke Bar", [FSQ.poke]).dateWorthy, "unsure");
-  // A sit-down chain that isn't on secondTierChains: unsure for leading.
+  // A sit-down chain that isn't on secondTierChains is second tier: a real date, behind independents.
   const gibsons = place("Gibsons Bar & Steakhouse", [FSQ.steakhouse], ["Gibsons Restaurant Group"]);
-  assert.deepEqual([gibsons.dateWorthy, gibsons.reason, gibsons.tableService], ["unsure", "chain_unconfirmed", "yes"]);
+  assert.deepEqual([gibsons.dateWorthy, gibsons.reason, gibsons.tableService], ["second", "second_tier_chain", "yes"]);
+  const rpm = place("RPM Italian", [FSQ.italian], ["RPM Restaurants"]);
+  assert.deepEqual([rpm.dateWorthy, rpm.reason], ["second", "second_tier_chain"]);
+  // A chain with no sit-down category stays unconfirmed.
+  const unlisted = place("Lou Malnati's", ["4bf58dd8d48988d1c1941735"], ["Lou Malnati's Pizzeria"]);
+  assert.deepEqual([unlisted.dateWorthy, unlisted.reason, unlisted.tableService], ["unsure", "chain_unconfirmed", "unknown"]);
   assert.equal(place("Olive Garden Italian Kitchen", [FSQ.italian], ["Olive Garden"]).dateWorthy, "second");
   assert.equal(place("Buffalo Wild Wings", [FSQ.bar], ["Buffalo Wild Wings"]).dateWorthy, "second", "v4: second tier");
   const mexican = place("La Casa de Samuel", ["4bf58dd8d48988d1c1941735"]);

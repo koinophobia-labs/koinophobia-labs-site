@@ -1,0 +1,26 @@
+{
+ "results": [
+  {
+   "name": "Gibsons Bar & Steakhouse",
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d1cc941735",
+     "name": "Steakhouse"
+    }
+   ],
+   "chains": [
+    {
+     "id": "c-gibsons",
+     "name": "Gibsons Restaurant Group"
+    }
+   ],
+   "location": {
+    "locality": "Chicago",
+    "neighborhood": [
+     "Gold Coast"
+    ]
+   },
+   "distance": 10
+  }
+ ]
+}
