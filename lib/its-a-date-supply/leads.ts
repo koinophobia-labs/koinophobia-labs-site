@@ -197,6 +197,11 @@ export interface Lead {
   hoursSource: "foursquare" | "override" | null;
   /** Build 17: nights (1 = Monday) a researched override says the place is closed; omitted when none. */
   closedDays?: number[];
+  /**
+   * Build 17: nights (1 = Monday) the research didn't cover and Foursquare had no hours for either;
+   * on those nights the place counts as unknown hours. Omitted when none.
+   */
+  unknownDays?: number[];
   url: string;
   attr: string;
 }
@@ -399,7 +404,7 @@ export async function buildLeads(
   // Dormant: kept so a 7-day hours cache can return once Foursquare allows it (HOURS_TTL_MS > 0).
   if (premium && hoursCacheEnabled() && deps.hoursCache) for (const [id, r] of raw) deps.hoursCache.set(id, r.hours);
   const point = { lat: query.lat, lng: query.lng };
-  pool = pool.map((lead): PoolLead => {
+  pool = pool.flatMap((lead): PoolLead[] => {
     const r = raw.get(rawId(lead));
     let next: PoolLead = lead;
     if (premium) {
@@ -409,14 +414,22 @@ export async function buildLeads(
     }
     // Build 17: our researched hours replace Foursquare's (and need no Premium call).
     const override = overrides.find(lead.name, lead.lat, lead.lng);
+    if (override?.permanentlyClosed) return [];
     if (override) {
-      const hours = override.hours ?? next.hours;
-      next = {
-        ...next, hours, hoursUnknown: hours === null, hoursSource: override.hours ? "override" : next.hoursSource,
-        ...(override.closedDays.length ? { closedDays: override.closedDays } : {}),
-      };
+      // Dinner goes by the kitchen when the research has it (Yvonne's bar is open to 1 am, supper ends at 11).
+      const rows = query.kind === "dinner" && override.kitchenHours ? override.kitchenHours : override.hours;
+      if (rows) {
+        // Days the research didn't cover fall back to Foursquare's (already capped and 24h-checked) hours.
+        const unknown = override.unknownDays;
+        const fill = (next.hours ?? []).filter((h) => unknown.includes(h.day));
+        const stillUnknown = unknown.filter((d) => !fill.some((h) => h.day === d));
+        const hours = [...rows.filter((h) => !unknown.includes(h.day)), ...fill].sort((a, b) => a.day - b.day || a.open.localeCompare(b.open));
+        next = { ...next, hours, hoursUnknown: false, hoursSource: "override", ...(stillUnknown.length ? { unknownDays: stillUnknown } : {}) };
+      }
+      // `hours: null` in the research: Foursquare's hours (after the sanity rules) stay.
+      if (override.closedDays.length) next = { ...next, closedDays: override.closedDays };
     }
-    if (next.hoursUnknown && !override) {
+    if (next.hoursUnknown || next.unknownDays) {
       // Build 17: the late signal for an unknown-hours lead (used from 10:30 pm by finishLeads).
       const popularity = r?.popularity ?? null;
       const weakLate = popularity !== null
@@ -424,7 +437,7 @@ export async function buildLeads(
         : lead.categories.some(isLoungeCategory) && !looksLikeVenueName(lead.name);
       if (weakLate) next = { ...next, weakLate };
     }
-    return next;
+    return [next];
   });
   return { ...base, items: pool, source: "ok", premium };
 }
@@ -457,6 +470,8 @@ export function finishLeads(pool: LeadsResponse, query: LeadsQuery, at: StartPoi
     const minStay = minStayFor(query.kind);
     items = items.flatMap((lead): Lead[] => {
       if (lead.closedDays?.includes(night)) { dropped.closed += 1; return []; }
+      // A night the research didn't cover and Foursquare didn't know: unknown hours for this answer.
+      if (lead.unknownDays?.includes(night)) lead = { ...lead, hours: null, hoursUnknown: true };
       if (lead.hours) {
         const open = minutesOpenAfter(lead.hours, at.weekMinute);
         if (open === 0) { dropped.closed += 1; return []; }

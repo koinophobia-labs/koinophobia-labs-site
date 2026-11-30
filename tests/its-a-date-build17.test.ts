@@ -11,7 +11,7 @@ import {
 } from "../lib/its-a-date-supply/date-worthy";
 import { fetchFoursquare } from "../lib/its-a-date-supply/foursquare";
 import { parseFoursquareHours, type HoursInterval } from "../lib/its-a-date-supply/hours";
-import { HoursOverrides, loadOverrides, parseOverrideHours } from "../lib/its-a-date-supply/hours-overrides";
+import { HoursOverrides, loadOverrides, parseOverrideHours, sharedHoursOverrides } from "../lib/its-a-date-supply/hours-overrides";
 import {
   LAST_CALL_DEFAULT, capHours, isAllWeek, lastCallFor, minStayFor, saneHours, stateCode, stateFor, trustsLateHours,
 } from "../lib/its-a-date-supply/last-call";
@@ -120,10 +120,13 @@ test("the last-call copy matches shared planner-vectors v8 lastCall and lateRule
 test("the hours-overrides copy matches the shared file when it is on this machine", (t) => {
   const copy = JSON.parse(fs.readFileSync(path.join(LIB, "hours-overrides.json"), "utf8"));
   assert.ok(Array.isArray(copy.places));
+  assert.ok(copy.version >= 1, "the research lane's file, not the placeholder");
+  const located = copy.places.filter((p: { lat: unknown; lng: unknown }) => typeof p.lat === "number" && typeof p.lng === "number");
+  assert.equal(loadOverrides(copy).length, located.length, "every override with coordinates parses");
+  assert.equal(sharedHoursOverrides.size, located.length);
   const shared = path.join(SHARED, "hours-overrides.json");
   if (!fs.existsSync(shared)) { t.skip("shared hours-overrides.json not written yet"); return; }
   assert.deepEqual(copy, JSON.parse(fs.readFileSync(shared, "utf8")), "re-copy hours-overrides.json from the date-planner project");
-  assert.equal(loadOverrides(copy).length, copy.places.length, "every shared override parses");
 });
 
 // ---------------------------------------------------------------------------------------------
@@ -379,4 +382,93 @@ test("the hours search asks for popularity on the same Premium call (no extra ca
   assert.equal(h.calls.length, 1);
   assert.ok(LEADS_HOURS_FIELDS.split(",").includes("popularity"));
   assert.ok(LEADS_HOURS_FIELDS.split(",").includes("hours"));
+});
+
+// ---------------------------------------------------------------------------------------------
+// The research lane's real overrides (lib/its-a-date-supply/hours-overrides.json, v1)
+
+/** Los Angeles, Monday 10:30 pm PT. */
+const LA_MON_2230 = Date.parse("2026-12-01T06:30:00Z");
+/** Seattle, Sunday 10:30 pm PT. */
+const SEA_SUN_2230 = Date.parse("2026-11-30T06:30:00Z");
+const late2 = (open: string, close: string) => ({ regular: [1, 2, 3, 4, 5, 6, 7].map((day) => ({ day, open, close })) });
+const real = (results: Place[], now: number) => leadsHarness(results, now, sharedHoursOverrides);
+
+test("real overrides: Yvonne's Monday dinner at 12:15 am drops on the kitchen close (11 pm), though the bar runs to 1 am", async () => {
+  const yvonnes = place("Yvonne's", [NEW_AMERICAN, COCKTAIL], { lat: 42.3554, lng: -71.0614, region: "MA", hours: late2("1700", "+0200"), popularity: 0.9 });
+  const h = real([yvonnes], BOS_MON_2347);
+  const dinner = await h.ask("lat=42.36&lng=-71.06&kind=dinner&daypart=late&start=00:15&tz=America%2FNew_York");
+  assert.equal(byName(dinner, "Yvonne's"), undefined);
+  assert.equal(h.dropped().closed, 1);
+  const drinks = await h.ask("lat=42.36&lng=-71.06&kind=drinks&daypart=late&start=23:50&tz=America%2FNew_York");
+  const bar = byName(drinks, "Yvonne's");
+  assert.equal(bar?.hoursSource, "override");
+  assert.equal(bar?.closeTonight, 1500, "drinks go by the bar: 1 am");
+});
+
+test("real overrides: Lolita drinks at 2:03 am Tuesday drops (bar closes 1 am), not 'open 24 hours'", async () => {
+  const lolita = place("Lolita Cocina & Tequila Bar", [MEXICAN, COCKTAIL], { lat: 42.3502, lng: -71.0514, region: "MA", hours: every("0000", "+0000"), popularity: 0.95 });
+  const h = real([lolita], BOS_MON_2347);
+  const body = await h.ask("lat=42.35&lng=-71.05&kind=drinks&daypart=late&start=02:03&tz=America%2FNew_York");
+  assert.equal(byName(body, "Lolita Cocina & Tequila Bar"), undefined);
+  assert.equal(h.dropped().closed, 1);
+});
+
+test("real overrides: Chicago Cut dinner at 11:30 pm Monday drops (kitchen and door 11 pm)", async () => {
+  const cut = place("Chicago Cut Steakhouse", [STEAK], { lat: 41.8882, lng: -87.6334, region: "IL", hours: late2("1100", "+0200"), popularity: 0.9 });
+  const h = real([cut], CHI_MON_2305);
+  const body = await h.ask("lat=41.89&lng=-87.63&kind=dinner&daypart=late&start=23:30&tz=America%2FChicago");
+  assert.equal(byName(body, "Chicago Cut Steakhouse"), undefined);
+  assert.equal(h.dropped().closed, 1);
+});
+
+test("real overrides: La Fe is closed Mondays", async () => {
+  const lafe = place("La Fe", [BAR], { lat: 34.0762, lng: -118.2559, region: "CA", hours: late2("1600", "+0200"), popularity: 0.9 });
+  const h = real([lafe], LA_MON_2230);
+  const body = await h.ask("lat=34.08&lng=-118.26&kind=drinks&daypart=late&start=23:00&tz=America%2FLos_Angeles");
+  assert.equal(byName(body, "La Fe"), undefined);
+  assert.equal(h.dropped().closed, 1);
+});
+
+test("real overrides: an unknownDays night (The Hideout, Sunday) falls back to Foursquare's hours, capped at WA last call", async () => {
+  const qs = "lat=47.61&lng=-122.33&kind=drinks&daypart=late&start=23:00&tz=America%2FLos_Angeles";
+  const withFsq = place("The Hideout", [COCKTAIL], { lat: 47.6094, lng: -122.3254, region: "WA", hours: late2("1600", "+0300"), popularity: 0.9 });
+  const body = await real([withFsq], SEA_SUN_2230).ask(qs);
+  const item = byName(body, "The Hideout");
+  assert.ok(item, "Sunday isn't closed");
+  assert.equal(item.hoursSource, "override");
+  assert.equal(item.openUntil, 180, "Foursquare's Sunday close, capped at 2 am");
+  assert.ok(item.hours?.some((h) => h.day === 1 && h.close === "02:00"), "the researched Monday stays");
+  // No Foursquare hours either: unknown on Sunday, still a bar with a late signal.
+  const noFsq = place("The Hideout", [COCKTAIL], { lat: 47.6094, lng: -122.3254, region: "WA", popularity: 0.9 });
+  const unknown = byName(await real([noFsq], SEA_SUN_2230).ask(qs), "The Hideout");
+  assert.ok(unknown);
+  assert.equal(unknown.hoursUnknown, true);
+  assert.equal(unknown.hours, null);
+  assert.deepEqual(unknown.unknownDays, [7]);
+});
+
+test("real overrides: a permanently closed place (The Escondite) always drops", async () => {
+  const gone = place("The Escondite", [BAR], { lat: 34.0461, lng: -118.2422, region: "CA", hours: late2("1600", "+0200"), popularity: 0.9 });
+  const body = await real([gone], LA_MON_2230).ask("lat=34.05&lng=-118.24&kind=drinks&daypart=late&start=23:00&tz=America%2FLos_Angeles");
+  assert.deepEqual(body.items, []);
+  const morning = await real([gone], LA_MON_2230).ask("lat=34.05&lng=-118.24&kind=drinks");
+  assert.deepEqual(morning.items, [], "without a start too");
+});
+
+test("real overrides: hours null (Satellite Bar) keeps Foursquare's hours, after the last-call cap", async () => {
+  const sat = place("Satellite Bar", [BAR], { lat: 39.7399, lng: -104.9832, region: "CO", hours: late2("1600", "+0300"), popularity: 0.9 });
+  const body = await real([sat], DEN_MON_2240).ask("lat=39.74&lng=-104.98&kind=drinks&daypart=late&start=23:00&tz=America%2FDenver");
+  const item = byName(body, "Satellite Bar");
+  assert.equal(item?.hoursSource, "foursquare");
+  assert.equal(item?.openUntil, 180);
+});
+
+test("real overrides: kitchenHours, unknownDays, permanentlyClosed and latestShow are read", () => {
+  const o = sharedHoursOverrides;
+  assert.ok(o.find("Yvonne's", 42.355427, -71.061372)?.kitchenHours?.some((h) => h.day === 1 && h.close === "23:00"));
+  assert.deepEqual(o.find("The Hideout", 47.609437, -122.325446)?.unknownDays, [7]);
+  assert.equal(o.find("The Escondite", 34.046106, -118.242205)?.permanentlyClosed, true);
+  assert.ok((o.find("Comedy Works", 39.747766, -104.998113)?.latestShow.length ?? 0) > 0);
+  assert.equal(o.find("Lolita Cocina & Tequila Bar", 42.350685, -71.077404)?.city, "Boston", "two Lolitas, matched by distance");
 });

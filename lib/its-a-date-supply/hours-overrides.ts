@@ -13,7 +13,13 @@
  *     open and close as minutes after that day's midnight (a close past midnight is above 1440, or not
  *     after the open) or as "HH:MM" strings; {day, open, close, nextDay} objects are read too; or
  *   - "closed:<day list>", such as "closed:mon,tue" (closed those nights, other nights unknown unless
- *     Foursquare knows them) or "closed:all".
+ *     Foursquare knows them) or "closed:all"; or
+ *   - null: no researched hours, so Foursquare's hours (after the last-call and 24h rules) stay.
+ * v1 of the shared file also has `kitchenHours` (same shape or null: dinner leads use it instead of
+ * `hours`), `unknownDays` (days with no interval that are not closed: Foursquare's hours stand in),
+ * `permanentlyClosed` (always dropped) and `latestShow` (culture; stored, unused: /leads serves no
+ * culture kinds). `confidence`, `note`, `officialName`, `address` and `kind` are ignored. An entry
+ * without coordinates can't be matched and is skipped.
  *
  * A Foursquare place matches an override with the same placeNameKey within 150 m, and the override's
  * hours replace Foursquare's.
@@ -32,12 +38,33 @@ export interface HoursOverride {
   city: string | null;
   lat: number;
   lng: number;
-  /** Weekly intervals, or null when the override only lists closed nights. */
+  /** Door or bar hours, or null when the override has none (Foursquare's hours stay). */
   hours: HoursInterval[] | null;
+  /** When food stops (dinner leads use these), or null when not stated or the same as `hours`. */
+  kitchenHours: HoursInterval[] | null;
   /** ISO days (1 = Monday) the place is closed all night. */
   closedDays: number[];
+  /** ISO days the sources don't cover: no interval, but not closed (Foursquare's hours stand in). */
+  unknownDays: number[];
+  /** Always dropped. */
+  permanentlyClosed: boolean;
+  /** Culture: the latest regular show start per day. Stored only; /leads serves no culture kinds. */
+  latestShow: { day: number; start: string; nextDay: boolean }[];
   hoursSource: string | null;
   hoursChecked: string | null;
+}
+
+const dayList = (raw: unknown): number[] =>
+  Array.isArray(raw) ? [...new Set(raw.filter((d): d is number => typeof d === "number" && Number.isInteger(d) && d >= 1 && d <= 7))].sort() : [];
+
+function latestShows(raw: unknown): HoursOverride["latestShow"] {
+  if (!Array.isArray(raw)) return [];
+  return raw.flatMap((row) => {
+    const r = row && typeof row === "object" ? (row as Record<string, unknown>) : null;
+    const day = r?.day;
+    const start = typeof r?.start === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(r.start) ? r.start : null;
+    return typeof day === "number" && Number.isInteger(day) && day >= 1 && day <= 7 && start ? [{ day, start, nextDay: r?.nextDay === true }] : [];
+  });
 }
 
 const DAY_NAMES: Record<string, number> = {
@@ -104,11 +131,19 @@ export function loadOverrides(raw: unknown): HoursOverride[] {
     const lat = typeof place.lat === "number" ? place.lat : NaN;
     const lng = typeof place.lng === "number" ? place.lng : NaN;
     if (!name || !Number.isFinite(lat) || !Number.isFinite(lng)) continue;
-    const parsed = parseOverrideHours(place.hours);
+    const permanentlyClosed = place.permanentlyClosed === true;
+    // `hours: null` means no researched hours (Foursquare's stay), unless the place is gone.
+    const parsed = place.hours === null || place.hours === undefined ? { hours: null, closedDays: [] } : parseOverrideHours(place.hours);
     if (!parsed) continue;
+    const unknownDays = dayList(place.unknownDays);
+    const kitchen = place.kitchenHours === null || place.kitchenHours === undefined ? null : parseOverrideHours(place.kitchenHours);
     out.push({
       name, key: placeNameKey(name), city: typeof place.city === "string" ? place.city : null, lat, lng,
-      hours: parsed.hours, closedDays: parsed.closedDays,
+      hours: parsed.hours,
+      kitchenHours: kitchen?.hours?.length ? kitchen.hours : null,
+      // A day the sources don't cover isn't closed.
+      closedDays: parsed.closedDays.filter((d) => !unknownDays.includes(d)),
+      unknownDays, permanentlyClosed, latestShow: latestShows(place.latestShow),
       hoursSource: typeof place.hoursSource === "string" ? place.hoursSource : null,
       hoursChecked: typeof place.hoursChecked === "string" ? place.hoursChecked : null,
     });
