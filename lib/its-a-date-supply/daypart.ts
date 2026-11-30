@@ -1,5 +1,6 @@
 /**
- * Evening and late rules (date-planner playtest/FIXES-BUILD-15.md items 2 and 3, not-date-worthy.json v7).
+ * Evening and late rules (date-planner playtest/FIXES-BUILD-15.md items 2 and 3, not-date-worthy.json v7;
+ * the v8 daytime name rule is FIXES-BUILD-16 item 4).
  *
  * - Daytime-only places (`foursquareCategories.eveningExclude`) are never evening or late stops:
  *   Breakfast Spot, Bagel Shop, Brunch, Bakery and Juice Bar always; Café only when it is the
@@ -59,6 +60,10 @@ const LATE_PLAIN = new Set(v7.lateFriendly.filter((n) => !qualifier(n) && !n.inc
 export const LATE_NAME_PATTERNS = rules.lateNamePatterns.map((p) => new RegExp(p, "i"));
 export const matchesLateName = (name: string) => LATE_NAME_PATTERNS.some((re) => re.test(normalizeName(name)));
 
+/** v8: names that say breakfast, pancakes, waffles, brunch, bagels or donuts (Atlanta Breakfast Club). */
+export const DAYTIME_NAME_PATTERNS = rules.daytimeNamePatterns.map((p) => new RegExp(p, "i"));
+export const matchesDaytimeName = (name: string) => DAYTIME_NAME_PATTERNS.some((re) => re.test(normalizeName(name)));
+
 const catName = (c: CategoryRef) => (c.name ? normalizeName(c.name) : "");
 function inNames(c: CategoryRef, names: ReadonlySet<string>): boolean {
   const name = catName(c);
@@ -88,11 +93,15 @@ export const saysLate = (name: string, cats: CategoryRef[]) => matchesLateName(n
 /**
  * Never an evening or late stop (v7 eveningExclude). Lou Mitchell's (Breakfast Spot, Diner) and
  * Milk & Honey (Café, Breakfast Spot) are daytime-only; a 24-hour diner and Gibsons are not.
+ * v8: so is a place whose name says Breakfast Club, pancake, waffle, brunch, bagel or donut
+ * (Atlanta Breakfast Club, listed only as American Restaurant), unless it is a bar or says late.
  */
 export function isDaytimeOnly(name: string, cats: CategoryRef[]): boolean {
   if (cats.some(isBarCategory)) return false;
   if (cats.some((c) => inNames(c, EXCLUDE_ALWAYS) || isBrunch(c))) return true;
   const late = saysLate(name, cats);
+  // v8: the name counts even when the only category is the broad American Restaurant.
+  if (!late && matchesDaytimeName(name)) return true;
   if (!late && cats.some((c) => inNames(c, EXCLUDE_UNLESS_LATE))) return true;
   const dining = cats.filter(isDining);
   return dining.length > 0 && dining.every((c) => inNames(c, EXCLUDE_WHEN_ALONE));

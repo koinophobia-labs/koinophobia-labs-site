@@ -11,7 +11,7 @@ import { FSQ, hardDropReason, isBlockedChain, judgeFoursquarePlace } from "../li
 import { FSQ_V5_CATEGORY_IDS } from "../lib/its-a-date-supply/fsq-categories";
 import { shelfTier } from "../lib/its-a-date-supply/foursquare";
 import {
-  LEADS_CACHE_CONTROL, LEADS_FIELDS, MAX_LEADS, handleLeadsRequest, parseLeadsQuery, type LeadsResponse,
+  LEADS_FIELDS, LEADS_NO_STORE, MAX_LEADS, handleLeadsRequest, parseLeadsQuery, type LeadsResponse,
 } from "../lib/its-a-date-supply/leads";
 import { handleSupplyRequest } from "../lib/its-a-date-supply/supply";
 import type { FetchLike, SupplyResponse } from "../lib/its-a-date-supply/types";
@@ -166,7 +166,7 @@ test("S3: Denver downtown dinner returns sit-down places only, independents firs
   const h = leadsHarness("denver-downtown-dinner.json");
   const { response, body } = await h.ask("lat=39.7487&lng=-104.9951&kind=dinner&daypart=evening");
   assert.equal(response.status, 200);
-  assert.equal(response.headers.get("cache-control"), LEADS_CACHE_CONTROL);
+  assert.equal(response.headers.get("cache-control"), LEADS_NO_STORE, "Foursquare places are never kept at the edge (WO-0366)");
   assert.equal(body.source, "ok");
   assert.equal(body.cell, "39.75,-105.00");
   assert.deepEqual(body.items.map((i) => i.name), [
@@ -189,11 +189,13 @@ test("S3: Denver downtown dinner returns sit-down places only, independents firs
   assert.ok(body.items.length <= MAX_LEADS);
 });
 
-test("S3: the request is a 2-decimal cell with the sit-down or bar categories and Pro fields; cached 6 h per cell", async () => {
+test("S3: the request is a 2-decimal cell with the sit-down or bar categories and Pro fields; never cached (WO-0366)", async () => {
   const h = leadsHarness("denver-downtown-dinner.json");
   await h.ask("lat=39.7487&lng=-104.9951&kind=dinner&daypart=evening");
   await h.ask("lat=39.7512&lng=-104.9978&kind=dinner&daypart=evening");
-  assert.equal(h.calls.length, 1, "same cell, kind and daypart: one Foursquare call");
+  // WO-0366: Foursquare places aren't cached, so each request searches; without a start, no hours.
+  assert.equal(h.calls.length, 2, "one Pro search per request");
+  assert.ok(h.calls.every((c) => c.searchParams.get("fields") === LEADS_FIELDS));
   const call = h.calls[0];
   assert.equal(call.origin + call.pathname, "https://places-api.foursquare.com/places/search");
   assert.equal(call.searchParams.get("ll"), "39.75,-105.00");
@@ -203,9 +205,10 @@ test("S3: the request is a 2-decimal cell with the sit-down or bar categories an
   assert.equal(call.searchParams.get("query"), null, "evening dinner: categories only");
   for (const premium of ["rating", "price", "photos", "hours", "tips"]) assert.ok(!LEADS_FIELDS.split(",").includes(premium), premium);
   await h.ask("lat=39.75&lng=-104.99&kind=drinks");
-  assert.ok(h.calls[1].searchParams.get("fsq_category_ids")?.includes(FSQ.cocktailBar));
+  assert.ok(h.calls[2].searchParams.get("fsq_category_ids")?.includes(FSQ.cocktailBar));
   await h.ask("lat=39.75&lng=-104.99&kind=dinner&daypart=morning");
-  assert.equal(h.calls[2].searchParams.get("query"), "brunch");
+  assert.equal(h.calls[3].searchParams.get("query"), "brunch");
+  assert.equal(h.calls.length, 4, "no daypart and morning never pay for hours");
   for (const line of h.logs) {
     assert.ok(!/39\.7|104\.9|Stellar/.test(line), "logs carry no coordinates or names");
   }
@@ -233,7 +236,7 @@ test("S3: input checks, no key and provider failures", async () => {
     assert.equal(response.status, 400, qs);
   }
   assert.deepEqual(parseLeadsQuery(new URLSearchParams("lat=39.7487&lng=-104.9951&kind=DINNER")),
-    { ok: true, query: { lat: 39.75, lng: -105, cell: "39.75,-105.00", kind: "dinner", daypart: null } });
+    { ok: true, query: { lat: 39.75, lng: -105, cell: "39.75,-105.00", kind: "dinner", daypart: null, start: null, tz: null } });
   const noKey = leadsHarness("denver-downtown-dinner.json", {});
   const a = await noKey.ask("lat=39.75&lng=-104.99&kind=dinner");
   assert.equal(a.response.status, 200);

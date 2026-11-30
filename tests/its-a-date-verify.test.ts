@@ -8,7 +8,7 @@ import { RateLimiter, SupplyCache } from "../lib/its-a-date-supply/cache";
 import { FSQ } from "../lib/its-a-date-supply/date-worthy";
 import type { FetchLike } from "../lib/its-a-date-supply/types";
 import {
-  SIT_DOWN_IDS, VERIFY_CACHE_CONTROL, VERIFY_FIELDS, VERIFY_UNSURE_IDS, classifyPlace, handleVerifyRequest, nameSimilarity,
+  SIT_DOWN_IDS, VERIFY_CACHE_CONTROL, VERIFY_MATCH_CACHE_CONTROL, VERIFY_FIELDS, VERIFY_UNSURE_IDS, classifyPlace, handleVerifyRequest, nameSimilarity,
   parseVerifyQuery, type VerifyOutcome, type VerifyResult,
 } from "../lib/its-a-date-supply/verify";
 
@@ -67,8 +67,10 @@ test("Elliott's Oyster House (Seafood Restaurant) is keep with table service, ev
     v: 1, match: true, name: "Elliott's Oyster House", categories: ["Seafood Restaurant"], chain: false, chainName: null,
     tableService: "yes", dateWorthy: "keep", reason: "sit_down",
   });
-  assert.equal(response.headers.get("cache-control"), VERIFY_CACHE_CONTROL);
-  assert.equal(VERIFY_CACHE_CONTROL, "s-maxage=2592000, stale-while-revalidate", "30 days at the edge");
+  // WO-0366: a match carries Foursquare fields, which a self-service account may not cache.
+  assert.equal(response.headers.get("cache-control"), VERIFY_MATCH_CACHE_CONTROL);
+  assert.equal(VERIFY_MATCH_CACHE_CONTROL, "no-store");
+  assert.equal(VERIFY_CACHE_CONTROL, "s-maxage=2592000, stale-while-revalidate", "no-match answers keep 30 days at the edge");
 });
 
 test("Starbucks is second tier", async () => {
@@ -113,12 +115,18 @@ test("the request: name, point at 4 decimals, 150 m, limit 5, Pro fields only, s
   assert.ok(h.headers[0]["x-places-api-version"]);
 });
 
-test("cached per (name, rounded point): a repeat or a nearby-same point doesn't call Foursquare again", async () => {
+test("WO-0366: a match is never cached (Foursquare fields); a no-match is cached per (name, rounded point)", async () => {
   const h = harness("elliotts-oyster-house.json");
   await h.ask("Elliott's Oyster House", "47.60621", "-122.34211");
   await h.ask("ELLIOTT'S  oyster house", "47.606209", "-122.342109");
-  assert.equal(h.calls.length, 1);
-  assert.match(h.logs[1], /"cache":"hit"/);
+  assert.equal(h.calls.length, 2, "a match asks Foursquare every time");
+  assert.match(h.logs[1], /"cache":"miss"/);
+  const none = harness("no-match.json");
+  await none.ask("Lantern Tavern", "47.60621", "-122.34211");
+  const again = await none.ask("LANTERN  tavern", "47.606209", "-122.342109");
+  assert.equal(none.calls.length, 1, "no match has no Foursquare fields, so it is cached");
+  assert.match(none.logs[1], /"cache":"hit"/);
+  assert.equal(again.response.headers.get("cache-control"), VERIFY_CACHE_CONTROL);
 });
 
 test("no key: 200 with match:false and reason no_key, and Foursquare is never called", async () => {

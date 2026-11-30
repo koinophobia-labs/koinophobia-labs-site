@@ -96,8 +96,11 @@ test("maps all three providers, dedupes SeatGeek against Ticketmaster and sets e
   const d = deps({ fetch: recorder.fetch });
   const response = await handleSupplyRequest(req(DEFAULT_QUERY), d);
   assert.equal(response.status, 200);
-  assert.equal(response.headers.get("cache-control"), EDGE_CACHE_CONTROL);
+  // WO-0366: the answer carries Foursquare venues, so it is never kept at the edge.
+  assert.equal(response.headers.get("cache-control"), "no-store");
   assert.equal(EDGE_CACHE_CONTROL, "s-maxage=21600, stale-while-revalidate");
+  const eventsOnly = await handleSupplyRequest(req(`${DEFAULT_QUERY}&kinds=music`), deps());
+  assert.equal(eventsOnly.headers.get("cache-control"), EDGE_CACHE_CONTROL, "events only: the 6-hour edge cache");
   const data = await body(response);
   assert.equal(data.v, 1);
   assert.equal(data.cell, "41.88,-87.63");
@@ -206,10 +209,12 @@ test("a slow provider is dropped as timeout and the response is cached briefly",
     const response = await handleSupplyRequest(req(DEFAULT_QUERY), deps({ fetch: recorder.fetch, timeoutMs: 50 }));
     assert.ok(Date.now() - started < 2000);
     assert.equal(response.status, 200);
-    assert.equal(response.headers.get("cache-control"), DEGRADED_CACHE_CONTROL);
+    assert.equal(response.headers.get("cache-control"), "no-store", "Foursquare venues are in it");
     const data = await body(response);
     assert.deepEqual(data.sources, { ticketmaster: "ok", seatgeek: "timeout", foursquare: "ok" });
     assert.ok(data.items.every((i) => i.src !== "seatgeek"));
+    const eventsOnly = await handleSupplyRequest(req(`${DEFAULT_QUERY}&kinds=music`), deps({ fetch: recordedFetch({ seatgeek: slow }).fetch, timeoutMs: 50 }));
+    assert.equal(eventsOnly.headers.get("cache-control"), DEGRADED_CACHE_CONTROL, "events only: cached briefly");
   }
   const failing = recordedFetch({ ticketmaster: async () => new Response("nope", { status: 500 }) });
   const data = await body(await handleSupplyRequest(req(DEFAULT_QUERY), deps({ fetch: failing.fetch })));
@@ -217,24 +222,30 @@ test("a slow provider is dropped as timeout and the response is cached briefly",
   assert.deepEqual(data.items.filter((i) => i.type === "event").map((i) => i.id), ["sg:7000001", "sg:7000002"]);
 });
 
-test("caches per cell, date range and kinds in memory", async () => {
+test("caches events per cell, date range and kinds in memory; Foursquare is asked every time (WO-0366)", async () => {
   let clock = NOW;
   const recorder = recordedFetch();
+  const events = () => recorder.calls.filter((c) => !c.url.hostname.includes("foursquare")).length;
+  const fsq = () => recorder.calls.filter((c) => c.url.hostname.includes("foursquare")).length;
   const d = deps({ fetch: recorder.fetch, cache: new SupplyCache<SupplyResponse>(() => clock) });
   await handleSupplyRequest(req(DEFAULT_QUERY), d);
-  const first = recorder.calls.length;
-  // A different precise point in the same cell is the same cache entry.
+  const first = events();
+  const firstFsq = fsq();
+  assert.ok(firstFsq > 0);
+  // A different precise point in the same cell is the same cache entry for events.
   await handleSupplyRequest(req("lat=41.8799&lng=-87.6312&from=2026-12-04&to=2026-12-06"), d);
-  assert.equal(recorder.calls.length, first);
+  assert.equal(events(), first);
+  assert.equal(fsq(), firstFsq * 2, "Foursquare isn't cached");
+  for (const value of d.cache.values()) assert.ok(value.items.every((i) => i.src !== "foursquare"), "no Foursquare item is stored");
   await handleSupplyRequest(req(`${DEFAULT_QUERY}&kinds=music`), d);
-  assert.ok(recorder.calls.length > first, "different kinds miss the cache");
+  assert.ok(events() > first, "different kinds miss the cache");
 
-  const before = recorder.calls.length;
+  const before = events();
   clock = NOW + FRESH_MS + 1000;
   await handleSupplyRequest(req(DEFAULT_QUERY), d);
   assert.ok(d.logs.at(-1)?.includes('"cache":"stale"'), "stale value served while it refreshes");
   await new Promise((resolve) => setTimeout(resolve, 10));
-  assert.ok(recorder.calls.length > before, "background refresh ran");
+  assert.ok(events() > before, "background refresh ran");
 });
 
 test("limits each IP to 60 requests a minute", async () => {

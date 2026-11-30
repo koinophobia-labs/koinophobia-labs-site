@@ -1,0 +1,19 @@
+{
+  "wo": "WO-0366",
+  "owned": [
+    ".studio/scope/WO-0366.json",
+    "app/api/its-a-date/leads/route.ts",
+    "lib/its-a-date-supply/*.ts",
+    "lib/its-a-date-supply/*.json",
+    "tests/its-a-date-hours.test.ts",
+    "tests/its-a-date-leads.test.ts",
+    "tests/its-a-date-date-worthy.test.ts",
+    "tests/its-a-date-evening-leads.test.ts",
+    "tests/its-a-date-supply.test.ts",
+    "tests/its-a-date-photos.test.ts",
+    "tests/its-a-date-verify.test.ts",
+    "tests/fixtures/its-a-date-hours/*.json",
+    "package.json",
+    ".github/workflows/ci.yml"
+  ]
+}

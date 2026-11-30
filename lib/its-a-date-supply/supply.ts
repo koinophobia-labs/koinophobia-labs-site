@@ -13,6 +13,11 @@ export const MAX_ITEMS = 100;
 export const EDGE_CACHE_CONTROL = "s-maxage=21600, stale-while-revalidate";
 export const DEGRADED_CACHE_CONTROL = "s-maxage=300, stale-while-revalidate";
 /**
+ * Foursquare's Usage Guidelines allow caching only ids (fsq_id) on a self-service account, so a
+ * response that carries any Foursquare venue is never kept at the edge (WO-0366).
+ */
+export const NO_STORE = "no-store";
+/**
  * Free Commons photos for venues without an image: up to 20 per response, so every venue tile
  * is covered (with 8, tiles further down, like The Berghoff, were never looked up).
  */
@@ -61,7 +66,8 @@ export function attachPhotos(items: SupplyItem[], photos: SupplyPhotos): { items
   const out = items.map((item) => {
     if (item.type !== "venue" || item.img || item.lat === null || item.lng === null || candidates >= MAX_PHOTO_LOOKUPS) return item;
     candidates += 1;
-    const query: PhotoQuery = { lat: item.lat, lng: item.lng, name: item.name, kind: item.kind, area: item.area };
+    // A Foursquare venue's photo is cached under its id only, never its name or point (WO-0366).
+    const query: PhotoQuery = { lat: item.lat, lng: item.lng, name: item.name, kind: item.kind, area: item.area, ...(item.src === "foursquare" ? { cacheId: item.id } : {}) };
     const hit = photos.cached(query);
     if (!hit || !hit.fresh) pending.push(query);
     if (!hit?.value.img) return item;
@@ -71,18 +77,35 @@ export function attachPhotos(items: SupplyItem[], photos: SupplyPhotos): { items
   return { items: out, pending, matched };
 }
 
-export async function buildSupply(query: SupplyQuery, deps: Pick<SupplyDeps, "fetch" | "env" | "now" | "timeoutMs">): Promise<SupplyResponse> {
+/**
+ * Ticketmaster and SeatGeek only: the part of a response that may be cached (6 h). Foursquare is
+ * fetched fresh on every request (`withFoursquare`) and never stored, because its terms allow
+ * caching only ids. The cached value's `foursquare` status is a placeholder.
+ */
+export async function buildEvents(query: SupplyQuery, deps: Pick<SupplyDeps, "fetch" | "env" | "now" | "timeoutMs">): Promise<SupplyResponse> {
   const ctx = { fetch: deps.fetch, env: deps.env, timeoutMs: deps.timeoutMs ?? PROVIDER_TIMEOUT_MS };
-  const [tm, sg, fsq] = await Promise.all([fetchTicketmaster(query, ctx), fetchSeatgeek(query, ctx), fetchFoursquare(query, ctx)]);
-  const events = dedupeEvents(tm.items, sg.items).sort(byStart);
-  const items = [...events, ...fsq.items].slice(0, MAX_ITEMS);
+  const [tm, sg] = await Promise.all([fetchTicketmaster(query, ctx), fetchSeatgeek(query, ctx)]);
   return {
     v: 1,
     cell: query.cell,
     fetched: new Date(deps.now()).toISOString().replace(/\.\d{3}Z$/, "Z"),
-    items,
-    sources: { ticketmaster: tm.status, seatgeek: sg.status, foursquare: fsq.status },
+    items: dedupeEvents(tm.items, sg.items).sort(byStart),
+    sources: { ticketmaster: tm.status, seatgeek: sg.status, foursquare: "no_key" },
   };
+}
+
+/** Adds this request's fresh Foursquare venues to the (possibly cached) events. */
+export async function withFoursquare(events: SupplyResponse, query: SupplyQuery, deps: Pick<SupplyDeps, "fetch" | "env" | "timeoutMs">): Promise<SupplyResponse> {
+  const fsq = await fetchFoursquare(query, { fetch: deps.fetch, env: deps.env, timeoutMs: deps.timeoutMs ?? PROVIDER_TIMEOUT_MS });
+  return {
+    ...events,
+    items: [...events.items, ...fsq.items].slice(0, MAX_ITEMS),
+    sources: { ...events.sources, foursquare: fsq.status },
+  };
+}
+
+export async function buildSupply(query: SupplyQuery, deps: Pick<SupplyDeps, "fetch" | "env" | "now" | "timeoutMs">): Promise<SupplyResponse> {
+  return withFoursquare(await buildEvents(query, deps), query, deps);
 }
 
 function degraded(response: SupplyResponse): boolean {
@@ -113,10 +136,19 @@ export async function handleSupplyRequest(request: Request, deps: SupplyDeps): P
     return json({ v: 1, error: parsed.error }, 400, { "cache-control": "no-store" });
   }
 
-  const { value, cache } = await deps.cache.get(cacheKey(parsed.query), async () => {
-    const response = await buildSupply(parsed.query, deps);
-    return { value: response, ttl: degraded(response) ? DEGRADED_MS : FRESH_MS };
-  });
+  // Only the Ticketmaster and SeatGeek part is cached; Foursquare runs alongside it, uncached.
+  const [{ value: events, cache }, fresh] = await Promise.all([
+    deps.cache.get(cacheKey(parsed.query), async () => {
+      const response = await buildEvents(parsed.query, deps);
+      return { value: response, ttl: degraded(response) ? DEGRADED_MS : FRESH_MS };
+    }),
+    withFoursquare({ v: 1, cell: parsed.query.cell, fetched: "", items: [], sources: { ticketmaster: "ok", seatgeek: "ok", foursquare: "no_key" } }, parsed.query, deps),
+  ]);
+  const value: SupplyResponse = {
+    ...events,
+    items: [...events.items, ...fresh.items].slice(0, MAX_ITEMS),
+    sources: { ...events.sources, foursquare: fresh.sources.foursquare },
+  };
   let body = value;
   let pending = 0;
   if (deps.photos) {
@@ -131,7 +163,9 @@ export async function handleSupplyRequest(request: Request, deps: SupplyDeps): P
     }
   }
   deps.log(JSON.stringify({ scope: "its-a-date-supply", event: "served", cache, sources: value.sources, items: value.items.length, photosPending: pending }));
-  // While photos are still filling, keep the edge copy short so the next request picks them up.
+  // Foursquare venues are never kept at the edge. Otherwise, while photos are still filling, keep
+  // the edge copy short so the next request picks them up.
+  if (value.items.some((item) => item.src === "foursquare")) return json(body, 200, { "cache-control": NO_STORE });
   const short = degraded(value) || pending > 0;
   return json(body, 200, { "cache-control": short ? DEGRADED_CACHE_CONTROL : EDGE_CACHE_CONTROL });
 }

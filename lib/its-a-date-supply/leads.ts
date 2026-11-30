@@ -1,8 +1,12 @@
 import { trustedClientKey } from "@/lib/acquisition/intake-abuse";
-import { DEGRADED_MS, FRESH_MS, RateLimiter, SupplyCache } from "./cache";
-import { FSQ_V7, isDaytimeOnly, isFoodCategory, isLateFriendly } from "./daypart";
+import { DEGRADED_MS, RateLimiter, SupplyCache } from "./cache";
+import { FSQ_V7, isBarCategory, isDaytimeOnly, isFoodCategory, isLateFriendly } from "./daypart";
 import { FSQ, KIND_CATEGORY_IDS, categoryRefs, judgeFoursquarePlace } from "./date-worthy";
 import { FOURSQUARE_API_VERSION, FOURSQUARE_ATTR, FOURSQUARE_ENDPOINT, mapFoursquarePlace, placeNameKey } from "./foursquare";
+import {
+  HoursCache, MIN_OPEN_AFTER_START, PremiumMeter, hoursCacheEnabled, isHoursStart, isLateStart, isTimeZone, minutesOpenAfter,
+  parseFoursquareHours, placeIdOf, premiumCap, resolveStart, type HoursInterval, type StartPoint,
+} from "./hours";
 import { arr, getJson, obj, statusOf, type Json } from "./http";
 import { cellOf, round2 } from "./input";
 import type { Env, FetchLike, SourceStatus } from "./types";
@@ -22,6 +26,16 @@ import { classifyPlace, type DateWorthy, type TableService } from "./verify";
  * bagel, brunch, bakery, juice bar, café-only, and diners that don't say late-night or 24-hour),
  * and `daypart=late` ranks late-friendly places first (restaurant plus bar, gastropub, pizza,
  * izakaya, late-night diner, cocktail bar with food).
+ *
+ * Hours (FIXES-BUILD-16 A1, WO-0366): for `daypart=evening|late` with a `start` (local HH:MM) and
+ * `tz` from 9:30 pm to 5 am, the search itself asks for Foursquare's Premium `hours` field (one
+ * Premium call in place of the Pro one). Every item carries `hours`, `openUntil` and
+ * `hoursUnknown`. A place closed at the start or closing within 60 minutes of it drops, and from
+ * 10:30 pm a place with unknown hours stays only when it is a bar or late-friendly.
+ *
+ * Nothing from Foursquare is cached (its Usage Guidelines allow only ids on a self-service
+ * account): no pool cache, no hours cache, and `Cache-Control: no-store` on answers with places.
+ * Only failures, which carry no Foursquare fields, are kept for 5 minutes.
  */
 export const LEADS_KINDS = ["dinner", "drinks"] as const;
 export type LeadsKind = (typeof LEADS_KINDS)[number];
@@ -36,12 +50,32 @@ export const LEADS_RADIUS_METERS = 2000;
 export const LEADS_TIMEOUT_MS = 4000;
 export const LEADS_CACHE_CONTROL = "s-maxage=21600, stale-while-revalidate";
 export const LEADS_DEGRADED_CACHE_CONTROL = "s-maxage=300, stale-while-revalidate";
+/** Any answer with Foursquare places: never kept at the edge or in memory (WO-0366). */
+export const LEADS_NO_STORE = "no-store";
 /** Places Pro fields only, as on the shelf, plus the distance. */
 export const LEADS_FIELDS = "fsq_place_id,name,latitude,longitude,categories,chains,location,distance";
+/**
+ * The Premium search: the same search with `hours` added, in place of the Pro search, made only for
+ * evening and late with a start from 9:30 pm, under the daily cap. One search with hours is one
+ * Premium call whatever the number of places, which is cheaper than a details call per place.
+ * `hours_popular` is Premium as well and is never requested.
+ */
+export const LEADS_HOURS_FIELDS = `${LEADS_FIELDS},hours`;
 
-export interface LeadsQuery { lat: number; lng: number; cell: string; kind: LeadsKind; daypart: LeadsDaypart | null }
+export interface LeadsQuery {
+  lat: number;
+  lng: number;
+  cell: string;
+  kind: LeadsKind;
+  daypart: LeadsDaypart | null;
+  /** The plan's local start, "HH:MM" (optional; needs `tz`). */
+  start: string | null;
+  /** The IANA time zone of `start`, such as "America/New_York". */
+  tz: string | null;
+}
 export type LeadsParse = { ok: true; query: LeadsQuery } | { ok: false; error: string };
 const NUMBER_RE = /^-?\d{1,3}(\.\d+)?$/;
+const START_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
 
 export function parseLeadsQuery(params: URLSearchParams): LeadsParse {
   const latRaw = params.get("lat")?.trim() ?? "";
@@ -56,10 +90,18 @@ export function parseLeadsQuery(params: URLSearchParams): LeadsParse {
   if (daypartRaw && !(LEADS_DAYPARTS as readonly string[]).includes(daypartRaw)) {
     return { ok: false, error: `daypart must be one of: ${LEADS_DAYPARTS.join(", ")}.` };
   }
-  return { ok: true, query: { lat, lng, cell: cellOf(lat, lng), kind: kind as LeadsKind, daypart: daypartRaw as LeadsDaypart | null } };
+  const start = params.get("start")?.trim() || null;
+  if (start && !START_RE.test(start)) return { ok: false, error: "start must be a local time (HH:MM, 24-hour)." };
+  const tz = params.get("tz")?.trim() || null;
+  if (tz && (tz.length > 64 || !isTimeZone(tz))) return { ok: false, error: "tz must be an IANA time zone, such as America/Chicago." };
+  if (start && !tz) return { ok: false, error: "start needs tz." };
+  return {
+    ok: true,
+    query: { lat, lng, cell: cellOf(lat, lng), kind: kind as LeadsKind, daypart: daypartRaw as LeadsDaypart | null, start, tz: start ? tz : null },
+  };
 }
 
-/** Cached per (cell, kind, daypart) for 6 hours. */
+/** Failures (no Foursquare fields) are kept 5 minutes per (cell, kind, daypart). Pools are never cached. */
 export function leadsKey(query: LeadsQuery): string {
   return `${query.cell}|${query.kind}|${query.daypart ?? ""}`;
 }
@@ -81,6 +123,11 @@ export const LATE_DINNER_EXTRA_IDS = [FSQ.pizzeria, FSQ_V7.diner, FSQ.cocktailBa
 
 /** Evening and late: the dayparts after 4 pm, when daytime-only places never lead or follow. */
 export const isAfterFour = (daypart: LeadsDaypart | null) => daypart === "evening" || daypart === "late";
+/** Cost guard: only evening and late ever pay for hours. */
+export const wantsHours = isAfterFour;
+
+/** Hours are requested only for evening and late with a start from 9:30 pm to 5 am. */
+export const needsHours = (daypart: LeadsDaypart | null, at: StartPoint | null) => wantsHours(daypart) && !!at && isHoursStart(at.dayMinute);
 
 export function leadsCategoryIds(query: Pick<LeadsQuery, "kind" | "daypart">): string[] {
   if (query.kind === "drinks") return KIND_CATEGORY_IDS.drinks ?? [];
@@ -88,12 +135,12 @@ export function leadsCategoryIds(query: Pick<LeadsQuery, "kind" | "daypart">): s
   return query.daypart === "late" ? [...food, ...LATE_DINNER_EXTRA_IDS] : food;
 }
 
-export function leadsUrl(query: LeadsQuery): string {
+export function leadsUrl(query: Pick<LeadsQuery, "lat" | "lng" | "kind" | "daypart">, withHours = false): string {
   const params = new URLSearchParams({
     ll: `${query.lat.toFixed(2)},${query.lng.toFixed(2)}`,
     radius: String(LEADS_RADIUS_METERS),
     limit: String(LEADS_FETCH_LIMIT),
-    fields: LEADS_FIELDS,
+    fields: withHours ? LEADS_HOURS_FIELDS : LEADS_FIELDS,
     fsq_category_ids: leadsCategoryIds(query).join(","),
   });
   const text = leadsSearchText(query);
@@ -115,6 +162,15 @@ export interface Lead {
   tableService: TableService;
   /** v7: runs late (restaurant plus bar, gastropub, pizza, izakaya, late-night diner, cocktail bar with food). */
   lateFriendly: boolean;
+  /**
+   * Weekly open intervals in the place's local time (day 1 = Monday … 7 = Sunday; `nextDay` when the
+   * close is after midnight), or null when unknown. Only evening and late request hours.
+   */
+  hours: HoursInterval[] | null;
+  /** Minutes the place stays open after the requested `start` (capped at 1440), or null (no start, or unknown hours). */
+  openUntil: number | null;
+  /** True when Foursquare has no hours for the place (or hours weren't requested: morning and afternoon). */
+  hoursUnknown: boolean;
   url: string;
   attr: string;
 }
@@ -124,6 +180,9 @@ export interface LeadsResponse {
   cell: string;
   kind: LeadsKind;
   daypart: LeadsDaypart | null;
+  /** The `start` and `tz` the items were filtered for, or null. */
+  start: string | null;
+  tz: string | null;
   fetched: string;
   items: Lead[];
   source: SourceStatus;
@@ -168,6 +227,9 @@ export function judgeLead(place: Json, kind: LeadsKind, env: Env, daypart: Leads
       dateWorthy: verdict.dateWorthy,
       tableService: verdict.tableService,
       lateFriendly,
+      hours: null,
+      openUntil: null,
+      hoursUnknown: true,
       url: item.url,
       attr: FOURSQUARE_ATTR,
     },
@@ -178,7 +240,7 @@ export function judgeLead(place: Json, kind: LeadsKind, env: Env, daypart: Leads
  * Independents (`keep`) first, then sit-down chains (`second`); Foursquare's order within each. One
  * per place name. For daypart `late`, late-friendly places come before all the others.
  */
-export function rankLeads(results: unknown[], kind: LeadsKind, env: Env, daypart: LeadsDaypart | null = null): Lead[] {
+export function rankLeads(results: unknown[], kind: LeadsKind, env: Env, daypart: LeadsDaypart | null = null, limit = MAX_LEADS): Lead[] {
   const seen = new Set<string>();
   return results
     .map(obj)
@@ -194,24 +256,111 @@ export function rankLeads(results: unknown[], kind: LeadsKind, env: Env, daypart
       return true;
     })
     .sort((a, b) => a.tier - b.tier)
-    .slice(0, MAX_LEADS)
+    .slice(0, limit)
     .map(({ lead }) => lead);
 }
 
-export async function buildLeads(query: LeadsQuery, deps: { fetch: FetchLike; env: Env; now: () => number; timeoutMs?: number }): Promise<LeadsResponse> {
-  const base = { v: 1 as const, cell: query.cell, kind: query.kind, daypart: query.daypart, fetched: new Date(deps.now()).toISOString().replace(/\.\d{3}Z$/, "Z") };
+export interface HoursDeps {
+  /** Dormant while HOURS_TTL_MS is 0 (see hours.ts); filled again only when caching is allowed. */
+  hoursCache: HoursCache;
+  meter: PremiumMeter;
+  log: (line: string) => void;
+}
+
+const rawId = (lead: Lead) => lead.id.replace(/^fsq:/, "");
+
+/**
+ * One search for the pool: Pro fields, or Pro plus `hours` (one Premium call) when the start is from
+ * 9:30 pm and the daily cap allows it. A failed Premium search falls back to the Pro search, so the
+ * pool still comes back, with unknown hours.
+ */
+export async function buildLeads(
+  query: LeadsQuery,
+  deps: { fetch: FetchLike; env: Env; now: () => number; timeoutMs?: number; log?: (line: string) => void } & Partial<Omit<HoursDeps, "log">>,
+  at: StartPoint | null = null,
+): Promise<LeadsResponse & { premium: boolean }> {
+  const base = {
+    v: 1 as const, cell: query.cell, kind: query.kind, daypart: query.daypart, start: null, tz: null,
+    fetched: new Date(deps.now()).toISOString().replace(/\.\d{3}Z$/, "Z"),
+  };
   const apiKey = deps.env.FOURSQUARE_API_KEY?.trim();
-  if (!apiKey) return { ...base, items: [], source: "no_key" };
-  try {
-    const body = obj(await getJson(
-      { fetch: deps.fetch, env: deps.env, timeoutMs: deps.timeoutMs ?? LEADS_TIMEOUT_MS },
-      leadsUrl(query),
-      { authorization: `Bearer ${apiKey}`, "x-places-api-version": FOURSQUARE_API_VERSION },
-    ));
-    return { ...base, items: rankLeads(arr(body?.results), query.kind, deps.env, query.daypart), source: "ok" };
-  } catch (error) {
-    return { ...base, items: [], source: statusOf(error) };
+  if (!apiKey) return { ...base, items: [], source: "no_key", premium: false };
+  const headers = { authorization: `Bearer ${apiKey}`, "x-places-api-version": FOURSQUARE_API_VERSION };
+  const log = deps.log ?? (() => {});
+  const meter = deps.meter ?? new PremiumMeter(deps.now);
+  const ctx = { fetch: deps.fetch, env: deps.env, timeoutMs: deps.timeoutMs ?? LEADS_TIMEOUT_MS };
+  let premium = false;
+  if (needsHours(query.daypart, at)) {
+    if (meter.allow(premiumCap(deps.env))) premium = true;
+    else log(JSON.stringify({ scope: "its-a-date-leads", event: "premium_capped", field: "hours" }));
   }
+  let body: Json | null = null;
+  if (premium) {
+    meter.record("hours", log);
+    try {
+      body = obj(await getJson(ctx, leadsUrl(query, true), headers));
+    } catch (error) {
+      log(JSON.stringify({ scope: "its-a-date-leads", event: "premium_failed", field: "hours", source: statusOf(error) }));
+      premium = false;
+    }
+  }
+  if (!body) {
+    try {
+      body = obj(await getJson(ctx, leadsUrl(query), headers));
+    } catch (error) {
+      return { ...base, items: [], source: statusOf(error), premium: false };
+    }
+  }
+  const results = arr(body?.results);
+  let pool = rankLeads(results, query.kind, deps.env, query.daypart, LEADS_FETCH_LIMIT);
+  if (premium) {
+    const hoursById = new Map<string, HoursInterval[] | null>();
+    for (const place of results.map(obj)) {
+      const id = place ? placeIdOf(place) : null;
+      if (place && id) hoursById.set(id, parseFoursquareHours(place.hours));
+    }
+    // Dormant: kept so a 7-day hours cache can return once Foursquare allows it (HOURS_TTL_MS > 0).
+    if (hoursCacheEnabled() && deps.hoursCache) for (const [id, hours] of hoursById) deps.hoursCache.set(id, hours);
+    pool = pool.map((lead) => {
+      const hours = hoursById.get(rawId(lead)) ?? null;
+      return { ...lead, hours, hoursUnknown: hours === null };
+    });
+  }
+  return { ...base, items: pool, source: "ok", premium };
+}
+
+/** Why a place left the pool for this start. */
+export type HoursDrop = "closed" | "closing_soon" | "unknown_late";
+
+/**
+ * Applies the start to a pool: openUntil for known hours, and the drops. A place closed at the start
+ * or open less than 60 more minutes drops. From 10:30 pm to 5 am a place with unknown hours stays
+ * only when it is a bar (any drinks lead, or a bar category) or late-friendly. Without a start, or
+ * for morning and afternoon, nothing is dropped. Trimmed to MAX_LEADS.
+ */
+export function finishLeads(pool: LeadsResponse, query: LeadsQuery, at: StartPoint | null): { response: LeadsResponse; dropped: Record<HoursDrop, number> } {
+  const dropped: Record<HoursDrop, number> = { closed: 0, closing_soon: 0, unknown_late: 0 };
+  let items = pool.items;
+  if (at && wantsHours(query.daypart)) {
+    items = items.flatMap((lead): Lead[] => {
+      if (lead.hours) {
+        const open = minutesOpenAfter(lead.hours, at.weekMinute);
+        if (open === 0) { dropped.closed += 1; return []; }
+        if (open < MIN_OPEN_AFTER_START) { dropped.closing_soon += 1; return []; }
+        return [{ ...lead, openUntil: open }];
+      }
+      if (isLateStart(at.dayMinute)) {
+        const bar = query.kind === "drinks" || lead.categories.some((name) => isBarCategory({ id: null, name }));
+        if (!bar && !lead.lateFriendly) { dropped.unknown_late += 1; return []; }
+      }
+      return [lead];
+    });
+  }
+  const { v, cell, kind, daypart, fetched, source } = pool;
+  return {
+    response: { v, cell, kind, daypart, start: query.start, tz: query.tz, fetched, items: items.slice(0, MAX_LEADS), source },
+    dropped,
+  };
 }
 
 export interface LeadsDeps {
@@ -222,6 +371,10 @@ export interface LeadsDeps {
   limiter: RateLimiter;
   log: (line: string) => void;
   timeoutMs?: number;
+  /** Per-place hours: dormant while HOURS_TTL_MS is 0. */
+  hoursCache?: HoursCache;
+  /** Counts Premium calls (in memory and in the logs). */
+  meter?: PremiumMeter;
 }
 
 function json(body: unknown, status: number, headers: Record<string, string>): Response {
@@ -246,12 +399,32 @@ export async function handleLeadsRequest(request: Request, deps: LeadsDeps): Pro
   // No key: answer at once, never cached, so leads start as soon as the key is added.
   if (!deps.env.FOURSQUARE_API_KEY?.trim()) {
     deps.log(JSON.stringify({ scope: "its-a-date-leads", event: "served", source: "no_key" }));
-    return json(await buildLeads(parsed.query, deps), 200, { "cache-control": "no-store" });
+    return json(finishLeads(await buildLeads(parsed.query, deps), parsed.query, null).response, 200, { "cache-control": "no-store" });
   }
-  const { value, cache } = await deps.cache.get(leadsKey(parsed.query), async () => {
-    const response = await buildLeads(parsed.query, deps);
-    return { value: response, ttl: response.source === "ok" ? FRESH_MS : DEGRADED_MS };
-  });
-  deps.log(JSON.stringify({ scope: "its-a-date-leads", event: "served", cache, source: value.source, kind: value.kind, items: value.items.length }));
-  return json(value, 200, { "cache-control": value.source === "ok" ? LEADS_CACHE_CONTROL : LEADS_DEGRADED_CACHE_CONTROL });
+  const { query } = parsed;
+  const at = query.start && query.tz ? resolveStart(query.start, query.tz, deps.now()) : null;
+  const meter = deps.meter ?? new PremiumMeter(deps.now);
+  // Only a recent failure is cached (it has no Foursquare fields); a pool is built fresh every time.
+  const key = leadsKey(query);
+  const failed = deps.cache.peek(key);
+  let pool: LeadsResponse;
+  let cache: "hit" | "miss";
+  let premium = false;
+  if (failed?.fresh) {
+    pool = failed.value;
+    cache = "hit";
+  } else {
+    const built = await buildLeads(query, { ...deps, meter }, at);
+    premium = built.premium;
+    pool = built;
+    cache = "miss";
+    if (built.source !== "ok") deps.cache.set(key, { ...built, items: [] }, DEGRADED_MS);
+  }
+  const { response: value, dropped } = finishLeads(pool, query, at);
+  deps.log(JSON.stringify({
+    scope: "its-a-date-leads", event: "served", cache, source: value.source, kind: value.kind, items: value.items.length,
+    ...(wantsHours(query.daypart) ? { timed: !!at, premium, dropped, premiumToday: meter.countToday } : {}),
+  }));
+  const cacheControl = value.source !== "ok" ? LEADS_DEGRADED_CACHE_CONTROL : LEADS_NO_STORE;
+  return json(value, 200, { "cache-control": cacheControl });
 }

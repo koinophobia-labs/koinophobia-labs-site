@@ -43,8 +43,13 @@ export function parsePhotoQuery(params: URLSearchParams): PhotoParse {
   return { ok: true, query: { lat, lng, name, kind: (kindRaw as SupplyKind | null) } };
 }
 
-/** Cached per (name, rounded point). Kind changes the rules, so it is part of the key too. */
+/**
+ * Cached per (name, rounded point). Kind changes the rules, so it is part of the key too. A
+ * Foursquare venue (from supply) is keyed by its Foursquare id only: the cached value is our
+ * Commons answer, and no Foursquare name or location is kept (WO-0366).
+ */
 export function photoKey(query: PhotoQuery): string {
+  if (query.cacheId) return `id:${query.cacheId}|${query.kind ?? ""}`;
   return `${query.name.toLowerCase()}|${round4(query.lat).toFixed(4)},${round4(query.lng).toFixed(4)}|${query.kind ?? ""}`;
 }
 

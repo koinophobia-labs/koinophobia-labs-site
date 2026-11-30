@@ -24,8 +24,14 @@ export const VERIFY_LIMIT = 5;
 /** Places Pro fields only (no Premium): the name plus categories, chains, location, distance. */
 export const VERIFY_FIELDS = "name,categories,chains,location,distance";
 export const VERIFY_TIMEOUT_MS = 4000;
+/**
+ * Answers with no Foursquare fields (no match) are ours and are cached 30 days. A match carries
+ * Foursquare's name, categories and chain, which a self-service account may not cache (only ids),
+ * so it is never stored and is sent `no-store` (WO-0366).
+ */
 export const VERIFY_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 export const VERIFY_CACHE_CONTROL = "s-maxage=2592000, stale-while-revalidate";
+export const VERIFY_MATCH_CACHE_CONTROL = "no-store";
 export const VERIFY_DEGRADED_CACHE_CONTROL = "s-maxage=300, stale-while-revalidate";
 /**
  * v5 (FIXES-BUILD-12 S2): a Foursquare result is the same place only when its name has every
@@ -307,10 +313,20 @@ export async function handleVerifyRequest(request: Request, deps: VerifyDeps): P
     deps.log(JSON.stringify({ scope: "its-a-date-verify", event: "served", status: "no_key" }));
     return json(noMatch("no_key"), 200, { "cache-control": "no-store" });
   }
-  const { value, cache } = await deps.cache.get(verifyKey(parsed.query), async () => {
-    const outcome = await lookupPlace(parsed.query, deps);
-    return { value: outcome, ttl: outcome.status === "ok" ? VERIFY_TTL_MS : DEGRADED_MS };
-  });
+  // Only answers without Foursquare fields are cached: no match (30 days) and failures (5 minutes).
+  const key = verifyKey(parsed.query);
+  const hit = deps.cache.peek(key);
+  let value: VerifyOutcome;
+  let cache: "hit" | "miss";
+  if (hit?.fresh) {
+    value = hit.value;
+    cache = "hit";
+  } else {
+    value = await lookupPlace(parsed.query, deps);
+    cache = "miss";
+    if (!value.result.match) deps.cache.set(key, value, value.status === "ok" ? VERIFY_TTL_MS : DEGRADED_MS);
+  }
   deps.log(JSON.stringify({ scope: "its-a-date-verify", event: "served", cache, status: value.status, match: value.result.match, dateWorthy: value.result.dateWorthy }));
-  return json(value.result, 200, { "cache-control": value.status === "ok" ? VERIFY_CACHE_CONTROL : VERIFY_DEGRADED_CACHE_CONTROL });
+  const cacheControl = value.result.match ? VERIFY_MATCH_CACHE_CONTROL : value.status === "ok" ? VERIFY_CACHE_CONTROL : VERIFY_DEGRADED_CACHE_CONTROL;
+  return json(value.result, 200, { "cache-control": cacheControl });
 }
