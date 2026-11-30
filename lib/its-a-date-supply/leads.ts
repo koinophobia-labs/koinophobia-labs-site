@@ -1,13 +1,15 @@
 import { trustedClientKey } from "@/lib/acquisition/intake-abuse";
 import { DEGRADED_MS, RateLimiter, SupplyCache } from "./cache";
 import { FSQ_V7, isBarCategory, isDaytimeOnly, isFoodCategory, isLateFriendly } from "./daypart";
-import { FSQ, KIND_CATEGORY_IDS, categoryRefs, judgeFoursquarePlace } from "./date-worthy";
+import { FSQ, KIND_CATEGORY_IDS, categoryRefs, judgeFoursquarePlace, normalizeName, pinDropReasons, type CategoryRef } from "./date-worthy";
 import { FOURSQUARE_API_VERSION, FOURSQUARE_ATTR, FOURSQUARE_ENDPOINT, mapFoursquarePlace, placeNameKey } from "./foursquare";
+import { sharedHoursOverrides, type HoursOverrides } from "./hours-overrides";
+import { eveningMinute, lastCallFor, minStayFor, saneHours, stateFor } from "./last-call";
 import {
-  HoursCache, MIN_OPEN_AFTER_START, PremiumMeter, hoursCacheEnabled, isHoursStart, isLateStart, isTimeZone, minutesOpenAfter,
+  HoursCache, PremiumMeter, hoursCacheEnabled, isHoursStart, isLateStart, isTimeZone, minutesOpenAfter,
   parseFoursquareHours, placeIdOf, premiumCap, resolveStart, type HoursInterval, type StartPoint,
 } from "./hours";
-import { arr, errorDetail, getJson, obj, statusOf, type Json } from "./http";
+import { arr, errorDetail, getJson, num, obj, statusOf, str, type Json } from "./http";
 import { cellOf, round2 } from "./input";
 import { sharedFoursquareSpend, underBudget, type FoursquareSpend } from "./spend";
 import type { Env, FetchLike, SourceStatus } from "./types";
@@ -33,6 +35,14 @@ import { classifyPlace, type DateWorthy, type TableService } from "./verify";
  * Premium call in place of the Pro one). Every item carries `hours`, `openUntil` and
  * `hoursUnknown`. A place closed at the start or closing within 60 minutes of it drops, and from
  * 10:30 pm a place with unknown hours stays only when it is a bar or late-friendly.
+ *
+ * Build 17 (FIXES-BUILD-17 items 1, 2, 6 and 7, WO-0368): "open 24 hours" on a place that isn't
+ * 24-hour friendly is unknown hours; every close is capped at the state's last call; researched
+ * hours (./hours-overrides.json) replace Foursquare's; a place open exactly the minimum (60 for
+ * dinner, 45 for drinks) drops; adult names and addresses, junk names, government buildings and
+ * places sharing a pin with an adult venue or a government building drop; and from 10:30 pm an
+ * unknown-hours lead needs Foursquare popularity (Premium, asked on the same hours search, so no
+ * extra call) or, without it, a lounge needs a name that reads like a venue.
  *
  * Nothing from Foursquare is cached (its Usage Guidelines allow only ids on a self-service
  * account): no pool cache, no hours cache, and `Cache-Control: no-store` on answers with places.
@@ -61,7 +71,13 @@ export const LEADS_FIELDS = "fsq_place_id,name,latitude,longitude,categories,cha
  * Premium call whatever the number of places, which is cheaper than a details call per place.
  * `hours_popular` is Premium as well and is never requested.
  */
-export const LEADS_HOURS_FIELDS = `${LEADS_FIELDS},hours`;
+export const LEADS_HOURS_FIELDS = `${LEADS_FIELDS},hours,popularity`;
+/**
+ * Build 17: from 10:30 pm an unknown-hours lead needs Foursquare `popularity` (0–1) at least this.
+ * `popularity` is a Premium field; it rides on the hours search, which is already one Premium call
+ * counted by the daily cap and the monthly spend cap, so it adds no call and no cost.
+ */
+export const MIN_LATE_POPULARITY = 0.5;
 
 export interface LeadsQuery {
   lat: number;
@@ -172,6 +188,15 @@ export interface Lead {
   openUntil: number | null;
   /** True when Foursquare has no hours for the place (or hours weren't requested: morning and afternoon). */
   hoursUnknown: boolean;
+  /**
+   * Build 17: the close as minutes after midnight of the night's date (the requested start on the
+   * evening's clock plus `openUntil`, so 1:00 am is 1500), or null. Reflects the last-call cap.
+   */
+  closeTonight: number | null;
+  /** Build 17: where `hours` came from: "foursquare", "override" (our researched hours) or null. */
+  hoursSource: "foursquare" | "override" | null;
+  /** Build 17: nights (1 = Monday) a researched override says the place is closed; omitted when none. */
+  closedDays?: number[];
   url: string;
   attr: string;
 }
@@ -231,6 +256,8 @@ export function judgeLead(place: Json, kind: LeadsKind, env: Env, daypart: Leads
       hours: null,
       openUntil: null,
       hoursUnknown: true,
+      closeTonight: null,
+      hoursSource: null,
       url: item.url,
       attr: FOURSQUARE_ATTR,
     },
@@ -243,10 +270,12 @@ export function judgeLead(place: Json, kind: LeadsKind, env: Env, daypart: Leads
  */
 export function rankLeads(results: unknown[], kind: LeadsKind, env: Env, daypart: LeadsDaypart | null = null, limit = MAX_LEADS): Lead[] {
   const seen = new Set<string>();
-  return results
-    .map(obj)
-    .flatMap((place) => {
-      const judged = place ? judgeLead(place, kind, env, daypart) : null;
+  const places = results.map(obj);
+  // v9: a place sharing a pin with an adult venue or a government building in the same answer drops.
+  const pinned = pinDropReasons(places);
+  return places
+    .flatMap((place, index) => {
+      const judged = place && !pinned.has(index) ? judgeLead(place, kind, env, daypart) : null;
       return judged ? [judged] : [];
     })
     .filter(({ lead }) => {
@@ -267,8 +296,32 @@ export interface HoursDeps {
   meter: PremiumMeter;
   /** The monthly Foursquare cap (WO-0367), on top of the daily Premium cap. */
   spend: FoursquareSpend;
+  /** Build 17: researched hours that replace Foursquare's (defaults to ./hours-overrides.json). */
+  overrides: HoursOverrides;
   log: (line: string) => void;
 }
+
+/** A pool lead before finishLeads: `weakLate` marks an unknown-hours lead with no late signal (never sent). */
+export type PoolLead = Lead & { weakLate?: boolean };
+
+/** Words that alone don't make a venue name ("Lobby Lounge", "Mezzanine Bar 2", "VIP Room"). */
+const GENERIC_VENUE_WORDS = new Set([
+  "a", "an", "the", "at", "of", "and", "on", "in", "lounge", "bar", "lobby", "mezzanine", "room", "floor", "suite", "level", "hall",
+  "atrium", "terrace", "deck", "vip", "area", "club", "senate", "house", "chamber", "rotunda", "office", "conference", "ballroom",
+  "salon", "private", "event", "events", "space", "upper", "lower", "main", "east", "west", "north", "south", "happy", "hour",
+  "st", "nd", "rd", "th", "wing", "tower", "building", "center", "centre",
+]);
+
+/**
+ * A basic venue check for a name with no other signal: at least one word of three or more letters
+ * that isn't generic. "Senate Mezzanine 2" and "Lobby Lounge" fail; "Level 9 Rooftop" and "Room 4
+ * Dessert" pass on "rooftop" and "dessert".
+ */
+export function looksLikeVenueName(name: string): boolean {
+  return normalizeName(name).split(" ").some((w) => /^[a-z]{3,}$/.test(w) && !GENERIC_VENUE_WORDS.has(w));
+}
+
+const isLoungeCategory = (name: string) => /\blounge\b/i.test(name);
 
 const rawId = (lead: Lead) => lead.id.replace(/^fsq:/, "");
 
@@ -330,46 +383,90 @@ export async function buildLeads(
     }
   }
   const results = arr(body?.results);
-  let pool = rankLeads(results, query.kind, deps.env, query.daypart, LEADS_FETCH_LIMIT);
-  if (premium) {
-    const hoursById = new Map<string, HoursInterval[] | null>();
-    for (const place of results.map(obj)) {
-      const id = place ? placeIdOf(place) : null;
-      if (place && id) hoursById.set(id, parseFoursquareHours(place.hours));
-    }
-    // Dormant: kept so a 7-day hours cache can return once Foursquare allows it (HOURS_TTL_MS > 0).
-    if (hoursCacheEnabled() && deps.hoursCache) for (const [id, hours] of hoursById) deps.hoursCache.set(id, hours);
-    pool = pool.map((lead) => {
-      const hours = hoursById.get(rawId(lead)) ?? null;
-      return { ...lead, hours, hoursUnknown: hours === null };
+  let pool: PoolLead[] = rankLeads(results, query.kind, deps.env, query.daypart, LEADS_FETCH_LIMIT);
+  const overrides = deps.overrides ?? sharedHoursOverrides;
+  const raw = new Map<string, { hours: HoursInterval[] | null; region: string | null; popularity: number | null; cats: CategoryRef[] }>();
+  for (const place of results.map(obj)) {
+    const id = place ? placeIdOf(place) : null;
+    if (!place || !id) continue;
+    raw.set(id, {
+      hours: premium ? parseFoursquareHours(place.hours) : null,
+      region: str(obj(place.location)?.region),
+      popularity: premium ? num(place.popularity) : null,
+      cats: categoryRefs(place),
     });
   }
+  // Dormant: kept so a 7-day hours cache can return once Foursquare allows it (HOURS_TTL_MS > 0).
+  if (premium && hoursCacheEnabled() && deps.hoursCache) for (const [id, r] of raw) deps.hoursCache.set(id, r.hours);
+  const point = { lat: query.lat, lng: query.lng };
+  pool = pool.map((lead): PoolLead => {
+    const r = raw.get(rawId(lead));
+    let next: PoolLead = lead;
+    if (premium) {
+      // Build 17: "open 24 hours" on a bar or restaurant is unknown; closes are capped at last call.
+      const sane = saneHours(r?.hours ?? null, lead.name, r?.cats ?? [], lastCallFor(stateFor(r?.region, point, query.tz)));
+      next = { ...lead, hours: sane.hours, hoursUnknown: sane.hours === null, hoursSource: sane.hours ? "foursquare" : null };
+    }
+    // Build 17: our researched hours replace Foursquare's (and need no Premium call).
+    const override = overrides.find(lead.name, lead.lat, lead.lng);
+    if (override) {
+      const hours = override.hours ?? next.hours;
+      next = {
+        ...next, hours, hoursUnknown: hours === null, hoursSource: override.hours ? "override" : next.hoursSource,
+        ...(override.closedDays.length ? { closedDays: override.closedDays } : {}),
+      };
+    }
+    if (next.hoursUnknown && !override) {
+      // Build 17: the late signal for an unknown-hours lead (used from 10:30 pm by finishLeads).
+      const popularity = r?.popularity ?? null;
+      const weakLate = popularity !== null
+        ? popularity < MIN_LATE_POPULARITY
+        : lead.categories.some(isLoungeCategory) && !looksLikeVenueName(lead.name);
+      if (weakLate) next = { ...next, weakLate };
+    }
+    return next;
+  });
   return { ...base, items: pool, source: "ok", premium };
 }
 
 /** Why a place left the pool for this start. */
-export type HoursDrop = "closed" | "closing_soon" | "unknown_late";
+export type HoursDrop = "closed" | "closing_soon" | "unknown_late" | "weak_late";
 
 /**
  * Applies the start to a pool: openUntil for known hours, and the drops. A place closed at the start
  * or open less than 60 more minutes drops. From 10:30 pm to 5 am a place with unknown hours stays
  * only when it is a bar (any drinks lead, or a bar category) or late-friendly. Without a start, or
  * for morning and afternoon, nothing is dropped. Trimmed to MAX_LEADS.
+ *
+ * Build 17: a place open exactly the minimum (60 for dinner, 45 for drinks) drops too; a researched
+ * closed night drops; `closeTonight` is the close on the night's clock; and from 10:30 pm an
+ * unknown-hours lead with no late signal (`weakLate`: low popularity, or a lounge with a name that
+ * doesn't read like a venue) drops.
  */
 export function finishLeads(pool: LeadsResponse, query: LeadsQuery, at: StartPoint | null): { response: LeadsResponse; dropped: Record<HoursDrop, number> } {
-  const dropped: Record<HoursDrop, number> = { closed: 0, closing_soon: 0, unknown_late: 0 };
-  let items = pool.items;
+  const dropped: Record<HoursDrop, number> = { closed: 0, closing_soon: 0, unknown_late: 0, weak_late: 0 };
+  let items: Lead[] = (pool.items as PoolLead[]).map((lead) => {
+    const { weakLate, ...rest } = lead;
+    void weakLate;
+    return rest;
+  });
+  const weak = new Set((pool.items as PoolLead[]).filter((lead) => lead.weakLate).map((lead) => lead.id));
   if (at && wantsHours(query.daypart)) {
+    // The night's weekday: a start before 5 am belongs to the evening before.
+    const night = at.dayMinute < 5 * 60 ? ((at.isoDay + 5) % 7) + 1 : at.isoDay;
+    const minStay = minStayFor(query.kind);
     items = items.flatMap((lead): Lead[] => {
+      if (lead.closedDays?.includes(night)) { dropped.closed += 1; return []; }
       if (lead.hours) {
         const open = minutesOpenAfter(lead.hours, at.weekMinute);
         if (open === 0) { dropped.closed += 1; return []; }
-        if (open < MIN_OPEN_AFTER_START) { dropped.closing_soon += 1; return []; }
-        return [{ ...lead, openUntil: open }];
+        if (open <= minStay) { dropped.closing_soon += 1; return []; }
+        return [{ ...lead, openUntil: open, closeTonight: eveningMinute(at.dayMinute) + open }];
       }
       if (isLateStart(at.dayMinute)) {
         const bar = query.kind === "drinks" || lead.categories.some((name) => isBarCategory({ id: null, name }));
         if (!bar && !lead.lateFriendly) { dropped.unknown_late += 1; return []; }
+        if (weak.has(lead.id)) { dropped.weak_late += 1; return []; }
       }
       return [lead];
     });
@@ -395,6 +492,8 @@ export interface LeadsDeps {
   meter?: PremiumMeter;
   /** The monthly Foursquare cap (WO-0367). Defaults to the instance-wide gate. */
   spend?: FoursquareSpend;
+  /** Build 17: researched hours (defaults to ./hours-overrides.json). */
+  overrides?: HoursOverrides;
 }
 
 function json(body: unknown, status: number, headers: Record<string, string>): Response {

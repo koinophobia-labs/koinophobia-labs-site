@@ -1,0 +1,36 @@
+{
+ "about": "Copy of date-planner shared/planner-vectors.json (v8) lastCall and lateRules, kept in sync by tests/its-a-date-build17.test.ts when the shared folder is on this machine.",
+ "plannerVectorsVersion": 8,
+ "lastCall": {
+  "about": "Build 17. Latest plausible close for bars and restaurants by US state, in minutes after midnight of the night's date (120 = 2:00 am). A source close later than this is capped here. 'Open 24 hours' on a bar or restaurant that isn't 24h-friendly counts as unknown hours.",
+  "default": 120,
+  "states": {
+   "MA": 120,
+   "CA": 120,
+   "GA": 150,
+   "IL": 120,
+   "NY": 240,
+   "CO": 120,
+   "WA": 120,
+   "TX": 120,
+   "TN": 180,
+   "DC": 180
+  },
+  "trust24hCategories": [
+   "Diner",
+   "Hotel",
+   "24 Hour",
+   "Convenience",
+   "Donut Shop"
+  ]
+ },
+ "lateRules": {
+  "about": "Build 17. Every stop ends by its known close; if clamping leaves less than minStayMinutes (dinner minStayDinnerMinutes), drop it. No second stop may start after secondStopLatestStart unless its close is known and later. After lateCultureFrom, culture needs a known close or a known late showing, like dinner. A boundary openUntil (== the minimum) is dropped. 'Tomorrow' before tomorrowMeansTodayUntil means today's date. Copy says 'tonight' until tonightUntil.",
+  "minStayMinutes": 45,
+  "minStayDinnerMinutes": 60,
+  "secondStopLatestStart": "01:30",
+  "lateCultureFrom": "22:30",
+  "tomorrowMeansTodayUntil": "04:00",
+  "tonightUntil": "04:00"
+ }
+}

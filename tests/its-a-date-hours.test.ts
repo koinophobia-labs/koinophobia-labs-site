@@ -162,7 +162,7 @@ test("Osteria Marco: closed at 10:45 pm Sunday (9 pm close), closing within the 
   const monday = harness("denver-osteria-marco.json", { now: DEN_MON_2100 });
   assert.deepEqual(names((await monday.ask(`${DEN}&daypart=evening&start=21:30&${DEN_TZ}`)).body), []);
   const served = monday.logs.map((l) => JSON.parse(l)).filter((l) => l.event === "served");
-  assert.deepEqual(served[0].dropped, { closed: 0, closing_soon: 1, unknown_late: 0 });
+  assert.deepEqual(served[0].dropped, { closed: 0, closing_soon: 1, unknown_late: 0, weak_late: 0 });
   const friday = (await harness("denver-osteria-marco.json", { now: DEN_FRI_2100 }).ask(`${DEN}&daypart=evening&start=21:30&${DEN_TZ}`)).body;
   assert.equal(item(friday, "Osteria Marco")?.openUntil, 90);
 });
@@ -192,7 +192,7 @@ test("start and tz are checked", () => {
 // v8: daytime names
 
 test("v8: Atlanta Breakfast Club (American Restaurant only) drops for evening and late, stays for morning", async () => {
-  assert.equal(DATE_WORTHY_VERSION, 8);
+  assert.ok(DATE_WORTHY_VERSION >= 8);
   for (const daypart of ["evening", "late"]) {
     const { body } = await harness("atlanta-breakfast-club.json", { now: NYC_2255 }).ask(`lat=33.76&lng=-84.39&kind=dinner&daypart=${daypart}`);
     assert.deepEqual(names(body), ["South City Kitchen Midtown"], daypart);

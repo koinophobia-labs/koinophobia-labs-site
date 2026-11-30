@@ -4,7 +4,7 @@ import { distinctiveWords, words } from "./commons";
 import {
   CHAIN_DROP_CATEGORY_IDS, DROP_CATEGORY_IDS, FSQ, UNSURE_CATEGORY_IDS, categoryRefs, hardDropReason, hasCounterName, hasDiningCategory,
   isBlockedChain, isChainDropCategory, isDropCategory, isFastFoodCategory, isSecondTierChain, isUnsureCategory, matchesNamePattern,
-  normalizeName,
+  normalizeName, pinDropReasons, streetAddressOf,
 } from "./date-worthy";
 import { FOURSQUARE_API_VERSION, FOURSQUARE_ENDPOINT } from "./foursquare";
 import { arr, errorDetail, getJson, num, obj, statusOf, str, type Json } from "./http";
@@ -242,7 +242,7 @@ export function classifyPlace(place: Json): VerifyResult {
   const result = (dateWorthy: DateWorthy, reason: VerifyReason): VerifyResult =>
     ({ v: 1, match: true, name: name || null, categories, chain, chainName, tableService, dateWorthy, reason });
 
-  const hard = hardDropReason(name, refs);
+  const hard = hardDropReason(name, refs, streetAddressOf(place));
   // Never a lead in any role, so no table-service claim either.
   if (hard) return { ...result("drop", hard), tableService: "unknown" };
 
@@ -285,8 +285,14 @@ export async function lookupPlace(
     ));
     if (!call) return { result: noMatch("error"), status: "error", budget: true };
     const body = obj(call.value);
-    const place = pickMatch(query.name, arr(body?.results));
-    return { result: place ? classifyPlace(place) : noMatch("no_match"), status: "ok" };
+    const results = arr(body?.results);
+    const place = pickMatch(query.name, results);
+    if (!place) return { result: noMatch("no_match"), status: "ok" };
+    const result = classifyPlace(place);
+    // v9: a match sharing a pin with an adult venue or a government building in the same answer drops.
+    const pinned = pinDropReasons(results.map(obj)).get(results.indexOf(place));
+    if (pinned && result.dateWorthy !== "drop") return { result: { ...result, dateWorthy: "drop", reason: pinned, tableService: "unknown" }, status: "ok" };
+    return { result, status: "ok" };
   } catch (error) {
     const status = statusOf(error);
     return { result: noMatch(status), status, error: errorDetail(error) };
