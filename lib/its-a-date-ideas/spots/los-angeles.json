@@ -1,0 +1,1709 @@
+{
+  "version": 1,
+  "city": "Los Angeles",
+  "checked": "2026-11-29",
+  "spots": [
+    {
+      "id": "la-josephine-silver-lake",
+      "name": "Josephine",
+      "area": "Silver Lake",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.9,
+        "lively": 0.3,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Candlelit French bistro in a bungalow; split the steak frites",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/los-angeles/guides/the-best-date-night-restaurants-in-los-angeles"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-donnas-echo-park",
+      "name": "Donna's",
+      "area": "Echo Park",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.6,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.4
+      },
+      "price": "$$",
+      "best": "dinner",
+      "why": "Red-sauce Italian with a bar and dining room that blew up online",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": true,
+      "sources": [
+        "https://theinfatuation.com/los-angeles/guides/la-tiktok-restaurants"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-bar-etoile",
+      "name": "Bar Etoile",
+      "area": "Melrose Hill",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "bistro",
+        "winebar"
+      ],
+      "vibe": {
+        "cozy": 0.85,
+        "lively": 0.4,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$$",
+      "best": "late",
+      "why": "Horseshoe bar, banquettes and natural wine; a little Paris evening",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/los-angeles/guides/the-best-date-night-restaurants-in-los-angeles",
+        "https://blog.resy.com/2026/01/date-night-los-angeles/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-wildes-los-feliz",
+      "name": "Wilde's",
+      "area": "Los Feliz",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.85,
+        "lively": 0.3,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.5
+      },
+      "price": "$$$",
+      "best": "weeknight",
+      "why": "British comfort food in a snug wood-paneled room",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://blog.resy.com/2026/01/date-night-los-angeles/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-camelia-arts-district",
+      "name": "Camélia",
+      "area": "Arts District",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.5,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.75
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "French-Japanese brasserie with a sultry, low-lit room",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/los-angeles/guides/the-best-date-night-restaurants-in-los-angeles"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-sams-place-highland-park",
+      "name": "Sam's Place",
+      "area": "Highland Park",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "winebar",
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.85,
+        "lively": 0.4,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.5
+      },
+      "price": "$$$",
+      "best": "late",
+      "why": "Wood-paneled wine bar where steak and charcuterie make it dinner",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/los-angeles/guides/the-best-date-night-restaurants-in-los-angeles"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-san-damian-venice",
+      "name": "San Damian",
+      "area": "Venice",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.6,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0.2,
+        "fancy": 0.6
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Mexican seafood and mezcal in a sexy room near the beach",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/los-angeles/guides/the-best-date-night-restaurants-in-los-angeles"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-juliet-culver-city",
+      "name": "Juliet",
+      "area": "Culver City",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.75,
+        "lively": 0.5,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.3,
+        "fancy": 0.7
+      },
+      "price": "$$$",
+      "best": "golden hour",
+      "why": "Parisian-style bistro with lots of Champagne and an intimate terrace",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://blog.resy.com/2026/01/date-night-los-angeles/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-rustic-canyon",
+      "name": "Rustic Canyon",
+      "area": "Santa Monica",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.4,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Seasonal Santa Monica staple with warm service and a wood-lined room",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://blog.resy.com/2026/01/date-night-los-angeles/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-yamashiro-hollywood",
+      "name": "Yamashiro",
+      "area": "Hollywood Hills",
+      "lat": 34.105854,
+      "lng": -118.342294,
+      "kinds": [
+        "bistro",
+        "viewpoint"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.4,
+        "culture": 0.4,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.5,
+        "fancy": 0.8
+      },
+      "price": "$$$$",
+      "best": "sunset",
+      "why": "Kyoto-style hilltop palace with koi ponds and big city views",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://blog.resy.com/2026/01/date-night-los-angeles/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-alta-adams",
+      "name": "Alta Adams",
+      "area": "West Adams",
+      "lat": 34.032643,
+      "lng": -118.360053,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.75,
+        "lively": 0.5,
+        "culture": 0.4,
+        "play": 0,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0.2,
+        "fancy": 0.5
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Soul food done with polish in a West Adams bungalow and patio",
+      "photogenic": false,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/los-angeles/guides/black-owned-businesses-in-south-la"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-two-hommes",
+      "name": "Two Hommés",
+      "area": "Inglewood",
+      "lat": 33.974718,
+      "lng": -118.357539,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.5,
+        "culture": 0.4,
+        "play": 0,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "West African-inspired cooking for a dressed-up Inglewood night",
+      "photogenic": true,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/los-angeles/guides/black-owned-businesses-in-south-la"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-harold-and-belles",
+      "name": "Harold & Belle's",
+      "area": "Jefferson Park",
+      "lat": 34.025524,
+      "lng": -118.327459,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.4,
+        "culture": 0.5,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.5
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Creole classics from a family-run room open since 1969",
+      "photogenic": false,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/los-angeles/guides/black-owned-businesses-in-south-la"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-the-serving-spoon",
+      "name": "The Serving Spoon",
+      "area": "Inglewood",
+      "lat": 33.976321,
+      "lng": -118.363325,
+      "kinds": [
+        "brunch"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.5,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.1
+      },
+      "price": "$$",
+      "best": "weekend brunch",
+      "why": "Soul-food breakfast spot with a James Beard America's Classics nod",
+      "photogenic": false,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/los-angeles/guides/black-owned-businesses-in-south-la"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-vandell",
+      "name": "Vandell",
+      "area": "Los Feliz",
+      "lat": 34.107301,
+      "lng": -118.287281,
+      "kinds": [
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.4,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0.2,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$",
+      "best": "nightcap",
+      "why": "Retro bar known for negronis made with vintage Campari",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/los-angeles/guides/the-best-cocktail-bars-in-los-angeles"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-thunderbolt",
+      "name": "Thunderbolt",
+      "area": "Echo Park",
+      "lat": 34.066523,
+      "lng": -118.254221,
+      "kinds": [
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.5,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0.2,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.4
+      },
+      "price": "$$",
+      "best": "late",
+      "why": "Low-lit, easygoing lounge that still makes serious drinks",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/los-angeles/guides/the-best-cocktail-bars-in-los-angeles"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-bar-flores",
+      "name": "Bar Flores",
+      "area": "Echo Park",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.5,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0.4,
+        "fancy": 0.4
+      },
+      "price": "$$",
+      "best": "first date",
+      "why": "Treehouse-feel mezcal bar with a brick patio",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/los-angeles/guides/the-best-cocktail-bars-in-los-angeles"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-good-housekeeping",
+      "name": "Good Housekeeping",
+      "area": "Highland Park",
+      "lat": 34.109755,
+      "lng": -118.193377,
+      "kinds": [
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.4,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.3
+      },
+      "price": "$$",
+      "best": "late",
+      "why": "Tiny back-alley bar pouring mezcal drinks to a local crowd",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/los-angeles/guides/the-best-cocktail-bars-in-los-angeles"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-death-and-co-la",
+      "name": "Death & Co",
+      "area": "Arts District",
+      "lat": 34.045723,
+      "lng": -118.235715,
+      "kinds": [
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.4,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.8
+      },
+      "price": "$$$",
+      "best": "late",
+      "why": "Polished speakeasy-style bar; book ahead and dress up a little",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/los-angeles/guides/the-best-cocktail-bars-in-los-angeles"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-normandie-club",
+      "name": "The Normandie Club",
+      "area": "Koreatown",
+      "lat": 34.063443,
+      "lng": -118.300716,
+      "kinds": [
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.5,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0.3,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.5
+      },
+      "price": "$$",
+      "best": "late",
+      "why": "Dark brick bar for stirred classics; weekend dance room too",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/los-angeles/guides/the-best-cocktail-bars-in-los-angeles"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-1010-wine-and-events",
+      "name": "1010 Wine and Events",
+      "area": "Inglewood",
+      "lat": 33.976484,
+      "lng": -118.357693,
+      "kinds": [
+        "winebar"
+      ],
+      "vibe": {
+        "cozy": 0.75,
+        "lively": 0.5,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0.2,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.5
+      },
+      "price": "$$",
+      "best": "weeknight",
+      "why": "Award-winning Inglewood wine bar for a slow bottle and talk",
+      "photogenic": false,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://1010wineandevents.com/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-somerville",
+      "name": "Somerville",
+      "area": "View Park",
+      "lat": 33.988982,
+      "lng": -118.353048,
+      "kinds": [
+        "bistro",
+        "musicvenue"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.5,
+        "culture": 0.5,
+        "play": 0,
+        "music": 0.9,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.8
+      },
+      "price": "$$$",
+      "best": "Wed to Sun jazz",
+      "why": "Art Deco supper club with live jazz most nights",
+      "photogenic": true,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/los-angeles/guides/black-owned-businesses-in-south-la",
+        "https://www.discoverlosangeles.com/events/discover-the-best-jazz-clubs-weekly-events-in-los-angeles"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-blue-note-los-angeles",
+      "name": "Blue Note Los Angeles",
+      "area": "Hollywood",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "musicvenue"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.5,
+        "culture": 0.6,
+        "play": 0,
+        "music": 1,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$$",
+      "best": "late set",
+      "why": "The famed NYC jazz club's LA outpost on Sunset; cover applies",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.discoverlosangeles.com/events/discover-the-best-jazz-clubs-weekly-events-in-los-angeles"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-sam-first",
+      "name": "Sam First",
+      "area": "Westchester",
+      "lat": 33.94592,
+      "lng": -118.393588,
+      "kinds": [
+        "musicvenue"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.3,
+        "culture": 0.6,
+        "play": 0,
+        "music": 1,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.4
+      },
+      "price": "$$",
+      "best": "Tue to Sat set",
+      "why": "Intimate jazz bar near LAX with two sets a night",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.discoverlosangeles.com/events/discover-the-best-jazz-clubs-weekly-events-in-los-angeles",
+        "https://theinfatuation.com/los-angeles/guides/jazz-bars-los-angeles"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-world-stage-leimert",
+      "name": "The World Stage",
+      "area": "Leimert Park",
+      "lat": 34.005289,
+      "lng": -118.331691,
+      "kinds": [
+        "musicvenue"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.4,
+        "culture": 0.9,
+        "play": 0,
+        "music": 1,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.1
+      },
+      "price": "$",
+      "best": "Friday or Saturday",
+      "why": "100-seat jazz room founded by Billy Higgins; real community feel",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.discoverlosangeles.com/events/discover-the-best-jazz-clubs-weekly-events-in-los-angeles"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-dynasty-typewriter",
+      "name": "Dynasty Typewriter",
+      "area": "Westlake",
+      "lat": 34.060463,
+      "lng": -118.280649,
+      "kinds": [
+        "comedy"
+      ],
+      "vibe": {
+        "cozy": 0.4,
+        "lively": 0.7,
+        "culture": 0.4,
+        "play": 0.2,
+        "music": 0,
+        "laughs": 1,
+        "outdoors": 0,
+        "fancy": 0.2
+      },
+      "price": "$$",
+      "best": "show night",
+      "why": "200-seat alt-comedy theater in the old Hayworth; cheap-ish tickets",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.timeout.com/los-angeles/comedy/comedy-shows-in-la-the-citys-best-comedy-clubs-and-improv-spots"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-largo-at-the-coronet",
+      "name": "Largo at the Coronet",
+      "area": "Beverly Grove",
+      "lat": 34.07758,
+      "lng": -118.376491,
+      "kinds": [
+        "comedy",
+        "musicvenue"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.5,
+        "culture": 0.6,
+        "play": 0,
+        "music": 0.5,
+        "laughs": 0.9,
+        "outdoors": 0,
+        "fancy": 0.3
+      },
+      "price": "$$",
+      "best": "show night",
+      "why": "1940s theater with curated comedy and music; pair with Roger Room",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.timeout.com/los-angeles/comedy/comedy-shows-in-la-the-citys-best-comedy-clubs-and-improv-spots"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-comedy-store",
+      "name": "The Comedy Store",
+      "area": "West Hollywood",
+      "lat": 34.095198,
+      "lng": -118.373986,
+      "kinds": [
+        "comedy"
+      ],
+      "vibe": {
+        "cozy": 0.3,
+        "lively": 0.8,
+        "culture": 0.3,
+        "play": 0.1,
+        "music": 0,
+        "laughs": 1,
+        "outdoors": 0,
+        "fancy": 0.2
+      },
+      "price": "$$",
+      "best": "late",
+      "why": "Sunset Strip landmark with three stages and surprise drop-ins",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.timeout.com/los-angeles/comedy/comedy-shows-in-la-the-citys-best-comedy-clubs-and-improv-spots"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-baby-battista",
+      "name": "Baby Battista",
+      "area": "Atwater Village",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "comedy",
+        "winebar"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.5,
+        "culture": 0.2,
+        "play": 0.1,
+        "music": 0,
+        "laughs": 0.9,
+        "outdoors": 0,
+        "fancy": 0.3
+      },
+      "price": "$$",
+      "best": "show night",
+      "why": "Underground wine bar that doubles as a tiny alt-comedy club",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.timeout.com/los-angeles/comedy/comedy-shows-in-la-the-citys-best-comedy-clubs-and-improv-spots"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-still-life-ceramics",
+      "name": "Still Life Ceramics",
+      "area": "Arts District",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "pottery"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.3,
+        "culture": 0.4,
+        "play": 0.7,
+        "music": 0,
+        "laughs": 0.2,
+        "outdoors": 0,
+        "fancy": 0.1
+      },
+      "price": "$$$",
+      "best": "weekend afternoon",
+      "why": "Hand-building clay class for two; you take home what you make",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://timeout.com/los-angeles/things-to-do/best-pottery-classes-los-angeles",
+        "https://dtla.still-life-studio.com/products/pottery-hand-building-private-parties"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-hipcooks-la",
+      "name": "Hipcooks",
+      "area": "West LA",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "cooking"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.5,
+        "culture": 0.2,
+        "play": 0.7,
+        "music": 0,
+        "laughs": 0.2,
+        "outdoors": 0,
+        "fancy": 0.2
+      },
+      "price": "$$$",
+      "best": "evening class",
+      "why": "Hands-on cooking class where you eat the meal you just made",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.hipcooks.com/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-highland-park-bowl",
+      "name": "Highland Park Bowl",
+      "area": "Highland Park",
+      "lat": 34.109603,
+      "lng": -118.193699,
+      "kinds": [
+        "bowling",
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.8,
+        "culture": 0.4,
+        "play": 0.9,
+        "music": 0.3,
+        "laughs": 0.3,
+        "outdoors": 0,
+        "fancy": 0.3
+      },
+      "price": "$$$",
+      "best": "weeknight",
+      "why": "Restored 1920s bowling alley with a bar and pizza",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.timeout.com/los-angeles/sex-dating/date-ideas-fun-easy-and-unique-dates-in-los-angeles",
+        "https://timeout.com/los-angeles/things-to-do/the-10-best-bowling-alleys-in-los-angeles"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-eightytwo",
+      "name": "EightyTwo",
+      "area": "Arts District",
+      "lat": 34.045456,
+      "lng": -118.237501,
+      "kinds": [
+        "arcade"
+      ],
+      "vibe": {
+        "cozy": 0.3,
+        "lively": 0.8,
+        "culture": 0.1,
+        "play": 1,
+        "music": 0.4,
+        "laughs": 0.3,
+        "outdoors": 0.2,
+        "fancy": 0.1
+      },
+      "price": "$",
+      "best": "late",
+      "why": "21+ arcade bar with 55+ classic games, pinball and a patio",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://lamag.com/entertainment/level-up-your-night-the-best-adult-arcades-across-los-angeles/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-shatto-39-lanes",
+      "name": "Shatto 39 Lanes",
+      "area": "Koreatown",
+      "lat": 34.067392,
+      "lng": -118.291004,
+      "kinds": [
+        "bowling",
+        "karaoke"
+      ],
+      "vibe": {
+        "cozy": 0.4,
+        "lively": 0.7,
+        "culture": 0.2,
+        "play": 0.9,
+        "music": 0.4,
+        "laughs": 0.3,
+        "outdoors": 0,
+        "fancy": 0
+      },
+      "price": "$",
+      "best": "Thursday karaoke",
+      "why": "Old-school 1954 bowling alley; cheap, unfussy and fun",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://timeout.com/los-angeles/things-to-do/the-10-best-bowling-alleys-in-los-angeles"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-soopsok-karaoke",
+      "name": "Soopsok Karaoke",
+      "area": "Koreatown",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "karaoke"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.8,
+        "culture": 0,
+        "play": 0.8,
+        "music": 0.9,
+        "laughs": 0.5,
+        "outdoors": 0,
+        "fancy": 0.1
+      },
+      "price": "$$",
+      "best": "late",
+      "why": "Ktown private-room karaoke with a full bar; sing just for each other",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/los-angeles/reviews/soopsok-karaoke"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-the-broad",
+      "name": "The Broad",
+      "area": "Downtown",
+      "lat": 34.054458,
+      "lng": -118.250594,
+      "kinds": [
+        "museum"
+      ],
+      "vibe": {
+        "cozy": 0.4,
+        "lively": 0.4,
+        "culture": 1,
+        "play": 0.2,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.3
+      },
+      "price": "free",
+      "best": "Thursday evening",
+      "why": "Free contemporary art museum; open until 8pm on Thursdays",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.thebroad.org/visit"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-lacma",
+      "name": "LACMA",
+      "area": "Miracle Mile",
+      "lat": 34.062917,
+      "lng": -118.356993,
+      "kinds": [
+        "museum"
+      ],
+      "vibe": {
+        "cozy": 0.4,
+        "lively": 0.4,
+        "culture": 1,
+        "play": 0.1,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.3,
+        "fancy": 0.3
+      },
+      "price": "$$",
+      "best": "Friday evening",
+      "why": "Open until 8pm Fridays; finish under the Urban Light lamps",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.lacma.org/node/48950",
+        "https://www.discoverlosangeles.com/events/discover-the-best-jazz-clubs-weekly-events-in-los-angeles"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-art-practice",
+      "name": "Art + Practice",
+      "area": "Leimert Park",
+      "lat": 34.004529,
+      "lng": -118.331754,
+      "kinds": [
+        "gallery"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.2,
+        "culture": 1,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.1
+      },
+      "price": "free",
+      "best": "Saturday afternoon",
+      "why": "Free exhibition space; pair with coffee nearby in Leimert Park",
+      "photogenic": false,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.discoverlosangeles.com/visit/the-guide-to-black-owned-businesses-in-la"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-griffith-observatory",
+      "name": "Griffith Observatory",
+      "area": "Griffith Park",
+      "lat": 34.118219,
+      "lng": -118.300293,
+      "kinds": [
+        "observatory",
+        "viewpoint"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.5,
+        "culture": 0.8,
+        "play": 0.2,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.8,
+        "fancy": 0
+      },
+      "price": "free",
+      "best": "after dark",
+      "why": "Free; open until 10pm Tue to Sun with telescopes and city lights",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.timeout.com/los-angeles/sex-dating/date-ideas-fun-easy-and-unique-dates-in-los-angeles",
+        "https://griffithobservatory.lacity.gov/visit/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-echo-park-lake",
+      "name": "Echo Park Lake",
+      "area": "Echo Park",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "park",
+        "lake"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.4,
+        "culture": 0.1,
+        "play": 0.5,
+        "music": 0,
+        "laughs": 0.2,
+        "outdoors": 1,
+        "fancy": 0
+      },
+      "price": "$",
+      "best": "sunset",
+      "why": "Pedal a swan boat at sunset when the boats light up",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.timeout.com/los-angeles/sex-dating/date-ideas-fun-easy-and-unique-dates-in-los-angeles"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-baldwin-hills-scenic-overlook",
+      "name": "Baldwin Hills Scenic Overlook",
+      "area": "Culver City",
+      "lat": 34.016592,
+      "lng": -118.382259,
+      "kinds": [
+        "trail",
+        "viewpoint"
+      ],
+      "vibe": {
+        "cozy": 0.4,
+        "lively": 0.3,
+        "culture": 0,
+        "play": 0.3,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 1,
+        "fancy": 0
+      },
+      "price": "free",
+      "best": "sunset",
+      "why": "Short steep climb to a sweeping view from the bay to downtown",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://home.nps.gov/samo/planyourvisit/baldwinhills.htm"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-hollyhock-house",
+      "name": "Hollyhock House",
+      "area": "East Hollywood",
+      "lat": 34.100026,
+      "lng": -118.294336,
+      "kinds": [
+        "park",
+        "museum"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.2,
+        "culture": 0.8,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.8,
+        "fancy": 0
+      },
+      "price": "$",
+      "best": "golden hour",
+      "why": "Frank Lloyd Wright house on a hill; bring a picnic for the lawn",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.timeout.com/los-angeles/sex-dating/date-ideas-fun-easy-and-unique-dates-in-los-angeles"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-fluffy-mccloud",
+      "name": "Fluffy McCloud's",
+      "area": "Echo Park",
+      "lat": 34.077693,
+      "lng": -118.259913,
+      "kinds": [
+        "dessertbar"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.5,
+        "culture": 0,
+        "play": 0.2,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0
+      },
+      "price": "$",
+      "best": "late",
+      "why": "Social-media-famous ice cream shop that stays open to midnight",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "second",
+      "viral": true,
+      "sources": [
+        "https://theinfatuation.com/los-angeles/guides/la-tiktok-restaurants"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-sweet-red-peach-inglewood",
+      "name": "Sweet Red Peach",
+      "area": "Inglewood",
+      "lat": 33.950183,
+      "lng": -118.344239,
+      "kinds": [
+        "bakery"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.3,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0
+      },
+      "price": "$",
+      "best": "after dinner",
+      "why": "Cupcakes and cookies to share after an Inglewood dinner",
+      "photogenic": false,
+      "blackOwned": true,
+      "dateWorthy": "second",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/los-angeles/guides/black-owned-businesses-in-south-la"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-maru-coffee-los-feliz",
+      "name": "Maru Coffee",
+      "area": "Los Feliz",
+      "lat": 34.106562,
+      "lng": -118.287282,
+      "kinds": [
+        "cafe"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.2,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.2
+      },
+      "price": "$",
+      "best": "morning",
+      "why": "Calm, minimalist café on Hillhurst; easy first-date coffee",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://roadbook.com/los-angeles/city-guide/best-coffee-shops-los-angeles/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-gong-gan-silver-lake",
+      "name": "Gong Gan",
+      "area": "Silver Lake",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "cafe"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.3,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.2
+      },
+      "price": "$",
+      "best": "afternoon",
+      "why": "Online-famous café with real tables to settle in at",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": true,
+      "sources": [
+        "https://theinfatuation.com/los-angeles/guides/la-tiktok-restaurants"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-harun-coffee",
+      "name": "Harun Coffee",
+      "area": "Leimert Park",
+      "lat": 34.004833,
+      "lng": -118.33128,
+      "kinds": [
+        "cafe"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.3,
+        "culture": 0.4,
+        "play": 0,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.1
+      },
+      "price": "$",
+      "best": "weekend morning",
+      "why": "Reopened Leimert Park café; walk to the gallery after",
+      "photogenic": false,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.timeout.com/los-angeles/restaurants/black-owned-coffee-shops-los-angeles",
+        "https://roadbook.com/los-angeles/city-guide/best-coffee-shops-los-angeles/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-obet-and-dels-coffee",
+      "name": "Obet & Del's Coffee",
+      "area": "East Hollywood",
+      "lat": 34.101891,
+      "lng": -118.304567,
+      "kinds": [
+        "cafe"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.3,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.1
+      },
+      "price": "$",
+      "best": "morning",
+      "why": "Neighborhood coffee on Hollywood Blvd; good before Hollyhock House",
+      "photogenic": false,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.timeout.com/los-angeles/restaurants/black-owned-coffee-shops-los-angeles"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-hilltop-coffee-kitchen-slauson",
+      "name": "Hilltop Coffee + Kitchen",
+      "area": "View Park",
+      "lat": 33.988971,
+      "lng": -118.35288,
+      "kinds": [
+        "cafe",
+        "brunch"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.4,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.1
+      },
+      "price": "$",
+      "best": "weekend morning",
+      "why": "Community café with food on Slauson, steps from Somerville",
+      "photogenic": false,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/los-angeles/guides/black-owned-businesses-in-south-la"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-la-zoo-lights",
+      "name": "L.A. Zoo Lights",
+      "area": "Griffith Park",
+      "lat": 34.14736,
+      "lng": -118.284402,
+      "kinds": [
+        "holidaylights",
+        "zoo"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.6,
+        "culture": 0.2,
+        "play": 0.3,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0.8,
+        "fancy": 0
+      },
+      "price": "$$",
+      "best": "December evening",
+      "why": "Glowing animal lanterns along zoo paths; select nights Nov 20 to Jan 10",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.nbclosangeles.com/the-scene/an-iconic-animal-park-is-illuminated-l-a-zoo-lights-is-set-to-shimmer-glimmer/3970969/",
+        "https://lazoo.org/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-enchanted-forest-of-light",
+      "name": "Enchanted Forest of Light",
+      "area": "La Cañada Flintridge",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "holidaylights",
+        "garden"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.5,
+        "culture": 0.4,
+        "play": 0.2,
+        "music": 0.2,
+        "laughs": 0,
+        "outdoors": 0.9,
+        "fancy": 0.2
+      },
+      "price": "$$$",
+      "best": "December evening",
+      "why": "Mile-long light walk through Descanso's oaks; Nov 22 to Jan 9",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.nbclosangeles.com/the-scene/giant-koi-lanterns-will-make-their-ethereal-enchanted-forest-of-light-debut/3971494/",
+        "https://www.descansogardens.org/events-and-activities/enchanted/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-pershing-square-rink",
+      "name": "Holiday Ice Rink Pershing Square",
+      "area": "Downtown",
+      "lat": 34.04858,
+      "lng": -118.253275,
+      "kinds": [
+        "iceskating"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.6,
+        "culture": 0,
+        "play": 0.7,
+        "music": 0.3,
+        "laughs": 0.2,
+        "outdoors": 0.8,
+        "fancy": 0
+      },
+      "price": "$$",
+      "best": "winter night",
+      "why": "Outdoor rink under downtown towers; Nov 12 to Jan 3, open to 10pm",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://lamag.com/holiday/pershing-square-ice-rink-opens-for-2026-season/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-swiss-winter-village",
+      "name": "Swiss Winter Village",
+      "area": "Santa Monica",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "festival",
+        "iceskating"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.7,
+        "culture": 0.2,
+        "play": 0.5,
+        "music": 0.2,
+        "laughs": 0,
+        "outdoors": 0.8,
+        "fancy": 0
+      },
+      "price": "$$",
+      "best": "December evening",
+      "why": "Alpine-style market and ice rink on the pier; Nov 18 to Jan 3",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.smdp.com/swiss-winter-village-brings-european-style-holiday-market-to-santa-monica-pier.md",
+        "https://www.santamonica.gov/events/4wx2fvcbp85r6xfewhcdhex9ca/202611181100",
+        "https://www.timeout.com/los-angeles/shopping/holiday-markets-in-los-angeles"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "la-craft-contemporary-makers-market",
+      "name": "Craft Contemporary Makers Market",
+      "area": "Miracle Mile",
+      "lat": 34.062264,
+      "lng": -118.355555,
+      "kinds": [
+        "festival"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.6,
+        "culture": 0.6,
+        "play": 0.2,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0.3,
+        "fancy": 0
+      },
+      "price": "free",
+      "best": "early December",
+      "why": "Handmade holiday market at the craft museum; Dec 4 to 6",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.timeout.com/los-angeles/shopping/holiday-markets-in-los-angeles"
+      ],
+      "status": "open"
+    }
+  ]
+}

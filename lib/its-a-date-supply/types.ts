@@ -59,7 +59,10 @@ export interface SupplyQuery {
 }
 
 export type Env = Record<string, string | undefined>;
-export type FetchLike = (input: string, init?: { headers?: Record<string, string>; signal?: AbortSignal }) => Promise<Response>;
+export type FetchLike = (
+  input: string,
+  init?: { method?: string; body?: string; headers?: Record<string, string>; signal?: AbortSignal },
+) => Promise<Response>;
 
 export interface AdapterContext {
   fetch: FetchLike;

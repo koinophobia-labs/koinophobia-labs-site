@@ -1,0 +1,2130 @@
+{
+  "version": 1,
+  "city": "Chicago",
+  "checked": "2026-11-29",
+  "spots": [
+    {
+      "id": "chicago-tre-dita",
+      "name": "Tre Dita",
+      "area": "Lakeshore East",
+      "lat": 41.887264,
+      "lng": -87.617133,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.4,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.1,
+        "fancy": 0.95
+      },
+      "price": "$$$$",
+      "best": "dinner",
+      "why": "Tuscan pasta and steak in the St. Regis, with the river right outside",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/chicago/guides/where-to-go-on-a-date-right-now",
+        "https://www.theinfatuation.com/chicago/guides/best-romantic-restaurants-in-chicago"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-anelya",
+      "name": "Anelya",
+      "area": "Avondale",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.85,
+        "lively": 0.3,
+        "culture": 0.5,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$$",
+      "best": "weeknight",
+      "why": "Ukrainian home cooking in a warm room built for long talks",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/chicago/guides/where-to-go-on-a-date-right-now"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-taan",
+      "name": "Taan",
+      "area": "Humboldt Park",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "winebar",
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.4,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.5
+      },
+      "price": "$$$",
+      "best": "late",
+      "why": "Thai small plates and natural wine in a dim, intimate room",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/chicago/guides/where-to-go-on-a-date-right-now"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-beaumonts",
+      "name": "Beaumont's",
+      "area": "Lincoln Park",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.5,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0.2,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.9
+      },
+      "price": "$$$$",
+      "best": "special occasion",
+      "why": "Supper-club glamour for a dressed-up night out",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/chicago/guides/where-to-go-on-a-date-right-now"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-ciccio-mio",
+      "name": "Ciccio Mio",
+      "area": "River North",
+      "lat": 41.889279,
+      "lng": -87.635228,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.9,
+        "lively": 0.4,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Tiny candlelit Italian with red sauce and full-on romance",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://blog.resy.com/2026/01/the-resy-guide-to-date-night-in-chicago/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-bavettes",
+      "name": "Bavette's Bar & Boeuf",
+      "area": "River North",
+      "lat": 41.889285,
+      "lng": -87.634892,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.5,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0.3,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.85
+      },
+      "price": "$$$$",
+      "best": "late",
+      "why": "Dark, windowless steakhouse that feels like a 1920s secret",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/chicago/guides/best-romantic-restaurants-in-chicago",
+        "https://blog.resy.com/2026/01/the-resy-guide-to-date-night-in-chicago/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-bistro-campagne",
+      "name": "Bistro Campagne",
+      "area": "Lincoln Square",
+      "lat": 41.963662,
+      "lng": -87.685552,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.85,
+        "lively": 0.3,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.3,
+        "fancy": 0.5
+      },
+      "price": "$$$",
+      "best": "weeknight",
+      "why": "French neighborhood bistro with a garden patio in warm months",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://blog.resy.com/2026/01/the-resy-guide-to-date-night-in-chicago/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-galit",
+      "name": "Galit",
+      "area": "Lincoln Park",
+      "lat": 41.926284,
+      "lng": -87.649531,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.5,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Middle Eastern feast of shared plates you can linger over",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://blog.resy.com/2026/01/the-resy-guide-to-date-night-in-chicago/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-kasama",
+      "name": "Kasama",
+      "area": "Ukrainian Village",
+      "lat": 41.899692,
+      "lng": -87.675655,
+      "kinds": [
+        "bakery",
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.6,
+        "culture": 0.4,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.4
+      },
+      "price": "$$",
+      "best": "morning",
+      "why": "Michelin-starred Filipino spot whose bakery line went viral online",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": true,
+      "sources": [
+        "https://spoonuniversity.com/school/northwestern/is-kasama-worth-the-hype/",
+        "https://www.timeout.com/usa/news/book-a-table-at-one-of-tiktoks-most-popular-restaurants-in-the-u-s-081623",
+        "https://www.kasamachicago.com/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-virtue",
+      "name": "Virtue",
+      "area": "Hyde Park",
+      "lat": 41.799668,
+      "lng": -87.5893,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.4,
+        "culture": 0.4,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Southern cooking with real warmth; pair it with a walk to Osaka Garden",
+      "photogenic": false,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.insidehook.com/chicago/black-owned-restaurants-try-chicago",
+        "https://timeout.com/chicago/sex-and-dating/most-unique-date-ideas-in-chicago"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-luellas-southern-kitchen",
+      "name": "Luella's Southern Kitchen",
+      "area": "Irving Park",
+      "lat": 41.956232,
+      "lng": -87.708339,
+      "kinds": [
+        "brunch"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.3,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.2
+      },
+      "price": "$$",
+      "best": "weekend brunch",
+      "why": "Cozy Southern brunch with biscuits worth sharing",
+      "photogenic": false,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.choosechicago.com/blog/17-chicago-spots-to-check-out-for-black-owned-business-month"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-monteverde",
+      "name": "Monteverde",
+      "area": "West Loop",
+      "lat": 41.881958,
+      "lng": -87.653023,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.6,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Handmade pasta with counter seats facing the pasta station",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://blog.resy.com/2026/01/the-resy-guide-to-date-night-in-chicago/",
+        "https://theinfatuation.com/chicago/guides/best-dessert-chicago"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-moody-tongue",
+      "name": "Moody Tongue",
+      "area": "South Loop",
+      "lat": 41.846932,
+      "lng": -87.624879,
+      "kinds": [
+        "bistro",
+        "dessertbar"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.5,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.8
+      },
+      "price": "$$$",
+      "best": "dessert stop",
+      "why": "Brewery dining room famous for its towering chocolate cake",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/chicago/guides/best-dessert-chicago",
+        "https://www.moodytongue.com/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-kumiko",
+      "name": "Kumiko",
+      "area": "West Loop",
+      "lat": 41.885868,
+      "lng": -87.644065,
+      "kinds": [
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.4,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.85
+      },
+      "price": "$$$",
+      "best": "late",
+      "why": "Japanese-inspired cocktails in a calm, polished room",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.barkumiko.com/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-violet-hour",
+      "name": "The Violet Hour",
+      "area": "Wicker Park",
+      "lat": 41.908967,
+      "lng": -87.677821,
+      "kinds": [
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.9,
+        "lively": 0.3,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$",
+      "best": "late",
+      "why": "Hidden-door cocktail parlor with tall booths and candlelight",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theviolethour.com/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-lazy-bird",
+      "name": "Lazy Bird",
+      "area": "West Loop",
+      "lat": 41.885878,
+      "lng": -87.648868,
+      "kinds": [
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.85,
+        "lively": 0.4,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0.4,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$",
+      "best": "nightcap",
+      "why": "Moody basement lounge under The Hoxton for a slow last drink",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.lazybirdchicago.com/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-cerdito-muerto",
+      "name": "Cerdito Muerto",
+      "area": "Pilsen",
+      "lat": 41.859015,
+      "lng": -87.646842,
+      "kinds": [
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.7,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0.2,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.4
+      },
+      "price": "$$",
+      "best": "late",
+      "why": "Mexican cocktail tavern with mezcal and a buzzing crowd",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/chicago/guides/where-to-go-on-a-date-right-now",
+        "https://blog.resy.com/2026/01/the-resy-guide-to-date-night-in-chicago/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-easy-does-it",
+      "name": "Easy Does It",
+      "area": "Logan Square",
+      "lat": 41.924008,
+      "lng": -87.699393,
+      "kinds": [
+        "winebar"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.3,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.3
+      },
+      "price": "$$",
+      "best": "weeknight",
+      "why": "Low-key wine bar where a bottle and snacks is the whole plan",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/chicago/guides/where-to-go-on-a-date-right-now"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-billy-sunday",
+      "name": "Billy Sunday",
+      "area": "Logan Square",
+      "lat": 41.927802,
+      "lng": -87.706549,
+      "kinds": [
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.4,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.5
+      },
+      "price": "$$",
+      "best": "first date",
+      "why": "Serious cocktails in an old-tavern room; an easy first-date pick",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/chicago/guides/first-date-bars-chicago"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-love-street",
+      "name": "Love Street",
+      "area": "Lincoln Park",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.5,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.4
+      },
+      "price": "$$",
+      "best": "nightcap",
+      "why": "Cute cocktail bar for the drink before dinner or the one after",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/chicago/guides/first-date-bars-chicago"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-bronzeville-winery",
+      "name": "Bronzeville Winery",
+      "area": "Bronzeville",
+      "lat": 41.814354,
+      "lng": -87.606929,
+      "kinds": [
+        "winebar",
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.75,
+        "lively": 0.4,
+        "culture": 0.4,
+        "play": 0,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Wine-led dinner on the South Side with a relaxed, grown-up feel",
+      "photogenic": false,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.choosechicago.com/listing/bronzeville-winery"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-nobodys-darling",
+      "name": "Nobody's Darling",
+      "area": "Andersonville",
+      "lat": 41.97988,
+      "lng": -87.674126,
+      "kinds": [
+        "cocktailbar",
+        "winebar"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.6,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0.3,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.4
+      },
+      "price": "$$",
+      "best": "late",
+      "why": "Warm, welcoming cocktail bar with a great soundtrack",
+      "photogenic": true,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.choosechicago.com/listing/nobodys-darling/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-lemon",
+      "name": "Lemon",
+      "area": "West Town",
+      "lat": 41.891228,
+      "lng": -87.667398,
+      "kinds": [
+        "cocktailbar",
+        "musicvenue"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.7,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0.8,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.4
+      },
+      "price": "$$",
+      "best": "late",
+      "why": "Cocktail bar with live music, so the night brings its own soundtrack",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/chicago/guides/where-to-go-on-a-date-right-now"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-green-mill",
+      "name": "Green Mill",
+      "area": "Uptown",
+      "lat": 41.969183,
+      "lng": -87.659891,
+      "kinds": [
+        "musicvenue"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.6,
+        "culture": 0.6,
+        "play": 0,
+        "music": 1,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.3
+      },
+      "price": "$",
+      "best": "late",
+      "why": "Capone-era jazz room with live sets every night; arrive early",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.cbsnews.com/chicago/news/best-chicago-jazz-clubs",
+        "https://www.choosechicago.com/articles/chicago-music/explore-chicago-jazz",
+        "https://greenmilljazz.com/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-andys-jazz-club",
+      "name": "Andy's Jazz Club",
+      "area": "River North",
+      "lat": 41.889935,
+      "lng": -87.627363,
+      "kinds": [
+        "musicvenue",
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.6,
+        "culture": 0.5,
+        "play": 0,
+        "music": 1,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.4
+      },
+      "price": "$$",
+      "best": "dinner and a set",
+      "why": "Long-running jazz club where dinner and a set fit in one booking",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.cbsnews.com/chicago/news/best-chicago-jazz-clubs"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-winters-jazz-club",
+      "name": "Winter's Jazz Club",
+      "area": "Streeterville",
+      "lat": 41.890665,
+      "lng": -87.616597,
+      "kinds": [
+        "musicvenue"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.2,
+        "culture": 0.6,
+        "play": 0,
+        "music": 1,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.5
+      },
+      "price": "$$",
+      "best": "listening night",
+      "why": "Small listening room with a hush rule during sets; just music",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.choosechicago.com/articles/chicago-music/explore-chicago-jazz",
+        "https://www.wintersjazzclub.com/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-jazz-showcase",
+      "name": "Jazz Showcase",
+      "area": "South Loop",
+      "lat": 41.871753,
+      "lng": -87.628794,
+      "kinds": [
+        "musicvenue"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.4,
+        "culture": 0.7,
+        "play": 0,
+        "music": 1,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.5
+      },
+      "price": "$$",
+      "best": "weekend",
+      "why": "Decades-old jazz institution in Dearborn Station with touring acts",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.choosechicago.com/articles/chicago-music/explore-chicago-jazz",
+        "https://www.jazzshowcase.com/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-buddy-guys-legends",
+      "name": "Buddy Guy's Legends",
+      "area": "South Loop",
+      "lat": 41.872962,
+      "lng": -87.626464,
+      "kinds": [
+        "musicvenue"
+      ],
+      "vibe": {
+        "cozy": 0.4,
+        "lively": 0.8,
+        "culture": 0.6,
+        "play": 0,
+        "music": 1,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.2
+      },
+      "price": "$$",
+      "best": "late",
+      "why": "Blues club with live bands nightly and Southern food on the side",
+      "photogenic": true,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.choosechicago.com/blog/17-chicago-spots-to-check-out-for-black-owned-business-month",
+        "https://www.buddyguy.com/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-bookclub",
+      "name": "Bookclub",
+      "area": "Lakeview",
+      "lat": 41.93422,
+      "lng": -87.660779,
+      "kinds": [
+        "musicvenue"
+      ],
+      "vibe": {
+        "cozy": 0.4,
+        "lively": 0.8,
+        "culture": 0.4,
+        "play": 0,
+        "music": 0.9,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.2
+      },
+      "price": "$",
+      "best": "late",
+      "why": "Live music in the old Elbo Room space, with a welcoming crowd",
+      "photogenic": false,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://windycitytimes.com/2025/03/24/bookclub-a-black-queer-and-woman-owned-music-venue-reimagines-historic-elbo-room/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-second-city",
+      "name": "The Second City",
+      "area": "Old Town",
+      "lat": 41.911613,
+      "lng": -87.634892,
+      "kinds": [
+        "comedy"
+      ],
+      "vibe": {
+        "cozy": 0.2,
+        "lively": 0.8,
+        "culture": 0.5,
+        "play": 0.2,
+        "music": 0,
+        "laughs": 1,
+        "outdoors": 0,
+        "fancy": 0.3
+      },
+      "price": "$$",
+      "best": "evening show",
+      "why": "The famous sketch and improv theater; a laugh-out-loud classic",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.choosechicago.com/articles/entertainment/chicago-top-comedy-clubs/",
+        "https://www.secondcity.com/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-lincoln-lodge",
+      "name": "The Lincoln Lodge",
+      "area": "Logan Square",
+      "lat": 41.918302,
+      "lng": -87.690042,
+      "kinds": [
+        "comedy"
+      ],
+      "vibe": {
+        "cozy": 0.3,
+        "lively": 0.7,
+        "culture": 0.3,
+        "play": 0.1,
+        "music": 0,
+        "laughs": 1,
+        "outdoors": 0,
+        "fancy": 0.1
+      },
+      "price": "$",
+      "best": "weekend",
+      "why": "Long-running stand-up showcase with cheap tickets and big laughs",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.choosechicago.com/articles/entertainment/chicago-top-comedy-clubs/",
+        "https://www.thelincolnlodge.com/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-laugh-factory",
+      "name": "Laugh Factory Chicago",
+      "area": "Lakeview",
+      "lat": 41.939799,
+      "lng": -87.644218,
+      "kinds": [
+        "comedy"
+      ],
+      "vibe": {
+        "cozy": 0.2,
+        "lively": 0.8,
+        "culture": 0.1,
+        "play": 0.1,
+        "music": 0,
+        "laughs": 1,
+        "outdoors": 0,
+        "fancy": 0.2
+      },
+      "price": "$$",
+      "best": "late show",
+      "why": "Stand-up club with big names and a lively room",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.choosechicago.com/articles/entertainment/chicago-top-comedy-clubs/",
+        "https://www.laughfactory.com/chicago"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-chicago-magic-lounge",
+      "name": "Chicago Magic Lounge",
+      "area": "Andersonville",
+      "lat": 41.974009,
+      "lng": -87.668365,
+      "kinds": [
+        "theater",
+        "comedy"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.6,
+        "culture": 0.5,
+        "play": 0.5,
+        "music": 0,
+        "laughs": 0.7,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$$",
+      "best": "evening show",
+      "why": "Speakeasy-style magic show behind a laundromat front",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://timeout.com/chicago/sex-and-dating/most-unique-date-ideas-in-chicago",
+        "https://www.chicagomagiclounge.com/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-black-ensemble-theater",
+      "name": "Black Ensemble Theater",
+      "area": "Uptown",
+      "lat": 41.96315,
+      "lng": -87.666676,
+      "kinds": [
+        "theater"
+      ],
+      "vibe": {
+        "cozy": 0.4,
+        "lively": 0.6,
+        "culture": 0.9,
+        "play": 0,
+        "music": 0.8,
+        "laughs": 0.2,
+        "outdoors": 0,
+        "fancy": 0.4
+      },
+      "price": "$$",
+      "best": "evening show",
+      "why": "Musical theater rooted in Black history and music",
+      "photogenic": false,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.choosechicago.com/blog/17-chicago-spots-to-check-out-for-black-owned-business-month"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-music-box-theatre",
+      "name": "Music Box Theatre",
+      "area": "Lakeview",
+      "lat": 41.949703,
+      "lng": -87.663622,
+      "kinds": [
+        "cinema"
+      ],
+      "vibe": {
+        "cozy": 0.85,
+        "lively": 0.3,
+        "culture": 0.7,
+        "play": 0,
+        "music": 0.2,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.3
+      },
+      "price": "$",
+      "best": "winter night",
+      "why": "1929 movie palace with a starry ceiling and indie films",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://timeout.com/chicago/sex-and-dating/most-unique-date-ideas-in-chicago",
+        "https://musicboxtheatre.com/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-chopping-block",
+      "name": "The Chopping Block",
+      "area": "Lincoln Square",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "cooking"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.5,
+        "culture": 0.3,
+        "play": 0.6,
+        "music": 0,
+        "laughs": 0.2,
+        "outdoors": 0,
+        "fancy": 0.3
+      },
+      "price": "$$$",
+      "best": "weeknight class",
+      "why": "Hands-on cooking class where you eat what you make together",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.thechoppingblock.com/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-park-west-ceramics",
+      "name": "Park West Ceramics",
+      "area": "Lincoln Park",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "pottery"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.3,
+        "culture": 0.4,
+        "play": 0.7,
+        "music": 0,
+        "laughs": 0.2,
+        "outdoors": 0,
+        "fancy": 0.2
+      },
+      "price": "$$",
+      "best": "weekend",
+      "why": "Get your hands muddy on the wheel side by side",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://timeout.com/chicago/sex-and-dating/most-unique-date-ideas-in-chicago",
+        "https://www.parkwestceramics.com/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-black-luxe-candle",
+      "name": "Black Luxe Candle Co.",
+      "area": "Wicker Park",
+      "lat": 41.904478,
+      "lng": -87.668454,
+      "kinds": [
+        "craftclass"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.3,
+        "culture": 0.3,
+        "play": 0.6,
+        "music": 0,
+        "laughs": 0.1,
+        "outdoors": 0,
+        "fancy": 0.3
+      },
+      "price": "$$",
+      "best": "weeknight class",
+      "why": "Mix a scent and pour a candle together to take home",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://timeout.com/chicago/sex-and-dating/most-unique-date-ideas-in-chicago"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-studio-928",
+      "name": "Studio 928",
+      "area": "Oak Park",
+      "lat": 41.886878,
+      "lng": -87.786864,
+      "kinds": [
+        "painting"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.4,
+        "culture": 0.5,
+        "play": 0.6,
+        "music": 0,
+        "laughs": 0.2,
+        "outdoors": 0,
+        "fancy": 0.2
+      },
+      "price": "$$",
+      "best": "weekend",
+      "why": "Paint-and-sip style class with a friendly, unhurried pace",
+      "photogenic": false,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://oakparkandbeyond.org/blog/black-owned-businesses"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-logan-arcade",
+      "name": "Logan Arcade",
+      "area": "Logan Square",
+      "lat": 41.925138,
+      "lng": -87.688126,
+      "kinds": [
+        "arcade"
+      ],
+      "vibe": {
+        "cozy": 0.2,
+        "lively": 0.8,
+        "culture": 0.1,
+        "play": 1,
+        "music": 0.3,
+        "laughs": 0.4,
+        "outdoors": 0,
+        "fancy": 0
+      },
+      "price": "$",
+      "best": "late",
+      "why": "Pinball and retro cabinets with cheap drinks and playful rivalry",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://timeout.com/chicago/sex-and-dating/most-unique-date-ideas-in-chicago",
+        "https://www.loganarcade.com/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-emporium-wicker-park",
+      "name": "Emporium Arcade Bar",
+      "area": "Wicker Park",
+      "lat": 41.906454,
+      "lng": -87.671848,
+      "kinds": [
+        "arcade"
+      ],
+      "vibe": {
+        "cozy": 0.2,
+        "lively": 0.9,
+        "culture": 0.1,
+        "play": 1,
+        "music": 0.4,
+        "laughs": 0.4,
+        "outdoors": 0,
+        "fancy": 0
+      },
+      "price": "$",
+      "best": "late",
+      "why": "Arcade bar with classic games, pinball and a big bar",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://timeout.com/chicago/sex-and-dating/most-unique-date-ideas-in-chicago",
+        "https://www.emporiumchicago.com/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-big-mini-putt",
+      "name": "Big Mini Putt Club",
+      "area": "Wicker Park",
+      "lat": 41.905196,
+      "lng": -87.669833,
+      "kinds": [
+        "minigolf"
+      ],
+      "vibe": {
+        "cozy": 0.3,
+        "lively": 0.8,
+        "culture": 0.2,
+        "play": 1,
+        "music": 0.2,
+        "laughs": 0.5,
+        "outdoors": 0,
+        "fancy": 0.2
+      },
+      "price": "$$",
+      "best": "weeknight",
+      "why": "Indoor, artist-built mini golf holes with a cocktail bar",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://timeout.com/chicago/sex-and-dating/most-unique-date-ideas-in-chicago",
+        "https://www.bigminiputtclub.com/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-avondale-bowl",
+      "name": "Avondale Bowl",
+      "area": "Avondale",
+      "lat": 41.937683,
+      "lng": -87.721863,
+      "kinds": [
+        "bowling"
+      ],
+      "vibe": {
+        "cozy": 0.4,
+        "lively": 0.7,
+        "culture": 0.1,
+        "play": 0.9,
+        "music": 0.2,
+        "laughs": 0.4,
+        "outdoors": 0,
+        "fancy": 0
+      },
+      "price": "$",
+      "best": "weeknight",
+      "why": "Retro neighborhood bowling alley with a bar; low stakes, high fun",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://timeout.com/chicago/sex-and-dating/most-unique-date-ideas-in-chicago",
+        "https://www.avondalebowl.com/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-guthries-tavern",
+      "name": "Guthrie's Tavern",
+      "area": "Lakeview",
+      "lat": 41.947299,
+      "lng": -87.661767,
+      "kinds": [
+        "gamecafe"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.4,
+        "culture": 0.1,
+        "play": 0.8,
+        "music": 0,
+        "laughs": 0.3,
+        "outdoors": 0,
+        "fancy": 0
+      },
+      "price": "$",
+      "best": "weeknight",
+      "why": "Neighborhood pub with a shelf of board games to play over a pint",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://timeout.com/chicago/sex-and-dating/most-unique-date-ideas-in-chicago",
+        "https://www.guthriestavern.com/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-nitro-nostalgia",
+      "name": "Nitro Nostalgia Ice Cream & Board Game Cafe",
+      "area": "Bronzeville",
+      "lat": 41.817551,
+      "lng": -87.606834,
+      "kinds": [
+        "gamecafe",
+        "gelato"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.4,
+        "culture": 0.1,
+        "play": 0.9,
+        "music": 0,
+        "laughs": 0.3,
+        "outdoors": 0,
+        "fancy": 0
+      },
+      "price": "$",
+      "best": "afternoon",
+      "why": "Ice cream and board games: a sweet, sober, playful date",
+      "photogenic": false,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.choosechicago.com/listing/nitro-nostalgia-ice-cream-and-board-game-cafe"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-art-institute",
+      "name": "Art Institute of Chicago",
+      "area": "Loop",
+      "lat": 41.879605,
+      "lng": -87.623072,
+      "kinds": [
+        "museum"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.3,
+        "culture": 1,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$",
+      "best": "Thursday evening",
+      "why": "World-class collection that stays open later on Thursdays",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.artic.edu/visit",
+        "https://timeout.com/chicago/sex-and-dating/most-unique-date-ideas-in-chicago"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-gallery-guichard",
+      "name": "Gallery Guichard",
+      "area": "Bronzeville",
+      "lat": 41.809548,
+      "lng": -87.614815,
+      "kinds": [
+        "gallery"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.3,
+        "culture": 0.9,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.4
+      },
+      "price": "free",
+      "best": "afternoon",
+      "why": "Gallery of African diaspora art; free to wander and talk",
+      "photogenic": false,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.choosechicago.com/listing/gallery-guichard"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-garfield-park-conservatory",
+      "name": "Garfield Park Conservatory",
+      "area": "East Garfield Park",
+      "lat": 41.886827,
+      "lng": -87.718585,
+      "kinds": [
+        "garden"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.2,
+        "culture": 0.5,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.6,
+        "fancy": 0.2
+      },
+      "price": "free",
+      "best": "winter afternoon",
+      "why": "Free glasshouse jungle; summer warmth in the middle of December",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://timeout.com/chicago/sex-and-dating/most-unique-date-ideas-in-chicago",
+        "https://garfieldconservatory.org/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-promontory-point",
+      "name": "Promontory Point",
+      "area": "Hyde Park",
+      "lat": 41.795894,
+      "lng": -87.577154,
+      "kinds": [
+        "park",
+        "viewpoint"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.2,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 1,
+        "fancy": 0
+      },
+      "price": "free",
+      "best": "golden hour",
+      "why": "Limestone lakefront with a straight-on skyline view at sunset",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://timeout.com/chicago/sex-and-dating/most-unique-date-ideas-in-chicago",
+        "https://www.chicagoparkdistrict.com/parks-facilities/promontory-point"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-chicago-riverwalk",
+      "name": "Chicago Riverwalk",
+      "area": "Loop",
+      "lat": 41.887234,
+      "lng": -87.627226,
+      "kinds": [
+        "promenade"
+      ],
+      "vibe": {
+        "cozy": 0.4,
+        "lively": 0.5,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.9,
+        "fancy": 0.2
+      },
+      "price": "free",
+      "best": "evening",
+      "why": "River-level walk under the bridges, with wine bars along the way",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.chicago.gov/city/en/sites/chicagoriverwalk/home.html"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-the-606",
+      "name": "The 606",
+      "area": "Bucktown",
+      "lat": 41.914189,
+      "lng": -87.672069,
+      "kinds": [
+        "trail"
+      ],
+      "vibe": {
+        "cozy": 0.4,
+        "lively": 0.3,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.9,
+        "fancy": 0
+      },
+      "price": "free",
+      "best": "golden hour",
+      "why": "Elevated old rail line turned trail, great for a talk-and-walk",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.chicagoparkdistrict.com/606"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-ping-tom-park",
+      "name": "Ping Tom Memorial Park",
+      "area": "Chinatown",
+      "lat": 41.858899,
+      "lng": -87.632539,
+      "kinds": [
+        "park"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.2,
+        "culture": 0.4,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.9,
+        "fancy": 0
+      },
+      "price": "free",
+      "best": "after boba",
+      "why": "Riverside park with pagoda and skyline views after Chinatown eats",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.timeout.com/chicago/news/the-best-places-for-a-first-date-according-to-chicagoans-021424"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-osaka-garden",
+      "name": "Garden of the Phoenix (Osaka Garden)",
+      "area": "Jackson Park",
+      "lat": 41.786402,
+      "lng": -87.582716,
+      "kinds": [
+        "garden"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.1,
+        "culture": 0.5,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 1,
+        "fancy": 0
+      },
+      "price": "free",
+      "best": "golden hour",
+      "why": "Japanese garden on Wooded Island; quiet, lovely and free",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://timeout.com/chicago/sex-and-dating/most-unique-date-ideas-in-chicago",
+        "https://www.gardenofthephoenix.org/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-lurie-garden",
+      "name": "Lurie Garden at Millennium Park",
+      "area": "Loop",
+      "lat": 41.881432,
+      "lng": -87.621703,
+      "kinds": [
+        "garden",
+        "promenade"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.3,
+        "culture": 0.4,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 1,
+        "fancy": 0.1
+      },
+      "price": "free",
+      "best": "golden hour",
+      "why": "Prairie garden in Millennium Park, near the Bean and the skyline",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.luriegarden.org/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-cindys-rooftop",
+      "name": "Cindy's Rooftop",
+      "area": "Loop",
+      "lat": 41.881657,
+      "lng": -87.62498,
+      "kinds": [
+        "rooftop"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.6,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0.2,
+        "laughs": 0,
+        "outdoors": 0.6,
+        "fancy": 0.7
+      },
+      "price": "$$$",
+      "best": "golden hour",
+      "why": "Glass-roofed bar looking over Millennium Park and the lake",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.cindysrooftop.com/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-lh-rooftop",
+      "name": "LH Rooftop",
+      "area": "Loop",
+      "lat": 41.887921,
+      "lng": -87.625251,
+      "kinds": [
+        "rooftop"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.6,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0.2,
+        "laughs": 0,
+        "outdoors": 0.6,
+        "fancy": 0.7
+      },
+      "price": "$$$",
+      "best": "winter igloo",
+      "why": "River-view rooftop with private winter igloos for two",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.choosechicago.com/blog/winter-rooftop-bars-chicago",
+        "https://londonhousechicago.com/rooftop/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-360-chicago",
+      "name": "360 Chicago",
+      "area": "Streeterville",
+      "lat": 41.89898,
+      "lng": -87.623176,
+      "kinds": [
+        "viewpoint"
+      ],
+      "vibe": {
+        "cozy": 0.3,
+        "lively": 0.5,
+        "culture": 0.2,
+        "play": 0.4,
+        "music": 0,
+        "laughs": 0.2,
+        "outdoors": 0.6,
+        "fancy": 0.4
+      },
+      "price": "$$",
+      "best": "night",
+      "why": "94th-floor deck with city lights in every direction",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://360chicago.com/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-margies-candies",
+      "name": "Margie's Candies",
+      "area": "Bucktown",
+      "lat": 41.91737,
+      "lng": -87.687633,
+      "kinds": [
+        "dessertbar"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.4,
+        "culture": 0.3,
+        "play": 0.1,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.1
+      },
+      "price": "$",
+      "best": "after dinner",
+      "why": "Century-old ice cream parlor with booths and giant sundaes",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://timeout.com/chicago/sex-and-dating/most-unique-date-ideas-in-chicago",
+        "https://www.margiesfinecandies.com/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-dark-matter-star-lounge",
+      "name": "Dark Matter Star Lounge",
+      "area": "River West",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "cafe"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.5,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0.2,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.1
+      },
+      "price": "$",
+      "best": "morning",
+      "why": "Local roaster's café with bold coffee and a quirky look",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://timeout.com/chicago/restaurants/best-coffee-shops-in-chicago"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-metropolis-coffee",
+      "name": "Metropolis Coffee",
+      "area": "Edgewater",
+      "lat": 41.994444,
+      "lng": -87.657287,
+      "kinds": [
+        "cafe"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.3,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0
+      },
+      "price": "$",
+      "best": "morning",
+      "why": "Neighborhood roaster's café near the lake; good first-coffee spot",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://timeout.com/chicago/restaurants/best-coffee-shops-in-chicago",
+        "https://www.metropoliscoffee.com/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-monday-coffee",
+      "name": "Monday Coffee",
+      "area": "North Lawndale",
+      "lat": 41.858849,
+      "lng": -87.707033,
+      "kinds": [
+        "cafe"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.3,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0
+      },
+      "price": "$",
+      "best": "morning",
+      "why": "Bright West Side café for an easy daytime first date",
+      "photogenic": false,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.choosechicago.com/blog/17-chicago-spots-to-check-out-for-black-owned-business-month"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-sip-and-savor-hyde-park",
+      "name": "Sip & Savor",
+      "area": "Hyde Park",
+      "lat": 41.799479,
+      "lng": -87.583824,
+      "kinds": [
+        "cafe"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.3,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0
+      },
+      "price": "$",
+      "best": "morning",
+      "why": "South Side café with room to sit, before a walk to the Point",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://timeout.com/chicago/restaurants/best-coffee-shops-in-chicago"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-christkindlmarket-daley",
+      "name": "Christkindlmarket at Daley Plaza",
+      "area": "Loop",
+      "lat": 41.884087,
+      "lng": -87.630205,
+      "kinds": [
+        "festival"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.8,
+        "culture": 0.5,
+        "play": 0.2,
+        "music": 0.2,
+        "laughs": 0,
+        "outdoors": 0.6,
+        "fancy": 0
+      },
+      "price": "free",
+      "best": "December evening",
+      "why": "German-style holiday market with mulled wine; free to enter",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.christkindlmarket.com/",
+        "https://www.nbcchicago.com/chicago-holiday-guide/when-do-the-chicago-area-christkindlmarkets-open-what-to-know/4017148/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-christkindlmarket-wrigleyville",
+      "name": "Christkindlmarket at Gallagher Way",
+      "area": "Wrigleyville",
+      "lat": 41.948162,
+      "lng": -87.656932,
+      "kinds": [
+        "festival"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.7,
+        "culture": 0.4,
+        "play": 0.2,
+        "music": 0.2,
+        "laughs": 0,
+        "outdoors": 0.6,
+        "fancy": 0
+      },
+      "price": "free",
+      "best": "December evening",
+      "why": "Holiday market beside Wrigley Field, open until New Year's Eve",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.christkindlmarket.com/",
+        "https://www.nbcchicago.com/chicago-holiday-guide/when-do-the-chicago-area-christkindlmarkets-open-what-to-know/4017148/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-zoolights",
+      "name": "ZooLights at Lincoln Park Zoo",
+      "area": "Lincoln Park",
+      "lat": 41.921256,
+      "lng": -87.633766,
+      "kinds": [
+        "holidaylights"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.6,
+        "culture": 0.2,
+        "play": 0.3,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0.8,
+        "fancy": 0
+      },
+      "price": "$",
+      "best": "December evening",
+      "why": "Lit-up zoo paths for a cold, glowing walk; Nov 20 to Jan 3",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://lpzoo.org/event/zoolights/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-maggie-daley-ribbon",
+      "name": "Maggie Daley Park Ice Skating Ribbon",
+      "area": "Loop",
+      "lat": 41.882727,
+      "lng": -87.61873,
+      "kinds": [
+        "iceskating"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.6,
+        "culture": 0,
+        "play": 0.7,
+        "music": 0.1,
+        "laughs": 0.2,
+        "outdoors": 0.9,
+        "fancy": 0
+      },
+      "price": "$",
+      "best": "winter night",
+      "why": "Winding skating path under the skyline; book a slot ahead",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.maggiedaleypark.com/things-to-do-see/ice-skating-ribbon",
+        "https://chicago.suntimes.com/things-to-do/2026/11/13/where-to-ice-skate-in-chicago-and-the-suburbs-2026"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "chicago-lightscape",
+      "name": "Lightscape at Chicago Botanic Garden",
+      "area": "Glencoe",
+      "lat": 42.147718,
+      "lng": -87.791116,
+      "kinds": [
+        "holidaylights"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.5,
+        "culture": 0.4,
+        "play": 0.2,
+        "music": 0.3,
+        "laughs": 0,
+        "outdoors": 0.9,
+        "fancy": 0.2
+      },
+      "price": "$$",
+      "best": "December evening",
+      "why": "Mile-long light trail through the garden on select nights",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.chicagobotanic.org/lightscape",
+        "https://www.visitlakecounty.org/Lightscape-at-Chicago-Botanic-Garden-2026-11-13"
+      ],
+      "status": "open"
+    }
+  ]
+}

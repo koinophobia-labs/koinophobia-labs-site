@@ -1,0 +1,1731 @@
+{
+  "version": 1,
+  "city": "Washington DC",
+  "checked": "2026-11-29",
+  "spots": [
+    {
+      "id": "dc-albi",
+      "name": "Albi",
+      "area": "Navy Yard",
+      "lat": 38.874055,
+      "lng": -77.000322,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.4,
+        "culture": 0.4,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.95
+      },
+      "price": "$$$$",
+      "best": "special occasion",
+      "why": "Levantine tasting menu cooked over a wood hearth; book the chef's counter",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/washington-dc/guides/romantic-restaurants-washington-dc"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-lutece",
+      "name": "Lutèce",
+      "area": "Georgetown",
+      "lat": 38.909422,
+      "lng": -77.064577,
+      "kinds": [
+        "bistro",
+        "winebar"
+      ],
+      "vibe": {
+        "cozy": 0.9,
+        "lively": 0.3,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.7
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Petite neo-bistro that feels like a side street in Paris; save room for dessert",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/washington-dc/guides/romantic-restaurants-washington-dc",
+        "https://washingtonian.com/2026/02/09/romantic-restaurants-from-our-100-very-best-restaurants-list/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-causa",
+      "name": "Causa",
+      "area": "Shaw",
+      "lat": 38.906553,
+      "lng": -77.024751,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.3,
+        "culture": 0.5,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.85
+      },
+      "price": "$$$$",
+      "best": "special occasion",
+      "why": "Tiny Peruvian tasting room that feels special without any stiffness",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/washington-dc/guides/romantic-restaurants-washington-dc"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-rasika",
+      "name": "Rasika",
+      "area": "Penn Quarter",
+      "lat": 38.894978,
+      "lng": -77.021371,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.5,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.85
+      },
+      "price": "$$$",
+      "best": "dress-up dinner",
+      "why": "Polished modern Indian for a celebration; the crispy spinach is the move",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/washington-dc/guides/romantic-restaurants-washington-dc"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-pascual",
+      "name": "Pascual",
+      "area": "Capitol Hill",
+      "lat": 38.895637,
+      "lng": -76.995166,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.5,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.2,
+        "fancy": 0.6
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Mexico City-style plates to share, cooked over open fire on the Hill",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/washington-dc/guides/romantic-restaurants-washington-dc",
+        "https://blog.resy.com/2025/12/desserts-washington-dc/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-bresca",
+      "name": "Bresca",
+      "area": "14th Street",
+      "lat": 38.915757,
+      "lng": -77.032187,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.5,
+        "culture": 0.3,
+        "play": 0.1,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.75
+      },
+      "price": "$$$",
+      "best": "anniversary",
+      "why": "Playful French prix fixe with mossy walls, good for big nights or a whim",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/washington-dc/guides/romantic-restaurants-washington-dc"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-dogon",
+      "name": "Dōgon",
+      "area": "Southwest Waterfront",
+      "lat": 38.883412,
+      "lng": -77.031019,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.75,
+        "lively": 0.5,
+        "culture": 0.5,
+        "play": 0,
+        "music": 0.2,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.8
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Kwame Onwuachi's Afro-Caribbean room with cozy nooks for sharing plates",
+      "photogenic": true,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/washington-dc/guides/black-owned-restaurants-washington-dc",
+        "https://theinfatuation.com/washington-dc/guides/romantic-restaurants-washington-dc",
+        "https://blog.resy.com/the-hit-list/dc-restaurants-feb-2026/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-minetta-tavern-dc",
+      "name": "Minetta Tavern",
+      "area": "Union Market",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.85,
+        "lively": 0.4,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.75
+      },
+      "price": "$$$$",
+      "best": "late dinner",
+      "why": "Old-school booths in yellow light; steak frites and a martini, then linger",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/washington-dc/guides/romantic-restaurants-washington-dc",
+        "https://washingtonian.com/2026/03/12/favorite-cocktails-drinks-in-dc-area/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-annabelle",
+      "name": "Annabelle",
+      "area": "Dupont Circle",
+      "lat": 38.912746,
+      "lng": -77.047265,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.75,
+        "lively": 0.3,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.9
+      },
+      "price": "$$$$",
+      "best": "dress-up dinner",
+      "why": "Elegant, quietly refined room with martinis and polished service",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://washingtonian.com/2026/02/09/romantic-restaurants-from-our-100-very-best-restaurants-list/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-the-dabney",
+      "name": "The Dabney",
+      "area": "Shaw",
+      "lat": 38.906378,
+      "lng": -77.02457,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.9,
+        "lively": 0.3,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.75
+      },
+      "price": "$$$$",
+      "best": "winter dinner",
+      "why": "Hearth-lit Blagden Alley room cooking Mid-Atlantic food over the fire",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://washingtonian.com/2026/02/09/romantic-restaurants-from-our-100-very-best-restaurants-list/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-la-shukran",
+      "name": "La' Shukran",
+      "area": "Union Market",
+      "lat": 38.907293,
+      "lng": -76.999504,
+      "kinds": [
+        "bistro",
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.75,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0.3,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.7
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Hidden, transporting Middle Eastern room; Washingtonian's best vibe of 2026",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://washingtonian.com/2026/02/09/romantic-restaurants-from-our-100-very-best-restaurants-list/",
+        "https://washingtonian.com/2026/07/16/best-of-2026-where-to-eat-and-drink/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-letena",
+      "name": "Letena",
+      "area": "Columbia Heights",
+      "lat": 38.929858,
+      "lng": -77.033324,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.75,
+        "lively": 0.4,
+        "culture": 0.4,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.4
+      },
+      "price": "$$",
+      "best": "dinner",
+      "why": "Cozy-chic Ethiopian with big platters meant for sharing by hand",
+      "photogenic": false,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/washington-dc/guides/black-owned-restaurants-washington-dc",
+        "https://washingtonian.com/2026/02/09/romantic-restaurants-from-our-100-very-best-restaurants-list/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-swahili-village",
+      "name": "Swahili Village",
+      "area": "Dupont Circle",
+      "lat": 38.905495,
+      "lng": -77.044636,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.6,
+        "culture": 0.4,
+        "play": 0,
+        "music": 0.2,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.7
+      },
+      "price": "$$$",
+      "best": "special occasion",
+      "why": "Kenyan cooking in a dressy room that suits a celebration dinner",
+      "photogenic": true,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/washington-dc/guides/black-owned-restaurants-washington-dc"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-cane",
+      "name": "Cane",
+      "area": "H Street",
+      "lat": 38.900071,
+      "lng": -77.00033,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.65,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0.2,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.3
+      },
+      "price": "$$",
+      "best": "weeknight",
+      "why": "Bright Trinidadian street food and rum drinks to fuel an H Street night",
+      "photogenic": false,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/washington-dc/guides/black-owned-restaurants-washington-dc"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-silver-lyan",
+      "name": "Silver Lyan",
+      "area": "Penn Quarter",
+      "lat": 38.897198,
+      "lng": -77.024333,
+      "kinds": [
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.4,
+        "culture": 0.4,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.9
+      },
+      "price": "$$$",
+      "best": "late",
+      "why": "Inventive cocktails in an old bank vault; on North America's 50 Best for 2026",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://secretdc.com/dc-best-bars-in-north-america-2026/",
+        "https://patch.com/district-columbia/washingtondc/amp/34128763/2-dc-bars-that-are-absolutely-worth-a-special-trip-top-100-list-says"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-allegory",
+      "name": "Allegory",
+      "area": "Downtown",
+      "lat": 38.902788,
+      "lng": -77.028531,
+      "kinds": [
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.75,
+        "lively": 0.4,
+        "culture": 0.5,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.7
+      },
+      "price": "$$$",
+      "best": "nightcap",
+      "why": "Storybook murals and serious drinks inside the Eaton hotel",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://secretdc.com/dc-best-bars-in-north-america-2026/",
+        "https://patch.com/district-columbia/washingtondc/amp/34128763/2-dc-bars-that-are-absolutely-worth-a-special-trip-top-100-list-says"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-service-bar",
+      "name": "Service Bar",
+      "area": "U Street",
+      "lat": 38.916833,
+      "lng": -77.025029,
+      "kinds": [
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.7,
+        "culture": 0.2,
+        "play": 0.1,
+        "music": 0.2,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.4
+      },
+      "price": "$$",
+      "best": "after dinner",
+      "why": "Fun, unfussy cocktails that landed on the 2026 50 Best list",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://secretdc.com/dc-best-bars-in-north-america-2026/",
+        "https://washingtonian.com/2026/03/12/favorite-cocktails-drinks-in-dc-area/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-eebees-corner-bar",
+      "name": "Eebee's Corner Bar",
+      "area": "Shaw",
+      "lat": 38.91535,
+      "lng": -77.020135,
+      "kinds": [
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.6,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0.2,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.5
+      },
+      "price": "$$",
+      "best": "late",
+      "why": "Vintage-decor corner bar with martinis and food served late",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/washington-dc/guides/romantic-restaurants-washington-dc",
+        "https://washingtonian.com/2026/07/16/best-of-2026-where-to-eat-and-drink/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-providencia",
+      "name": "Providencia",
+      "area": "H Street",
+      "lat": 38.899486,
+      "lng": -76.987181,
+      "kinds": [
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.6,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.4
+      },
+      "price": "$$",
+      "best": "low-key date",
+      "why": "Small, lively bar with inventive agave drinks and light bites",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/washington-dc/guides/romantic-restaurants-washington-dc",
+        "https://washingtonian.com/2026/03/12/favorite-cocktails-drinks-in-dc-area/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-iron-gate",
+      "name": "Iron Gate",
+      "area": "Dupont Circle",
+      "lat": 38.907032,
+      "lng": -77.03984,
+      "kinds": [
+        "winebar",
+        "firepit"
+      ],
+      "vibe": {
+        "cozy": 0.85,
+        "lively": 0.3,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.4,
+        "fancy": 0.6
+      },
+      "price": "$$$",
+      "best": "chilly evening",
+      "why": "Drinks and mezze by the fire pit in a carriage-way courtyard",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/washington-dc/guides/romantic-restaurants-washington-dc"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-revelers-hour",
+      "name": "Reveler's Hour",
+      "area": "Adams Morgan",
+      "lat": 38.923363,
+      "lng": -77.041947,
+      "kinds": [
+        "winebar",
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.4,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.5
+      },
+      "price": "$$$",
+      "best": "weeknight",
+      "why": "Pasta house and wine bar with an owner who loves to steer your bottle",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://washingtonian.com/2026/02/09/romantic-restaurants-from-our-100-very-best-restaurants-list/",
+        "https://blog.resy.com/the-hit-list/dc-restaurants-feb-2026/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-blues-alley",
+      "name": "Blues Alley",
+      "area": "Georgetown",
+      "lat": 38.904646,
+      "lng": -77.062322,
+      "kinds": [
+        "musicvenue"
+      ],
+      "vibe": {
+        "cozy": 0.75,
+        "lively": 0.5,
+        "culture": 0.5,
+        "play": 0,
+        "music": 1,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$$",
+      "best": "8pm set",
+      "why": "Supper-club jazz room down a Georgetown alley, booking touring players",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://dc.citycast.fm/best/where-to-hear-washington-dc-best-live-jazz",
+        "https://www.insidehook.com/music/best-jazz-clubs-dc",
+        "https://www.bluesalley.com/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-mr-henrys",
+      "name": "Mr. Henry's",
+      "area": "Capitol Hill",
+      "lat": 38.885172,
+      "lng": -76.998268,
+      "kinds": [
+        "musicvenue"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.5,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0.9,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.2
+      },
+      "price": "$",
+      "best": "weeknight",
+      "why": "Neighborhood pub with jazz upstairs most nights and a loyal local crowd",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://dc.citycast.fm/best/where-to-hear-washington-dc-best-live-jazz",
+        "https://www.capitalbop.com/dc-jazz-clubs-shows-august-2026/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-jojo-dc",
+      "name": "JoJo Restaurant & Bar",
+      "area": "U Street",
+      "lat": 38.916837,
+      "lng": -77.035383,
+      "kinds": [
+        "musicvenue"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.5,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0.9,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.4
+      },
+      "price": "$$",
+      "best": "late",
+      "why": "Tiny rowhouse jazz bar with great sound; book ahead, it fills fast",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://dc.citycast.fm/best/where-to-hear-washington-dc-best-live-jazz",
+        "https://www.insidehook.com/music/best-jazz-clubs-dc"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-st-vincent-wine",
+      "name": "St. Vincent Wine",
+      "area": "Park View",
+      "lat": 38.930445,
+      "lng": -77.023652,
+      "kinds": [
+        "winebar",
+        "musicvenue"
+      ],
+      "vibe": {
+        "cozy": 0.75,
+        "lively": 0.4,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0.75,
+        "laughs": 0,
+        "outdoors": 0.2,
+        "fancy": 0.5
+      },
+      "price": "$$",
+      "best": "jazz night",
+      "why": "Wine bar with good food and local jazz several nights a week",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://dc.citycast.fm/best/where-to-hear-washington-dc-best-live-jazz",
+        "https://www.insidehook.com/music/best-jazz-clubs-dc"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-dc-improv",
+      "name": "DC Improv",
+      "area": "Dupont Circle",
+      "lat": 38.904967,
+      "lng": -77.041131,
+      "kinds": [
+        "comedy"
+      ],
+      "vibe": {
+        "cozy": 0.3,
+        "lively": 0.7,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 1,
+        "outdoors": 0,
+        "fancy": 0.2
+      },
+      "price": "$$",
+      "best": "Friday night",
+      "why": "The city's main stand-up club, booking national headliners",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://secretdc.com/comedy-clubs-in-dc",
+        "https://www.washington.org/visit-dc/unique-date-ideas-washington-dc"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-comedy-loft-dc",
+      "name": "The Comedy Loft of DC",
+      "area": "Dupont Circle",
+      "lat": 38.910292,
+      "lng": -77.048585,
+      "kinds": [
+        "comedy"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.6,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0,
+        "laughs": 1,
+        "outdoors": 0,
+        "fancy": 0.1
+      },
+      "price": "$$",
+      "best": "weekend",
+      "why": "Cozy room over Bier Baron with local and touring comics; two-item minimum",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://secretdc.com/comedy-clubs-in-dc",
+        "https://www.dccomedyloft.com/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-hotbed-underground-comedy",
+      "name": "Underground Comedy at Hotbed",
+      "area": "Adams Morgan",
+      "lat": 38.922414,
+      "lng": -77.042392,
+      "kinds": [
+        "comedy"
+      ],
+      "vibe": {
+        "cozy": 0.4,
+        "lively": 0.6,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0,
+        "laughs": 1,
+        "outdoors": 0,
+        "fancy": 0
+      },
+      "price": "$",
+      "best": "weeknight",
+      "why": "Scrappy 21+ room for DC's indie stand-up scene; arrive early for seats",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://secretdc.com/comedy-clubs-in-dc"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-all-fired-up",
+      "name": "All Fired Up",
+      "area": "Cleveland Park",
+      "lat": 38.934867,
+      "lng": -77.057684,
+      "kinds": [
+        "painting",
+        "pottery"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.3,
+        "culture": 0.3,
+        "play": 0.6,
+        "music": 0,
+        "laughs": 0.2,
+        "outdoors": 0,
+        "fancy": 0
+      },
+      "price": "$$",
+      "best": "Saturday afternoon",
+      "why": "Paint your own mugs side by side; pick them up glazed a week later",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://allfiredupdc.com/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-cafe-citron",
+      "name": "Café Citron",
+      "area": "Dupont Circle",
+      "lat": 38.90835,
+      "lng": -77.042367,
+      "kinds": [
+        "dance",
+        "karaoke"
+      ],
+      "vibe": {
+        "cozy": 0.2,
+        "lively": 0.9,
+        "culture": 0.1,
+        "play": 0.6,
+        "music": 0.8,
+        "laughs": 0.2,
+        "outdoors": 0,
+        "fancy": 0.1
+      },
+      "price": "$",
+      "best": "Friday 9pm",
+      "why": "Free salsa lesson, then the floor opens; Thursday is karaoke night",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "second",
+      "viral": false,
+      "sources": [
+        "https://washingtonian.com/2023/03/16/50-great-date-ideas-in-dc-2/",
+        "https://www.cafecitrondc.com/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-penn-social",
+      "name": "Penn Social",
+      "area": "Penn Quarter",
+      "lat": 38.896303,
+      "lng": -77.023187,
+      "kinds": [
+        "arcade"
+      ],
+      "vibe": {
+        "cozy": 0.2,
+        "lively": 0.8,
+        "culture": 0,
+        "play": 0.9,
+        "music": 0.2,
+        "laughs": 0.3,
+        "outdoors": 0,
+        "fancy": 0
+      },
+      "price": "$$",
+      "best": "after work",
+      "why": "Big hall of arcade games and indoor cornhole for a competitive date",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.washington.org/visit-dc/unique-date-ideas-washington-dc"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-swingers-dc",
+      "name": "Swingers",
+      "area": "Dupont Circle",
+      "lat": 38.908423,
+      "lng": -77.043686,
+      "kinds": [
+        "minigolf",
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.3,
+        "lively": 0.8,
+        "culture": 0,
+        "play": 0.9,
+        "music": 0.2,
+        "laughs": 0.3,
+        "outdoors": 0,
+        "fancy": 0.3
+      },
+      "price": "$$",
+      "best": "evening",
+      "why": "Crazy-golf courses with cocktails and street-food stalls between holes",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.washington.org/visit-dc/unique-date-ideas-washington-dc"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-black-cat-red-room",
+      "name": "Black Cat Red Room",
+      "area": "14th Street",
+      "lat": 38.914609,
+      "lng": -77.031721,
+      "kinds": [
+        "billiards"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.5,
+        "culture": 0.1,
+        "play": 0.7,
+        "music": 0.4,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0
+      },
+      "price": "$",
+      "best": "late",
+      "why": "Dim, divey bar at the Black Cat with pool tables and pinball",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.washington.org/visit-dc/unique-date-ideas-washington-dc"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-capitol-cider-house",
+      "name": "Capitol Cider House",
+      "area": "Petworth",
+      "lat": 38.939526,
+      "lng": -77.025143,
+      "kinds": [
+        "trivia"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.5,
+        "culture": 0.2,
+        "play": 0.7,
+        "music": 0.2,
+        "laughs": 0.3,
+        "outdoors": 0,
+        "fancy": 0
+      },
+      "price": "$",
+      "best": "trivia night",
+      "why": "Neighborhood cidery with weekly trivia plus comedy and music nights",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://washingtonian.com/2023/03/16/50-great-date-ideas-in-dc-2/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-kogod-courtyard",
+      "name": "SAAM and Portrait Gallery (Kogod Courtyard)",
+      "area": "Penn Quarter",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "museum",
+        "gallery"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.2,
+        "culture": 0.9,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.3
+      },
+      "price": "free",
+      "best": "weekday evening till 7pm",
+      "why": "Two free art museums open till 7 daily, joined by a glass-roofed courtyard",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://americanart.si.edu/visit/saam",
+        "https://www.washington.org/visit-dc/unique-date-ideas-washington-dc"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-phillips-third-thursday",
+      "name": "The Phillips Collection",
+      "area": "Dupont Circle",
+      "lat": 38.911602,
+      "lng": -77.046886,
+      "kinds": [
+        "museum"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.4,
+        "culture": 0.95,
+        "play": 0,
+        "music": 0.3,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.4
+      },
+      "price": "free",
+      "best": "third Thursday 5-8pm",
+      "why": "America's first modern art museum, free after hours; next Third Thursday Dec 17",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://dupontcirclebid.org/do/third-thursday-1",
+        "https://www.phillipscollection.org/visit"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-artechouse-dc",
+      "name": "ARTECHOUSE",
+      "area": "Southwest",
+      "lat": 38.884006,
+      "lng": -77.029143,
+      "kinds": [
+        "gallery"
+      ],
+      "vibe": {
+        "cozy": 0.3,
+        "lively": 0.6,
+        "culture": 0.7,
+        "play": 0.5,
+        "music": 0.4,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.3
+      },
+      "price": "$$",
+      "best": "evening session",
+      "why": "Immersive digital art, reopened Sept 2026; Spectacular Factory Dec 4 to Jan 3",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://washingtonian.com/2026/09/02/artechouse-is-new-bringing-digital-worlds-to-dc/",
+        "https://washingtonian.com/2026/11/19/holiday-light-displays-and-attractions-around-the-dc-area-2026/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-folger-afternoon-tea",
+      "name": "Folger Shakespeare Library",
+      "area": "Capitol Hill",
+      "lat": 38.88942,
+      "lng": -77.002794,
+      "kinds": [
+        "tearoom",
+        "museum"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.2,
+        "culture": 0.8,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$$",
+      "best": "weekend afternoon",
+      "why": "Afternoon tea at the Shakespeare library, a Washingtonian 2026 best-of pick",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://washingtonian.com/2026/07/16/best-of-2026-where-to-eat-and-drink/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-lincoln-memorial-night",
+      "name": "Lincoln Memorial at night",
+      "area": "National Mall",
+      "lat": 38.890122,
+      "lng": -77.049552,
+      "kinds": [
+        "viewpoint",
+        "promenade"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.2,
+        "culture": 0.8,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.9,
+        "fancy": 0
+      },
+      "price": "free",
+      "best": "late",
+      "why": "Climb the steps after dark for the lit Reflecting Pool and Washington Monument",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.nps.gov/linc/planyourvisit/basicinfo.htm"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-georgetown-waterfront-park",
+      "name": "Georgetown Waterfront Park",
+      "area": "Georgetown",
+      "lat": 38.902735,
+      "lng": -77.064932,
+      "kinds": [
+        "park",
+        "promenade"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.3,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.9,
+        "fancy": 0
+      },
+      "price": "free",
+      "best": "golden hour",
+      "why": "River-steps stroll with a lit fountain and Potomac views below M Street",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.georgetownwaterfrontpark.org/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-meridian-hill-park",
+      "name": "Meridian Hill Park",
+      "area": "Columbia Heights",
+      "lat": 38.921288,
+      "lng": -77.035819,
+      "kinds": [
+        "park"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.3,
+        "culture": 0.4,
+        "play": 0,
+        "music": 0.2,
+        "laughs": 0,
+        "outdoors": 0.9,
+        "fancy": 0
+      },
+      "price": "free",
+      "best": "afternoon",
+      "why": "Terraced park with a long cascading fountain and city views; open till 9 in winter",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.nps.gov/mehi/index.htm"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-wharf-district-pier",
+      "name": "The Wharf and District Pier",
+      "area": "Southwest Waterfront",
+      "lat": 38.879157,
+      "lng": -77.026343,
+      "kinds": [
+        "promenade"
+      ],
+      "vibe": {
+        "cozy": 0.4,
+        "lively": 0.6,
+        "culture": 0.1,
+        "play": 0.1,
+        "music": 0.3,
+        "laughs": 0,
+        "outdoors": 0.8,
+        "fancy": 0.2
+      },
+      "price": "free",
+      "best": "evening",
+      "why": "Waterfront pier walk with fire pits and a 45-foot lit tree in December",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.wharfdc.com/boatparade/",
+        "https://washington.org/visit-dc/rooftop-bars-restaurants-washington-dc"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-vue-rooftop",
+      "name": "Vue at Hotel Washington",
+      "area": "Downtown",
+      "lat": 38.896916,
+      "lng": -77.033263,
+      "kinds": [
+        "rooftop",
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.5,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.7,
+        "fancy": 0.7
+      },
+      "price": "$$$",
+      "best": "sunset",
+      "why": "Rooftop drinks looking straight over the White House and the Mall",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://washington.org/visit-dc/rooftop-bars-restaurants-washington-dc"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-sost",
+      "name": "Sost",
+      "area": "Shaw",
+      "lat": 38.915693,
+      "lng": -77.023861,
+      "kinds": [
+        "rooftop",
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.7,
+        "culture": 0.4,
+        "play": 0,
+        "music": 0.4,
+        "laughs": 0,
+        "outdoors": 0.5,
+        "fancy": 0.5
+      },
+      "price": "$$$",
+      "best": "evening",
+      "why": "Pan-African kitchen and bar across three floors topped by a rooftop",
+      "photogenic": true,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/washington-dc/guides/black-owned-restaurants-washington-dc"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-unconventional-diner",
+      "name": "Unconventional Diner",
+      "area": "Mount Vernon Square",
+      "lat": 38.906264,
+      "lng": -77.023709,
+      "kinds": [
+        "diner",
+        "dessertbar"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.5,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.3
+      },
+      "price": "$$",
+      "best": "dessert stop",
+      "why": "Comfort-food diner with Washingtonian's best chocolate cake of 2026",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://washingtonian.com/2026/07/16/best-of-2026-where-to-eat-and-drink/",
+        "https://blog.resy.com/2025/12/desserts-washington-dc/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-elle-dc",
+      "name": "Ellē",
+      "area": "Mount Pleasant",
+      "lat": 38.931872,
+      "lng": -77.038384,
+      "kinds": [
+        "bakery",
+        "cafe"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.4,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.3
+      },
+      "price": "$$",
+      "best": "happy hour",
+      "why": "Bakery cafe with standout desserts and an easy happy hour",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/washington-dc/guides/drinks-dessert-dc"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-lost-sock-roasters",
+      "name": "Lost Sock Roasters",
+      "area": "Takoma",
+      "lat": 38.97341,
+      "lng": -77.017828,
+      "kinds": [
+        "cafe"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.3,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0
+      },
+      "price": "$",
+      "best": "weekend morning",
+      "why": "Neighborhood roaster in Takoma for an easy first-date coffee",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://sprudge.com/seven-great-independent-cafes-in-washington-dc-for-2026-959773.html"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-grace-street-coffee",
+      "name": "Grace Street Coffee Roasters",
+      "area": "Georgetown",
+      "lat": 38.903778,
+      "lng": -77.063433,
+      "kinds": [
+        "cafe"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.4,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.2,
+        "fancy": 0
+      },
+      "price": "$",
+      "best": "morning",
+      "why": "Georgetown waterfront roaster; walk to the river with your cups",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://sprudge.com/seven-great-independent-cafes-in-washington-dc-for-2026-959773.html"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-civic-on-eighth",
+      "name": "Civic on Eighth",
+      "area": "Capitol Hill",
+      "lat": 38.882574,
+      "lng": -76.995267,
+      "kinds": [
+        "cafe",
+        "winebar"
+      ],
+      "vibe": {
+        "cozy": 0.75,
+        "lively": 0.4,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.3
+      },
+      "price": "$$",
+      "best": "early evening",
+      "why": "Barracks Row coffee salon that switches to wine and cocktails at night",
+      "photogenic": false,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://dlcp.dc.gov/am/node/1818691"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-downtowndc-holiday-market",
+      "name": "DowntownDC Holiday Market",
+      "area": "Penn Quarter",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "festival",
+        "nightmarket"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.7,
+        "culture": 0.4,
+        "play": 0.2,
+        "music": 0.4,
+        "laughs": 0,
+        "outdoors": 0.7,
+        "fancy": 0
+      },
+      "price": "free",
+      "best": "December evening",
+      "why": "Craft stalls and hot drinks on F Street by the Portrait Gallery; Nov 13 to Dec 23",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.downtowndc.org/holiday-market/faq/",
+        "https://www.fox5dc.com/news/2026-downtowndc-holiday-market-returns-its-longest-season-yet-what-know"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-zoolights",
+      "name": "ZooLights",
+      "area": "Woodley Park",
+      "lat": 38.928594,
+      "lng": -77.048538,
+      "kinds": [
+        "holidaylights",
+        "zoo"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.6,
+        "culture": 0.1,
+        "play": 0.3,
+        "music": 0.2,
+        "laughs": 0,
+        "outdoors": 0.8,
+        "fancy": 0
+      },
+      "price": "$",
+      "best": "December evening",
+      "why": "Lights all over the National Zoo, $10; Nov 20 to Jan 3, adults-only night Dec 16",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.nationalzoo.si.edu/visit/events/zoolights",
+        "https://washingtonian.com/2026/11/19/holiday-light-displays-and-attractions-around-the-dc-area-2026/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-sculpture-garden-rink",
+      "name": "Sculpture Garden Ice Rink",
+      "area": "National Mall",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "iceskating"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.6,
+        "culture": 0.5,
+        "play": 0.7,
+        "music": 0.2,
+        "laughs": 0,
+        "outdoors": 0.9,
+        "fancy": 0
+      },
+      "price": "$$",
+      "best": "Friday night",
+      "why": "Skate among modern sculptures on the Mall, open late weekends; Nov 23 to Mar 7",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.nga.gov/press/ice-rink-2026"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-wharf-boat-parade",
+      "name": "Wharf Holiday Boat Parade",
+      "area": "Southwest Waterfront",
+      "lat": 38.879157,
+      "lng": -77.026343,
+      "kinds": [
+        "festival",
+        "holidaylights"
+      ],
+      "vibe": {
+        "cozy": 0.4,
+        "lively": 0.9,
+        "culture": 0.1,
+        "play": 0.2,
+        "music": 0.5,
+        "laughs": 0,
+        "outdoors": 0.8,
+        "fancy": 0
+      },
+      "price": "free",
+      "best": "Dec 5 evening",
+      "why": "60-plus lit boats cruise the channel, then fireworks at 8pm; Sat Dec 5 only",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.wharfdc.com/boatparade/",
+        "https://washingtonian.com/2026/11/19/holiday-light-displays-and-attractions-around-the-dc-area-2026/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dc-seasons-greenings",
+      "name": "Season's Greenings at the Botanic Garden",
+      "area": "National Mall",
+      "lat": 38.888195,
+      "lng": -77.012476,
+      "kinds": [
+        "garden",
+        "holidaylights"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.4,
+        "culture": 0.5,
+        "play": 0.1,
+        "music": 0.2,
+        "laughs": 0,
+        "outdoors": 0.5,
+        "fancy": 0
+      },
+      "price": "free",
+      "best": "December afternoon",
+      "why": "Free holiday plant show in the Conservatory, music some nights; Nov 26 to Jan 3",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://washingtonian.com/2026/11/19/holiday-light-displays-and-attractions-around-the-dc-area-2026/"
+      ],
+      "status": "open"
+    }
+  ]
+}

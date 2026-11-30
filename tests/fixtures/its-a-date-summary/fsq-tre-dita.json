@@ -1,0 +1,14 @@
+{
+ "results": [
+  {
+   "name": "Tre Dita",
+   "categories": [
+    { "fsq_category_id": "4bf58dd8d48988d110941735", "name": "Italian Restaurant" },
+    { "fsq_category_id": "4bf58dd8d48988d1cc941735", "name": "Steakhouse" }
+   ],
+   "chains": [],
+   "location": { "address": "", "locality": "Chicago", "region": "IL" },
+   "distance": 12
+  }
+ ]
+}

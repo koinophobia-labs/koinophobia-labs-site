@@ -11,7 +11,21 @@ export class ProviderError extends Error {
  * GETs JSON with a hard timeout. Errors never carry the request URL (it holds the key and
  * the coordinates), so callers can map them to a status without leaking anything.
  */
-export async function getJson(ctx: AdapterContext, url: string, headers: Record<string, string> = {}): Promise<unknown> {
+export function getJson(ctx: AdapterContext, url: string, headers: Record<string, string> = {}): Promise<unknown> {
+  return requestJson(ctx, url, { headers });
+}
+
+/** POSTs a JSON body with the same timeout and error rules as getJson. */
+export function postJson(ctx: AdapterContext, url: string, body: unknown, headers: Record<string, string> = {}): Promise<unknown> {
+  return requestJson(ctx, url, { method: "POST", body: JSON.stringify(body), headers: { "content-type": "application/json", ...headers } });
+}
+
+async function requestJson(
+  ctx: AdapterContext,
+  url: string,
+  init: { method?: string; body?: string; headers: Record<string, string> },
+): Promise<unknown> {
+  const headers = init.headers;
   const controller = new AbortController();
   let timedOut = false;
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -26,7 +40,12 @@ export async function getJson(ctx: AdapterContext, url: string, headers: Record<
     const run = (async () => {
       let response: Response;
       try {
-        response = await ctx.fetch(url, { headers: { accept: "application/json", ...headers }, signal: controller.signal });
+        response = await ctx.fetch(url, {
+          ...(init.method ? { method: init.method } : {}),
+          ...(init.body !== undefined ? { body: init.body } : {}),
+          headers: { accept: "application/json", ...headers },
+          signal: controller.signal,
+        });
       } catch {
         throw timedOut ? new ProviderTimeout() : new ProviderError(null);
       }

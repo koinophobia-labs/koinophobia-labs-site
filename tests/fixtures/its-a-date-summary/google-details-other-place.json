@@ -1,0 +1,10 @@
+{
+ "id": "ChIJN1t_tDeuEmsRUsoyG83frY4",
+ "displayName": { "text": "St. Regis Chicago", "languageCode": "en" },
+ "reviewSummary": {
+  "text": { "text": "People say this hotel has great views.", "languageCode": "en-US" },
+  "flagContentUri": "https://www.google.com/local/review/rap/report?postId=x",
+  "disclosureText": { "text": "Summarized with Gemini", "languageCode": "en-US" },
+  "reviewsUri": "https://www.google.com/maps/place//data=!4m4"
+ }
+}
