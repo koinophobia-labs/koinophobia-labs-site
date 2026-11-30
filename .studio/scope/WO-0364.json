@@ -1,0 +1,19 @@
+{
+  "wo": "WO-0364",
+  "owned": [
+    ".studio/scope/WO-0364.json",
+    "app/its-a-date/page.tsx",
+    "app/its-a-date/its-a-date.css",
+    "app/its-a-date/ideas/**",
+    "app/sitemap.ts",
+    "components/its-a-date/*.tsx",
+    "lib/its-a-date.ts",
+    "lib/its-a-date-demo.ts",
+    "lib/its-a-date-ideas/**",
+    "public/its-a-date/art/*.webp",
+    "tests/its-a-date-ideas.test.ts",
+    "Evidence/WO-0364/*.jpg",
+    "package.json",
+    ".github/workflows/ci.yml"
+  ]
+}

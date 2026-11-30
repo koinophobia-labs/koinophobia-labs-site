@@ -1,0 +1,1754 @@
+{
+  "version": 1,
+  "city": "Dallas",
+  "checked": "2026-11-29",
+  "spots": [
+    {
+      "id": "dfw-st-martins-wine-bistro",
+      "name": "St. Martin's Wine Bistro",
+      "area": "Lower Greenville",
+      "lat": 32.798944,
+      "lng": -96.779611,
+      "kinds": [
+        "bistro",
+        "winebar"
+      ],
+      "vibe": {
+        "cozy": 0.95,
+        "lively": 0.3,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0.4,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.7
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Candlelit French bistro with a piano and a deep wine list; a classic Dallas date",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/dallas/guides/best-date-night-restaurants-dallas"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-lucia",
+      "name": "Lucia",
+      "area": "Bishop Arts",
+      "lat": 32.747013,
+      "lng": -96.828402,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.85,
+        "lively": 0.4,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.75
+      },
+      "price": "$$$$",
+      "best": "dinner",
+      "why": "Tiny Italian room with handmade pasta and a dessert program worth saving room for",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/dallas/guides/best-date-night-restaurants-dallas",
+        "https://dallas.culturemap.com/news/restaurants-bars/best-dessert-dallas-tastemaker-awards/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-gemma",
+      "name": "Gemma",
+      "area": "Knox-Henderson",
+      "lat": 32.813911,
+      "lng": -96.777882,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.4,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.2,
+        "fancy": 0.7
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Easygoing French-Italian bistro with a smart wine list and a long date-night run",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/dallas/guides/best-date-night-restaurants-dallas"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-monarch",
+      "name": "Monarch",
+      "area": "Downtown",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "bistro",
+        "viewpoint"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.5,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.95
+      },
+      "price": "$$$$",
+      "best": "sunset dinner",
+      "why": "Italian fine dining high above downtown with the skyline filling the windows",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/dallas/guides/best-date-night-restaurants-dallas",
+        "https://theinfatuation.com/dallas/perfect-for/date-night"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-little-blue-bistro",
+      "name": "Little Blue Bistro",
+      "area": "Bishop Arts",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.9,
+        "lively": 0.3,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.5
+      },
+      "price": "$$$",
+      "best": "weeknight",
+      "why": "Small European-style bistro with a short menu that changes often",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/dallas/guides/best-date-night-restaurants-dallas"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-written-by-the-seasons",
+      "name": "Written by the Seasons",
+      "area": "Bishop Arts",
+      "lat": 32.747066,
+      "lng": -96.827867,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.4,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Farm-driven seasonal cooking in a stylish room off the Bishop Arts strip",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://blog.resy.com/2026/01/the-resy-guide-to-date-night-in-dallas-fort-worth/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-paradiso",
+      "name": "Paradiso",
+      "area": "Bishop Arts",
+      "lat": 32.747446,
+      "lng": -96.827852,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.4,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.5,
+        "fancy": 0.6
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Garden-feel Mediterranean spot for mezze, flatbreads and pasta",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://blog.resy.com/2026/01/the-resy-guide-to-date-night-in-dallas-fort-worth/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-carbone-dallas",
+      "name": "Carbone",
+      "area": "Design District",
+      "lat": 32.795679,
+      "lng": -96.820234,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.6,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0.3,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.95
+      },
+      "price": "$$$$",
+      "best": "special occasion",
+      "why": "Swanky red-sauce Italian with tableside theater for a dressed-up night",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://blog.resy.com/2026/01/the-resy-guide-to-date-night-in-dallas-fort-worth/",
+        "https://theinfatuation.com/dallas/perfect-for/date-night"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-shoyo",
+      "name": "Shoyo",
+      "area": "Lower Greenville",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.2,
+        "culture": 0.4,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.95
+      },
+      "price": "$$$$",
+      "best": "special occasion",
+      "why": "Twelve-seat omakase counter; about two hours of courses side by side",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://blog.resy.com/2026/01/the-resy-guide-to-date-night-in-dallas-fort-worth/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-sassetta",
+      "name": "Sassetta",
+      "area": "Downtown",
+      "lat": 32.780438,
+      "lng": -96.798382,
+      "kinds": [
+        "bistro",
+        "pizza"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.6,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.5
+      },
+      "price": "$$",
+      "best": "dinner",
+      "why": "Lively trattoria in The Joule for fresh pasta and pizza without fuss",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://blog.resy.com/2026/01/the-resy-guide-to-date-night-in-dallas-fort-worth/",
+        "https://theinfatuation.com/dallas/perfect-for/date-night"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-atelie-by-the-experience",
+      "name": "Ateliê by The EXPERIENCE",
+      "area": "Oak Cliff",
+      "lat": 32.743199,
+      "lng": -96.827636,
+      "kinds": [
+        "bistro",
+        "gallery"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.4,
+        "culture": 0.7,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$$",
+      "best": "dinner or weekend brunch",
+      "why": "Fusion cooking inside a working art gallery; dinner with art on every wall",
+      "photogenic": true,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/dallas/perfect-for/date-night",
+        "https://www.visitdallas.com/blog/black-owned-restaurants/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-oloyo",
+      "name": "Olōyō",
+      "area": "East Dallas",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.4,
+        "culture": 0.4,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Modern Mexican built around house masa and deep, slow moles",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/dallas/perfect-for/date-night"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-catbird",
+      "name": "Catbird",
+      "area": "Downtown",
+      "lat": 32.781462,
+      "lng": -96.799858,
+      "kinds": [
+        "cocktailbar",
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.5,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.8
+      },
+      "price": "$$$",
+      "best": "late",
+      "why": "Ninth-floor lounge in the Thompson with Japanese small plates and city lights",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://blog.resy.com/2026/01/the-resy-guide-to-date-night-in-dallas-fort-worth/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-roots-southern-table",
+      "name": "Roots Southern Table",
+      "area": "Farmers Branch",
+      "lat": 32.923235,
+      "lng": -96.895376,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.4,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.7
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Chef Tiffany Derry's elevated Southern cooking in a warm, grown-up dining room",
+      "photogenic": false,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.cozymeal.com/magazine/black-owned-restaurants-dallas"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-bar-colette",
+      "name": "Bar Colette",
+      "area": "Uptown",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.5,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.9
+      },
+      "price": "$$$",
+      "best": "late",
+      "why": "Glitzy French-leaning cocktail bar with house-infused spirits",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.papercitymag.com/restaurants/best-cocktail-bars-in-dallas/",
+        "https://dallas.culturemap.com/news/restaurants-bars/best-bars-dallas-tastemakers-2026/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-midnight-rambler",
+      "name": "Midnight Rambler",
+      "area": "Downtown",
+      "lat": 32.780673,
+      "lng": -96.798286,
+      "kinds": [
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.85,
+        "lively": 0.5,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0.2,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.7
+      },
+      "price": "$$$",
+      "best": "nightcap",
+      "why": "Basement bar under The Joule pouring agave-forward drinks in a gorgeous room",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.papercitymag.com/restaurants/best-cocktail-bars-in-dallas/",
+        "https://dallas.culturemap.com/news/restaurants-bars/best-bars-dallas-tastemakers-2026/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-apothecary",
+      "name": "Apothecary",
+      "area": "Lower Greenville",
+      "lat": 32.815258,
+      "lng": -96.771499,
+      "kinds": [
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.4,
+        "culture": 0.4,
+        "play": 0.2,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$$",
+      "best": "late",
+      "why": "Experimental cocktails on rotating themed menus; a conversation starter",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.papercitymag.com/restaurants/best-cocktail-bars-in-dallas/",
+        "https://dallas.culturemap.com/news/restaurants-bars/best-bars-dallas-tastemakers-2026/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-ayahuasca-cantina",
+      "name": "Ayahuasca Cantina",
+      "area": "Oak Cliff",
+      "lat": 32.743927,
+      "lng": -96.868693,
+      "kinds": [
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.85,
+        "lively": 0.4,
+        "culture": 0.4,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.5
+      },
+      "price": "$$",
+      "best": "late",
+      "why": "Moody agave bar hidden behind a cafe, with pulque, tepache and tapas",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.papercitymag.com/restaurants/best-cocktail-bars-in-dallas/",
+        "https://dallas.culturemap.com/news/restaurants-bars/best-bars-dallas-tastemakers-2026/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-bowen-house",
+      "name": "Bowen House",
+      "area": "Uptown",
+      "lat": 32.797997,
+      "lng": -96.801959,
+      "kinds": [
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.9,
+        "lively": 0.3,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.2,
+        "fancy": 0.6
+      },
+      "price": "$$",
+      "best": "late",
+      "why": "Craft cocktails in an 1870s house; tight menu and good zero-proof picks",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.papercitymag.com/restaurants/best-cocktail-bars-in-dallas/",
+        "https://www.theinfatuation.com/dallas/guides/best-date-night-restaurants-dallas"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-the-mansion-bar",
+      "name": "The Mansion Bar",
+      "area": "Uptown",
+      "lat": 32.803414,
+      "lng": -96.806794,
+      "kinds": [
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.85,
+        "lively": 0.3,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.95
+      },
+      "price": "$$$$",
+      "best": "December evening",
+      "why": "Polished hotel bar at Rosewood Mansion with a fireplace for cold nights",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.papercitymag.com/restaurants/best-cocktail-bars-in-dallas/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-clifton-club",
+      "name": "Clifton Club",
+      "area": "Knox-Henderson",
+      "lat": 32.817106,
+      "lng": -96.794227,
+      "kinds": [
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.4,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$",
+      "best": "nightcap",
+      "why": "Slim, intimate bar for a nightcap after dinner next door",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.papercitymag.com/restaurants/best-cocktail-bars-in-dallas/",
+        "https://theinfatuation.com/dallas/perfect-for/date-night"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-leelas-wine-bar",
+      "name": "Leela's Wine Bar",
+      "area": "Lower Greenville",
+      "lat": 32.813325,
+      "lng": -96.769979,
+      "kinds": [
+        "winebar"
+      ],
+      "vibe": {
+        "cozy": 0.85,
+        "lively": 0.4,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.5
+      },
+      "price": "$$",
+      "best": "early evening",
+      "why": "Cozy wine bar on Lower Greenville with a long pour list and fair happy hour",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://dallas.culturemap.com/news/restaurants-bars/best-bars-dallas-tastemakers-2026/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-pur-noire-urban-winery",
+      "name": "Pur Noire Urban Winery",
+      "area": "Victory Park",
+      "lat": 32.788594,
+      "lng": -96.809387,
+      "kinds": [
+        "winebar",
+        "winery"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.4,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$",
+      "best": "early evening",
+      "why": "Couple-owned urban winery pouring its own wines by the glass or flight",
+      "photogenic": false,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "http://www.purnoirewines.com/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-sandaga-813",
+      "name": "Sandaga 813",
+      "area": "Fair Park",
+      "lat": 32.782641,
+      "lng": -96.768448,
+      "kinds": [
+        "musicvenue"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.7,
+        "culture": 0.6,
+        "play": 0,
+        "music": 0.95,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.3
+      },
+      "price": "$$",
+      "best": "late",
+      "why": "Intimate South Dallas jazz room with jam sessions and live sets most nights",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.visitdallas.com/blog/nighttime-buzz-jazz-spots/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-balcony-club",
+      "name": "The Balcony Club",
+      "area": "Lakewood",
+      "lat": 32.812103,
+      "lng": -96.753275,
+      "kinds": [
+        "musicvenue",
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.85,
+        "lively": 0.5,
+        "culture": 0.4,
+        "play": 0,
+        "music": 0.95,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.4
+      },
+      "price": "$$",
+      "best": "any night",
+      "why": "Upstairs jazz bar with two bands a night, seven nights a week",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.visitdallas.com/blog/nighttime-buzz-jazz-spots/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-revelers-hall",
+      "name": "Revelers Hall",
+      "area": "Bishop Arts",
+      "lat": 32.748634,
+      "lng": -96.8282,
+      "kinds": [
+        "musicvenue"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.85,
+        "culture": 0.3,
+        "play": 0.2,
+        "music": 0.95,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.2
+      },
+      "price": "$$",
+      "best": "Tuesday or weekend",
+      "why": "Brass-and-blues hall with live bands on Tuesdays and all weekend",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.revelershall.com/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-the-library-warwick-melrose",
+      "name": "The Library at the Warwick Melrose",
+      "area": "Oak Lawn",
+      "lat": 32.808864,
+      "lng": -96.809436,
+      "kinds": [
+        "cocktailbar",
+        "musicvenue"
+      ],
+      "vibe": {
+        "cozy": 0.9,
+        "lively": 0.3,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0.8,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.8
+      },
+      "price": "$$$",
+      "best": "late",
+      "why": "Wood-paneled hotel bar with live jazz nightly; old-school and hushed",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.visitdallas.com/blog/nighttime-buzz-jazz-spots/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-dallas-comedy-club",
+      "name": "Dallas Comedy Club",
+      "area": "Deep Ellum",
+      "lat": 32.785353,
+      "lng": -96.779366,
+      "kinds": [
+        "comedy"
+      ],
+      "vibe": {
+        "cozy": 0.3,
+        "lively": 0.8,
+        "culture": 0.2,
+        "play": 0.4,
+        "music": 0,
+        "laughs": 0.95,
+        "outdoors": 0,
+        "fancy": 0.1
+      },
+      "price": "$$",
+      "best": "Friday evening",
+      "why": "Two black-box stages, a patio and a bar; improv and stand-up nightly",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.papercitymag.com/culture/dallas-best-comedy-clubs-underground-underrated-big-name-comics/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-four-day-weekend",
+      "name": "Four Day Weekend",
+      "area": "Lower Greenville",
+      "lat": 32.81483,
+      "lng": -96.772079,
+      "kinds": [
+        "comedy"
+      ],
+      "vibe": {
+        "cozy": 0.3,
+        "lively": 0.7,
+        "culture": 0.2,
+        "play": 0.4,
+        "music": 0,
+        "laughs": 0.95,
+        "outdoors": 0,
+        "fancy": 0.2
+      },
+      "price": "$$",
+      "best": "Friday or Saturday 8pm",
+      "why": "Long-running improv troupe; every show is made up on the spot",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.papercitymag.com/culture/dallas-best-comedy-clubs-underground-underrated-big-name-comics/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-hyenas-comedy-nightclub",
+      "name": "Hyena's Comedy Nightclub",
+      "area": "Mockingbird",
+      "lat": 32.838133,
+      "lng": -96.775917,
+      "kinds": [
+        "comedy"
+      ],
+      "vibe": {
+        "cozy": 0.3,
+        "lively": 0.7,
+        "culture": 0.1,
+        "play": 0.3,
+        "music": 0,
+        "laughs": 0.95,
+        "outdoors": 0,
+        "fancy": 0.1
+      },
+      "price": "$",
+      "best": "Thursday evening",
+      "why": "Stand-up club with free Thursday shows (reserve; two-drink minimum)",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.papercitymag.com/culture/dallas-best-comedy-clubs-underground-underrated-big-name-comics/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-trade-oak-cliff",
+      "name": "Trade Oak Cliff",
+      "area": "Oak Cliff",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "pottery",
+        "craftclass"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.4,
+        "culture": 0.4,
+        "play": 0.6,
+        "music": 0,
+        "laughs": 0.2,
+        "outdoors": 0,
+        "fancy": 0.2
+      },
+      "price": "$$",
+      "best": "weekend afternoon",
+      "why": "Beginner wheel classes where you each throw a bowl, step by step",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.dallasites101.com/blog/post/trade-oak-cliff-ceramics-painting-craft-classes/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-snap-bakeshop",
+      "name": "Snap Bakeshop",
+      "area": "Design District",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "craftclass",
+        "bakery"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.3,
+        "culture": 0.2,
+        "play": 0.6,
+        "music": 0,
+        "laughs": 0.2,
+        "outdoors": 0,
+        "fancy": 0.2
+      },
+      "price": "$$",
+      "best": "weekend afternoon",
+      "why": "Cake-decorating classes at a Design District bakeshop; you eat your homework",
+      "photogenic": true,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.visitdallas.com/blog/black-owned-restaurants/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-central-market-cooking-school",
+      "name": "Central Market Cooking School",
+      "area": "Lovers Lane",
+      "lat": 32.849532,
+      "lng": -96.768605,
+      "kinds": [
+        "cooking"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.4,
+        "culture": 0.3,
+        "play": 0.5,
+        "music": 0,
+        "laughs": 0.2,
+        "outdoors": 0,
+        "fancy": 0.3
+      },
+      "price": "$$$",
+      "best": "weeknight",
+      "why": "Themed couples classes where you cook a multicourse meal together",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://lakewood.advocatemag.com/?p=123104"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-electric-shuffle",
+      "name": "Electric Shuffle",
+      "area": "Deep Ellum",
+      "lat": 32.784492,
+      "lng": -96.785933,
+      "kinds": [
+        "billiards",
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.3,
+        "lively": 0.85,
+        "culture": 0.1,
+        "play": 0.9,
+        "music": 0.3,
+        "laughs": 0.4,
+        "outdoors": 0,
+        "fancy": 0.4
+      },
+      "price": "$$",
+      "best": "Friday night",
+      "why": "Tech-scored shuffleboard with cocktails; easy competition for a first date",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.dallasobserver.com/location/electric-shuffle-12853497"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-punch-bowl-social",
+      "name": "Punch Bowl Social",
+      "area": "Deep Ellum",
+      "lat": 32.783285,
+      "lng": -96.78596,
+      "kinds": [
+        "bowling",
+        "karaoke",
+        "arcade"
+      ],
+      "vibe": {
+        "cozy": 0.3,
+        "lively": 0.8,
+        "culture": 0,
+        "play": 0.9,
+        "music": 0.4,
+        "laughs": 0.4,
+        "outdoors": 0,
+        "fancy": 0.2
+      },
+      "price": "$$",
+      "best": "weeknight",
+      "why": "Bowling lanes, private karaoke rooms and darts under one roof",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "second",
+      "viral": false,
+      "sources": [
+        "https://www.punchbowlsocial.com/location/dallas"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-meadows-museum",
+      "name": "Meadows Museum",
+      "area": "SMU / University Park",
+      "lat": 32.838433,
+      "lng": -96.784371,
+      "kinds": [
+        "museum"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.2,
+        "culture": 0.95,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.4
+      },
+      "price": "free",
+      "best": "Thursday evening",
+      "why": "Spanish masters at SMU; open to 9pm Thursdays and free after 5",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://meadowsmuseumdallas.org/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-dallas-museum-of-art",
+      "name": "Dallas Museum of Art",
+      "area": "Arts District",
+      "lat": 32.787292,
+      "lng": -96.800498,
+      "kinds": [
+        "museum"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.4,
+        "culture": 0.95,
+        "play": 0,
+        "music": 0.2,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.4
+      },
+      "price": "$",
+      "best": "afternoon; Late Night Fri Jan 15",
+      "why": "Big free collection; its 7-11pm Late Nights add music and bars (next Jan 15)",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.dallasites101.com/blog/post/late-night-at-the-museum-2026/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-dallas-contemporary",
+      "name": "Dallas Contemporary",
+      "area": "Design District",
+      "lat": 32.790595,
+      "lng": -96.822876,
+      "kinds": [
+        "gallery",
+        "museum"
+      ],
+      "vibe": {
+        "cozy": 0.4,
+        "lively": 0.3,
+        "culture": 0.9,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.3
+      },
+      "price": "free",
+      "best": "Thursday to Sunday afternoon",
+      "why": "Free, no-collection kunsthalle with bold rotating shows; reserve ahead",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.dallascontemporary.org/visit"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-klyde-warren-park",
+      "name": "Klyde Warren Park",
+      "area": "Uptown / Arts District",
+      "lat": 32.789793,
+      "lng": -96.801174,
+      "kinds": [
+        "park"
+      ],
+      "vibe": {
+        "cozy": 0.4,
+        "lively": 0.6,
+        "culture": 0.3,
+        "play": 0.2,
+        "music": 0.2,
+        "laughs": 0,
+        "outdoors": 0.9,
+        "fancy": 0
+      },
+      "price": "free",
+      "best": "afternoon stroll",
+      "why": "Deck park over the freeway for a walk, food trucks and skyline people-watching",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.visitdallas.com/blog/winter-experiences-in-dallas"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-white-rock-lake",
+      "name": "White Rock Lake Park",
+      "area": "East Dallas",
+      "lat": 32.836714,
+      "lng": -96.714721,
+      "kinds": [
+        "lake",
+        "trail",
+        "park"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.2,
+        "culture": 0,
+        "play": 0.2,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 1,
+        "fancy": 0
+      },
+      "price": "free",
+      "best": "golden hour",
+      "why": "Loop trail around the lake with sunset skyline views across the water",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.visitdallas.com/blog/winter-experiences-in-dallas"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-reunion-tower-geo-deck",
+      "name": "Reunion Tower GeO-Deck",
+      "area": "Reunion District",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "viewpoint"
+      ],
+      "vibe": {
+        "cozy": 0.4,
+        "lively": 0.4,
+        "culture": 0.2,
+        "play": 0.2,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.4,
+        "fancy": 0.4
+      },
+      "price": "$$",
+      "best": "after dark",
+      "why": "Indoor-outdoor deck with 360-degree skyline views; book a time slot",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://reuniontower.com/faq"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-hide-bar",
+      "name": "Hide",
+      "area": "Lower Greenville",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "rooftop",
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.6,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0.5,
+        "fancy": 0.5
+      },
+      "price": "$$",
+      "best": "early evening",
+      "why": "Serious cocktail bar with a rooftop patio and food made for sharing",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://blog.resy.com/2026/01/the-resy-guide-to-date-night-in-dallas-fort-worth/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-vincents-sky-bar",
+      "name": "Vincent's Sky Bar",
+      "area": "Arts District",
+      "lat": 32.786259,
+      "lng": -96.798312,
+      "kinds": [
+        "rooftop",
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.4,
+        "lively": 0.5,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0.6,
+        "fancy": 0.7
+      },
+      "price": "$$$",
+      "best": "sunset",
+      "why": "Rooftop bar atop the JW Marriott with a close-up downtown skyline",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.visitdallas.com/blog/winter-experiences-in-dallas"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-hg-sply-co",
+      "name": "HG Sply Co.",
+      "area": "Lower Greenville",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "rooftop",
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.3,
+        "lively": 0.7,
+        "culture": 0,
+        "play": 0.2,
+        "music": 0.2,
+        "laughs": 0,
+        "outdoors": 0.7,
+        "fancy": 0.3
+      },
+      "price": "$$",
+      "best": "golden hour",
+      "why": "Big rooftop deck for snacks and cocktails over Greenville Avenue",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/dallas/perfect-for/first-early-in-the-game-dates"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-chocolate-secrets-and-wine-gardens",
+      "name": "Chocolate Secrets & Wine Gardens",
+      "area": "Oak Lawn",
+      "lat": 32.81654,
+      "lng": -96.802237,
+      "kinds": [
+        "dessertbar",
+        "winebar",
+        "musicvenue"
+      ],
+      "vibe": {
+        "cozy": 0.85,
+        "lively": 0.4,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0.7,
+        "laughs": 0,
+        "outdoors": 0.2,
+        "fancy": 0.5
+      },
+      "price": "$$",
+      "best": "Wednesday to Saturday night",
+      "why": "Chocolates and wine with live jazz and blues Wednesday through Saturday",
+      "photogenic": true,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.visitdallas.com/blog/black-owned-restaurants/",
+        "https://www.visitdallas.com/blog/nighttime-buzz-jazz-spots/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-emporium-pies",
+      "name": "Emporium Pies",
+      "area": "Bishop Arts",
+      "lat": 32.747722,
+      "lng": -96.828155,
+      "kinds": [
+        "bakery",
+        "dessertbar"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.3,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.1
+      },
+      "price": "$",
+      "best": "after dinner",
+      "why": "Cottage pie shop for a shared slice after a Bishop Arts dinner; open to 11 weekends",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "second",
+      "viral": false,
+      "sources": [
+        "https://www.visitdallas.com/blog/sweet-tooth/",
+        "https://www.emporiumpies.com/pages/bishop-arts"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-le-reve-gelato",
+      "name": "Le Reve Gelato & Patisserie",
+      "area": "North Dallas",
+      "lat": 32.923435,
+      "lng": -96.805668,
+      "kinds": [
+        "gelato",
+        "bakery"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.3,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.3
+      },
+      "price": "$",
+      "best": "after dinner",
+      "why": "Award-nominated gelato and French pastry for a sweet second stop",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "second",
+      "viral": false,
+      "sources": [
+        "https://dallas.culturemap.com/news/restaurants-bars/best-dessert-dallas-tastemaker-awards/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-houndstooth-coffee",
+      "name": "Houndstooth Coffee",
+      "area": "Knox-Henderson",
+      "lat": 32.811554,
+      "lng": -96.774542,
+      "kinds": [
+        "cafe"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.3,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.2,
+        "fancy": 0.2
+      },
+      "price": "$",
+      "best": "morning",
+      "why": "Bright, design-forward coffee bar for an easy first-date coffee",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.papercitymag.com/restaurants/dallas-best-coffee-shops/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-cultivar-coffee",
+      "name": "Cultivar Coffee",
+      "area": "East Dallas",
+      "lat": 32.839168,
+      "lng": -96.697564,
+      "kinds": [
+        "cafe"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.3,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.2,
+        "fancy": 0.1
+      },
+      "price": "$",
+      "best": "weekend morning",
+      "why": "Neighborhood roaster near White Rock; coffee, then a lake walk",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.papercitymag.com/restaurants/dallas-best-coffee-shops/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-wayward-coffee",
+      "name": "Wayward Coffee Co.",
+      "area": "Bishop Arts",
+      "lat": 32.794874,
+      "lng": -96.829412,
+      "kinds": [
+        "cafe"
+      ],
+      "vibe": {
+        "cozy": 0.75,
+        "lively": 0.3,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.1
+      },
+      "price": "$",
+      "best": "afternoon",
+      "why": "Cozy Bishop Arts cafe to start a stroll through the shops",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.papercitymag.com/restaurants/dallas-best-coffee-shops/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-soiree-coffee-bar",
+      "name": "Soirée Coffee Bar",
+      "area": "Trinity Groves",
+      "lat": 32.77845,
+      "lng": -96.829134,
+      "kinds": [
+        "cafe",
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.4,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.3
+      },
+      "price": "$",
+      "best": "afternoon into evening",
+      "why": "Coffee by day and cocktails later, a short walk from the Trinity bridges",
+      "photogenic": true,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.visitdallas.com/blog/black-owned-restaurants/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-holiday-at-the-arboretum",
+      "name": "Holiday at the Arboretum",
+      "area": "White Rock Lake",
+      "lat": 32.824805,
+      "lng": -96.711865,
+      "kinds": [
+        "holidaylights",
+        "garden",
+        "festival"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.5,
+        "culture": 0.3,
+        "play": 0.2,
+        "music": 0.2,
+        "laughs": 0,
+        "outdoors": 0.8,
+        "fancy": 0.3
+      },
+      "price": "$$",
+      "best": "December evening",
+      "why": "Final year of the glowing 12 Days gazebos plus a village; Nov 11 to Jan 3",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.dallasarboretum.org/events-activities/holiday-at-the-arboretum/",
+        "https://www.fox4news.com/news/dallas-arboretum-12-days-of-christmas-gazebos-ending"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-culturemap-city-rink",
+      "name": "CultureMap City Rink",
+      "area": "Downtown",
+      "lat": 32.78134,
+      "lng": -96.795492,
+      "kinds": [
+        "iceskating"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.7,
+        "culture": 0,
+        "play": 0.8,
+        "music": 0.3,
+        "laughs": 0.2,
+        "outdoors": 0.8,
+        "fancy": 0.1
+      },
+      "price": "$$",
+      "best": "December evening",
+      "why": "Outdoor downtown rink at Main Street Garden, skates included; Nov 20 to Jan 5",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://fortworth.culturemap.com/news/entertainment/culturemap-city-rink-dallas-2026/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-galleria-dallas-ice-rink",
+      "name": "Galleria Dallas Ice Skating Center",
+      "area": "North Dallas",
+      "lat": 32.930646,
+      "lng": -96.819202,
+      "kinds": [
+        "iceskating"
+      ],
+      "vibe": {
+        "cozy": 0.4,
+        "lively": 0.7,
+        "culture": 0,
+        "play": 0.8,
+        "music": 0.2,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.1
+      },
+      "price": "$$",
+      "best": "December weekday",
+      "why": "Indoor rink under a 95-ft tree; ice shows Nov 27, Nov 28 and Dec 5 at noon",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "second",
+      "viral": false,
+      "sources": [
+        "https://www.visitdallas.com/events/grand-tree-lighting-at-galleria-dallas-3/",
+        "https://www.visitdallas.com/blog/winter-experiences-in-dallas"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "dfw-dallas-zoo-lights",
+      "name": "Dallas Zoo Lights",
+      "area": "Oak Cliff",
+      "lat": 32.744095,
+      "lng": -96.816063,
+      "kinds": [
+        "holidaylights",
+        "zoo"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.6,
+        "culture": 0.1,
+        "play": 0.3,
+        "music": 0.2,
+        "laughs": 0,
+        "outdoors": 0.7,
+        "fancy": 0
+      },
+      "price": "$$",
+      "best": "December evening",
+      "why": "Lit-up walk through the zoo, 5:30 to 9pm on select nights; Nov 13 to Jan 3",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.dallaszoo.com/zoo-lights/"
+      ],
+      "status": "open"
+    }
+  ]
+}
