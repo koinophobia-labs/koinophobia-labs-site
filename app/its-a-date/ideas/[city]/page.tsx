@@ -91,7 +91,7 @@ export default async function CityIdeasPage({ params }: Props) {
               <li key={spot.id} className="iad-spot">
                 <h3 className="iad-spot__name">
                   {spot.venueUrl
-                    ? <a href={withUtm(spot.venueUrl, page, "its-a-date-ideas")} rel="noopener" data-analytics="its_a_date_venue_click" data-analytics-label={`its-a-date:${page}:venue:${spot.id}`}>{spot.name}</a>
+                    ? <a href={withUtm(spot.venueUrl, page, "its-a-date-ideas")} rel="noopener">{spot.name}</a>
                     : spot.name}
                 </h3>
                 <p className="iad-spot__why">{spot.why}</p>
