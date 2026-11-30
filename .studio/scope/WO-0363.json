@@ -1,0 +1,16 @@
+{
+  "wo": "WO-0363",
+  "owned": [
+    ".studio/scope/WO-0362.json",
+    ".studio/scope/WO-0363.json",
+    "lib/its-a-date-supply/*.ts",
+    "lib/its-a-date-supply/*.json",
+    "tests/its-a-date-counter-food.test.ts",
+    "tests/its-a-date-date-worthy.test.ts",
+    "tests/its-a-date-evening-leads.test.ts",
+    "tests/fixtures/its-a-date-leads/*.json",
+    "tests/fixtures/its-a-date-supply/*.json",
+    "package.json",
+    ".github/workflows/ci.yml"
+  ]
+}

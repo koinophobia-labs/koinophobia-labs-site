@@ -86,6 +86,9 @@ jobs:
       - name: Test It's a Date counter food and events (not-date-worthy v6)
         run: npm run test:its-a-date-counter
 
+      - name: Test It's a Date evening and late leads (not-date-worthy v7)
+        run: npm run test:its-a-date-evening
+
       - name: Test migrations
         run: npm run test:migrations
 

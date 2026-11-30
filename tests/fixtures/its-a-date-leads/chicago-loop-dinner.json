@@ -1,0 +1,339 @@
+{
+ "_about": "Chicago Loop cell 41.88,-87.63, /leads kind=dinner with daypart evening and late (FIXES-BUILD-15 items 2 and 3). Lou Mitchell's (Breakfast Spot, Diner, American Restaurant) and Milk & Honey (Café, Breakfast Spot, American Restaurant) are daytime places that the broad American Restaurant let through the v6 sit-down rule; v7 drops them after 4 pm. Gibsons (a sit-down steakhouse chain) stays. Sunrise 24 Hour Diner is a SYNTHETIC stand-in for a 24-hour diner (its name says so) and stays for late. The Gage (Gastropub) and Izakaya Mita (Izakaya, named with no id our table knows) are late-friendly; The Violet Hour is a cocktail bar with no food (never a dinner lead); Pequod's is a pizza counter (tableService no). RECONSTRUCTED in the live Places API response shape (X-Places-Api-Version 2025-06-17, Pro fields), not a raw recording: FOURSQUARE_API_KEY is a Production-only sensitive Vercel variable. Ids are synthetic, points and distances approximate, category ids from the official taxonomy.",
+ "results": [
+  {
+   "fsq_place_id": "5f9a1b2c3d4e5f6a7b8cc001",
+   "name": "Lou Mitchell's",
+   "latitude": 41.8794,
+   "longitude": -87.6416,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d143941735",
+     "name": "Breakfast Spot",
+     "short_name": "Breakfast",
+     "plural_name": "Breakfast Spots",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/breakfast_",
+      "suffix": ".png"
+     }
+    },
+    {
+     "fsq_category_id": "4bf58dd8d48988d147941735",
+     "name": "Diner",
+     "short_name": "Diner",
+     "plural_name": "Diners",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/diner_",
+      "suffix": ".png"
+     }
+    },
+    {
+     "fsq_category_id": "4bf58dd8d48988d14e941735",
+     "name": "American Restaurant",
+     "short_name": "American",
+     "plural_name": "American Restaurants",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/default_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [],
+   "location": {
+    "address": "565 W Jackson Blvd",
+    "locality": "Chicago",
+    "region": "IL",
+    "country": "US",
+    "formatted_address": "565 W Jackson Blvd, Chicago, IL",
+    "neighborhood": [
+     "West Loop"
+    ]
+   },
+   "distance": 600
+  },
+  {
+   "fsq_place_id": "5f9a1b2c3d4e5f6a7b8cc002",
+   "name": "Milk & Honey",
+   "latitude": 41.9037,
+   "longitude": -87.6766,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d16d941735",
+     "name": "Café",
+     "short_name": "Café",
+     "plural_name": "Cafés",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/cafe_",
+      "suffix": ".png"
+     }
+    },
+    {
+     "fsq_category_id": "4bf58dd8d48988d143941735",
+     "name": "Breakfast Spot",
+     "short_name": "Breakfast",
+     "plural_name": "Breakfast Spots",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/breakfast_",
+      "suffix": ".png"
+     }
+    },
+    {
+     "fsq_category_id": "4bf58dd8d48988d14e941735",
+     "name": "American Restaurant",
+     "short_name": "American",
+     "plural_name": "American Restaurants",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/default_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [],
+   "location": {
+    "address": "1920 W Division St",
+    "locality": "Chicago",
+    "region": "IL",
+    "country": "US",
+    "formatted_address": "1920 W Division St, Chicago, IL",
+    "neighborhood": [
+     "Wicker Park"
+    ]
+   },
+   "distance": 1900
+  },
+  {
+   "fsq_place_id": "5f9a1b2c3d4e5f6a7b8cc003",
+   "name": "Gibsons Bar & Steakhouse",
+   "latitude": 41.9002,
+   "longitude": -87.6289,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d1cc941735",
+     "name": "Steakhouse",
+     "short_name": "Steakhouse",
+     "plural_name": "Steakhouses",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/steakhouse_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [
+    {
+     "id": "c-gibsons",
+     "name": "Gibsons Restaurant Group"
+    }
+   ],
+   "location": {
+    "address": "1028 N Rush St",
+    "locality": "Chicago",
+    "region": "IL",
+    "country": "US",
+    "formatted_address": "1028 N Rush St, Chicago, IL",
+    "neighborhood": [
+     "Gold Coast"
+    ]
+   },
+   "distance": 1300
+  },
+  {
+   "fsq_place_id": "5f9a1b2c3d4e5f6a7b8cc004",
+   "name": "Sunrise 24 Hour Diner",
+   "latitude": 41.8855,
+   "longitude": -87.632,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d147941735",
+     "name": "Diner",
+     "short_name": "Diner",
+     "plural_name": "Diners",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/diner_",
+      "suffix": ".png"
+     }
+    },
+    {
+     "fsq_category_id": "4bf58dd8d48988d14e941735",
+     "name": "American Restaurant",
+     "short_name": "American",
+     "plural_name": "American Restaurants",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/default_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [],
+   "location": {
+    "address": "200 W Lake St",
+    "locality": "Chicago",
+    "region": "IL",
+    "country": "US",
+    "formatted_address": "200 W Lake St, Chicago, IL",
+    "neighborhood": [
+     "The Loop"
+    ]
+   },
+   "distance": 350
+  },
+  {
+   "fsq_place_id": "5f9a1b2c3d4e5f6a7b8cc005",
+   "name": "Monteverde",
+   "latitude": 41.8848,
+   "longitude": -87.6515,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d110941735",
+     "name": "Italian Restaurant",
+     "short_name": "Italian",
+     "plural_name": "Italian Restaurants",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/italian_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [],
+   "location": {
+    "address": "1020 W Madison St",
+    "locality": "Chicago",
+    "region": "IL",
+    "country": "US",
+    "formatted_address": "1020 W Madison St, Chicago, IL",
+    "neighborhood": [
+     "West Loop"
+    ]
+   },
+   "distance": 1500
+  },
+  {
+   "fsq_place_id": "5f9a1b2c3d4e5f6a7b8cc006",
+   "name": "The Gage",
+   "latitude": 41.8817,
+   "longitude": -87.6247,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d155941735",
+     "name": "Gastropub",
+     "short_name": "Gastropub",
+     "plural_name": "Gastropubs",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/gastropub_",
+      "suffix": ".png"
+     }
+    },
+    {
+     "fsq_category_id": "4bf58dd8d48988d157941735",
+     "name": "New American Restaurant",
+     "short_name": "New American",
+     "plural_name": "New American Restaurants",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/newamerican_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [],
+   "location": {
+    "address": "24 S Michigan Ave",
+    "locality": "Chicago",
+    "region": "IL",
+    "country": "US",
+    "formatted_address": "24 S Michigan Ave, Chicago, IL",
+    "neighborhood": [
+     "The Loop"
+    ]
+   },
+   "distance": 450
+  },
+  {
+   "fsq_place_id": "5f9a1b2c3d4e5f6a7b8cc007",
+   "name": "Izakaya Mita",
+   "latitude": 41.9156,
+   "longitude": -87.6778,
+   "categories": [
+    {
+     "name": "Izakaya",
+     "short_name": "Izakaya",
+     "plural_name": "Izakayas",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/japanese_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [],
+   "location": {
+    "address": "1960 N Damen Ave",
+    "locality": "Chicago",
+    "region": "IL",
+    "country": "US",
+    "formatted_address": "1960 N Damen Ave, Chicago, IL",
+    "neighborhood": [
+     "Bucktown"
+    ]
+   },
+   "distance": 1950
+  },
+  {
+   "fsq_place_id": "5f9a1b2c3d4e5f6a7b8cc008",
+   "name": "The Violet Hour",
+   "latitude": 41.9086,
+   "longitude": -87.6773,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d11e941735",
+     "name": "Cocktail Bar",
+     "short_name": "Cocktail",
+     "plural_name": "Cocktail Bars",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/nightlife/cocktails_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [],
+   "location": {
+    "address": "1520 N Damen Ave",
+    "locality": "Chicago",
+    "region": "IL",
+    "country": "US",
+    "formatted_address": "1520 N Damen Ave, Chicago, IL",
+    "neighborhood": [
+     "Wicker Park"
+    ]
+   },
+   "distance": 1900
+  },
+  {
+   "fsq_place_id": "5f9a1b2c3d4e5f6a7b8cc009",
+   "name": "Pequod's Pizza",
+   "latitude": 41.922,
+   "longitude": -87.664,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d1ca941735",
+     "name": "Pizzeria",
+     "short_name": "Pizza",
+     "plural_name": "Pizzerias",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/food/pizza_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [],
+   "location": {
+    "address": "2207 N Clybourn Ave",
+    "locality": "Chicago",
+    "region": "IL",
+    "country": "US",
+    "formatted_address": "2207 N Clybourn Ave, Chicago, IL",
+    "neighborhood": [
+     "Lincoln Park"
+    ]
+   },
+   "distance": 1990
+  }
+ ]
+}

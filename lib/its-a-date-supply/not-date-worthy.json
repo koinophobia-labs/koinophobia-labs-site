@@ -1,6 +1,6 @@
 {
- "version": 6,
- "about": "Places that are never a date stop (hard) or never lead (secondTier). See DATE-WORTHY.md. Match names case-insensitively after removing punctuation; a chain matches if the place name equals it or starts with it followed by a space or location suffix. v2 (Blake 2026-11-29: 'coffee is fine'): coffee shops are date stops; coffee chains are allowed as second tier (independents preferred). v3: removed express/gas/mart patterns (they caught Merchandise Mart etc.), added 'gas station'; chainsExactOnly lists chain names that only match the whole name (so Target Field and Speedway-named venues survive). v4: Buffalo Wild Wings -> secondTier; liquor pattern narrowed to liquor stores; CVS Pharmacy/Target Store added; OSM coffee exception (coffee is fine). v5 (FIXES-BUILD-12 S1-S4): adult venues (foursquareCategories.adult, adultNamePatterns; hookah only when it is the place's only dining category) and non-venues (foursquareCategories.notAVenue: buildings, structures, offices, banks, parking) are dropped with reasons adult and not_a_venue; markets and wings joints are counter (unsureNotLead); American Restaurant alone is not sit-down when the name has a counter word (broadSitDown.counterNamePatterns); fast-casual chains added (Roti Modern Mediterranean and similar); Roti, Dig and Lemonade match only the whole name. v6 (FIXES-BUILD-13 S14): counter joints (BBQ Joint, Hot Dog Joint, Fried Chicken Joint, Peruvian Roast Chicken Joint, Bratwurst Joint, Currywurst Joint, Mac and Cheese Joint) are unsureNotLead, so they never lead unless a sit-down category is also present (Hot Dog and Fried Chicken moved there from drop; Food Truck and Food Stand stay drop); events and festivals (foursquareCategories.event, eventNamePatterns) are never a bar or a restaurant and drop as not_a_venue; counter categories also match by name, not only by id; joint, shack, stand and truck are counter name words.",
+ "version": 7,
+ "about": "Places that are never a date stop (hard) or never lead (secondTier). See DATE-WORTHY.md. Match names case-insensitively after removing punctuation; a chain matches if the place name equals it or starts with it followed by a space or location suffix. v2 (Blake 2026-11-29: 'coffee is fine'): coffee shops are date stops; coffee chains are allowed as second tier (independents preferred). v3: removed express/gas/mart patterns (they caught Merchandise Mart etc.), added 'gas station'; chainsExactOnly lists chain names that only match the whole name (so Target Field and Speedway-named venues survive). v4: Buffalo Wild Wings -> secondTier; liquor pattern narrowed to liquor stores; CVS Pharmacy/Target Store added; OSM coffee exception (coffee is fine). v5 (FIXES-BUILD-12 S1-S4): adult venues (foursquareCategories.adult, adultNamePatterns; hookah only when it is the place's only dining category) and non-venues (foursquareCategories.notAVenue: buildings, structures, offices, banks, parking) are dropped with reasons adult and not_a_venue; markets and wings joints are counter (unsureNotLead); American Restaurant alone is not sit-down when the name has a counter word (broadSitDown.counterNamePatterns); fast-casual chains added (Roti Modern Mediterranean and similar); Roti, Dig and Lemonade match only the whole name. v6 (FIXES-BUILD-13 S14): counter joints (BBQ Joint, Hot Dog Joint, Fried Chicken Joint, Peruvian Roast Chicken Joint, Bratwurst Joint, Currywurst Joint, Mac and Cheese Joint) are unsureNotLead, so they never lead unless a sit-down category is also present (Hot Dog and Fried Chicken moved there from drop; Food Truck and Food Stand stay drop); events and festivals (foursquareCategories.event, eventNamePatterns) are never a bar or a restaurant and drop as not_a_venue; counter categories also match by name, not only by id; joint, shack, stand and truck are counter name words. v7 (FIXES-BUILD-15 items 2 and 3): daytime-only places (foursquareCategories.eveningExclude: Breakfast Spot, Bagel Shop, Brunch, Bakery, Juice Bar; Cafe when it is the only dining category; Diner unless the name or a category says 24-hour or late-night, lateNamePatterns) are never evening or late stops, so /leads?daypart=evening|late drops them; a bar or pub category rescues them. Late dinner prefers late-friendly places (foursquareCategories.lateFriendly): a restaurant that also lists a bar, gastropub, pizza, izakaya, a late-night diner, or a cocktail bar with food.",
  "chains": [
   "&pizza",
   "7-Eleven",
@@ -327,7 +327,42 @@
    "Street Food Gathering",
    "Trade Fair"
   ],
-  "v6note": "unsureNotLead joints: counter (tableService no, dateWorthy unsure) unless a sit-down category is also listed; Martin's Bar-B-Que Joint (BBQ Joint, American Restaurant) is unsure. event: the whole Event tree; dropped (reason not_a_venue) whatever else is listed, so a festival that also lists Bar is never a bar. Category names in drop, unsureNotLead and event count as well as ids."
+  "v6note": "unsureNotLead joints: counter (tableService no, dateWorthy unsure) unless a sit-down category is also listed; Martin's Bar-B-Que Joint (BBQ Joint, American Restaurant) is unsure. event: the whole Event tree; dropped (reason not_a_venue) whatever else is listed, so a festival that also lists Bar is never a bar. Category names in drop, unsureNotLead and event count as well as ids.",
+  "eveningExclude": [
+   "Breakfast Spot",
+   "Bagel Shop",
+   "Brunch",
+   "Café (only)",
+   "Bakery",
+   "Juice Bar",
+   "Diner (unless late)"
+  ],
+  "eveningRescue": [
+   "Bar",
+   "Beer Bar",
+   "Beer Garden",
+   "Brewery",
+   "Cocktail Bar",
+   "Dive Bar",
+   "Gastropub",
+   "Hotel Bar",
+   "Lounge",
+   "Pub",
+   "Sake Bar",
+   "Speakeasy",
+   "Sports Bar",
+   "Whisky Bar",
+   "Wine Bar"
+  ],
+  "lateFriendly": [
+   "Gastropub",
+   "Pizzeria",
+   "Izakaya",
+   "Diner (late)",
+   "Cocktail Bar (with food)",
+   "Restaurant + Bar"
+  ],
+  "v7note": "eveningExclude: after 4 pm (dayparts evening and late) a place that lists one of these drops, by id or by name; Brunch matches any category name with the word brunch. 'Café (only)': dropped only when Café is the place's only Dining and Drinking category. 'Diner (unless late)': a Diner drops unless the place name or a category name matches lateNamePatterns. A place that also lists an eveningRescue category (a bar or pub) stays. lateFriendly ranks first for daypart late: Gastropub, Pizzeria (with a sit-down category, since a pizza counter is still counter food), Izakaya, a late-night or 24-hour Diner, a Cocktail Bar that also lists a food category, and any restaurant that also lists an eveningRescue category. Each name includes its children in the taxonomy."
  },
  "chainsExactOnly": [
   "Target",
@@ -385,5 +420,13 @@
   "\\bblock party\\b",
   "\\bparade\\b"
  ],
- "eventNameNote": "A name matching eventNamePatterns drops (not_a_venue) only when the place lists a dining or drinks category, so a park called Festival Park stays on the outdoors shelf while 'Live On The Green Music Festival' listed as a bar drops."
+ "eventNameNote": "A name matching eventNamePatterns drops (not_a_venue) only when the place lists a dining or drinks category, so a park called Festival Park stays on the outdoors shelf while 'Live On The Green Music Festival' listed as a bar drops.",
+ "lateNamePatterns": [
+  "\\b24 ?(hours?|hrs?|7)\\b",
+  "\\blate ?night\\b",
+  "\\ball ?night\\b",
+  "\\bmidnight\\b",
+  "\\bafter ?hours\\b"
+ ],
+ "lateNameNote": "Tested on the normalised name and on each category name (lowercase, accents and apostrophes removed, & read as and, other punctuation a space, so '24/7' reads '24 7' and 'Late-Night' reads 'late night')."
 }
