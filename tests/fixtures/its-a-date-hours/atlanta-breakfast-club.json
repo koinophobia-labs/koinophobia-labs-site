@@ -1,0 +1,129 @@
+{
+ "_about": "Atlanta Downtown cell 33.76,-84.39, /leads kind=dinner (FIXES-BUILD-16 item 4; PLAYTEST-BUILD15 latent High). Atlanta Breakfast Club's only category is American Restaurant, so the v7 category rule missed it; the v8 name rule (daytimeNamePatterns) drops it for evening and late. It stays for morning. Its hours (7 am-3 pm, from the restaurant's own listing) would drop it at a timed evening start as well, but the name rule needs no hours. South City Kitchen (New American) stays. RECONSTRUCTED in the live response shape, not a raw recording; ids synthetic.",
+ "results": [
+  {
+   "fsq_place_id": "5f9a1b2c3d4e5f6a7b8cb001",
+   "name": "Atlanta Breakfast Club",
+   "latitude": 33.7634,
+   "longitude": -84.3951,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d14e941735",
+     "name": "American Restaurant"
+    }
+   ],
+   "chains": [],
+   "location": {
+    "neighborhood": [
+     "Downtown"
+    ],
+    "locality": "Downtown"
+   },
+   "distance": 300,
+   "hours": {
+    "display": "Mon-Sun 7:00 AM-3:00 PM",
+    "is_local_holiday": false,
+    "open_now": false,
+    "regular": [
+     {
+      "day": 1,
+      "open": "0700",
+      "close": "1500"
+     },
+     {
+      "day": 2,
+      "open": "0700",
+      "close": "1500"
+     },
+     {
+      "day": 3,
+      "open": "0700",
+      "close": "1500"
+     },
+     {
+      "day": 4,
+      "open": "0700",
+      "close": "1500"
+     },
+     {
+      "day": 5,
+      "open": "0700",
+      "close": "1500"
+     },
+     {
+      "day": 6,
+      "open": "0700",
+      "close": "1500"
+     },
+     {
+      "day": 7,
+      "open": "0700",
+      "close": "1500"
+     }
+    ]
+   }
+  },
+  {
+   "fsq_place_id": "5f9a1b2c3d4e5f6a7b8cb002",
+   "name": "South City Kitchen Midtown",
+   "latitude": 33.779,
+   "longitude": -84.384,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d157941735",
+     "name": "New American Restaurant"
+    }
+   ],
+   "chains": [],
+   "location": {
+    "neighborhood": [
+     "Midtown"
+    ],
+    "locality": "Midtown"
+   },
+   "distance": 300,
+   "hours": {
+    "display": "Mon-Sun 11:00 AM-10:00 PM",
+    "is_local_holiday": false,
+    "open_now": false,
+    "regular": [
+     {
+      "day": 1,
+      "open": "1100",
+      "close": "2200"
+     },
+     {
+      "day": 2,
+      "open": "1100",
+      "close": "2200"
+     },
+     {
+      "day": 3,
+      "open": "1100",
+      "close": "2200"
+     },
+     {
+      "day": 4,
+      "open": "1100",
+      "close": "2200"
+     },
+     {
+      "day": 5,
+      "open": "1100",
+      "close": "2200"
+     },
+     {
+      "day": 6,
+      "open": "1100",
+      "close": "2200"
+     },
+     {
+      "day": 7,
+      "open": "1100",
+      "close": "2200"
+     }
+    ]
+   }
+  }
+ ]
+}

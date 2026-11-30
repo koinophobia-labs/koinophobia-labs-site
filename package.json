@@ -21,6 +21,7 @@
     "test:its-a-date-leads": "tsx --test tests/its-a-date-leads.test.ts",
     "test:its-a-date-counter": "tsx --test tests/its-a-date-counter-food.test.ts",
     "test:its-a-date-evening": "tsx --test tests/its-a-date-evening-leads.test.ts",
+    "test:its-a-date-hours": "tsx --test tests/its-a-date-hours.test.ts",
     "test:concierge": "tsx --test tests/concierge-routing.test.ts tests/concierge-isolation.test.ts tests/concierge-intake.test.ts",
     "verify:founder-packets": "node --import tsx scripts/capture-founder-packet-evidence.ts",
     "test:release-qa": "node scripts/blake-release-qa.mjs",

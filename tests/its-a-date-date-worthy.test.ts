@@ -24,7 +24,7 @@ const places = JSON.parse(PLACES).results as Record<string, unknown>[];
 const byName = (name: string) => places.find((p) => p.name === name) as Record<string, unknown>;
 
 test("the rules copy is v6 and matches the shared copy when it is on this machine", (t) => {
-  assert.equal(DATE_WORTHY_VERSION, 7);
+  assert.equal(DATE_WORTHY_VERSION, 8);
   const copy = JSON.parse(fs.readFileSync(COPY, "utf8"));
   assert.ok(copy.secondTierChains.includes("Buffalo Wild Wings") && !copy.chains.includes("Buffalo Wild Wings"), "v4");
   assert.ok(copy.secondTierChains.includes("Starbucks"), "v2: coffee chains are second tier");
@@ -37,7 +37,7 @@ test("the rules copy is v6 and matches the shared copy when it is on this machin
   assert.ok(copy.foursquareCategories.notAVenue.includes("Structure"), "v5: not a venue");
   assert.ok(copy.foursquareCategories.unsureNotLead.includes("BBQ Joint"), "v6: counter joints");
   assert.ok(copy.foursquareCategories.event.includes("Music Festival"), "v6: events");
-  for (const p of [...copy.adultNamePatterns, ...copy.eventNamePatterns, ...copy.broadSitDown.counterNamePatterns]) assert.ok(!p.includes(""), "v5: real \b escapes");
+  for (const p of [...copy.adultNamePatterns, ...copy.eventNamePatterns, ...copy.broadSitDown.counterNamePatterns, ...copy.daytimeNamePatterns]) assert.ok(!p.includes(""), "v5: real \b escapes");
   assert.ok(copy.namePatterns.every((p: string) => !p.includes("")), "v3: real \b escapes");
   if (!fs.existsSync(SHARED)) {
     t.skip("shared date-planner folder not on this machine");

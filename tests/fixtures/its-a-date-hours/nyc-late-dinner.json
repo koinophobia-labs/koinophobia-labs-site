@@ -1,0 +1,185 @@
+{
+ "_about": "Lower Manhattan cell 40.70,-74.01, /leads kind=dinner daypart=late, asked at 12:01 am ET Monday 2026-11-30 (FIXES-BUILD-16 A1; PLAYTEST-BUILD15 H1). Delmonico's (Steakhouse, Wine Bar, Lounge) closes at 9 pm on Sunday, so at 12:01 am it is closed and drops. Night Owl Tavern is SYNTHETIC: a gastropub with a bar open until 2 am every night, written both ways Foursquare can (\"+0200\" on Sunday, \"0200\" after an earlier open on other days); it stays with openUntil 119. Corner Trattoria is SYNTHETIC: an Italian restaurant with no hours (no hours field), so after 10:30 pm it drops. Bar Sardinia is SYNTHETIC: an Italian restaurant that also lists a Bar (late-friendly) with no hours, so it stays, flagged hoursUnknown. Hours use the documented Places API shape (display, is_local_holiday, open_now, regular[] with day 1 = Monday ... 7 = Sunday and 24-hour HHMM open/close in the place's local time). RECONSTRUCTED in the live response shape (X-Places-Api-Version 2025-06-17), not a raw recording: FOURSQUARE_API_KEY is a Production-only sensitive Vercel variable. Ids are synthetic; Delmonico's hours are from its official site as checked in PLAYTEST-BUILD15 (Sunday 3-9 pm); the other days are approximate.",
+ "results": [
+  {
+   "fsq_place_id": "5f9a1b2c3d4e5f6a7b8ce001",
+   "name": "Delmonico's",
+   "latitude": 40.7051,
+   "longitude": -74.0102,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d1cc941735",
+     "name": "Steakhouse"
+    },
+    {
+     "fsq_category_id": "4bf58dd8d48988d123941735",
+     "name": "Wine Bar"
+    },
+    {
+     "fsq_category_id": "4bf58dd8d48988d121941735",
+     "name": "Lounge"
+    }
+   ],
+   "chains": [],
+   "location": {
+    "neighborhood": [
+     "Financial District"
+    ],
+    "locality": "Financial District"
+   },
+   "distance": 300,
+   "hours": {
+    "display": "Mon-Thu 11:30 AM-10:00 PM; Fri-Sat 11:30 AM-11:00 PM; Sun 3:00 PM-9:00 PM",
+    "is_local_holiday": false,
+    "open_now": false,
+    "regular": [
+     {
+      "day": 1,
+      "open": "1130",
+      "close": "2200"
+     },
+     {
+      "day": 2,
+      "open": "1130",
+      "close": "2200"
+     },
+     {
+      "day": 3,
+      "open": "1130",
+      "close": "2200"
+     },
+     {
+      "day": 4,
+      "open": "1130",
+      "close": "2200"
+     },
+     {
+      "day": 5,
+      "open": "1130",
+      "close": "2300"
+     },
+     {
+      "day": 6,
+      "open": "1130",
+      "close": "2300"
+     },
+     {
+      "day": 7,
+      "open": "1500",
+      "close": "2100"
+     }
+    ]
+   }
+  },
+  {
+   "fsq_place_id": "5f9a1b2c3d4e5f6a7b8ce002",
+   "name": "Night Owl Tavern",
+   "latitude": 40.7062,
+   "longitude": -74.0091,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d155941735",
+     "name": "Gastropub"
+    },
+    {
+     "fsq_category_id": "4bf58dd8d48988d116941735",
+     "name": "Bar"
+    }
+   ],
+   "chains": [],
+   "location": {
+    "neighborhood": [
+     "Financial District"
+    ],
+    "locality": "Financial District"
+   },
+   "distance": 300,
+   "hours": {
+    "display": "Mon-Sun 4:00 PM-2:00 AM",
+    "is_local_holiday": false,
+    "open_now": false,
+    "regular": [
+     {
+      "day": 1,
+      "open": "1600",
+      "close": "0200"
+     },
+     {
+      "day": 2,
+      "open": "1600",
+      "close": "0200"
+     },
+     {
+      "day": 3,
+      "open": "1600",
+      "close": "0200"
+     },
+     {
+      "day": 4,
+      "open": "1600",
+      "close": "0200"
+     },
+     {
+      "day": 5,
+      "open": "1600",
+      "close": "0200"
+     },
+     {
+      "day": 6,
+      "open": "1600",
+      "close": "0200"
+     },
+     {
+      "day": 7,
+      "open": "1600",
+      "close": "+0200"
+     }
+    ]
+   }
+  },
+  {
+   "fsq_place_id": "5f9a1b2c3d4e5f6a7b8ce003",
+   "name": "Corner Trattoria",
+   "latitude": 40.7071,
+   "longitude": -74.0088,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d110941735",
+     "name": "Italian Restaurant"
+    }
+   ],
+   "chains": [],
+   "location": {
+    "neighborhood": [
+     "Financial District"
+    ],
+    "locality": "Financial District"
+   },
+   "distance": 300
+  },
+  {
+   "fsq_place_id": "5f9a1b2c3d4e5f6a7b8ce004",
+   "name": "Bar Sardinia",
+   "latitude": 40.7044,
+   "longitude": -74.0111,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d110941735",
+     "name": "Italian Restaurant"
+    },
+    {
+     "fsq_category_id": "4bf58dd8d48988d116941735",
+     "name": "Bar"
+    }
+   ],
+   "chains": [],
+   "location": {
+    "neighborhood": [
+     "Financial District"
+    ],
+    "locality": "Financial District"
+   },
+   "distance": 300
+  }
+ ]
+}

@@ -43,7 +43,7 @@ const names = (body: LeadsResponse) => body.items.map((item) => item.name);
 // The rules
 
 test("v7: daytime-only categories, café only when alone, diner unless it says late", () => {
-  assert.equal(DATE_WORTHY_VERSION, 7);
+  assert.ok(DATE_WORTHY_VERSION >= 7);
   assert.ok(isDaytimeOnly("Lou Mitchell's", [BREAKFAST, DINER, AMERICAN]));
   assert.ok(isDaytimeOnly("Milk & Honey", [CAFE, BREAKFAST, AMERICAN]));
   assert.ok(isDaytimeOnly("Kasey's Diner", [DINER, AMERICAN]), "a plain diner is a daytime place");

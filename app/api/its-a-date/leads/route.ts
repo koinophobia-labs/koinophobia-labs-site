@@ -1,11 +1,16 @@
 import { RateLimiter, SupplyCache } from "@/lib/its-a-date-supply/cache";
+import { HoursCache, PremiumMeter } from "@/lib/its-a-date-supply/hours";
 import { handleLeadsRequest, type LeadsResponse } from "@/lib/its-a-date-supply/leads";
 
 // It's a Date trusted leads (date-planner playtest/FIXES-BUILD-12.md S3, shared/SUPPLY-API.md "Leads").
 // Up to 15 Foursquare places near a rounded point (2 decimals) that already pass the sit-down or
 // bar rules: the apps' candidate pool for food and drinks leads. Nothing about the user is sent.
+// Evening and late also carry opening hours (FIXES-BUILD-16 A1): a Premium field, cached per place
+// for 7 days, with every Premium call counted in memory and logged.
 const limiter = new RateLimiter();
 const cache = new SupplyCache<LeadsResponse>();
+const hoursCache = new HoursCache();
+const meter = new PremiumMeter();
 
 export async function GET(request: Request): Promise<Response> {
   return handleLeadsRequest(request, {
@@ -15,5 +20,7 @@ export async function GET(request: Request): Promise<Response> {
     cache,
     limiter,
     log: (line) => console.info(line),
+    hoursCache,
+    meter,
   });
 }
