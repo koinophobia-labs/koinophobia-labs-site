@@ -1,23 +1,24 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
+import { ItsADateCtaBand, ItsADateCtaButton } from "@/components/its-a-date/ItsADateCta";
 import {
   ITS_A_DATE_APP_STORE_ID,
-  ITS_A_DATE_APP_STORE_URL,
   ITS_A_DATE_LIVE,
   ITS_A_DATE_OG_IMAGE,
-  ITS_A_DATE_PLAY_STORE_URL,
   ITS_A_DATE_URL,
 } from "@/lib/its-a-date";
+import { ITS_A_DATE_DEMO } from "@/lib/its-a-date-demo";
+import { cities, IDEAS_PATH } from "@/lib/its-a-date-ideas";
 
-const title = "It's a Date";
-const description = "A date planner for two: ideas that fit your town, your budget and tonight's mood, one shared jar and a photo book of the dates you've had.";
+const title = "It's a Date: your wingman for real dates";
+const description = "Find your vibe in a few pictures, slide to change tonight's plan, and go to spots we'd send a friend to. A date planner for two.";
+const PAGE = "landing";
 
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: ITS_A_DATE_URL },
-  // Not indexed until the app is in the stores.
-  robots: { index: ITS_A_DATE_LIVE, follow: ITS_A_DATE_LIVE },
+  robots: { index: true, follow: true },
   ...(ITS_A_DATE_LIVE ? { itunes: { appId: ITS_A_DATE_APP_STORE_ID } } : {}),
   openGraph: {
     type: "website",
@@ -35,30 +36,91 @@ export const viewport: Viewport = {
   themeColor: "#F6F0E7",
 };
 
+const VIBES = ["Cozy", "Lively", "Culture", "Play", "Outdoors"];
+
 export default function ItsADatePage() {
-  return <div className="iad-page">
-    <main className="iad-page__card">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="iad-page__icon" src="/its-a-date/icon.png" width={88} height={88} alt="" />
-      <p className="iad-page__eyebrow">It&rsquo;s a Date</p>
-      <h1 className="iad-page__title">Plan dates you&rsquo;ll both look forward to.</h1>
-      <p className="iad-page__lede">
-        Ideas that fit your town, your budget and tonight&rsquo;s mood. One jar of ideas for the two of you,
-        and a photo book of the dates you&rsquo;ve had.
-      </p>
-      <ul className="iad-page__points">
-        <li>A plan in four taps, with two other ideas if it isn&rsquo;t quite right</li>
-        <li>Your jar and book shared between your phones, end-to-end encrypted</li>
-        <li>No account. Your location is never shared with your partner</li>
-        <li>First dates: public spots and a check-in with a friend</li>
-      </ul>
-      {ITS_A_DATE_LIVE
-        ? <div className="iad-page__stores">
-            <a className="iad-page__button iad-page__button--primary" href={ITS_A_DATE_APP_STORE_URL}>Get it on the App Store</a>
-            <a className="iad-page__button" href={ITS_A_DATE_PLAY_STORE_URL}>Get it on Google Play</a>
+  return <div className="iad-land">
+    <main>
+      <header className="iad-scene iad-scene--hero">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/its-a-date/art/mode-first-date.webp" width={1200} height={904} alt="A painting of a couple at a café table on a sunny square" fetchPriority="high" />
+        <div className="iad-scene__text">
+          <p className="iad-land__eyebrow">It&rsquo;s a Date</p>
+          <h1 className="iad-land__hook">Your wingman for real dates.</h1>
+          <p className="iad-land__line">Plans for two that fit your town, your budget and tonight&rsquo;s mood.</p>
+          <ItsADateCtaButton page={PAGE} />
+        </div>
+      </header>
+
+      <section className="iad-land__section" aria-labelledby="iad-vibe">
+        <div className="iad-pair">
+          <figure className="iad-scene iad-scene--tall">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/its-a-date/art/rooftop-sunset.webp" width={900} height={1194} alt="A painting of a couple on a rooftop at sunset" loading="lazy" />
+            <figcaption className="iad-scene__tag">Rooftop sunset</figcaption>
+          </figure>
+          <span className="iad-pair__or" aria-hidden="true">or</span>
+          <figure className="iad-scene iad-scene--tall">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/its-a-date/art/live-jazz.webp" width={900} height={1194} alt="A painting of a jazz trio playing in a warm red club" loading="lazy" />
+            <figcaption className="iad-scene__tag">Live jazz</figcaption>
+          </figure>
+        </div>
+        <div className="iad-land__caption">
+          <h2 id="iad-vibe">Find your vibe in pictures.</h2>
+          <p>Tap the one you&rsquo;d rather. A few rounds, no forms.</p>
+        </div>
+      </section>
+
+      <section className="iad-land__section" aria-labelledby="iad-bar">
+        <div className="iad-scene iad-scene--wide">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/its-a-date/art/hdr-tonight.webp" width={1200} height={904} alt="A painting of a couple walking a lantern-lit street at night" loading="lazy" />
+          <div className="iad-glass" role="img" aria-label="The vibe bar: slide across Cozy, Lively, Culture, Play and Outdoors">
+            {VIBES.map((vibe, index) => <span key={vibe} className={index === 1 ? "iad-glass__chip is-on" : "iad-glass__chip"}>{vibe}</span>)}
           </div>
-        : <p className="iad-page__soon">Coming soon to iPhone and Android.</p>}
-      <p className="iad-page__studio">From <Link href="/">Koinophobia Labs</Link></p>
+        </div>
+        <div className="iad-land__caption">
+          <h2 id="iad-bar">Slide to change the night.</h2>
+          <p>One glass bar. Move it and the plan changes with you.</p>
+        </div>
+      </section>
+
+      <section className="iad-land__section" aria-labelledby="iad-spots">
+        <div className="iad-scene iad-scene--tall iad-scene--solo">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/its-a-date/art/chefs-counter.webp" width={900} height={1194} alt="A painting of a couple at a chef's counter watching dinner being plated" loading="lazy" />
+          <div className="iad-scene__text">
+            <h2 id="iad-spots">Spots we&rsquo;d send a friend to.</h2>
+            <p className="iad-land__line">Hand-picked places where two people sit down and stay a while. Black-owned spots are labeled.</p>
+            <Link className="iad-cta iad-cta--ghost" href={IDEAS_PATH}>See date ideas in 10 cities</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="iad-land__section" aria-labelledby="iad-demo">
+        <figure className="iad-demo">
+          {ITS_A_DATE_DEMO.src
+            ? <video src={ITS_A_DATE_DEMO.src} poster={ITS_A_DATE_DEMO.poster} muted playsInline controls preload="metadata" aria-label={ITS_A_DATE_DEMO.alt} />
+            // eslint-disable-next-line @next/next/no-img-element
+            : <img src={ITS_A_DATE_DEMO.poster} width={1200} height={904} alt={ITS_A_DATE_DEMO.alt} loading="lazy" />}
+          {ITS_A_DATE_DEMO.src ? null : <span className="iad-demo__soon">Demo clip coming soon</span>}
+        </figure>
+        <div className="iad-land__caption">
+          <h2 id="iad-demo">A plan in four taps.</h2>
+          <p>Two other ideas if it isn&rsquo;t quite right.</p>
+        </div>
+      </section>
+
+      <nav className="iad-land__section iad-cities" aria-label="Date ideas by city">
+        <h2>Date ideas near you</h2>
+        <ul>
+          {cities.map((city) => <li key={city.slug}><Link href={city.path}>{city.name}</Link></li>)}
+        </ul>
+      </nav>
+
+      <ItsADateCtaBand page={PAGE} />
+      <p className="iad-page__studio iad-land__studio">From <Link href="/">Koinophobia Labs</Link></p>
     </main>
   </div>;
 }

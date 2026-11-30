@@ -35,6 +35,7 @@
     "test:app-homes": "tsx --test tests/app-homes.test.ts",
     "test:ptc-invite": "tsx --test tests/ptc-invite.test.ts",
     "test:its-a-date": "tsx --test tests/its-a-date-share.test.ts",
+    "test:its-a-date-ideas": "tsx --test tests/its-a-date-ideas.test.ts",
     "test:team": "tsx --test tests/team-*.test.ts",
     "db:migrate-team": "node scripts/migrate-team.mjs",
     "test:connect": "tsx --test tests/team-connect*.test.ts",

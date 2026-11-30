@@ -1,0 +1,1715 @@
+{
+  "version": 1,
+  "city": "Houston",
+  "checked": "2026-11-29",
+  "spots": [
+    {
+      "id": "houston-rosie-cannonball",
+      "name": "Rosie Cannonball",
+      "area": "Montrose",
+      "lat": 29.742875,
+      "lng": -95.400045,
+      "kinds": [
+        "bistro",
+        "pizza"
+      ],
+      "vibe": {
+        "cozy": 0.75,
+        "lively": 0.5,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Wood-fired Italian under flattering light; a safe bet for a first date",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/houston/guides/best-date-night-restaurants-houston",
+        "https://www.houstoniamag.com/eat-and-drink/dining-out/romantic-restaurants-houston/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-baso",
+      "name": "Baso",
+      "area": "Heights",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.4,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.55
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Basque small plates and Spanish wine; grab counter seats by the open fire",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/houston/guides/best-date-night-restaurants-houston",
+        "https://www.houstoniamag.com/eat-and-drink/dining-out/romantic-restaurants-houston/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-nancys-hustle",
+      "name": "Nancy's Hustle",
+      "area": "EaDo",
+      "lat": 29.745589,
+      "lng": -95.352069,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.7,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.5
+      },
+      "price": "$$$",
+      "best": "late",
+      "why": "Buzzy bistro with a lively bar; share plates and stay for one more round",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/houston/guides/best-date-night-restaurants-houston"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-march",
+      "name": "March",
+      "area": "Montrose",
+      "lat": 29.742874,
+      "lng": -95.400163,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.2,
+        "culture": 0.6,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 1
+      },
+      "price": "$$$$",
+      "best": "special occasion",
+      "why": "Mediterranean tasting menu in a hushed, elegant room for big milestones",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/houston/guides/best-date-night-restaurants-houston",
+        "https://www.houstoniamag.com/eat-and-drink/dining-out/romantic-restaurants-houston/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-hugos",
+      "name": "Hugo's",
+      "area": "Montrose",
+      "lat": 29.742981,
+      "lng": -95.39966,
+      "kinds": [
+        "bistro",
+        "brunch"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.6,
+        "culture": 0.5,
+        "play": 0,
+        "music": 0.2,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.7
+      },
+      "price": "$$$",
+      "best": "anniversary dinner",
+      "why": "Regional Mexican cooking in a handsome 1925 building",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/houston/guides/best-date-night-restaurants-houston"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-bludorn",
+      "name": "Bludorn",
+      "area": "Montrose",
+      "lat": 29.758861,
+      "lng": -95.38567,
+      "kinds": [
+        "bistro",
+        "dessertbar"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.5,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.95
+      },
+      "price": "$$$$",
+      "best": "special occasion",
+      "why": "French-American splurge with Champagne service and a showstopping dessert",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/houston/guides/best-date-night-restaurants-houston"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-brasserie-19",
+      "name": "Brasserie 19",
+      "area": "River Oaks",
+      "lat": 29.753412,
+      "lng": -95.407349,
+      "kinds": [
+        "bistro",
+        "brunch"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.6,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.3,
+        "fancy": 0.8
+      },
+      "price": "$$$",
+      "best": "weekend lunch",
+      "why": "Classic French bistro; take a patio table and people-watch",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/houston/guides/best-date-night-restaurants-houston"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-annabelle-brasserie",
+      "name": "Annabelle Brasserie",
+      "area": "Montrose",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.4,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.3,
+        "fancy": 0.75
+      },
+      "price": "$$$",
+      "best": "golden hour",
+      "why": "Open-flame French cooking with bayou views and a flower-filled room",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.houstoniamag.com/eat-and-drink/dining-out/romantic-restaurants-houston/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-brennans-of-houston",
+      "name": "Brennan's of Houston",
+      "area": "Midtown",
+      "lat": 29.743088,
+      "lng": -95.381517,
+      "kinds": [
+        "bistro",
+        "brunch"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.6,
+        "culture": 0.4,
+        "play": 0,
+        "music": 0.2,
+        "laughs": 0,
+        "outdoors": 0.3,
+        "fancy": 0.85
+      },
+      "price": "$$$$",
+      "best": "dinner",
+      "why": "Creole classics, a courtyard bar and bananas Foster flamed at your table",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.houstoniamag.com/eat-and-drink/dining-out/romantic-restaurants-houston/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-tiny-boxwoods",
+      "name": "Tiny Boxwoods",
+      "area": "Upper Kirby",
+      "lat": 29.738372,
+      "lng": -95.434552,
+      "kinds": [
+        "bistro",
+        "brunch"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.4,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.6,
+        "fancy": 0.4
+      },
+      "price": "$$",
+      "best": "weekend lunch",
+      "why": "Garden patio, wood-oven plates and a famous cookie to split after",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.houstoniamag.com/eat-and-drink/dining-out/romantic-restaurants-houston/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-lucilles",
+      "name": "Lucille's",
+      "area": "Museum District",
+      "lat": 29.723835,
+      "lng": -95.385151,
+      "kinds": [
+        "bistro",
+        "brunch"
+      ],
+      "vibe": {
+        "cozy": 0.75,
+        "lively": 0.5,
+        "culture": 0.4,
+        "play": 0,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0.2,
+        "fancy": 0.6
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Southern cooking with family history in a converted Museum District house",
+      "photogenic": true,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/houston/guides/best-black-owned-restaurants-houston"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-chopnblok",
+      "name": "ChòpnBlọk",
+      "area": "Montrose",
+      "lat": 29.74418,
+      "lng": -95.387533,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.6,
+        "culture": 0.5,
+        "play": 0,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.5
+      },
+      "price": "$$",
+      "best": "dinner",
+      "why": "West African flavors with bold spice in a bright, modern room",
+      "photogenic": true,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.click2houston.com/news/local/2025/02/18/from-west-african-flavors-to-bbq-done-right-heres-a-list-of-black-owned-restaurants-you-need-to-try"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-bungalow-downtown-dining",
+      "name": "Bungalow Downtown Dining",
+      "area": "Downtown",
+      "lat": 29.760491,
+      "lng": -95.362714,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.5,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.65
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Upscale comfort food in its new home in The Rice building downtown",
+      "photogenic": true,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/houston/guides/best-black-owned-restaurants-houston"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-blue-nile-ethiopian-restaurant",
+      "name": "Blue Nile Ethiopian Restaurant",
+      "area": "Upper Kirby",
+      "lat": 29.737637,
+      "lng": -95.426532,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.3,
+        "culture": 0.5,
+        "play": 0.2,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.2
+      },
+      "price": "$$",
+      "best": "weeknight",
+      "why": "Shared Ethiopian platters eaten by hand; BYOB keeps it easy on the wallet",
+      "photogenic": false,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/houston/guides/best-black-owned-restaurants-houston"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-julep",
+      "name": "Julep",
+      "area": "Sixth Ward",
+      "lat": 29.767533,
+      "lng": -95.377895,
+      "kinds": [
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.75,
+        "lively": 0.4,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.75
+      },
+      "price": "$$$",
+      "best": "late",
+      "why": "Polished Southern cocktail bar with oysters; a North America 50 Best pick",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/houston/guides/best-bars-houston"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-bandista",
+      "name": "Bandista",
+      "area": "Downtown",
+      "lat": 29.754073,
+      "lng": -95.362794,
+      "kinds": [
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.3,
+        "culture": 0.4,
+        "play": 0,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.9
+      },
+      "price": "$$$$",
+      "best": "late",
+      "why": "Reservation-only hidden bar in the Four Seasons with inventive cocktails",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/houston/guides/best-bars-houston"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-anvil",
+      "name": "Anvil Bar & Refuge",
+      "area": "Montrose",
+      "lat": 29.743084,
+      "lng": -95.396868,
+      "kinds": [
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.6,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.55
+      },
+      "price": "$$",
+      "best": "late",
+      "why": "Houston's cocktail pioneer with a 100-drink list of classics",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/houston/guides/best-bars-houston"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-13-celsius",
+      "name": "13 Celsius",
+      "area": "Midtown",
+      "lat": 29.741238,
+      "lng": -95.373764,
+      "kinds": [
+        "winebar"
+      ],
+      "vibe": {
+        "cozy": 0.9,
+        "lively": 0.3,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.2,
+        "fancy": 0.5
+      },
+      "price": "$$",
+      "best": "late",
+      "why": "Candlelit wine bar in an old dry cleaner, with leather couches and a patio",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/houston/guides/best-bars-houston",
+        "https://theinfatuation.com/houston/guides/best-date-night-restaurants-houston"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-captain-foxhearts",
+      "name": "Captain Foxheart's Bad News Bar & Spirit Lodge",
+      "area": "Downtown",
+      "lat": 29.762031,
+      "lng": -95.361147,
+      "kinds": [
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.6,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0.3,
+        "fancy": 0.4
+      },
+      "price": "$$",
+      "best": "late",
+      "why": "Hard-to-find upstairs bar with clever drinks and a balcony over Main St",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/houston/guides/best-bars-houston",
+        "https://theinfatuation.com/houston/guides/best-rooftop-bars-houston"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-lees",
+      "name": "Lee's",
+      "area": "Rice Village",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "cocktailbar",
+        "pizza"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.5,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$",
+      "best": "late",
+      "why": "Speakeasy-style lounge mixing classics and new drinks, with pizza on the side",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/houston/guides/best-bars-houston"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-padres-wine-shop",
+      "name": "Padre's Wine Shop + Bar",
+      "area": "Heights",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "winebar"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.7,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.4
+      },
+      "price": "$$",
+      "best": "early evening",
+      "why": "Bottle shop and bar with a long by-the-glass list; can get loud",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/houston/guides/best-bars-houston"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-pur-noire-urban-wineries",
+      "name": "Pur Noire Urban Wineries",
+      "area": "Downtown",
+      "lat": 29.759438,
+      "lng": -95.365658,
+      "kinds": [
+        "winebar"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.4,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$",
+      "best": "tasting, reserve ahead",
+      "why": "Black-owned urban winery tasting room in the heart of downtown",
+      "photogenic": false,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.purnoirewines.com/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-docs-houston",
+      "name": "Doc's Houston",
+      "area": "Montrose",
+      "lat": 29.74432,
+      "lng": -95.393055,
+      "kinds": [
+        "musicvenue",
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.4,
+        "culture": 0.6,
+        "play": 0,
+        "music": 1,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.85
+      },
+      "price": "$$$",
+      "best": "show night",
+      "why": "Candlelit jazz supper club in the old Tower Theatre; dress up for it",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.click2houston.com/houston-life/2025/12/22/inside-docs-houston-the-jazz-supper-club-bringing-old-school-glam-back-to-montrose"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-mcgonigels-mucky-duck",
+      "name": "McGonigel's Mucky Duck",
+      "area": "Upper Kirby",
+      "lat": 29.732651,
+      "lng": -95.417109,
+      "kinds": [
+        "musicvenue"
+      ],
+      "vibe": {
+        "cozy": 0.85,
+        "lively": 0.4,
+        "culture": 0.4,
+        "play": 0,
+        "music": 1,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.2
+      },
+      "price": "$$",
+      "best": "evening show",
+      "why": "Intimate listening room for Texas songwriters, with dinner at the table",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.mcgonigels.com/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-davis-street-at-hermann-park",
+      "name": "Davis Street at Hermann Park",
+      "area": "Hermann Park",
+      "lat": 29.714949,
+      "lng": -95.380724,
+      "kinds": [
+        "bistro",
+        "musicvenue"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.6,
+        "culture": 0.4,
+        "play": 0,
+        "music": 0.7,
+        "laughs": 0,
+        "outdoors": 0.4,
+        "fancy": 0.6
+      },
+      "price": "$$$",
+      "best": "Friday evening",
+      "why": "Southern dinner on a park-side patio with live jazz on Fridays",
+      "photogenic": true,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.click2houston.com/news/local/2025/02/18/from-west-african-flavors-to-bbq-done-right-heres-a-list-of-black-owned-restaurants-you-need-to-try"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-peachez-htx",
+      "name": "Peachez HTX",
+      "area": "Third Ward",
+      "lat": 29.720284,
+      "lng": -95.373851,
+      "kinds": [
+        "bistro",
+        "brunch",
+        "musicvenue"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.8,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0.7,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.3
+      },
+      "price": "$$",
+      "best": "weekend brunch",
+      "why": "Southern plates with live music, including a sax-backed brunch",
+      "photogenic": false,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://defendernetwork.com/news/local-state/houston-black-owned-businesses/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-the-secret-group",
+      "name": "The Secret Group",
+      "area": "EaDo",
+      "lat": 29.749024,
+      "lng": -95.356915,
+      "kinds": [
+        "comedy",
+        "karaoke"
+      ],
+      "vibe": {
+        "cozy": 0.2,
+        "lively": 0.9,
+        "culture": 0.2,
+        "play": 0.3,
+        "music": 0.4,
+        "laughs": 0.9,
+        "outdoors": 0,
+        "fancy": 0
+      },
+      "price": "$",
+      "best": "Friday showcase",
+      "why": "Scrappy EaDo comedy room that also throws music and karaoke nights",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.visithoustontexas.com/restaurants-and-bars/bars-and-nightlife/comedy-clubs/",
+        "https://abc13.com/post/places-in-houston-to-see-stand-up-comedy-and-perform-open-mic/3053943/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-houston-improv",
+      "name": "Houston Improv",
+      "area": "Memorial",
+      "lat": 29.785548,
+      "lng": -95.463947,
+      "kinds": [
+        "comedy"
+      ],
+      "vibe": {
+        "cozy": 0.2,
+        "lively": 0.8,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0,
+        "laughs": 1,
+        "outdoors": 0,
+        "fancy": 0.2
+      },
+      "price": "$$",
+      "best": "weekend show",
+      "why": "Where the touring headliners play; book ahead for big names",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://abc13.com/post/places-in-houston-to-see-stand-up-comedy-and-perform-open-mic/3053943/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-fire-gallery-pottery",
+      "name": "Fire Gallery Date Night Pottery",
+      "area": "Sawyer Yards",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "pottery"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.3,
+        "culture": 0.4,
+        "play": 0.8,
+        "music": 0.1,
+        "laughs": 0.4,
+        "outdoors": 0,
+        "fancy": 0.1
+      },
+      "price": "$$$",
+      "best": "weekend evening",
+      "why": "Wheel-throwing date night at a Sawyer Yards studio; you leave with two pieces",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.eventbrite.com/e/date-night-pottery-experience-inspired-by-ghost-pottery-class-in-houston-classpoptm-tickets-1965445085158"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-potclub-tx",
+      "name": "POTCLUB TX",
+      "area": "EaDo",
+      "lat": 29.750114,
+      "lng": -95.340788,
+      "kinds": [
+        "pottery"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.3,
+        "culture": 0.3,
+        "play": 0.8,
+        "music": 0.1,
+        "laughs": 0.4,
+        "outdoors": 0,
+        "fancy": 0.1
+      },
+      "price": "$$",
+      "best": "evening class",
+      "why": "Beginner-friendly clay class that works well as a hands-on date",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.eventbrite.com/e/your-way-with-clay-pottery-class-in-houston-classpoptm-tickets-1968890695070"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-rewax-and-unwine",
+      "name": "ReWax & UnWine",
+      "area": "Sugar Land",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "craftclass"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.3,
+        "culture": 0.2,
+        "play": 0.7,
+        "music": 0,
+        "laughs": 0.3,
+        "outdoors": 0,
+        "fancy": 0.2
+      },
+      "price": "$$",
+      "best": "evening class",
+      "why": "BYOB candle-making class; pour your own scent and take it home",
+      "photogenic": false,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.visitsugarlandtx.com/blog/post/discover-sugar-lands-black-owned-business/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-puttshack-houston",
+      "name": "Puttshack",
+      "area": "Downtown",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "minigolf",
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.2,
+        "lively": 0.8,
+        "culture": 0,
+        "play": 1,
+        "music": 0.2,
+        "laughs": 0.4,
+        "outdoors": 0,
+        "fancy": 0.3
+      },
+      "price": "$$",
+      "best": "evening",
+      "why": "High-tech mini golf with cocktails; friendly competition for a second date",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "second",
+      "viral": false,
+      "sources": [
+        "https://www.puttshack.com/locations/houston"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-grand-prize-bar",
+      "name": "Grand Prize Bar",
+      "area": "Museum District",
+      "lat": 29.730336,
+      "lng": -95.391683,
+      "kinds": [
+        "billiards"
+      ],
+      "vibe": {
+        "cozy": 0.4,
+        "lively": 0.7,
+        "culture": 0,
+        "play": 0.6,
+        "music": 0.3,
+        "laughs": 0,
+        "outdoors": 0.3,
+        "fancy": 0
+      },
+      "price": "$",
+      "best": "late",
+      "why": "Dark two-story dive with pool tables and a terrace over Bell Park",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/houston/guides/best-bars-houston",
+        "https://theinfatuation.com/houston/guides/best-rooftop-bars-houston"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-voodoo-queen",
+      "name": "Voodoo Queen Daiquiri Dive",
+      "area": "East End",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "arcade"
+      ],
+      "vibe": {
+        "cozy": 0.2,
+        "lively": 0.9,
+        "culture": 0,
+        "play": 0.9,
+        "music": 0.3,
+        "laughs": 0.4,
+        "outdoors": 0,
+        "fancy": 0
+      },
+      "price": "$",
+      "best": "late",
+      "why": "Arcade games, frozen daiquiris and po'boys rolled into one loud dive",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/houston/guides/best-bars-houston"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-ezs-liquor-lounge",
+      "name": "EZ's Liquor Lounge",
+      "area": "Heights",
+      "lat": 29.781713,
+      "lng": -95.393137,
+      "kinds": [
+        "billiards"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.6,
+        "culture": 0,
+        "play": 0.5,
+        "music": 0.4,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.1
+      },
+      "price": "$",
+      "best": "late",
+      "why": "Dive bar with a good back bar, pool tables and an odd jukebox",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/houston/guides/best-bars-houston"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-mfah",
+      "name": "Museum of Fine Arts, Houston",
+      "area": "Museum District",
+      "lat": 29.725635,
+      "lng": -95.390414,
+      "kinds": [
+        "museum"
+      ],
+      "vibe": {
+        "cozy": 0.4,
+        "lively": 0.3,
+        "culture": 1,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.4
+      },
+      "price": "free",
+      "best": "Thursday (free admission)",
+      "why": "Free Thursdays for the permanent collection; wander, then dinner nearby",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://mfah.org/free"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-menil-collection",
+      "name": "The Menil Collection",
+      "area": "Montrose",
+      "lat": 29.737302,
+      "lng": -95.398469,
+      "kinds": [
+        "museum",
+        "park"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.1,
+        "culture": 1,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.4,
+        "fancy": 0.3
+      },
+      "price": "free",
+      "best": "Wed to Sun until 7 pm",
+      "why": "Always-free museum in a leafy neighborhood; quiet enough to actually talk",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://menil.org/visit"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-bisong-art-gallery",
+      "name": "Bisong Art Gallery",
+      "area": "Warehouse District",
+      "lat": 29.767523,
+      "lng": -95.354122,
+      "kinds": [
+        "gallery"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.3,
+        "culture": 0.9,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.3
+      },
+      "price": "free",
+      "best": "openings and ArtCrawl nights",
+      "why": "Black-owned gallery showing contemporary artists in a warehouse space",
+      "photogenic": true,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.papercitymag.com/arts/bisong-art-gallery-houston-black-owned-carla-bisong/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-kindred-stories",
+      "name": "Kindred Stories",
+      "area": "Third Ward",
+      "lat": 29.734798,
+      "lng": -95.365746,
+      "kinds": [
+        "bookstore"
+      ],
+      "vibe": {
+        "cozy": 0.85,
+        "lively": 0.2,
+        "culture": 0.8,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.1
+      },
+      "price": "$",
+      "best": "reading night",
+      "why": "Black-owned bookshop in the Eldorado Ballroom; pick books for each other",
+      "photogenic": true,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://texassignal.com/the-black-owned-bookstores-changing-the-houston-landscape/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-twilight-epiphany-skyspace",
+      "name": "Twilight Epiphany Skyspace",
+      "area": "Rice University",
+      "lat": 29.716487,
+      "lng": -95.404264,
+      "kinds": [
+        "viewpoint",
+        "gallery"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.1,
+        "culture": 0.9,
+        "play": 0,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0.7,
+        "fancy": 0.2
+      },
+      "price": "free",
+      "best": "sunset",
+      "why": "Turrell light show at sunset, free and back since Sept 2026; skip Tuesdays",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://news.rice.edu/news/2026/james-turrells-twilight-epiphany-skyspace-anchor-rice-public-art-collection-reopens-sept"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-waugh-bridge-bats",
+      "name": "Waugh Drive Bat Colony",
+      "area": "Buffalo Bayou Park",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "viewpoint",
+        "trail"
+      ],
+      "vibe": {
+        "cozy": 0.4,
+        "lively": 0.3,
+        "culture": 0.4,
+        "play": 0.2,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 1,
+        "fancy": 0
+      },
+      "price": "free",
+      "best": "sunset",
+      "why": "Watch thousands of bats leave the bridge at dusk, then walk the bayou",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://tpwd.texas.gov/huntwild/wild/species/bats/bat-watching-sites/waugh-drive-bridge.phtml"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-skylawn-post-houston",
+      "name": "Skylawn at POST Houston",
+      "area": "Downtown",
+      "lat": 29.766143,
+      "lng": -95.36454,
+      "kinds": [
+        "rooftop",
+        "park"
+      ],
+      "vibe": {
+        "cozy": 0.4,
+        "lively": 0.5,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0.9,
+        "fancy": 0.1
+      },
+      "price": "free",
+      "best": "Friday or Saturday evening",
+      "why": "Huge free rooftop garden with skyline views, open late on weekends",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://posthtx.com/visit"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-z-on-23",
+      "name": "Z on 23",
+      "area": "Downtown",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "rooftop",
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.5,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0.2,
+        "laughs": 0,
+        "outdoors": 0.6,
+        "fancy": 0.6
+      },
+      "price": "$$$",
+      "best": "night",
+      "why": "Top-floor hotel lounge with big downtown views, day or night",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/houston/guides/best-rooftop-bars-houston"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-case-chocolates",
+      "name": "Case Chocolates",
+      "area": "East End",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "dessertbar",
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.3,
+        "culture": 0.3,
+        "play": 0.2,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.5
+      },
+      "price": "$$",
+      "best": "nightcap",
+      "why": "Hidden bar behind a chocolate shop pouring boozy chocolate tastings",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/houston/guides/best-bars-houston"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-koffeteria",
+      "name": "Koffeteria",
+      "area": "EaDo",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "bakery",
+        "cafe"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.4,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.1
+      },
+      "price": "$",
+      "best": "morning",
+      "why": "Inventive pastries and Southeast Asian coffee drinks for a slow morning",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "second",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/houston/guides/best-coffee-shops-houston"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-catalina-coffee",
+      "name": "Catalina Coffee",
+      "area": "Sixth Ward",
+      "lat": 29.767992,
+      "lng": -95.380654,
+      "kinds": [
+        "cafe"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.4,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0
+      },
+      "price": "$",
+      "best": "morning",
+      "why": "No-Wi-Fi espresso spot, so conversation wins; a classic coffee first date",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/houston/guides/best-coffee-shops-houston"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-day-6-coffee-co",
+      "name": "Day 6 Coffee Co.",
+      "area": "Downtown",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "cafe"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.3,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.1
+      },
+      "price": "$",
+      "best": "afternoon",
+      "why": "Black-owned café with sweet lattes and a quiet couch room in back",
+      "photogenic": false,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://defendernetwork.com/news/local-state/black-owned-coffee-shops/",
+        "https://theinfatuation.com/houston/guides/best-coffee-shops-houston"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-pavon-coffee-den",
+      "name": "Pavon Coffee Den",
+      "area": "Downtown",
+      "lat": 29.75564,
+      "lng": -95.395003,
+      "kinds": [
+        "cafe"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.4,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.2
+      },
+      "price": "$",
+      "best": "evening",
+      "why": "Living-room café with creative lattes that turns into a lounge at night",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/houston/guides/best-coffee-shops-houston"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-coffee-house-at-west-end",
+      "name": "The Coffee House at West End",
+      "area": "Rice Military",
+      "lat": 29.769257,
+      "lng": -95.408888,
+      "kinds": [
+        "cafe",
+        "rooftop"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.5,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.5,
+        "fancy": 0
+      },
+      "price": "$",
+      "best": "morning",
+      "why": "1930s church-side café with a rooftop deck that looks out at the skyline",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/houston/guides/best-coffee-shops-houston"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-houston-zoo-lights",
+      "name": "Zoo Lights at the Houston Zoo",
+      "area": "Hermann Park",
+      "lat": 29.713332,
+      "lng": -95.391588,
+      "kinds": [
+        "holidaylights",
+        "zoo"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.6,
+        "culture": 0.2,
+        "play": 0.3,
+        "music": 0.2,
+        "laughs": 0,
+        "outdoors": 0.8,
+        "fancy": 0.1
+      },
+      "price": "$$",
+      "best": "December evening",
+      "why": "Glowing walk through the zoo; Nov 19 to Jan 3, closed Dec 9 and Dec 24",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://houston.culturemap.com/news/entertainment/holiday-light-displays-houston-2026/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-ice-at-discovery-green",
+      "name": "Ice at Discovery Green",
+      "area": "Downtown",
+      "lat": 29.754221,
+      "lng": -95.360537,
+      "kinds": [
+        "iceskating"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.7,
+        "culture": 0,
+        "play": 0.8,
+        "music": 0.2,
+        "laughs": 0.3,
+        "outdoors": 0.7,
+        "fancy": 0
+      },
+      "price": "$$",
+      "best": "December evening",
+      "why": "Outdoor skating among downtown towers; Nov 13 to Jan 18, $9 Mondays",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.discoverygreen.com/ice",
+        "https://houston.culturemap.com/news/entertainment/holiday-light-displays-houston-2026/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-christmas-village-bayou-bend",
+      "name": "Christmas Village at Bayou Bend",
+      "area": "River Oaks",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "holidaylights",
+        "garden"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.5,
+        "culture": 0.5,
+        "play": 0.1,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0.8,
+        "fancy": 0.3
+      },
+      "price": "$$",
+      "best": "December evening",
+      "why": "Lit-up gardens at the MFAH's historic house museum; Dec 4 to Dec 30",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://houston.culturemap.com/news/entertainment/holiday-light-displays-houston-2026/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-heights-holiday-market",
+      "name": "Heights Holiday Market",
+      "area": "Heights",
+      "lat": 29.787702,
+      "lng": -95.39644,
+      "kinds": [
+        "festival"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.7,
+        "culture": 0.4,
+        "play": 0.2,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0.6,
+        "fancy": 0
+      },
+      "price": "free",
+      "best": "Saturday Dec 5, 10 am to 4 pm",
+      "why": "Maker market for local gifts and pottery; Sat Dec 5, 2026, 10 am to 4 pm",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.papercitymag.com/events/22nd-annual-heights-holiday-market/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "houston-lights-in-the-heights",
+      "name": "Lights in the Heights",
+      "area": "Woodland Heights",
+      "lat": 29.785256,
+      "lng": -95.380554,
+      "kinds": [
+        "holidaylights",
+        "promenade"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.7,
+        "culture": 0.2,
+        "play": 0.1,
+        "music": 0.3,
+        "laughs": 0,
+        "outdoors": 0.8,
+        "fancy": 0
+      },
+      "price": "free",
+      "best": "Saturday Dec 12, 6 to 9 pm",
+      "why": "Neighborhood walk past decked-out bungalows; Sat Dec 12, 6 to 9 pm",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://houston.culturemap.com/news/entertainment/holiday-light-displays-houston-2026/"
+      ],
+      "status": "open"
+    }
+  ]
+}

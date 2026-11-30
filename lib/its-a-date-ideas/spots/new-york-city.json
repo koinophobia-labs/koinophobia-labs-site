@@ -1,0 +1,1741 @@
+{
+  "version": 1,
+  "city": "New York City",
+  "checked": "2026-11-29",
+  "spots": [
+    {
+      "id": "nyc-misi",
+      "name": "Misi",
+      "area": "Williamsburg",
+      "lat": 40.713404,
+      "lng": -73.967224,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.6,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Buzzy pasta room by the river from the Lilia team; book well ahead",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/new-york/guides/romantic-restaurants-in-nyc"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-148-noble-street",
+      "name": "148 Noble Street",
+      "area": "Greenpoint",
+      "lat": 40.72862,
+      "lng": -73.95442,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.3,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.75
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "White-tablecloth small plates on a quiet Greenpoint block",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/new-york/guides/romantic-restaurants-in-nyc"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-ingas-bar",
+      "name": "Ingas Bar",
+      "area": "Boerum Hill",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.9,
+        "lively": 0.4,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.4
+      },
+      "price": "$$",
+      "best": "weeknight",
+      "why": "Candlelit tavern where a double burger for two is the move",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/new-york/guides/romantic-restaurants-in-nyc"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-graciela",
+      "name": "Graciela",
+      "area": "West Village",
+      "lat": 40.737069,
+      "lng": -74.001567,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.4,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Argentinian steak and a flan worth saving room for",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/new-york/guides/romantic-restaurants-in-nyc"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-bartolo",
+      "name": "Bartolo",
+      "area": "West Village",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.9,
+        "lively": 0.4,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$$",
+      "best": "late",
+      "why": "Madrid-style tavern with candlelit banquettes and shared plates",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/new-york/guides/romantic-restaurants-in-nyc"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-il-buco",
+      "name": "Il Buco",
+      "area": "NoHo",
+      "lat": 40.725823,
+      "lng": -73.992994,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.9,
+        "lively": 0.3,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.65
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Rustic farmhouse Italian with long tables and a famous risotto",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/new-york/guides/romantic-restaurants-in-nyc"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-le-veau-dor",
+      "name": "Le Veau d'Or",
+      "area": "Upper East Side",
+      "lat": 40.763221,
+      "lng": -73.968087,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.85,
+        "lively": 0.4,
+        "culture": 0.4,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.8
+      },
+      "price": "$$$$",
+      "best": "special occasion",
+      "why": "Revived old-school French bistro for a celebratory splurge",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/new-york/guides/romantic-restaurants-in-nyc"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-manhatta",
+      "name": "Manhatta",
+      "area": "Financial District",
+      "lat": 40.707815,
+      "lng": -74.008688,
+      "kinds": [
+        "bistro",
+        "viewpoint"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.4,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.2,
+        "fancy": 0.9
+      },
+      "price": "$$$$",
+      "best": "sunset",
+      "why": "Sixtieth-floor dining room with skyline views on every side",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/new-york/guides/romantic-restaurants-in-nyc"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-minetta-tavern",
+      "name": "Minetta Tavern",
+      "area": "Greenwich Village",
+      "lat": 40.729965,
+      "lng": -74.00063,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.7,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.7
+      },
+      "price": "$$$$",
+      "best": "late",
+      "why": "Bustling old Village tavern for a steak-and-martini night",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/new-york/guides/romantic-restaurants-in-nyc"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-river-cafe",
+      "name": "The River Café",
+      "area": "DUMBO",
+      "lat": 40.703756,
+      "lng": -73.994822,
+      "kinds": [
+        "bistro",
+        "viewpoint"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.3,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0.2,
+        "laughs": 0,
+        "outdoors": 0.3,
+        "fancy": 0.95
+      },
+      "price": "$$$$",
+      "best": "special occasion",
+      "why": "Waterside fine dining under the Brooklyn Bridge, Manhattan lit up across",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.timeout.com/newyork/news/these-are-the-most-romantic-restaurants-in-new-york-according-to-opentable-012826"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-tatiana-by-kwame-onwuachi",
+      "name": "Tatiana by Kwame Onwuachi",
+      "area": "Lincoln Center",
+      "lat": 40.772696,
+      "lng": -73.983342,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.4,
+        "lively": 0.8,
+        "culture": 0.5,
+        "play": 0,
+        "music": 0.3,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.75
+      },
+      "price": "$$$$",
+      "best": "before a show",
+      "why": "Bold Afro-Caribbean cooking in a glowing room at Lincoln Center",
+      "photogenic": true,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.timeout.com/newyork/restaurants/45-black-owned-nyc-restaurants-to-try"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-red-rooster-harlem",
+      "name": "Red Rooster Harlem",
+      "area": "Harlem",
+      "lat": 40.807966,
+      "lng": -73.944911,
+      "kinds": [
+        "bistro",
+        "brunch"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.8,
+        "culture": 0.5,
+        "play": 0,
+        "music": 0.5,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.5
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Harlem comfort food with a lively bar and live music downstairs",
+      "photogenic": true,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.timeout.com/newyork/restaurants/45-black-owned-nyc-restaurants-to-try"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-dept-of-culture",
+      "name": "Dept of Culture",
+      "area": "Bed-Stuy",
+      "lat": 40.687189,
+      "lng": -73.950704,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.4,
+        "culture": 0.6,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.5
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Nigerian tasting dinner at a shared table; reservation only",
+      "photogenic": false,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.timeout.com/newyork/restaurants/45-black-owned-nyc-restaurants-to-try"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-cafe-rue-dix",
+      "name": "Cafe Rue Dix",
+      "area": "Crown Heights",
+      "lat": 40.673498,
+      "lng": -73.953866,
+      "kinds": [
+        "bistro",
+        "brunch"
+      ],
+      "vibe": {
+        "cozy": 0.75,
+        "lively": 0.5,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.4
+      },
+      "price": "$$",
+      "best": "weekend brunch",
+      "why": "Senegalese-French bistro with a warm, easygoing room",
+      "photogenic": true,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.timeout.com/newyork/restaurants/45-black-owned-nyc-restaurants-to-try"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-maison-premiere",
+      "name": "Maison Premiere",
+      "area": "Williamsburg",
+      "lat": 40.714241,
+      "lng": -73.961603,
+      "kinds": [
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.5,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.2,
+        "fancy": 0.8
+      },
+      "price": "$$$",
+      "best": "late",
+      "why": "Absinthe, oysters and a garden out back, New Orleans style",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.timeout.com/newyork/bars/best-cocktail-bars-in-nyc",
+        "https://theinfatuation.com/new-york/guides/romantic-restaurants-in-nyc"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-clover-club",
+      "name": "Clover Club",
+      "area": "Cobble Hill",
+      "lat": 40.684568,
+      "lng": -73.992078,
+      "kinds": [
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.5,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.7
+      },
+      "price": "$$",
+      "best": "early evening",
+      "why": "Elegant old-world cocktail parlor made for a first drink together",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.timeout.com/newyork/bars/best-cocktail-bars-in-nyc"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-attaboy",
+      "name": "Attaboy",
+      "area": "Lower East Side",
+      "lat": 40.718882,
+      "lng": -73.991374,
+      "kinds": [
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.85,
+        "lively": 0.4,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$",
+      "best": "late",
+      "why": "No menu: tell the bartender what you like and get a drink built for you",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.timeout.com/newyork/bars/best-cocktail-bars-in-nyc"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-please-dont-tell",
+      "name": "Please Don't Tell",
+      "area": "East Village",
+      "lat": 40.727121,
+      "lng": -73.983769,
+      "kinds": [
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.5,
+        "culture": 0.2,
+        "play": 0.3,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$",
+      "best": "late",
+      "why": "Hidden bar entered through a phone booth; reserve ahead",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.timeout.com/newyork/bars/best-cocktail-bars-in-nyc"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-overstory",
+      "name": "Overstory",
+      "area": "Financial District",
+      "lat": 40.706576,
+      "lng": -74.008076,
+      "kinds": [
+        "cocktailbar",
+        "viewpoint"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.4,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.3,
+        "fancy": 0.9
+      },
+      "price": "$$$",
+      "best": "after dark",
+      "why": "Art Deco perch high above downtown with skyline views and top drinks",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.timeout.com/newyork/bars/best-cocktail-bars-in-nyc"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-claud",
+      "name": "Claud",
+      "area": "East Village",
+      "lat": 40.73087,
+      "lng": -73.989675,
+      "kinds": [
+        "winebar",
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.85,
+        "lively": 0.4,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.5
+      },
+      "price": "$$$",
+      "best": "weeknight",
+      "why": "Apartment-feeling wine bar; finish with the chocolate cake",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/new-york/guides/romantic-restaurants-in-nyc",
+        "https://theinfatuation.com/new-york/guides/cocktails-dessert-nyc"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-vinateria",
+      "name": "Vinatería",
+      "area": "Harlem",
+      "lat": 40.806619,
+      "lng": -73.954316,
+      "kinds": [
+        "winebar",
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.5,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.5
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Harlem wine bar with an Italian-Spanish menu for a slow evening",
+      "photogenic": false,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.timeout.com/newyork/restaurants/45-black-owned-nyc-restaurants-to-try"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-the-rum-bar-bk",
+      "name": "The Rum Bar BK",
+      "area": "Crown Heights",
+      "lat": 40.673566,
+      "lng": -73.956704,
+      "kinds": [
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.7,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0.3,
+        "laughs": 0,
+        "outdoors": 0.2,
+        "fancy": 0.3
+      },
+      "price": "$$",
+      "best": "late",
+      "why": "Rum cocktails and a patio on Franklin Avenue",
+      "photogenic": false,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://accelerator.eatokra.com/blog/local-flavors/black-owned-bars-in-nyc-a-night-out-from-harlem-to-brooklyn",
+        "https://theinfatuation.com/new-york/guides/black-owned-bars-nyc"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-luckys-cocktail-lounge",
+      "name": "Lucky's Cocktail Lounge",
+      "area": "Bed-Stuy",
+      "lat": 40.685776,
+      "lng": -73.938839,
+      "kinds": [
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.5,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0.2,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.4
+      },
+      "price": "$$",
+      "best": "late",
+      "why": "Neighborhood cocktail lounge with tapas for sharing",
+      "photogenic": false,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/new-york/guides/black-owned-bars-nyc"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-gladys-books-and-wine",
+      "name": "Gladys Books & Wine",
+      "area": "Bed-Stuy",
+      "lat": 40.682376,
+      "lng": -73.929179,
+      "kinds": [
+        "bookstore",
+        "winebar"
+      ],
+      "vibe": {
+        "cozy": 0.85,
+        "lively": 0.3,
+        "culture": 0.6,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.3
+      },
+      "price": "$$",
+      "best": "early evening",
+      "why": "Browse the shelves, then share a bottle in a new Bed-Stuy shop",
+      "photogenic": false,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.nyctourism.com/articles/black-owned-bookstores-in-nyc/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-village-vanguard",
+      "name": "Village Vanguard",
+      "area": "West Village",
+      "lat": 40.73602,
+      "lng": -74.001639,
+      "kinds": [
+        "musicvenue"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.4,
+        "culture": 0.8,
+        "play": 0,
+        "music": 1,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.4
+      },
+      "price": "$$$",
+      "best": "Monday night",
+      "why": "Historic basement jazz room; Mondays bring the big band",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.timeout.com/newyork/live-music/best-jazz-clubs-in-nyc"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-smalls",
+      "name": "Smalls Jazz Club",
+      "area": "West Village",
+      "lat": 40.734381,
+      "lng": -74.00273,
+      "kinds": [
+        "musicvenue"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.4,
+        "culture": 0.6,
+        "play": 0,
+        "music": 1,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.2
+      },
+      "price": "$$",
+      "best": "late",
+      "why": "Cozy speakeasy-style basement where sets run past midnight",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.timeout.com/newyork/live-music/best-jazz-clubs-in-nyc"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-bills-place",
+      "name": "Bill's Place",
+      "area": "Harlem",
+      "lat": 40.813455,
+      "lng": -73.943636,
+      "kinds": [
+        "musicvenue"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.3,
+        "culture": 0.8,
+        "play": 0,
+        "music": 1,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.2
+      },
+      "price": "$$",
+      "best": "Friday or Saturday night",
+      "why": "Intimate BYOB jazz in a Harlem saxophonist's own room",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.timeout.com/newyork/live-music/best-jazz-clubs-in-nyc"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-marjorie-eliots-parlor",
+      "name": "Marjorie Eliot's Parlor Entertainment",
+      "area": "Sugar Hill",
+      "lat": 40.833822,
+      "lng": -73.939146,
+      "kinds": [
+        "musicvenue"
+      ],
+      "vibe": {
+        "cozy": 0.9,
+        "lively": 0.2,
+        "culture": 0.8,
+        "play": 0,
+        "music": 1,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0
+      },
+      "price": "free",
+      "best": "Sunday afternoon",
+      "why": "Free Sunday jazz concerts in a Harlem apartment parlor",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.timeout.com/newyork/live-music/best-jazz-clubs-in-nyc"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-ornithology-jazz-club",
+      "name": "Ornithology Jazz Club",
+      "area": "Bushwick",
+      "lat": 40.695532,
+      "lng": -73.932023,
+      "kinds": [
+        "musicvenue"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.5,
+        "culture": 0.5,
+        "play": 0,
+        "music": 1,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.2
+      },
+      "price": "$$",
+      "best": "late",
+      "why": "Brooklyn jazz club billed as the first vegan one, with nightly sets",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.timeout.com/newyork/live-music/best-jazz-clubs-in-nyc"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-silvana",
+      "name": "Silvana",
+      "area": "Harlem",
+      "lat": 40.804364,
+      "lng": -73.95576,
+      "kinds": [
+        "bistro",
+        "musicvenue"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.7,
+        "culture": 0.4,
+        "play": 0,
+        "music": 0.8,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.2
+      },
+      "price": "$$",
+      "best": "late",
+      "why": "Middle Eastern dinner upstairs, live bands downstairs most nights",
+      "photogenic": false,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.timeout.com/newyork/restaurants/45-black-owned-nyc-restaurants-to-try"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-comedy-cellar",
+      "name": "Comedy Cellar",
+      "area": "Greenwich Village",
+      "lat": 40.730194,
+      "lng": -74.000565,
+      "kinds": [
+        "comedy"
+      ],
+      "vibe": {
+        "cozy": 0.4,
+        "lively": 0.8,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 1,
+        "outdoors": 0,
+        "fancy": 0.1
+      },
+      "price": "$$",
+      "best": "late",
+      "why": "The classic cramped Village basement for stand-up; book ahead",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://timeout.com/newyork/comedy/best-comedy-clubs-in-new-york"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-union-hall",
+      "name": "Union Hall",
+      "area": "Park Slope",
+      "lat": 40.676042,
+      "lng": -73.980092,
+      "kinds": [
+        "comedy",
+        "musicvenue"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.6,
+        "culture": 0.2,
+        "play": 0.3,
+        "music": 0.4,
+        "laughs": 0.8,
+        "outdoors": 0,
+        "fancy": 0.1
+      },
+      "price": "$",
+      "best": "weeknight",
+      "why": "Bookish bar with a fireplace, plus comedy and bands downstairs",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://timeout.com/newyork/comedy/best-comedy-clubs-in-new-york"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-second-city-brooklyn",
+      "name": "The Second City New York",
+      "area": "Williamsburg",
+      "lat": 40.720773,
+      "lng": -73.959651,
+      "kinds": [
+        "comedy"
+      ],
+      "vibe": {
+        "cozy": 0.4,
+        "lively": 0.7,
+        "culture": 0.2,
+        "play": 0.2,
+        "music": 0,
+        "laughs": 1,
+        "outdoors": 0,
+        "fancy": 0.1
+      },
+      "price": "$$",
+      "best": "Friday night",
+      "why": "Chicago's improv and sketch school runs shows at its Brooklyn home",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://timeout.com/newyork/comedy/best-comedy-clubs-in-new-york"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-unarthodox",
+      "name": "Unarthodox",
+      "area": "Chelsea",
+      "lat": 40.751355,
+      "lng": -74.004452,
+      "kinds": [
+        "craftclass",
+        "painting"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.6,
+        "culture": 0.6,
+        "play": 0.8,
+        "music": 0.1,
+        "laughs": 0.5,
+        "outdoors": 0,
+        "fancy": 0.2
+      },
+      "price": "$$$",
+      "best": "evening",
+      "why": "Sculpt clay blindfolded or paint with wine; laughs come easy",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://timeout.com/newyork/things-to-do/fun-date-ideas-in-nyc",
+        "https://www.unarthodox.com/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-choplet-ceramic-studio",
+      "name": "Choplet Ceramic Studio",
+      "area": "Williamsburg",
+      "lat": 40.713531,
+      "lng": -73.95923,
+      "kinds": [
+        "pottery"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.4,
+        "culture": 0.4,
+        "play": 0.8,
+        "music": 0,
+        "laughs": 0.4,
+        "outdoors": 0,
+        "fancy": 0.1
+      },
+      "price": "$$$",
+      "best": "Friday evening",
+      "why": "Two-hour wheel throwing and sip class for beginners",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://classbento.com/wheel-throwing-and-sip-pottery-class-new-york-city",
+        "https://www.choplet.com/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-brooklyn-bowl",
+      "name": "Brooklyn Bowl",
+      "area": "Williamsburg",
+      "lat": 40.722053,
+      "lng": -73.957549,
+      "kinds": [
+        "bowling",
+        "musicvenue"
+      ],
+      "vibe": {
+        "cozy": 0.3,
+        "lively": 0.9,
+        "culture": 0.1,
+        "play": 0.9,
+        "music": 0.7,
+        "laughs": 0.3,
+        "outdoors": 0,
+        "fancy": 0.1
+      },
+      "price": "$$",
+      "best": "Friday night",
+      "why": "Bowling lanes beside a live music stage, with fried chicken",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://timeout.com/newyork/things-to-do/fun-date-ideas-in-nyc",
+        "https://timeout.com/newyork/sex-dating/best-winter-date-ideas-in-nyc",
+        "https://www.brooklynbowl.com/brooklyn/events/detail/the-hold-steady-k7vgf_ctti7gf"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-insa",
+      "name": "Insa",
+      "area": "Gowanus",
+      "lat": 40.679416,
+      "lng": -73.982693,
+      "kinds": [
+        "karaoke",
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.8,
+        "culture": 0.1,
+        "play": 0.8,
+        "music": 0.7,
+        "laughs": 0.5,
+        "outdoors": 0,
+        "fancy": 0.2
+      },
+      "price": "$$",
+      "best": "late",
+      "why": "Korean barbecue dinner, then a private karaoke room",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.insabrooklyn.com/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-cellar-dog",
+      "name": "Cellar Dog",
+      "area": "West Village",
+      "lat": 40.733633,
+      "lng": -74.003284,
+      "kinds": [
+        "billiards",
+        "musicvenue"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.6,
+        "culture": 0.1,
+        "play": 0.8,
+        "music": 0.6,
+        "laughs": 0.3,
+        "outdoors": 0,
+        "fancy": 0.1
+      },
+      "price": "$$",
+      "best": "late",
+      "why": "Pool, ping-pong and shuffleboard with live jazz in a basement bar",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://timeout.com/newyork/things-to-do/fun-date-ideas-in-nyc",
+        "https://www.cellardog.net/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-met-fridays",
+      "name": "The Met",
+      "area": "Upper East Side",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "museum"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.3,
+        "culture": 1,
+        "play": 0,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.5
+      },
+      "price": "$$",
+      "best": "Friday or Saturday until 9pm",
+      "why": "Late Friday and Saturday hours make the galleries calm and romantic",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://timeout.com/newyork/museums/late-night-museums"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-whitney-fridays",
+      "name": "Whitney Museum of American Art",
+      "area": "Meatpacking District",
+      "lat": 40.739645,
+      "lng": -74.008921,
+      "kinds": [
+        "museum"
+      ],
+      "vibe": {
+        "cozy": 0.4,
+        "lively": 0.4,
+        "culture": 1,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.3,
+        "fancy": 0.4
+      },
+      "price": "free",
+      "best": "Friday 5 to 10pm",
+      "why": "Free Friday nights of American art with Hudson views from the terraces",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://timeout.com/newyork/museums/late-night-museums"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-moma-fridays",
+      "name": "MoMA",
+      "area": "Midtown",
+      "lat": 40.761612,
+      "lng": -73.977499,
+      "kinds": [
+        "museum"
+      ],
+      "vibe": {
+        "cozy": 0.4,
+        "lively": 0.4,
+        "culture": 1,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.4
+      },
+      "price": "$$",
+      "best": "Friday until 8:30pm",
+      "why": "Friday evenings with the modern masters; first Fridays free for NYers",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://timeout.com/newyork/museums/late-night-museums"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-high-line",
+      "name": "The High Line",
+      "area": "Chelsea",
+      "lat": 40.747704,
+      "lng": -74.004891,
+      "kinds": [
+        "park",
+        "promenade"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.4,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 1,
+        "fancy": 0
+      },
+      "price": "free",
+      "best": "golden hour",
+      "why": "Elevated park walk over Chelsea streets; winter hours 7am to 8pm",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.thehighline.org/visit/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-brooklyn-bridge-park",
+      "name": "Brooklyn Bridge Park",
+      "area": "DUMBO",
+      "lat": 40.70086,
+      "lng": -73.996623,
+      "kinds": [
+        "park",
+        "viewpoint"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.3,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 1,
+        "fancy": 0
+      },
+      "price": "free",
+      "best": "sunset",
+      "why": "Waterfront piers with the Manhattan skyline; open 6am to 1am",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.brooklynbridgepark.org/park"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-gage-and-tollner",
+      "name": "Gage & Tollner",
+      "area": "Downtown Brooklyn",
+      "lat": 40.691467,
+      "lng": -73.987767,
+      "kinds": [
+        "bistro",
+        "dessertbar"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.5,
+        "culture": 0.5,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.8
+      },
+      "price": "$$$",
+      "best": "dessert stop",
+      "why": "Restored 1890s chophouse; sit at the bar for cocktails and dessert",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/new-york/guides/cocktails-dessert-nyc"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-sugar-hill-creamery",
+      "name": "Sugar Hill Creamery",
+      "area": "Harlem",
+      "lat": 40.804069,
+      "lng": -73.947848,
+      "kinds": [
+        "gelato"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.5,
+        "culture": 0.2,
+        "play": 0.1,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0
+      },
+      "price": "$",
+      "best": "after dinner",
+      "why": "Small-batch Harlem ice cream for a sweet walk-and-talk",
+      "photogenic": true,
+      "blackOwned": true,
+      "dateWorthy": "second",
+      "viral": false,
+      "sources": [
+        "https://www.timeout.com/newyork/restaurants/45-black-owned-nyc-restaurants-to-try"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-je-taime-patisserie",
+      "name": "Je T'aime Patisserie",
+      "area": "Bed-Stuy",
+      "lat": 40.680853,
+      "lng": -73.937511,
+      "kinds": [
+        "bakery"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.3,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.2
+      },
+      "price": "$",
+      "best": "afternoon",
+      "why": "French pastries in Bed-Stuy for a sweet afternoon stop",
+      "photogenic": false,
+      "blackOwned": true,
+      "dateWorthy": "second",
+      "viral": false,
+      "sources": [
+        "https://www.timeout.com/newyork/restaurants/45-black-owned-nyc-restaurants-to-try"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-the-oma-shop-ii",
+      "name": "The Oma, Shop II",
+      "area": "Harlem",
+      "lat": 40.823677,
+      "lng": -73.941178,
+      "kinds": [
+        "cafe"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.3,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.2
+      },
+      "price": "$",
+      "best": "morning",
+      "why": "Harlem coffee shop with a roomy back room for a first-date chat",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.timeout.com/newyork/restaurants/best-coffee-shops-in-new-york"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-antilles-cafe",
+      "name": "Antilles Cafe",
+      "area": "Prospect Lefferts Gardens",
+      "lat": 40.658927,
+      "lng": -73.950641,
+      "kinds": [
+        "cafe"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.3,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.2
+      },
+      "price": "$",
+      "best": "weekend morning",
+      "why": "Marble tables and good coffee near Prospect Park",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.timeout.com/newyork/restaurants/best-coffee-shops-in-new-york"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-apartment-rael",
+      "name": "Apartment Ra'el",
+      "area": "Bed-Stuy",
+      "lat": 40.686134,
+      "lng": -73.954572,
+      "kinds": [
+        "cafe"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.2,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.2
+      },
+      "price": "$",
+      "best": "morning",
+      "why": "Homey Bed-Stuy coffee room that feels like a friend's place",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.timeout.com/newyork/restaurants/best-coffee-shops-in-new-york"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-cafe-con-libros",
+      "name": "Café con Libros",
+      "area": "Crown Heights",
+      "lat": 40.674314,
+      "lng": -73.952564,
+      "kinds": [
+        "cafe",
+        "bookstore"
+      ],
+      "vibe": {
+        "cozy": 0.85,
+        "lively": 0.2,
+        "culture": 0.6,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.1
+      },
+      "price": "$",
+      "best": "weekend afternoon",
+      "why": "Feminist bookshop and coffee bar; trade book picks over lattes",
+      "photogenic": false,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.nyctourism.com/articles/black-owned-bookstores-in-nyc/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-bryant-park-winter-village",
+      "name": "Bank of America Winter Village at Bryant Park",
+      "area": "Midtown",
+      "lat": 40.753751,
+      "lng": -73.983543,
+      "kinds": [
+        "iceskating",
+        "festival"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.8,
+        "culture": 0.2,
+        "play": 0.6,
+        "music": 0.2,
+        "laughs": 0.2,
+        "outdoors": 0.8,
+        "fancy": 0
+      },
+      "price": "free",
+      "best": "December evening",
+      "why": "Free skating and holiday shops; rink to midnight Nov 19 to Jan 3",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://bryantpark.org/amenities/bank-of-america-winter-village-at-bryant-park",
+        "https://www.6sqft.com/bryant-parks-winter-village-opens-for-the-2026-holiday-season/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-union-square-holiday-market",
+      "name": "Union Square Holiday Market",
+      "area": "Union Square",
+      "lat": 40.736037,
+      "lng": -73.990323,
+      "kinds": [
+        "festival"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.8,
+        "culture": 0.3,
+        "play": 0.2,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0.6,
+        "fancy": 0
+      },
+      "price": "free",
+      "best": "December evening",
+      "why": "Hundreds of maker stalls and hot cider in the park; Nov 12 to Dec 24",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://secretnyc.co/?p=416029"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-rockefeller-center-rink",
+      "name": "The Rink at Rockefeller Center",
+      "area": "Midtown",
+      "lat": 40.758679,
+      "lng": -73.978392,
+      "kinds": [
+        "iceskating"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.7,
+        "culture": 0.2,
+        "play": 0.7,
+        "music": 0.2,
+        "laughs": 0.2,
+        "outdoors": 0.8,
+        "fancy": 0.4
+      },
+      "price": "$$$",
+      "best": "December night",
+      "why": "Skate under the famous tree; closed Dec 1 and 2, open to Mar 27",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.rockefellercenter.com/magazine/arts-culture/everything-to-know-about-ice-skating-at-the-rink-at-rockefeller-center"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-wollman-rink",
+      "name": "Wollman Rink",
+      "area": "Central Park",
+      "lat": 40.767716,
+      "lng": -73.974467,
+      "kinds": [
+        "iceskating"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.6,
+        "culture": 0,
+        "play": 0.7,
+        "music": 0.1,
+        "laughs": 0.2,
+        "outdoors": 1,
+        "fancy": 0
+      },
+      "price": "$$",
+      "best": "winter night",
+      "why": "Central Park skating with the skyline above the trees; to Mar 16",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://wollmanrinknyc.com",
+        "https://www.timeout.com/newyork/news/wollman-rink-opens-for-ice-skating-season-today-with-free-costumed-skates-for-halloween-weekend-102926"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "nyc-dyker-heights-lights",
+      "name": "Dyker Heights Christmas Lights",
+      "area": "Dyker Heights",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "holidaylights"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.6,
+        "culture": 0.2,
+        "play": 0.2,
+        "music": 0.1,
+        "laughs": 0.1,
+        "outdoors": 0.9,
+        "fancy": 0
+      },
+      "price": "free",
+      "best": "weeknight after dark",
+      "why": "Over-the-top house lights; from about Nov 27, best early to late Dec",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://secretnyc.co/?p=414253"
+      ],
+      "status": "open"
+    }
+  ]
+}

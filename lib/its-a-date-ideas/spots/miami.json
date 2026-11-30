@@ -1,0 +1,1701 @@
+{
+  "version": 1,
+  "city": "Miami",
+  "checked": "2026-11-29",
+  "spots": [
+    {
+      "id": "miami-boia-de",
+      "name": "Boia De",
+      "area": "Buena Vista",
+      "lat": 25.823764,
+      "lng": -80.191245,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.85,
+        "lively": 0.4,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Tiny strip-mall Italian where a chef couple's pasta steals the night; grab counter seats",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://timeout.com/miami/restaurants/most-romantic-restaurants-in-miami",
+        "https://www.theinfatuation.com/miami/perfect-for/date-night"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-sunnys",
+      "name": "Sunny's",
+      "area": "Little River",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.5,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.4,
+        "fancy": 0.85
+      },
+      "price": "$$$$",
+      "best": "late",
+      "why": "Lamp-lit steakhouse with a tree-shaded patio; walk-in terrace seats if you can't book",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/miami/guides/romantic-restaurants-miami",
+        "https://timeout.com/miami/restaurants/most-romantic-restaurants-in-miami"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-mandolin-aegean-bistro",
+      "name": "Mandolin Aegean Bistro",
+      "area": "Buena Vista",
+      "lat": 25.815777,
+      "lng": -80.191566,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.75,
+        "lively": 0.4,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.7,
+        "fancy": 0.5
+      },
+      "price": "$$$",
+      "best": "golden hour",
+      "why": "Greek island courtyard under string lights, right in the Design District's backyard",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/miami/guides/romantic-restaurants-miami",
+        "https://timeout.com/miami/restaurants/most-romantic-restaurants-in-miami"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-to-be-determined",
+      "name": "To Be Determined",
+      "area": "Coral Way",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.9,
+        "lively": 0.2,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.8
+      },
+      "price": "$$$$",
+      "best": "special occasion",
+      "why": "Quiet candlelit room serving a short set menu that changes every few weeks",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/miami/guides/romantic-restaurants-miami"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-palma",
+      "name": "Palma",
+      "area": "Little Havana",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.2,
+        "culture": 0.4,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.85
+      },
+      "price": "$$$$",
+      "best": "special occasion",
+      "why": "Intimate tasting-menu spot; sit at the counter and watch every course come together",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/miami/guides/romantic-restaurants-miami"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-pho-nam",
+      "name": "Phở Nam",
+      "area": "Downtown",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "bistro",
+        "noodles"
+      ],
+      "vibe": {
+        "cozy": 0.4,
+        "lively": 0.8,
+        "culture": 0.2,
+        "play": 0.1,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Buzzy Vietnamese room with phở rolled out on carts; book well ahead",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/miami/guides/romantic-restaurants-miami",
+        "https://www.theinfatuation.com/miami/perfect-for/date-night"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-krus-kitchen",
+      "name": "Krüs Kitchen",
+      "area": "Coconut Grove",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "bistro",
+        "winebar"
+      ],
+      "vibe": {
+        "cozy": 0.85,
+        "lively": 0.3,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$$",
+      "best": "weeknight",
+      "why": "Small, warm Grove spot for crudo, pasta and natural wine over a slow dinner",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/miami/guides/romantic-restaurants-miami"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-caffe-abbracci",
+      "name": "Caffe Abbracci",
+      "area": "Coral Gables",
+      "lat": 25.750103,
+      "lng": -80.261183,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.3,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.75
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Old-school Italian with a hushed room made for long conversations",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/miami/guides/romantic-restaurants-miami"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-bouchon-coral-gables",
+      "name": "Bouchon",
+      "area": "Coral Gables",
+      "lat": 25.753071,
+      "lng": -80.256929,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.4,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.2,
+        "fancy": 0.8
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Thomas Keller's French bistro tucked into the historic La Palma building",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://timeout.com/miami/restaurants/most-romantic-restaurants-in-miami",
+        "https://www.theinfatuation.com/miami/perfect-for/date-night"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-ariete",
+      "name": "Ariete",
+      "area": "Coconut Grove",
+      "lat": 25.725139,
+      "lng": -80.245432,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.4,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.7
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Cuban-rooted fine dining in the Grove; save room for dessert",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/miami/guides/best-desserts-miami"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-pastis-miami",
+      "name": "Pastis",
+      "area": "Wynwood",
+      "lat": 25.799952,
+      "lng": -80.201465,
+      "kinds": [
+        "bistro",
+        "brunch"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.6,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.5,
+        "fancy": 0.6
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Parisian brasserie with a leafy patio that glows at night",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://timeout.com/miami/restaurants/most-romantic-restaurants-in-miami"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-double-luck",
+      "name": "Double Luck",
+      "area": "Upper East Side (MiMo)",
+      "lat": 25.848274,
+      "lng": -80.174797,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.7,
+        "culture": 0.1,
+        "play": 0.2,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.4
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Playful Chinese spot on the MiMo strip; share the rangoon and the spicy Sichuan plates",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/miami/guides/romantic-restaurants-miami"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-red-rooster-overtown",
+      "name": "Red Rooster Overtown",
+      "area": "Overtown",
+      "lat": 25.783075,
+      "lng": -80.198285,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.7,
+        "culture": 0.5,
+        "play": 0.1,
+        "music": 0.4,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.5
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Marcus Samuelsson's soulful Overtown room; finish upstairs in the pool-hall lounge",
+      "photogenic": true,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://miamiandbeaches.com/things-to-do/restaurants/best-black-owned-restaurants-in-miami"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-dukunoo-jamaican-kitchen",
+      "name": "Dukunoo Jamaican Kitchen",
+      "area": "Wynwood",
+      "lat": 25.799874,
+      "lng": -80.200563,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.6,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0.3,
+        "laughs": 0,
+        "outdoors": 0.3,
+        "fancy": 0.5
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Upscale Jamaican cooking and rum cocktails on the edge of Wynwood",
+      "photogenic": true,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://miamiandbeaches.com/things-to-do/restaurants/best-black-owned-restaurants-in-miami"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-kitchen-kocktails-by-kevin-kelley",
+      "name": "Kitchen + Kocktails by Kevin Kelley",
+      "area": "Wynwood",
+      "lat": 25.803575,
+      "lng": -80.199461,
+      "kinds": [
+        "bistro",
+        "brunch"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.8,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0.3,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Southern comfort food and big cocktails in a glossy Wynwood room, new in 2026",
+      "photogenic": true,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://miamiandbeaches.com/things-to-do/restaurants/best-black-owned-restaurants-in-miami"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-nouveau-miami",
+      "name": "Nouveau Miami",
+      "area": "Wynwood",
+      "lat": 25.80069,
+      "lng": -80.197344,
+      "kinds": [
+        "bistro",
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.4,
+        "lively": 0.8,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0.4,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$$",
+      "best": "late",
+      "why": "Southern-fusion supper that turns into a lounge night as it gets late",
+      "photogenic": true,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://miamiandbeaches.com/things-to-do/restaurants/best-black-owned-restaurants-in-miami"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-victory-restaurant-and-lounge",
+      "name": "Victory Restaurant & Lounge",
+      "area": "Midtown",
+      "lat": 25.807301,
+      "lng": -80.193386,
+      "kinds": [
+        "brunch"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.7,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0.4,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.4
+      },
+      "price": "$$",
+      "best": "weekend brunch",
+      "why": "Southern brunch in Midtown that stays open for a late-night lounge crowd",
+      "photogenic": false,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://miamiandbeaches.com/things-to-do/restaurants/best-black-owned-restaurants-in-miami"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-viceversa",
+      "name": "ViceVersa",
+      "area": "Downtown",
+      "lat": 25.778793,
+      "lng": -80.18925,
+      "kinds": [
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.6,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.7
+      },
+      "price": "$$$",
+      "best": "early evening",
+      "why": "Award-winning Italian aperitivo bar; bar seats are first come, first served",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.miamiandbeaches.com/things-to-do/nightlife/miami-s-best-bars-for-cool-cocktails",
+        "https://www.theinfatuation.com/miami/guides/romantic-restaurants-miami"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-cafe-la-trova",
+      "name": "Cafe La Trova",
+      "area": "Little Havana",
+      "lat": 25.766183,
+      "lng": -80.210473,
+      "kinds": [
+        "cocktailbar",
+        "musicvenue"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.9,
+        "culture": 0.6,
+        "play": 0,
+        "music": 0.8,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.5
+      },
+      "price": "$$",
+      "best": "late",
+      "why": "Calle Ocho cantina with classic daiquiris and live Cuban music nightly",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.miamiandbeaches.com/things-to-do/nightlife/miami-s-best-bars-for-cool-cocktails"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-bar-kaiju",
+      "name": "Bar Kaiju",
+      "area": "Little River",
+      "lat": 25.852311,
+      "lng": -80.193063,
+      "kinds": [
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.5,
+        "culture": 0.2,
+        "play": 0.5,
+        "music": 0,
+        "laughs": 0.2,
+        "outdoors": 0,
+        "fancy": 0.4
+      },
+      "price": "$$",
+      "best": "late",
+      "why": "Monster-movie cocktail den hidden upstairs at The Citadel",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.miamiandbeaches.com/things-to-do/nightlife/miami-s-best-bars-for-cool-cocktails",
+        "https://www.theinfatuation.com/miami/guides/best-date-night-bars-miami"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-sweet-liberty",
+      "name": "Sweet Liberty Drinks & Supply Co.",
+      "area": "South Beach",
+      "lat": 25.796115,
+      "lng": -80.129783,
+      "kinds": [
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.4,
+        "lively": 0.8,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0.2,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.4
+      },
+      "price": "$$",
+      "best": "late",
+      "why": "Lively South Beach bar famous for its piña colada, open into the small hours",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.miamiandbeaches.com/things-to-do/nightlife/miami-s-best-bars-for-cool-cocktails",
+        "https://www.theinfatuation.com/miami/guides/best-date-night-bars-miami"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-monterrey-bar",
+      "name": "Monterrey Bar",
+      "area": "Belle Isle, Miami Beach",
+      "lat": 25.790881,
+      "lng": -80.148842,
+      "kinds": [
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.85,
+        "lively": 0.3,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$$",
+      "best": "nightcap",
+      "why": "Tiny horseshoe bar off The Standard's lobby, dim and made for two",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.miamiandbeaches.com/things-to-do/nightlife/miami-s-best-bars-for-cool-cocktails"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-septimo",
+      "name": "Séptimo",
+      "area": "Brickell",
+      "lat": 25.758763,
+      "lng": -80.191514,
+      "kinds": [
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.4,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.3,
+        "fancy": 0.85
+      },
+      "price": "$$$",
+      "best": "golden hour",
+      "why": "Seventh-floor Four Seasons bar for oyster martinis above Brickell",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.miamiandbeaches.com/things-to-do/nightlife/miami-s-best-bars-for-cool-cocktails"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-margot-natural-wine-bar",
+      "name": "Margot Natural Wine Bar",
+      "area": "Downtown",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "winebar"
+      ],
+      "vibe": {
+        "cozy": 0.85,
+        "lively": 0.3,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.5
+      },
+      "price": "$$",
+      "best": "weeknight",
+      "why": "Pocket-size natural wine bar with tables built for two",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://timeout.com/miami/things-to-do/romantic-things-to-do-in-miami"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-mangrove",
+      "name": "Mangrove",
+      "area": "Downtown",
+      "lat": 25.775202,
+      "lng": -80.195058,
+      "kinds": [
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.5,
+        "culture": 0.2,
+        "play": 0.1,
+        "music": 0.2,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.5
+      },
+      "price": "$$",
+      "best": "late",
+      "why": "Speakeasy lounge you reach through its sister spot Jrk!",
+      "photogenic": false,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://miamiandbeaches.com/things-to-do/restaurants/best-black-owned-restaurants-in-miami"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-terras",
+      "name": "Terras",
+      "area": "Little Havana",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "rooftop",
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.5,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0.7,
+        "fancy": 0.5
+      },
+      "price": "$$",
+      "best": "sunset",
+      "why": "Rooftop drinks above Little Havana with the skyline in the distance",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/miami/perfect-for/date-night"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-ball-and-chain",
+      "name": "Ball & Chain",
+      "area": "Little Havana",
+      "lat": 25.765833,
+      "lng": -80.219777,
+      "kinds": [
+        "musicvenue",
+        "dance",
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.4,
+        "lively": 0.9,
+        "culture": 0.7,
+        "play": 0.3,
+        "music": 0.95,
+        "laughs": 0,
+        "outdoors": 0.3,
+        "fancy": 0.3
+      },
+      "price": "$$",
+      "best": "late",
+      "why": "Historic Calle Ocho club with Latin jazz, salsa bands and free dance lessons some nights",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://timeout.com/miami/things-to-do/romantic-things-to-do-in-miami",
+        "https://www.miamiandbeaches.com/things-to-do/nightlife/your-guide-to-jazz-in-miami"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-lagniappe",
+      "name": "Lagniappe",
+      "area": "Edgewater",
+      "lat": 25.809039,
+      "lng": -80.191024,
+      "kinds": [
+        "musicvenue",
+        "winebar"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.6,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0.85,
+        "laughs": 0,
+        "outdoors": 0.4,
+        "fancy": 0.2
+      },
+      "price": "$$",
+      "best": "late",
+      "why": "Pick a bottle off the shelf, then catch nightly jazz in a New Orleans-style house",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/miami/guides/best-jazz-nights-miami",
+        "https://www.theinfatuation.com/miami/guides/best-date-night-bars-miami"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-armstrong-jazz-house",
+      "name": "Armstrong Jazz House",
+      "area": "Coral Gables",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "musicvenue",
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.5,
+        "culture": 0.4,
+        "play": 0,
+        "music": 0.9,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$",
+      "best": "weekend (reserve)",
+      "why": "Space-age jazz lounge on Miracle Mile with two live sets every night",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": true,
+      "sources": [
+        "https://theinfatuation.com/miami/guides/best-jazz-nights-miami",
+        "https://resident.com/amp/story/food-and-drink/2024/09/20/jazz-among-the-stars-armstrong-jazz-house-hits-all-the-right-notes"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-jass-kitchen",
+      "name": "Jass Kitchen",
+      "area": "Buena Vista",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "bistro",
+        "musicvenue"
+      ],
+      "vibe": {
+        "cozy": 0.85,
+        "lively": 0.4,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0.8,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.5
+      },
+      "price": "$$$",
+      "best": "after 8:30",
+      "why": "Candlelit Mediterranean dinner with live jazz most nights from about 8:30",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://theinfatuation.com/miami/guides/best-jazz-nights-miami",
+        "https://www.theinfatuation.com/miami/guides/romantic-restaurants-miami"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-villain-theater",
+      "name": "Villain Theater",
+      "area": "Little Haiti",
+      "lat": 25.8296,
+      "lng": -80.191835,
+      "kinds": [
+        "comedy",
+        "theater"
+      ],
+      "vibe": {
+        "cozy": 0.4,
+        "lively": 0.6,
+        "culture": 0.4,
+        "play": 0.3,
+        "music": 0,
+        "laughs": 0.95,
+        "outdoors": 0,
+        "fancy": 0.1
+      },
+      "price": "$$",
+      "best": "weekend evening",
+      "why": "Little Haiti's homegrown improv and sketch theater, a decade strong",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.wlrn.org/arts-culture/2025-07-30/villain-theater-10-years-little-haiti-miami-comedy",
+        "https://www.timeout.com/miami/things-to-do/comedy-clubs-miami"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-just-the-funny",
+      "name": "Just the Funny",
+      "area": "Coral Way",
+      "lat": 25.750464,
+      "lng": -80.244504,
+      "kinds": [
+        "comedy"
+      ],
+      "vibe": {
+        "cozy": 0.4,
+        "lively": 0.6,
+        "culture": 0.2,
+        "play": 0.3,
+        "music": 0,
+        "laughs": 0.95,
+        "outdoors": 0,
+        "fancy": 0.1
+      },
+      "price": "$$",
+      "best": "Saturday evening",
+      "why": "Miami's longest-running comedy theater; improv and stand-up on weekend nights",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.miamiandbeaches.com/event/stand-up-miami-after-dark/41564",
+        "https://www.timeout.com/miami/things-to-do/comedy-clubs-miami"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-miami-improv",
+      "name": "Miami Improv",
+      "area": "Doral",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "comedy"
+      ],
+      "vibe": {
+        "cozy": 0.3,
+        "lively": 0.7,
+        "culture": 0.1,
+        "play": 0.1,
+        "music": 0,
+        "laughs": 0.95,
+        "outdoors": 0,
+        "fancy": 0.3
+      },
+      "price": "$$$",
+      "best": "weekend evening",
+      "why": "Brick-wall club with touring stand-up headliners and cocktails at the table",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.timeout.com/miami/things-to-do/comedy-clubs-miami"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-mister-o1-pizza-school",
+      "name": "Mister O1 Pizza School",
+      "area": "Wynwood",
+      "lat": 25.801748,
+      "lng": -80.194943,
+      "kinds": [
+        "cooking",
+        "pizza"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.5,
+        "culture": 0.3,
+        "play": 0.7,
+        "music": 0,
+        "laughs": 0.3,
+        "outdoors": 0,
+        "fancy": 0.3
+      },
+      "price": "$$$$",
+      "best": "evening class",
+      "why": "Hands-on pizza-making class with a pro chef; you eat what you make",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://resident.com/events/2026/01/23/5-unique-miami-date-night-ideas-for-valentines-day-2026"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-pottery-studio-1",
+      "name": "Pottery Studio 1",
+      "area": "Wynwood",
+      "lat": 25.795253,
+      "lng": -80.198081,
+      "kinds": [
+        "pottery"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.3,
+        "culture": 0.4,
+        "play": 0.6,
+        "music": 0,
+        "laughs": 0.2,
+        "outdoors": 0,
+        "fancy": 0.2
+      },
+      "price": "$$$",
+      "best": "evening class",
+      "why": "Two-hour couples wheel class; you leave with something you made together",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://classbento.com/one-time-pottery-class-miami"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-bird-bowl",
+      "name": "Bird Bowl",
+      "area": "Westchester",
+      "lat": 25.733161,
+      "lng": -80.345729,
+      "kinds": [
+        "bowling",
+        "arcade",
+        "billiards"
+      ],
+      "vibe": {
+        "cozy": 0.3,
+        "lively": 0.7,
+        "culture": 0,
+        "play": 0.9,
+        "music": 0.1,
+        "laughs": 0.3,
+        "outdoors": 0,
+        "fancy": 0
+      },
+      "price": "$$",
+      "best": "weeknight",
+      "why": "Big modernized bowling center with a bar, pool tables and an arcade",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.classpop.com/magazine/date-ideas-in-miami",
+        "https://www.atly.com/united-states/florida/miami/best-arcades-bar"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-basement-bowl-skate",
+      "name": "Basement Bowl + Skate",
+      "area": "Mid-Beach, Miami Beach",
+      "lat": 25.80535,
+      "lng": -80.124215,
+      "kinds": [
+        "bowling",
+        "iceskating"
+      ],
+      "vibe": {
+        "cozy": 0.3,
+        "lively": 0.8,
+        "culture": 0,
+        "play": 0.9,
+        "music": 0.5,
+        "laughs": 0.1,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$$",
+      "best": "late",
+      "why": "Neon bowling lanes beside an indoor ice rink under the EDITION hotel",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.miamiandbeaches.com/event/basement-bowl-skate-saturday-night-fever/39353",
+        "https://www.classpop.com/magazine/date-ideas-in-miami"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-pamm",
+      "name": "Pérez Art Museum Miami (PAMM)",
+      "area": "Downtown (Museum Park)",
+      "lat": 25.786033,
+      "lng": -80.186339,
+      "kinds": [
+        "museum"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.4,
+        "culture": 0.95,
+        "play": 0,
+        "music": 0.2,
+        "laughs": 0,
+        "outdoors": 0.5,
+        "fancy": 0.4
+      },
+      "price": "$$",
+      "best": "Thursday evening (to 9)",
+      "why": "Bayfront art museum open late Thursdays; walk the hanging-garden terrace at dusk",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://pamm.org/visit"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-superblue-miami",
+      "name": "Superblue Miami",
+      "area": "Allapattah",
+      "lat": 25.799314,
+      "lng": -80.214489,
+      "kinds": [
+        "museum",
+        "gallery"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.3,
+        "culture": 0.85,
+        "play": 0.5,
+        "music": 0.3,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.3
+      },
+      "price": "$$$",
+      "best": "Friday or Saturday evening (to 8)",
+      "why": "Walk-through immersive art rooms; easy to wander at your own pace",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://resident.com/events/2026/01/23/5-unique-miami-date-night-ideas-for-valentines-day-2026",
+        "https://superblue.com"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-south-pointe-park",
+      "name": "South Pointe Park",
+      "area": "South Beach",
+      "lat": 25.765671,
+      "lng": -80.132655,
+      "kinds": [
+        "park",
+        "promenade",
+        "viewpoint"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.3,
+        "culture": 0,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 1,
+        "fancy": 0
+      },
+      "price": "free",
+      "best": "sunset",
+      "why": "Pier walk where the ocean meets Government Cut; watch cruise ships slide out at dusk",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.miamiandbeaches.com/travel-interests/romantic-trip/best-places-to-watch-the-sunset-in-miami"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-matheson-hammock",
+      "name": "Matheson Hammock Park",
+      "area": "Coral Gables",
+      "lat": 25.677376,
+      "lng": -80.266076,
+      "kinds": [
+        "park",
+        "beach"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.2,
+        "culture": 0,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 1,
+        "fancy": 0
+      },
+      "price": "free",
+      "best": "sunset",
+      "why": "Bring a blanket to the atoll pool and watch boats drift home at sunset",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.miamiandbeaches.com/travel-interests/romantic-trip/best-places-to-watch-the-sunset-in-miami"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-bill-baggs-cape-florida",
+      "name": "Bill Baggs Cape Florida State Park",
+      "area": "Key Biscayne",
+      "lat": 25.674253,
+      "lng": -80.157962,
+      "kinds": [
+        "park",
+        "beach",
+        "viewpoint"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.3,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 1,
+        "fancy": 0
+      },
+      "price": "$",
+      "best": "sunset",
+      "why": "Old lighthouse, quiet beach and a waterfront bar for piña coladas at sunset",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://timeout.com/miami/things-to-do/romantic-things-to-do-in-miami",
+        "https://www.miamiandbeaches.com/travel-interests/romantic-trip/best-places-to-watch-the-sunset-in-miami"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-skyviews-miami",
+      "name": "Skyviews Miami Observation Wheel",
+      "area": "Downtown (Bayside)",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "viewpoint"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.4,
+        "culture": 0,
+        "play": 0.3,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.6,
+        "fancy": 0.2
+      },
+      "price": "$$",
+      "best": "after dark",
+      "why": "Fifteen minutes in a private gondola 200 feet above Biscayne Bay",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "second",
+      "viral": false,
+      "sources": [
+        "https://resident.com/events/2026/01/23/5-unique-miami-date-night-ideas-for-valentines-day-2026"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-oori-bakeshop",
+      "name": "Oori Bakeshop",
+      "area": "Little River",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "bakery",
+        "dessertbar"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.3,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.2
+      },
+      "price": "$",
+      "best": "afternoon",
+      "why": "Little River bakeshop with pastries worth a detour and splitting",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "second",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/miami/guides/best-desserts-miami"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-cindy-lous-cookies",
+      "name": "Cindy Lou's Cookies",
+      "area": "Little River",
+      "lat": 25.842603,
+      "lng": -80.192831,
+      "kinds": [
+        "dessertbar",
+        "bakery"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.3,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.1
+      },
+      "price": "$",
+      "best": "after dinner",
+      "why": "Cookie stop for a sweet split after a Little River dinner",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "second",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/miami/guides/best-desserts-miami"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-panther-coffee-wynwood",
+      "name": "Panther Coffee",
+      "area": "Wynwood",
+      "lat": 25.799897,
+      "lng": -80.199254,
+      "kinds": [
+        "cafe"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.5,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.2,
+        "fancy": 0.1
+      },
+      "price": "$",
+      "best": "morning",
+      "why": "The roaster that kicked off Miami's coffee scene; flagship sits among the murals",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.miamiandbeaches.com/restaurants/best-coffee-and-matcha-shops"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-tinta-y-cafe",
+      "name": "Tinta y Café",
+      "area": "Coral Gables",
+      "lat": 25.759185,
+      "lng": -80.258484,
+      "kinds": [
+        "cafe"
+      ],
+      "vibe": {
+        "cozy": 0.75,
+        "lively": 0.4,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.1
+      },
+      "price": "$",
+      "best": "morning",
+      "why": "Cuban coffeehouse for cortaditos and pastelitos at a small table",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.miamiandbeaches.com/restaurants/best-coffee-and-matcha-shops"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-navi-coffee-and-flowers",
+      "name": "Navi Coffee & Flowers",
+      "area": "Coconut Grove",
+      "lat": 25.728084,
+      "lng": -80.246095,
+      "kinds": [
+        "cafe"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.3,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.2,
+        "fancy": 0.2
+      },
+      "price": "$",
+      "best": "morning",
+      "why": "Coffee bar that doubles as a florist; leave with a bouquet",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.miamiandbeaches.com/restaurants/best-coffee-and-matcha-shops"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-roots-bookstore-and-market",
+      "name": "Roots Bookstore & Market",
+      "area": "Liberty City",
+      "lat": 25.835086,
+      "lng": -80.22321,
+      "kinds": [
+        "bookstore",
+        "cafe"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.3,
+        "culture": 0.7,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0
+      },
+      "price": "$",
+      "best": "afternoon",
+      "why": "Black-owned bookshop with a matcha café inside; browse and pick books for each other",
+      "photogenic": false,
+      "blackOwned": true,
+      "dateWorthy": "second",
+      "viral": false,
+      "sources": [
+        "https://www.nbcmiami.com/discover-black-heritage/roots-bookstore-the-black-owned-shop-on-a-mission-in-liberty-city/3765726/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-zoo-lights-miami",
+      "name": "Zoo Lights Miami",
+      "area": "Zoo Miami (South Dade)",
+      "lat": 25.611426,
+      "lng": -80.398122,
+      "kinds": [
+        "holidaylights",
+        "zoo"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.6,
+        "culture": 0.1,
+        "play": 0.3,
+        "music": 0.2,
+        "laughs": 0,
+        "outdoors": 0.8,
+        "fancy": 0
+      },
+      "price": "$$",
+      "best": "December evening",
+      "why": "Glowing night walk through Zoo Miami on select nights; Nov 27 to Dec 30, 6:30 to 10",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://mommypoppins.com/miami-south-florida-kids/event/events/zoo-lights-miami",
+        "https://resident.com/miami/2026/11/01/10-holiday-experiences-to-explore-in-miami-this-november-2026"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-nightgarden-fairchild",
+      "name": "NightGarden at Fairchild",
+      "area": "Coral Gables",
+      "lat": 25.678505,
+      "lng": -80.274336,
+      "kinds": [
+        "holidaylights",
+        "garden",
+        "iceskating"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.4,
+        "culture": 0.3,
+        "play": 0.3,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0.9,
+        "fancy": 0.3
+      },
+      "price": "$$$",
+      "best": "December evening",
+      "why": "Light-filled garden walk, now with ice skating under palms; Nov 13 to Jan 3, select nights",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.miamiandbeaches.com/event/nightgarden-at-fairchild/30828",
+        "https://resident.com/miami/2026/11/01/10-holiday-experiences-to-explore-in-miami-this-november-2026"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-christmas-wonderland-tropical-park",
+      "name": "Christmas Wonderland",
+      "area": "Tropical Park (Westchester)",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "festival",
+        "holidaylights"
+      ],
+      "vibe": {
+        "cozy": 0.3,
+        "lively": 0.9,
+        "culture": 0.1,
+        "play": 0.6,
+        "music": 0.3,
+        "laughs": 0,
+        "outdoors": 0.6,
+        "fancy": 0
+      },
+      "price": "$$",
+      "best": "December evening",
+      "why": "Holiday park with a 230-foot wheel, rides and lights; Nov 12 to Jan 3, closed some Mondays",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://resident.com/events/2026/11/10/christmas-wonderland-tropical-park-2026",
+        "https://resident.com/miami/2026/11/01/10-holiday-experiences-to-explore-in-miami-this-november-2026"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "miami-luminosa-jungle-island",
+      "name": "Luminosa at Jungle Island",
+      "area": "Watson Island",
+      "lat": 25.786178,
+      "lng": -80.174694,
+      "kinds": [
+        "holidaylights"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.5,
+        "culture": 0.2,
+        "play": 0.3,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0.7,
+        "fancy": 0
+      },
+      "price": "$$",
+      "best": "December evening",
+      "why": "Holiday light trail on Watson Island, across the bay from downtown; Nov 25 to Jan 10",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://resident.com/miami/2026/11/01/10-holiday-experiences-to-explore-in-miami-this-november-2026"
+      ],
+      "status": "open"
+    }
+  ]
+}

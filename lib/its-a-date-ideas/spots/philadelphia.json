@@ -1,0 +1,1717 @@
+{
+  "version": 1,
+  "city": "Philadelphia",
+  "checked": "2026-11-29",
+  "spots": [
+    {
+      "id": "philadelphia-friday-saturday-sunday",
+      "name": "Friday Saturday Sunday",
+      "area": "Rittenhouse",
+      "lat": 39.948931,
+      "lng": -75.175932,
+      "kinds": [
+        "bistro",
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.4,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.95
+      },
+      "price": "$$$$",
+      "best": "special occasion",
+      "why": "Michelin-starred tasting menu upstairs, the tiny Lovers Bar downstairs for after",
+      "photogenic": true,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.visitphilly.com/articles/philadelphia/black-owned-restaurants-to-seek-out-in-philadelphia/",
+        "https://www.theinfatuation.com/philadelphia/guides/best-date-night-restaurants-philadelphia",
+        "https://www.phillymag.com/restaurants/2026/02/12/the-most-seductive-bars-in-philly/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-honeysuckle",
+      "name": "Honeysuckle",
+      "area": "North Broad",
+      "lat": 39.964561,
+      "lng": -75.160512,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.5,
+        "culture": 0.7,
+        "play": 0,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.7
+      },
+      "price": "$$$",
+      "best": "Wed to Sun dinner",
+      "why": "Chef-driven menu rooted in Black American foodways; dinner here is a story",
+      "photogenic": true,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.visitphilly.com/articles/philadelphia/black-owned-restaurants-to-seek-out-in-philadelphia/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-kalaya",
+      "name": "Kalaya",
+      "area": "Fishtown",
+      "lat": 39.975633,
+      "lng": -75.133092,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.7,
+        "culture": 0.4,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Fiery, inventive Thai in a soaring room; the chef's warmth went viral online",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": true,
+      "sources": [
+        "https://www.theinfatuation.com/philadelphia/guides/best-date-night-restaurants-philadelphia",
+        "https://6abc.com/post/james-beard-award-winning-chef-nok-suntaronon-kalaya-goes-viral-entertaining-baby-parents-can-enjoy-dinner/17730794/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-little-fish",
+      "name": "Little Fish",
+      "area": "Queen Village",
+      "lat": 39.939984,
+      "lng": -75.152931,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.9,
+        "lively": 0.3,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$$",
+      "best": "weeknight",
+      "why": "Tiny candlelit BYOB doing seafood; bring a bottle and settle in",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/philadelphia/guides/best-date-night-restaurants-philadelphia"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-irwins",
+      "name": "Irwin's",
+      "area": "South Philly",
+      "lat": 39.925336,
+      "lng": -75.160191,
+      "kinds": [
+        "bistro",
+        "viewpoint"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.5,
+        "culture": 0.4,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.2,
+        "fancy": 0.8
+      },
+      "price": "$$$",
+      "best": "golden hour",
+      "why": "Sicilian-leaning dinner atop the old Bok school with skyline views",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/philadelphia/guides/best-date-night-restaurants-philadelphia",
+        "https://blog.resy.com/2026/01/philadelphia-date-restaurants/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-tesiny",
+      "name": "Tesiny",
+      "area": "Passyunk Square",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.5,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.7
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Chic raw bar and grill; split oysters and a cocktail at the bar",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/philadelphia/guides/best-date-night-restaurants-philadelphia"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-perla",
+      "name": "Perla",
+      "area": "East Passyunk",
+      "lat": 39.929926,
+      "lng": -75.162942,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.6,
+        "culture": 0.4,
+        "play": 0.2,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.3
+      },
+      "price": "$$",
+      "best": "weekend dinner",
+      "why": "Filipino BYOB whose eat-with-your-hands kamayan feast is made for two",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/philadelphia/guides/best-date-night-restaurants-philadelphia"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-osteria",
+      "name": "Osteria",
+      "area": "Spring Garden",
+      "lat": 39.964982,
+      "lng": -75.161107,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.4,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.1,
+        "fancy": 0.6
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Roomy Italian with a covered greenhouse room and serious pasta",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/philadelphia/guides/best-date-night-restaurants-philadelphia",
+        "https://blog.resy.com/2026/01/philadelphia-date-restaurants/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-cicala-at-the-divine-lorraine",
+      "name": "Cicala at the Divine Lorraine",
+      "area": "Fairmount",
+      "lat": 39.966724,
+      "lng": -75.16009,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.75,
+        "lively": 0.4,
+        "culture": 0.4,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.75
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Handmade pasta under the ornate ceilings of a landmark hotel building",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://blog.resy.com/2026/01/philadelphia-date-restaurants/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-illata",
+      "name": "Illata",
+      "area": "Fitler Square",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.9,
+        "lively": 0.3,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$$",
+      "best": "weeknight",
+      "why": "Intimate candlelit BYOB with seasonal seafood and quiet tables",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/philadelphia/guides/best-date-night-restaurants-philadelphia"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-fleurs",
+      "name": "Fleur's",
+      "area": "East Kensington",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.4,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "French-technique cooking with house pickles and cures; a serious-date room",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://blog.resy.com/2026/01/philadelphia-date-restaurants/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-dancerobot",
+      "name": "Dancerobot",
+      "area": "Rittenhouse",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "bistro",
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.6,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.5
+      },
+      "price": "$$$",
+      "best": "late",
+      "why": "Hard-to-book Japanese izakaya plates and cocktails; save room for the sundae",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://blog.resy.com/2026/01/philadelphia-date-restaurants/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-doho",
+      "name": "doho",
+      "area": "Mount Airy",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "bistro",
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.4,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.65
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Dim marble-and-gold small-plates room that brings date night up north",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.inquirer.com/food/doho-mount-airy-restaurant-cocktails-menu-20261107.html"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-rex-at-the-royal",
+      "name": "Rex at the Royal",
+      "area": "Graduate Hospital",
+      "lat": 39.943827,
+      "lng": -75.167667,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.6,
+        "culture": 0.4,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$$",
+      "best": "dinner",
+      "why": "Southern cooking and oysters inside a restored historic theater",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://blog.resy.com/2026/01/philadelphia-date-restaurants/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-dahlak",
+      "name": "Dahlak",
+      "area": "West Philly",
+      "lat": 39.948452,
+      "lng": -75.217362,
+      "kinds": [
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.5,
+        "culture": 0.4,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.1,
+        "fancy": 0.2
+      },
+      "price": "$$",
+      "best": "weeknight",
+      "why": "Eritrean and Ethiopian platters to share with your hands on Baltimore Ave",
+      "photogenic": false,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.visitphilly.com/articles/philadelphia/black-owned-restaurants-to-seek-out-in-philadelphia/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-andra-hem",
+      "name": "Andra Hem",
+      "area": "Rittenhouse",
+      "lat": 39.949161,
+      "lng": -75.167758,
+      "kinds": [
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.5,
+        "culture": 0.2,
+        "play": 0.1,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.7
+      },
+      "price": "$$$",
+      "best": "late",
+      "why": "Swedish-tinged lounge behind an easy-to-miss door with playful drinks",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.phillymag.com/restaurants/2026/02/12/the-most-seductive-bars-in-philly/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-48-record-bar",
+      "name": "48 Record Bar",
+      "area": "Old City",
+      "lat": 39.948809,
+      "lng": -75.14421,
+      "kinds": [
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.9,
+        "lively": 0.4,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0.7,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.5
+      },
+      "price": "$$",
+      "best": "late",
+      "why": "Vinyl listening lounge with velvet seats and a fireplace above Sassafras",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.phillymag.com/restaurants/2026/02/12/the-most-seductive-bars-in-philly/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-le-caveau",
+      "name": "Le Caveau",
+      "area": "Bella Vista",
+      "lat": 39.941739,
+      "lng": -75.154209,
+      "kinds": [
+        "winebar"
+      ],
+      "vibe": {
+        "cozy": 0.9,
+        "lively": 0.3,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.5
+      },
+      "price": "$$",
+      "best": "late",
+      "why": "Cozy hideaway wine bar tucked above the Good King Tavern",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.phillymag.com/restaurants/2026/02/12/the-most-seductive-bars-in-philly/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-almanac",
+      "name": "Almanac",
+      "area": "Old City",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.4,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.7
+      },
+      "price": "$$$",
+      "best": "evening",
+      "why": "Japanese-leaning cocktail lounge with soft light and matcha martinis",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.phillymag.com/restaurants/2026/02/12/the-most-seductive-bars-in-philly/",
+        "https://www.phillymag.com/restaurants/2025/07/25/best-of-philly-2025-bars/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-library-bar-at-the-rittenhouse",
+      "name": "The Library Bar at the Rittenhouse",
+      "area": "Rittenhouse",
+      "lat": 39.949864,
+      "lng": -75.173475,
+      "kinds": [
+        "cocktailbar",
+        "musicvenue"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.3,
+        "culture": 0.3,
+        "play": 0,
+        "music": 0.4,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.9
+      },
+      "price": "$$$$",
+      "best": "Friday or Saturday night",
+      "why": "Classic hotel bar lined with old books; live music on weekend nights",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.phillymag.com/restaurants/2026/02/12/the-most-seductive-bars-in-philly/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-superette",
+      "name": "Superette",
+      "area": "East Passyunk",
+      "lat": 39.93011,
+      "lng": -75.16333,
+      "kinds": [
+        "winebar"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.5,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.4
+      },
+      "price": "$$",
+      "best": "evening",
+      "why": "Neighborhood wine bar named the city's best new one in 2025",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.phillymag.com/restaurants/2025/07/25/best-of-philly-2025-bars/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-bar-lizette",
+      "name": "Bar Lizette",
+      "area": "Mount Airy",
+      "lat": 40.059614,
+      "lng": -75.190726,
+      "kinds": [
+        "winebar",
+        "bistro"
+      ],
+      "vibe": {
+        "cozy": 0.85,
+        "lively": 0.4,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.4
+      },
+      "price": "$$",
+      "best": "weeknight",
+      "why": "Low-lit French and German bistro bar for wine and a shared plate",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/philadelphia/guides/best-mt-airy-germantown-philadelphia-restaurants"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-jaffa-bar",
+      "name": "Jaffa Bar",
+      "area": "Olde Kensington",
+      "lat": 39.975256,
+      "lng": -75.13517,
+      "kinds": [
+        "cocktailbar",
+        "mocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.6,
+        "culture": 0.2,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.4
+      },
+      "price": "$$",
+      "best": "evening",
+      "why": "Two-level bar with martinis and zero-proof sours that feel just as fancy",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://blog.resy.com/2025/10/best-cocktails-philly/",
+        "https://www.phillymag.com/restaurants/2025/07/25/best-of-philly-2025-bars/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-young-american-hard-cider",
+      "name": "Young American Hard Cider",
+      "area": "Germantown",
+      "lat": 40.044626,
+      "lng": -75.181743,
+      "kinds": [
+        "brewery"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.5,
+        "culture": 0.2,
+        "play": 0.1,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0.1,
+        "fancy": 0.1
+      },
+      "price": "$",
+      "best": "Friday or Saturday evening",
+      "why": "Black-owned cidery taproom; flights of dry cider on a weekend night",
+      "photogenic": false,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.visitphilly.com/articles/philadelphia/black-owned-restaurants-to-seek-out-in-philadelphia/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-south-restaurant-and-jazz-club",
+      "name": "SOUTH Restaurant & Jazz Club",
+      "area": "North Broad",
+      "lat": 39.964395,
+      "lng": -75.161323,
+      "kinds": [
+        "bistro",
+        "musicvenue"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.6,
+        "culture": 0.5,
+        "play": 0,
+        "music": 0.95,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.6
+      },
+      "price": "$$$",
+      "best": "Friday night",
+      "why": "Southern supper and a live jazz set in an intimate club room",
+      "photogenic": true,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.visitphilly.com/articles/philadelphia/black-owned-restaurants-to-seek-out-in-philadelphia/",
+        "https://philly.citycast.fm/best/where-to-listen-to-live-jazz-in-philly"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-chris-jazz-cafe",
+      "name": "Chris' Jazz Cafe",
+      "area": "Center City",
+      "lat": 39.95035,
+      "lng": -75.16537,
+      "kinds": [
+        "musicvenue"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.5,
+        "culture": 0.5,
+        "play": 0,
+        "music": 1,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.3
+      },
+      "price": "$$",
+      "best": "late",
+      "why": "The city's longest-running jazz club, with live sets most nights",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://philly.citycast.fm/best/where-to-listen-to-live-jazz-in-philly",
+        "https://www.visitphilly.com/articles/philadelphia/top-places-to-listen-to-live-jazz-music-in-philadelphia/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-solar-myth",
+      "name": "Solar Myth",
+      "area": "South Broad",
+      "lat": 39.936842,
+      "lng": -75.16658,
+      "kinds": [
+        "musicvenue"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.6,
+        "culture": 0.6,
+        "play": 0,
+        "music": 0.95,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.1
+      },
+      "price": "$",
+      "best": "weeknight",
+      "why": "Adventurous jazz and experimental shows in the old Boot & Saddle space",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://philly.citycast.fm/best/where-to-listen-to-live-jazz-in-philly"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-bob-and-barbaras",
+      "name": "Bob & Barbara's Lounge",
+      "area": "South Street West",
+      "lat": 39.94397,
+      "lng": -75.167478,
+      "kinds": [
+        "musicvenue"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.8,
+        "culture": 0.3,
+        "play": 0.2,
+        "music": 0.8,
+        "laughs": 0.3,
+        "outdoors": 0,
+        "fancy": 0
+      },
+      "price": "$",
+      "best": "late",
+      "why": "Old-school lounge with live Hammond B3 organ jazz; cheap, loud and fun",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "second",
+      "viral": false,
+      "sources": [
+        "https://www.visitphilly.com/articles/philadelphia/top-places-to-listen-to-live-jazz-music-in-philadelphia/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-punch-line-philly",
+      "name": "Punch Line Philly",
+      "area": "Northern Liberties",
+      "lat": 39.965362,
+      "lng": -75.135387,
+      "kinds": [
+        "comedy"
+      ],
+      "vibe": {
+        "cozy": 0.3,
+        "lively": 0.8,
+        "culture": 0,
+        "play": 0,
+        "music": 0,
+        "laughs": 1,
+        "outdoors": 0,
+        "fancy": 0.2
+      },
+      "price": "$$",
+      "best": "Friday night",
+      "why": "Big club that books national headliners plus local showcases",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://billypenn.com/2026/05/05/philly-comedy-scene-guide/",
+        "https://www.visitphilly.com/articles/philadelphia/romantic-date-ideas-in-philadelphia"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-helium-comedy-club",
+      "name": "Helium Comedy Club",
+      "area": "Rittenhouse",
+      "lat": 39.95152,
+      "lng": -75.174738,
+      "kinds": [
+        "comedy"
+      ],
+      "vibe": {
+        "cozy": 0.4,
+        "lively": 0.8,
+        "culture": 0,
+        "play": 0,
+        "music": 0,
+        "laughs": 1,
+        "outdoors": 0,
+        "fancy": 0.2
+      },
+      "price": "$$",
+      "best": "Saturday night",
+      "why": "Long-running 21+ stand-up room with a full bar",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://billypenn.com/2026/05/05/philly-comedy-scene-guide/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-philly-improv-theater",
+      "name": "Philly Improv Theater",
+      "area": "Old City",
+      "lat": 39.95163,
+      "lng": -75.143686,
+      "kinds": [
+        "comedy"
+      ],
+      "vibe": {
+        "cozy": 0.4,
+        "lively": 0.7,
+        "culture": 0.2,
+        "play": 0.2,
+        "music": 0,
+        "laughs": 0.95,
+        "outdoors": 0,
+        "fancy": 0
+      },
+      "price": "$",
+      "best": "weekend evening",
+      "why": "Cheap, quick improv shows; easy laughs before a late drink in Old City",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://billypenn.com/2026/05/05/philly-comedy-scene-guide/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-yay-clay",
+      "name": "Yay Clay!",
+      "area": "Port Richmond",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "pottery"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.4,
+        "culture": 0.3,
+        "play": 0.6,
+        "music": 0,
+        "laughs": 0.2,
+        "outdoors": 0,
+        "fancy": 0
+      },
+      "price": "$$$",
+      "best": "evening",
+      "why": "Two-hour Clay Date wheel class in a Philly-themed studio room",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.phillyvoice.com/yay-clay-philly-room-pottery-date-nights-philadelphia/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-loomen-labs",
+      "name": "Loomen Labs",
+      "area": "South Street",
+      "lat": 39.941326,
+      "lng": -75.148397,
+      "kinds": [
+        "craftclass"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.5,
+        "culture": 0.2,
+        "play": 0.6,
+        "music": 0,
+        "laughs": 0.2,
+        "outdoors": 0,
+        "fancy": 0
+      },
+      "price": "$$",
+      "best": "evening",
+      "why": "BYOB workshop where you blend your own candles or scents together",
+      "photogenic": true,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.visitphilly.com/articles/philadelphia/black-owned-shops-and-boutiques-in-philadelphia/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-east-falls-glassworks",
+      "name": "East Falls Glassworks",
+      "area": "East Falls",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "craftclass"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.4,
+        "culture": 0.4,
+        "play": 0.6,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.1
+      },
+      "price": "$$$",
+      "best": "weekend",
+      "why": "Beginner glassblowing class; leave with something you made side by side",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.visitphilly.com/articles/philadelphia/romantic-date-ideas-in-philadelphia"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-north-bowl",
+      "name": "North Bowl",
+      "area": "Northern Liberties",
+      "lat": 39.964468,
+      "lng": -75.140334,
+      "kinds": [
+        "bowling",
+        "arcade"
+      ],
+      "vibe": {
+        "cozy": 0.3,
+        "lively": 0.8,
+        "culture": 0,
+        "play": 0.9,
+        "music": 0.3,
+        "laughs": 0.3,
+        "outdoors": 0,
+        "fancy": 0
+      },
+      "price": "$$",
+      "best": "late",
+      "why": "Retro bowling alley with pinball, air hockey and a vintage photo booth",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.visitphilly.com/articles/philadelphia/romantic-date-ideas-in-philadelphia"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-libertee-grounds",
+      "name": "Libertee Grounds",
+      "area": "Francisville",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "minigolf",
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.4,
+        "lively": 0.8,
+        "culture": 0.1,
+        "play": 0.9,
+        "music": 0.2,
+        "laughs": 0.4,
+        "outdoors": 0,
+        "fancy": 0.1
+      },
+      "price": "$$",
+      "best": "evening",
+      "why": "Indoor mini golf on Philly-themed holes with drinks and pan-Asian bites",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://blog.resy.com/2026/01/philadelphia-date-restaurants/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-queen-and-rook-game-cafe",
+      "name": "Queen & Rook Game Cafe",
+      "area": "Queen Village",
+      "lat": 39.941167,
+      "lng": -75.144886,
+      "kinds": [
+        "gamecafe"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.4,
+        "culture": 0.1,
+        "play": 0.9,
+        "music": 0,
+        "laughs": 0.3,
+        "outdoors": 0,
+        "fancy": 0
+      },
+      "price": "$",
+      "best": "rainy afternoon",
+      "why": "Board game cafe; pick a two-player game and stay for hours",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.visitphilly.com/articles/philadelphia/romantic-date-ideas-in-philadelphia"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-barcade-fishtown",
+      "name": "Barcade",
+      "area": "Fishtown",
+      "lat": null,
+      "lng": null,
+      "kinds": [
+        "arcade"
+      ],
+      "vibe": {
+        "cozy": 0.2,
+        "lively": 0.8,
+        "culture": 0,
+        "play": 0.9,
+        "music": 0.2,
+        "laughs": 0.3,
+        "outdoors": 0,
+        "fancy": 0
+      },
+      "price": "$",
+      "best": "late",
+      "why": "Classic arcade cabinets and craft beer on Frankford Ave",
+      "photogenic": false,
+      "blackOwned": false,
+      "dateWorthy": "second",
+      "viral": false,
+      "sources": [
+        "https://www.visitphilly.com/articles/philadelphia/romantic-date-ideas-in-philadelphia"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-philadelphia-museum-of-art",
+      "name": "Philadelphia Museum of Art",
+      "area": "Fairmount",
+      "lat": 39.965566,
+      "lng": -75.18152,
+      "kinds": [
+        "museum"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.6,
+        "culture": 1,
+        "play": 0,
+        "music": 0.4,
+        "laughs": 0,
+        "outdoors": 0.2,
+        "fancy": 0.4
+      },
+      "price": "$",
+      "best": "Friday evening",
+      "why": "Pay-what-you-wish Friday nights with DJs, drinks and galleries after hours",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://philamuseum.org/events/friday-nights",
+        "https://www.phillyvoice.com/philadelphia-museum-art-pay-what-you-wish-friday-nights-2027/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-barnes-foundation",
+      "name": "Barnes Foundation",
+      "area": "Museum District",
+      "lat": 39.960549,
+      "lng": -75.172658,
+      "kinds": [
+        "museum"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.5,
+        "culture": 1,
+        "play": 0,
+        "music": 0.4,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.5
+      },
+      "price": "$$",
+      "best": "First Friday evening",
+      "why": "Impressionist masterpieces plus First Friday mixers with music and wine",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.barnesfoundation.org/whats-on/first-friday-guthrie-ramsey-september-2026",
+        "https://www.visitphilly.com/articles/philadelphia/romantic-date-ideas-in-philadelphia"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-schuylkill-banks-boardwalk",
+      "name": "Schuylkill Banks Boardwalk",
+      "area": "Center City",
+      "lat": 39.947687,
+      "lng": -75.185023,
+      "kinds": [
+        "promenade",
+        "trail"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.2,
+        "culture": 0,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 1,
+        "fancy": 0
+      },
+      "price": "free",
+      "best": "sunset",
+      "why": "Walk the boardwalk over the river with the skyline glowing at sunset",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.visitphilly.com/articles/philadelphia/romantic-date-ideas-in-philadelphia"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-belmont-plateau",
+      "name": "Belmont Plateau",
+      "area": "West Fairmount Park",
+      "lat": 39.990368,
+      "lng": -75.212626,
+      "kinds": [
+        "viewpoint",
+        "park"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.1,
+        "culture": 0,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 1,
+        "fancy": 0
+      },
+      "price": "free",
+      "best": "golden hour",
+      "why": "Hilltop lawn with a sweeping view back to the skyline; bring a blanket",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.visitphilly.com/articles/philadelphia/romantic-date-ideas-in-philadelphia"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-race-street-pier",
+      "name": "Race Street Pier",
+      "area": "Old City",
+      "lat": 39.953099,
+      "lng": -75.138665,
+      "kinds": [
+        "promenade",
+        "viewpoint"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.3,
+        "culture": 0,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 1,
+        "fancy": 0
+      },
+      "price": "free",
+      "best": "night",
+      "why": "Tiered riverside pier under the Ben Franklin Bridge lights",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.visitphilly.com/articles/philadelphia/romantic-date-ideas-in-philadelphia"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-wissahickon-valley-park",
+      "name": "Wissahickon Valley Park",
+      "area": "Mount Airy / Chestnut Hill",
+      "lat": 40.050153,
+      "lng": -75.215751,
+      "kinds": [
+        "trail",
+        "park"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.1,
+        "culture": 0.1,
+        "play": 0.1,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 1,
+        "fancy": 0
+      },
+      "price": "free",
+      "best": "weekend morning",
+      "why": "Gravel Forbidden Drive along a wooded creek; a real escape in the city",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.visitphilly.com/articles/philadelphia/romantic-date-ideas-in-philadelphia"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-assembly-rooftop-lounge",
+      "name": "Assembly Rooftop Lounge",
+      "area": "Logan Square",
+      "lat": 39.956891,
+      "lng": -75.169449,
+      "kinds": [
+        "rooftop",
+        "cocktailbar"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.5,
+        "culture": 0,
+        "play": 0,
+        "music": 0.1,
+        "laughs": 0,
+        "outdoors": 0.6,
+        "fancy": 0.6
+      },
+      "price": "$$",
+      "best": "winter evening",
+      "why": "Year-round rooftop at The Logan with Parkway views; book a 90-minute slot",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.visitphilly.com/articles/philadelphia/romantic-date-ideas-in-philadelphia",
+        "https://www.visitphilly.com/articles/philadelphia/top-rooftop-bars-in-philadelphia/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-sweet45",
+      "name": "Sweet45",
+      "area": "South Kensington",
+      "lat": 39.980303,
+      "lng": -75.133471,
+      "kinds": [
+        "dessertbar"
+      ],
+      "vibe": {
+        "cozy": 0.7,
+        "lively": 0.4,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.2
+      },
+      "price": "$",
+      "best": "after dinner",
+      "why": "Black-owned dessert spot for a sweet last stop of the night",
+      "photogenic": true,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.visitphilly.com/articles/philadelphia/black-owned-restaurants-to-seek-out-in-philadelphia/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-cloud-cups-gelato",
+      "name": "Cloud Cups Gelato",
+      "area": "Fishtown",
+      "lat": 39.980632,
+      "lng": -75.128126,
+      "kinds": [
+        "gelato"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.5,
+        "culture": 0.1,
+        "play": 0.2,
+        "music": 0,
+        "laughs": 0.1,
+        "outdoors": 0,
+        "fancy": 0
+      },
+      "price": "$",
+      "best": "after dinner",
+      "why": "Playful gelato flavors like mango chamoy in a toy-filled shop",
+      "photogenic": true,
+      "blackOwned": true,
+      "dateWorthy": "second",
+      "viral": false,
+      "sources": [
+        "https://www.visitphilly.com/articles/philadelphia/black-owned-restaurants-to-seek-out-in-philadelphia/",
+        "https://www.theinfatuation.com/philadelphia/guides/the-best-soft-serve-in-philadelphia"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-uncle-bobbies-coffee-and-books",
+      "name": "Uncle Bobbie's Coffee & Books",
+      "area": "Germantown",
+      "lat": 40.034024,
+      "lng": -75.171851,
+      "kinds": [
+        "cafe",
+        "bookstore"
+      ],
+      "vibe": {
+        "cozy": 0.9,
+        "lively": 0.3,
+        "culture": 0.6,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0
+      },
+      "price": "$",
+      "best": "afternoon",
+      "why": "Bookstore cafe with couches; pick books for each other over lattes",
+      "photogenic": true,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.theinfatuation.com/philadelphia/guides/best-mt-airy-germantown-philadelphia-restaurants",
+        "https://www.unclebobbies.com/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-akwaaba-tea-salon",
+      "name": "Akwaaba Tea Salon",
+      "area": "Powelton",
+      "lat": 39.960653,
+      "lng": -75.197299,
+      "kinds": [
+        "tearoom",
+        "cafe"
+      ],
+      "vibe": {
+        "cozy": 0.9,
+        "lively": 0.2,
+        "culture": 0.4,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0.2
+      },
+      "price": "$",
+      "best": "afternoon",
+      "why": "Calm tea salon on Lancaster Ave for a slow, chatty afternoon pot",
+      "photogenic": false,
+      "blackOwned": true,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.visitphilly.com/articles/philadelphia/black-owned-restaurants-to-seek-out-in-philadelphia/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-thunder-mug-cafe",
+      "name": "Thunder Mug Cafe",
+      "area": "East Falls",
+      "lat": 40.00936,
+      "lng": -75.19482,
+      "kinds": [
+        "cafe"
+      ],
+      "vibe": {
+        "cozy": 0.8,
+        "lively": 0.3,
+        "culture": 0.1,
+        "play": 0,
+        "music": 0,
+        "laughs": 0,
+        "outdoors": 0,
+        "fancy": 0
+      },
+      "price": "$",
+      "best": "morning",
+      "why": "Neighborhood coffee stop before a walk along the Schuylkill",
+      "photogenic": false,
+      "blackOwned": true,
+      "dateWorthy": "second",
+      "viral": false,
+      "sources": [
+        "https://www.visitphilly.com/articles/philadelphia/black-owned-restaurants-to-seek-out-in-philadelphia/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-christmas-village-philadelphia",
+      "name": "Christmas Village",
+      "area": "City Hall / LOVE Park",
+      "lat": 39.953847,
+      "lng": -75.166015,
+      "kinds": [
+        "festival"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.8,
+        "culture": 0.5,
+        "play": 0.2,
+        "music": 0.2,
+        "laughs": 0,
+        "outdoors": 0.6,
+        "fancy": 0
+      },
+      "price": "free",
+      "best": "December evening",
+      "why": "German-style market at LOVE Park and City Hall; Nov 21 to Dec 27, shut Dec 25",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://philachristmas.com/",
+        "https://www.inquirer.com/things-to-do/holidays/christmas-village-2026-philadelphia-center-city-schedule-attractions-20261020.html"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-riverrink-winterfest",
+      "name": "Independence Blue Cross RiverRink Winterfest",
+      "area": "Penn's Landing",
+      "lat": 39.947876,
+      "lng": -75.141105,
+      "kinds": [
+        "iceskating",
+        "firepit"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.7,
+        "culture": 0,
+        "play": 0.7,
+        "music": 0.2,
+        "laughs": 0.2,
+        "outdoors": 0.9,
+        "fancy": 0
+      },
+      "price": "$",
+      "best": "winter night",
+      "why": "Riverfront skating, fire pits and lodge vibes; Nov 27 to Feb 28",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.phillyvoice.com/riverrink-winterfest-philadelphia-2026-2027-ice-skating/",
+        "https://www.visitphilly.com/articles/philadelphia/romantic-date-ideas-in-philadelphia"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-dilworth-park-rink-and-wintergarden",
+      "name": "Rothman Ice Rink & Wintergarden at Dilworth Park",
+      "area": "Center City",
+      "lat": 39.953174,
+      "lng": -75.164683,
+      "kinds": [
+        "iceskating",
+        "holidaylights"
+      ],
+      "vibe": {
+        "cozy": 0.5,
+        "lively": 0.7,
+        "culture": 0,
+        "play": 0.7,
+        "music": 0.2,
+        "laughs": 0.2,
+        "outdoors": 0.9,
+        "fancy": 0
+      },
+      "price": "$$",
+      "best": "December evening",
+      "why": "Skate beside City Hall, then stroll the lit Wintergarden; rink Nov 13 to Feb 21",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.visitphilly.com/things-to-do/attractions/the-rothman-ice-rink-at-dilworth-park/"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "philadelphia-franklin-square-holidays",
+      "name": "Holidays in Franklin Square",
+      "area": "Old City",
+      "lat": 39.955011,
+      "lng": -75.149464,
+      "kinds": [
+        "holidaylights"
+      ],
+      "vibe": {
+        "cozy": 0.6,
+        "lively": 0.6,
+        "culture": 0.2,
+        "play": 0.3,
+        "music": 0.3,
+        "laughs": 0,
+        "outdoors": 0.9,
+        "fancy": 0
+      },
+      "price": "free",
+      "best": "December evening",
+      "why": "Free Electrical Spectacle light shows every 30 min from 5pm; Nov 19 to Jan 3",
+      "photogenic": true,
+      "blackOwned": false,
+      "dateWorthy": "keep",
+      "viral": false,
+      "sources": [
+        "https://www.visitphilly.com/things-to-do/events/electrical-spectacle-holiday-light-show-at-franklin-square"
+      ],
+      "status": "open"
+    }
+  ]
+}

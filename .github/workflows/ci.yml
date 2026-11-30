@@ -89,6 +89,9 @@ jobs:
       - name: Test It's a Date evening and late leads (not-date-worthy v7)
         run: npm run test:its-a-date-evening
 
+      - name: Test It's a Date landing and city date-idea pages
+        run: npm run test:its-a-date-ideas
+
       - name: Test migrations
         run: npm run test:migrations
 
