@@ -21,6 +21,7 @@
     "test:its-a-date-leads": "tsx --test tests/its-a-date-leads.test.ts",
     "test:its-a-date-counter": "tsx --test tests/its-a-date-counter-food.test.ts",
     "test:its-a-date-evening": "tsx --test tests/its-a-date-evening-leads.test.ts",
+    "test:its-a-date-summary": "tsx --test tests/its-a-date-summary.test.ts",
     "test:its-a-date-hours": "tsx --test tests/its-a-date-hours.test.ts",
     "test:its-a-date-spend": "tsx --test tests/its-a-date-spend.test.ts",
     "test:its-a-date-build17": "tsx --test tests/its-a-date-build17.test.ts",
@@ -48,6 +49,8 @@
     "db:migrate-fulfillment": "node scripts/migrate-team-fulfillment.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.13.0",
+    "@apple/app-store-server-library": "3.1.0",
     "@koinophobia/site-auditor": "file:vendor/koinophobia-site-auditor-2.1.4-fulfillment.2.tgz",
     "@sparticuz/chromium": "153.0.0",
     "@vercel/analytics": "^2.0.1",
@@ -62,8 +65,7 @@
     "playwright-core": "1.65.0",
     "react": "19.2.4",
     "react-dom": "19.2.4",
-    "stripe": "^18.5.0",
-    "@apple/app-store-server-library": "3.1.0"
+    "stripe": "^18.5.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
