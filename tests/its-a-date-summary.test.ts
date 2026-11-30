@@ -164,7 +164,8 @@ test("Google content never reaches the model, and only the place ID is reused", 
   const h = harness();
   await h.ask();
   await h.ask();
-  assert.equal(h.modelCalls.length, 1, "bullets are cached");
+  // Tre Dita's bullets use Foursquare facts, which may not be cached (#106), so the model runs each time.
+  assert.equal(h.modelCalls.length, 2, "bullets built from Foursquare facts are not cached");
   const sent = JSON.stringify(h.modelCalls[0]);
   assert.doesNotMatch(sent, /People say|Gemini|google/i);
   assert.ok(h.modelCalls[0].facts.every((f) => f.source !== ("google" as string)));

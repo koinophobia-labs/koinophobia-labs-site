@@ -299,11 +299,14 @@ function json(body: unknown, status: number, headers: Record<string, string>): R
 
 async function foursquare(query: VerifyQuery, deps: SummaryDeps): Promise<VerifyOutcome | null> {
   if (!deps.env.FOURSQUARE_API_KEY?.trim()) return null;
-  const { value } = await deps.places.get(verifyKey(query), async () => {
-    const outcome = await lookupPlace(query, deps);
-    return { value: outcome, ttl: outcome.status === "ok" ? VERIFY_TTL_MS : DEGRADED_MS };
-  });
-  return value;
+  // Foursquare's self-service terms allow caching only ids (see #106): like /verify, keep only
+  // no-match outcomes, which carry no Foursquare fields. A match is looked up again each time.
+  const key = verifyKey(query);
+  const hit = deps.places.peek(key);
+  if (hit?.fresh) return hit.value;
+  const outcome = await lookupPlace(query, deps);
+  if (!outcome.result.match) deps.places.set(key, outcome, outcome.status === "ok" ? VERIFY_TTL_MS : DEGRADED_MS);
+  return outcome;
 }
 
 export async function handleSummaryRequest(request: Request, deps: SummaryDeps): Promise<Response> {
@@ -340,7 +343,12 @@ export async function handleSummaryRequest(request: Request, deps: SummaryDeps):
     outcome = { bullets: fallback.slice(0, BULLET_COUNT), model: "no_key" };
   } else {
     const key = `${verifyKey(query)}|${query.kind ?? ""}`;
-    ({ value: outcome } = await deps.bullets.get(key, async () => {
+    // Bullets written from Foursquare facts can't be cached either (#106): only curated-only bullets are.
+    const usesFsqFacts = facts.some((fact) => fact.id.startsWith("fsq"));
+    const cacheOrRun = usesFsqFacts
+      ? async (_key: string, load: () => Promise<{ value: BulletOutcome; ttl: number }>) => ({ value: (await load()).value })
+      : (cacheKey: string, load: () => Promise<{ value: BulletOutcome; ttl: number }>) => deps.bullets.get(cacheKey, load);
+    ({ value: outcome } = await cacheOrRun(key, async () => {
       try {
         const answer = await deps.model({ name: query.name, facts }, { apiKey, timeoutMs: deps.timeoutMs ?? MODEL_TIMEOUT_MS });
         const bullets = finalizeBullets(answer, fallback, facts);
