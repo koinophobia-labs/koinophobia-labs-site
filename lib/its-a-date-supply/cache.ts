@@ -43,6 +43,19 @@ export class SupplyCache<T> {
     return age < MAX_STALE_MS ? { value: entry.value, fresh: false } : undefined;
   }
 
+  /** Stores a value directly (callers that cache only some answers, such as non-matches). */
+  set(key: string, value: T, ttl: number) {
+    this.entries.delete(key);
+    this.entries.set(key, { value, storedAt: this.now(), ttl });
+    while (this.entries.size > MAX_ENTRIES) this.entries.delete(this.entries.keys().next().value as string);
+  }
+
+  /** Number of stored entries (for tests and the cache inventory). */
+  get size() { return this.entries.size; }
+
+  /** Every stored value, for tests that check what is kept. */
+  values(): T[] { return [...this.entries.values()].map((e) => e.value); }
+
   private refresh(key: string, load: () => Promise<{ value: T; ttl: number }>): Promise<T> {
     const running = this.inflight.get(key);
     if (running) return running;

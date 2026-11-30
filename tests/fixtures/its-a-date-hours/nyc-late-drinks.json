@@ -1,0 +1,87 @@
+{
+ "_about": "Lower Manhattan cell 40.70,-74.01, /leads kind=drinks daypart=late (FIXES-BUILD-16 A1). The Late Pour is SYNTHETIC: a cocktail bar open until 2 am (\"+0200\"), kept at 11 pm and 12:01 am. Quiet Glass is SYNTHETIC: a wine bar with no hours field; a bar with unknown hours stays after 10:30 pm, flagged hoursUnknown. Hours use the documented Places API shape; RECONSTRUCTED, not a raw recording.",
+ "results": [
+  {
+   "fsq_place_id": "5f9a1b2c3d4e5f6a7b8cf001",
+   "name": "The Late Pour",
+   "latitude": 40.7055,
+   "longitude": -74.0097,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d11e941735",
+     "name": "Cocktail Bar"
+    }
+   ],
+   "chains": [],
+   "location": {
+    "neighborhood": [
+     "Financial District"
+    ],
+    "locality": "Financial District"
+   },
+   "distance": 300,
+   "hours": {
+    "display": "Mon-Sun 5:00 PM-2:00 AM",
+    "is_local_holiday": false,
+    "open_now": false,
+    "regular": [
+     {
+      "day": 1,
+      "open": "1700",
+      "close": "+0200"
+     },
+     {
+      "day": 2,
+      "open": "1700",
+      "close": "+0200"
+     },
+     {
+      "day": 3,
+      "open": "1700",
+      "close": "+0200"
+     },
+     {
+      "day": 4,
+      "open": "1700",
+      "close": "+0200"
+     },
+     {
+      "day": 5,
+      "open": "1700",
+      "close": "+0200"
+     },
+     {
+      "day": 6,
+      "open": "1700",
+      "close": "+0200"
+     },
+     {
+      "day": 7,
+      "open": "1700",
+      "close": "+0200"
+     }
+    ]
+   }
+  },
+  {
+   "fsq_place_id": "5f9a1b2c3d4e5f6a7b8cf002",
+   "name": "Quiet Glass",
+   "latitude": 40.7049,
+   "longitude": -74.0105,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d123941735",
+     "name": "Wine Bar"
+    }
+   ],
+   "chains": [],
+   "location": {
+    "neighborhood": [
+     "Financial District"
+    ],
+    "locality": "Financial District"
+   },
+   "distance": 300
+  }
+ ]
+}

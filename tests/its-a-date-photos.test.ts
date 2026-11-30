@@ -421,7 +421,7 @@ test("supply: a miss answers without photos at once, fills after the response, t
   const first = await s.get();
   assert.equal(s.calls(), 0, "the supply response never waits on Commons");
   assert.ok(first.data.items.every((i) => i.img === null));
-  assert.equal(first.response.headers.get("cache-control"), DEGRADED_CACHE_CONTROL, "short edge cache while photos fill");
+  assert.equal(first.response.headers.get("cache-control"), "no-store", "Foursquare venues are never kept at the edge (WO-0366)");
   assert.equal(s.deferred.length, 1);
   await s.deferred[0]();
   assert.ok(s.calls() > 0);
@@ -430,7 +430,7 @@ test("supply: a miss answers without photos at once, fills after the response, t
   assert.deepEqual(violet.imgCredit, { author: "Bar Fan", license: "CC BY-SA 3.0", url: "https://commons.wikimedia.org/wiki/File:The_Violet_Hour%2C_Wicker_Park.jpg" });
   const other = second.data.items.find((i) => i.name !== "The Violet Hour") as SupplyItem;
   assert.deepEqual([other.img, other.imgCredit], [null, null]);
-  assert.equal(second.response.headers.get("cache-control"), EDGE_CACHE_CONTROL, "warm: the normal 6-hour edge cache");
+  assert.equal(second.response.headers.get("cache-control"), "no-store");
   assert.equal(s.deferred.length, 1, "nothing left to fill");
 
   // Commons hangs: the fill times out (6 s in production, 30 ms here), nothing fails, and the
@@ -442,7 +442,8 @@ test("supply: a miss answers without photos at once, fills after the response, t
   const b = await slow.get();
   assert.ok(b.data.items.every((i) => i.img === null && i.imgCredit === null));
   assert.equal(b.data.sources.foursquare, "ok", "a photo timeout is not a source failure");
-  assert.equal(b.response.headers.get("cache-control"), DEGRADED_CACHE_CONTROL);
+  assert.equal(b.response.headers.get("cache-control"), "no-store");
+  assert.ok(DEGRADED_CACHE_CONTROL && EDGE_CACHE_CONTROL, "still used for events-only answers");
 });
 
 test("background fill: three places at a time, each with its own 6 s, inside a 25 s budget", async () => {

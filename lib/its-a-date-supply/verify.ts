@@ -7,8 +7,9 @@ import {
   normalizeName,
 } from "./date-worthy";
 import { FOURSQUARE_API_VERSION, FOURSQUARE_ENDPOINT } from "./foursquare";
-import { arr, getJson, num, obj, statusOf, str, type Json } from "./http";
+import { arr, errorDetail, getJson, num, obj, statusOf, str, type Json } from "./http";
 import { cleanName, round4 } from "./photo";
+import { sharedFoursquareSpend, underBudget, type FoursquareSpend } from "./spend";
 import type { Env, FetchLike } from "./types";
 
 /**
@@ -24,8 +25,14 @@ export const VERIFY_LIMIT = 5;
 /** Places Pro fields only (no Premium): the name plus categories, chains, location, distance. */
 export const VERIFY_FIELDS = "name,categories,chains,location,distance";
 export const VERIFY_TIMEOUT_MS = 4000;
+/**
+ * Answers with no Foursquare fields (no match) are ours and are cached 30 days. A match carries
+ * Foursquare's name, categories and chain, which a self-service account may not cache (only ids),
+ * so it is never stored and is sent `no-store` (WO-0366).
+ */
 export const VERIFY_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 export const VERIFY_CACHE_CONTROL = "s-maxage=2592000, stale-while-revalidate";
+export const VERIFY_MATCH_CACHE_CONTROL = "no-store";
 export const VERIFY_DEGRADED_CACHE_CONTROL = "s-maxage=300, stale-while-revalidate";
 /**
  * v5 (FIXES-BUILD-12 S2): a Foursquare result is the same place only when its name has every
@@ -255,22 +262,34 @@ export function classifyPlace(place: Json): VerifyResult {
 // ---------------------------------------------------------------------------------------------
 // Lookup and handler
 
-export interface VerifyOutcome { result: VerifyResult; status: "ok" | "no_key" | "timeout" | "error" }
+export interface VerifyOutcome {
+  result: VerifyResult;
+  status: "ok" | "no_key" | "timeout" | "error";
+  /** For logs only: the HTTP status and Foursquare's error code. */
+  error?: { httpStatus: number | null; providerCode: string | null };
+  /** For logs only: the monthly Foursquare cap stopped the lookup (WO-0367); the app sees "error". */
+  budget?: boolean;
+}
 
-export async function lookupPlace(query: VerifyQuery, deps: { fetch: FetchLike; env: Env; timeoutMs?: number }): Promise<VerifyOutcome> {
+export async function lookupPlace(
+  query: VerifyQuery, deps: { fetch: FetchLike; env: Env; timeoutMs?: number; spend?: FoursquareSpend },
+): Promise<VerifyOutcome> {
   const apiKey = deps.env.FOURSQUARE_API_KEY?.trim();
   if (!apiKey) return { result: noMatch("no_key"), status: "no_key" };
   try {
-    const body = obj(await getJson(
+    // One Pro call under the monthly cap (WO-0367). Over the cap the answer is the usual failure.
+    const call = await underBudget(deps.spend ?? sharedFoursquareSpend(), "pro", () => getJson(
       { fetch: deps.fetch, env: deps.env, timeoutMs: deps.timeoutMs ?? VERIFY_TIMEOUT_MS },
       verifyUrl(query),
       { authorization: `Bearer ${apiKey}`, "x-places-api-version": FOURSQUARE_API_VERSION },
     ));
+    if (!call) return { result: noMatch("error"), status: "error", budget: true };
+    const body = obj(call.value);
     const place = pickMatch(query.name, arr(body?.results));
     return { result: place ? classifyPlace(place) : noMatch("no_match"), status: "ok" };
   } catch (error) {
     const status = statusOf(error);
-    return { result: noMatch(status), status };
+    return { result: noMatch(status), status, error: errorDetail(error) };
   }
 }
 
@@ -281,6 +300,8 @@ export interface VerifyDeps {
   limiter: RateLimiter;
   log: (line: string) => void;
   timeoutMs?: number;
+  /** The monthly Foursquare cap (WO-0367). Defaults to the instance-wide gate. */
+  spend?: FoursquareSpend;
 }
 
 function json(body: unknown, status: number, headers: Record<string, string>): Response {
@@ -307,10 +328,24 @@ export async function handleVerifyRequest(request: Request, deps: VerifyDeps): P
     deps.log(JSON.stringify({ scope: "its-a-date-verify", event: "served", status: "no_key" }));
     return json(noMatch("no_key"), 200, { "cache-control": "no-store" });
   }
-  const { value, cache } = await deps.cache.get(verifyKey(parsed.query), async () => {
-    const outcome = await lookupPlace(parsed.query, deps);
-    return { value: outcome, ttl: outcome.status === "ok" ? VERIFY_TTL_MS : DEGRADED_MS };
-  });
-  deps.log(JSON.stringify({ scope: "its-a-date-verify", event: "served", cache, status: value.status, match: value.result.match, dateWorthy: value.result.dateWorthy }));
-  return json(value.result, 200, { "cache-control": value.status === "ok" ? VERIFY_CACHE_CONTROL : VERIFY_DEGRADED_CACHE_CONTROL });
+  // Only answers without Foursquare fields are cached: no match (30 days) and failures (5 minutes).
+  const key = verifyKey(parsed.query);
+  const hit = deps.cache.peek(key);
+  let value: VerifyOutcome;
+  let cache: "hit" | "miss";
+  if (hit?.fresh) {
+    value = hit.value;
+    cache = "hit";
+  } else {
+    value = await lookupPlace(parsed.query, deps);
+    cache = "miss";
+    if (!value.result.match) deps.cache.set(key, value, value.status === "ok" ? VERIFY_TTL_MS : DEGRADED_MS);
+  }
+  deps.log(JSON.stringify({
+    scope: "its-a-date-verify", event: "served", cache, status: value.status, match: value.result.match, dateWorthy: value.result.dateWorthy,
+    ...(cache === "miss" && value.error ? value.error : {}),
+    ...(cache === "miss" && value.budget ? { budget: true } : {}),
+  }));
+  const cacheControl = value.result.match ? VERIFY_MATCH_CACHE_CONTROL : value.status === "ok" ? VERIFY_CACHE_CONTROL : VERIFY_DEGRADED_CACHE_CONTROL;
+  return json(value.result, 200, { "cache-control": cacheControl });
 }

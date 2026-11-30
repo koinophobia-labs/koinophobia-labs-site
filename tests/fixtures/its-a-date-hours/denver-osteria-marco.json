@@ -1,0 +1,75 @@
+{
+ "_about": "Denver LoDo cell 39.75,-105.00, /leads kind=dinner daypart=evening|late, asked on Sunday 2026-11-29 evening MT (FIXES-BUILD-16 A1; PLAYTEST-BUILD15 H2). Osteria Marco (Italian Restaurant, Cocktail Bar, Lounge) closes at 9 pm on Sunday: at 10:45 pm it is closed, at 8:15 pm it closes within 60 minutes (both drop), and at 7:30 pm it stays with openUntil 90. Hours use the documented Places API shape; RECONSTRUCTED, not a raw recording (the key is Production-only). Ids are synthetic; the Sunday close is from the restaurant's site as checked in PLAYTEST-BUILD15, the other days are approximate.",
+ "results": [
+  {
+   "fsq_place_id": "5f9a1b2c3d4e5f6a7b8cd001",
+   "name": "Osteria Marco",
+   "latitude": 39.7479,
+   "longitude": -104.9994,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d110941735",
+     "name": "Italian Restaurant"
+    },
+    {
+     "fsq_category_id": "4bf58dd8d48988d11e941735",
+     "name": "Cocktail Bar"
+    },
+    {
+     "fsq_category_id": "4bf58dd8d48988d121941735",
+     "name": "Lounge"
+    }
+   ],
+   "chains": [],
+   "location": {
+    "neighborhood": [
+     "LoDo"
+    ],
+    "locality": "LoDo"
+   },
+   "distance": 300,
+   "hours": {
+    "display": "Mon-Thu 11:00 AM-10:00 PM; Fri-Sat 11:00 AM-11:00 PM; Sun 11:00 AM-9:00 PM",
+    "is_local_holiday": false,
+    "open_now": false,
+    "regular": [
+     {
+      "day": 1,
+      "open": "1100",
+      "close": "2200"
+     },
+     {
+      "day": 2,
+      "open": "1100",
+      "close": "2200"
+     },
+     {
+      "day": 3,
+      "open": "1100",
+      "close": "2200"
+     },
+     {
+      "day": 4,
+      "open": "1100",
+      "close": "2200"
+     },
+     {
+      "day": 5,
+      "open": "1100",
+      "close": "2300"
+     },
+     {
+      "day": 6,
+      "open": "1100",
+      "close": "2300"
+     },
+     {
+      "day": 7,
+      "open": "1100",
+      "close": "2100"
+     }
+    ]
+   }
+  }
+ ]
+}

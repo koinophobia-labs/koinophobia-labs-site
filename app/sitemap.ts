@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 import { logEntries } from "@/lib/dev/log";
+import { cities, IDEAS_LAST_MODIFIED, IDEAS_PATH } from "@/lib/its-a-date-ideas";
+import { ITS_A_DATE_PATH } from "@/lib/its-a-date";
 import { siteProducts } from "@/lib/products";
 import { STUDIO_HOME_LAST_MODIFIED, STUDIO_URL } from "@/lib/seo";
 
@@ -50,5 +52,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
     }));
 
-  return [...fixed, ...products].map(({ path, ...rest }) => ({ url: `${STUDIO_URL}${path}`, ...rest }));
+  // It's a Date: the landing page and the city date-idea guides, dated by when the spot lists were checked.
+  const itsADate = [
+    { path: ITS_A_DATE_PATH, lastModified: IDEAS_LAST_MODIFIED, priority: 0.8, changeFrequency: "monthly" as const },
+    { path: IDEAS_PATH, lastModified: IDEAS_LAST_MODIFIED, priority: 0.7, changeFrequency: "monthly" as const },
+    ...cities.map((city) => ({ path: city.path, lastModified: city.checked, priority: 0.7, changeFrequency: "monthly" as const })),
+  ];
+
+  return [...fixed, ...products, ...itsADate].map(({ path, ...rest }) => ({ url: `${STUDIO_URL}${path}`, ...rest }));
 }

@@ -82,3 +82,104 @@
 .iad-plan__app-link { margin-left: 6px; color: var(--iad-wine); font-weight: 700; }
 .iad-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .iad-stop__heart { transition: none; } }
+
+/* Landing (/its-a-date) and date ideas (/its-a-date/ideas/*): the paintings are the screen, text sits inside. */
+.iad-land {
+  --iad-wine: #5E1B2D; --iad-cream: #F6F0E7; --iad-ink: #2A1418; --iad-muted: #6B5A57; --iad-surface: #FFFCF7;
+  --iad-shade: linear-gradient(to top, color-mix(in srgb, var(--iad-wine) 92%, black) 0%, color-mix(in srgb, var(--iad-wine) 60%, transparent) 50%, transparent 100%);
+  min-height: 100vh; background: var(--iad-cream); color: var(--iad-ink); color-scheme: light;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.iad-land main { width: 100%; max-width: 1080px; margin: 0 auto; padding: 16px 16px 40px; display: grid; gap: 40px; }
+.iad-land h1, .iad-land h2, .iad-land h3 { font-family: "Inter Tight", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: -0.02em; text-wrap: balance; }
+.iad-land a { outline-color: var(--iad-wine); }
+
+.iad-scene { position: relative; display: block; overflow: hidden; border-radius: 24px; margin: 0; background: color-mix(in srgb, var(--iad-wine) 12%, var(--iad-cream)); color: var(--iad-cream); text-decoration: none; }
+.iad-scene > img, .iad-scene > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.iad-scene__text { position: absolute; inset: auto 0 0 0; display: grid; gap: 10px; justify-items: start; padding: 96px 28px 28px; background: var(--iad-shade); }
+.iad-scene__text h2 { margin: 0; font-weight: 800; font-size: clamp(1.6rem, 4.5vw, 2.4rem); line-height: 1.1; color: var(--iad-cream); }
+.iad-scene--hero { aspect-ratio: 4 / 3; max-height: 86vh; width: 100%; }
+.iad-scene--short { aspect-ratio: 16 / 9; }
+.iad-scene--band { aspect-ratio: 21 / 8; }
+.iad-scene--band .iad-scene__text { padding: 56px 24px 20px; }
+.iad-scene--card { aspect-ratio: 4 / 3; transition: transform 200ms ease; }
+.iad-scene--card:hover { transform: translateY(-3px); }
+.iad-scene--card .iad-scene__text { padding: 64px 20px 18px; gap: 2px; }
+
+.iad-land__eyebrow { margin: 0; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.8rem; font-weight: 600; color: var(--iad-cream); opacity: 0.95; }
+.iad-land__eyebrow a { color: inherit; }
+.iad-land__hook { margin: 0; color: var(--iad-cream); font-weight: 800; font-size: clamp(2.2rem, 7vw, 4.4rem); line-height: 1.02; max-width: 16ch; }
+.iad-land__hook--city { font-size: clamp(1.9rem, 5.4vw, 3.4rem); max-width: 22ch; }
+.iad-land__line { margin: 0; color: var(--iad-cream); opacity: 0.94; font-size: clamp(1rem, 2.2vw, 1.15rem); line-height: 1.45; max-width: 46ch; }
+.iad-land__section { display: grid; gap: 16px; }
+.iad-land__studio { text-align: center; margin: 0; }
+
+.iad-cta {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 26px; border-radius: 999px;
+  background: var(--iad-cream); color: var(--iad-wine); font-weight: 700; font-size: 1.05rem; text-decoration: none;
+  box-shadow: 0 8px 24px color-mix(in srgb, black 22%, transparent); transition: transform 160ms ease;
+}
+.iad-cta:hover { transform: translateY(-1px); }
+.iad-cta--big { min-height: 60px; padding: 16px 40px; font-size: 1.25rem; }
+
+/* Demo slot (not rendered until there is a clip; see lib/its-a-date-demo.ts) */
+.iad-demo { position: relative; margin: 0; border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 3; max-width: 720px; width: 100%; justify-self: center; background: var(--iad-wine); }
+.iad-demo img, .iad-demo video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.iad-demo__soon { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 12px 20px; border-radius: 999px; font-weight: 700; color: var(--iad-wine); background: color-mix(in srgb, var(--iad-cream) 82%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); white-space: nowrap; }
+
+/* How it works: three small picture tiles */
+.iad-steps { margin: 0 auto; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; width: 100%; max-width: 720px; }
+.iad-step { display: grid; gap: 10px; justify-items: center; text-align: center; }
+.iad-step img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; border-radius: 20px; display: block; background: color-mix(in srgb, var(--iad-wine) 12%, var(--iad-cream)); }
+.iad-step__label { font-family: "Inter Tight", "Inter", system-ui, sans-serif; font-weight: 700; font-size: clamp(0.95rem, 2.4vw, 1.15rem); color: var(--iad-ink); letter-spacing: -0.01em; }
+
+/* City links */
+.iad-cities { text-align: center; }
+.iad-cities h2 { margin: 0; font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 1.9rem); }
+.iad-cities ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.iad-cities a { display: inline-block; padding: 10px 16px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--iad-wine) 35%, transparent); color: var(--iad-wine); font-weight: 600; text-decoration: none; background: var(--iad-surface); }
+.iad-cities a:hover { background: color-mix(in srgb, var(--iad-wine) 8%, var(--iad-surface)); }
+
+/* Closing call to action */
+.iad-band { display: grid; justify-items: center; gap: 14px; text-align: center; padding: 48px 24px; border-radius: 28px; background: var(--iad-wine); color: var(--iad-cream); }
+.iad-band__icon { border-radius: 18px; }
+.iad-band__title { margin: 0; font-weight: 800; font-size: clamp(1.9rem, 5.5vw, 3rem); line-height: 1.05; max-width: 20ch; color: var(--iad-cream); }
+.iad-band__line { margin: 0 0 6px; opacity: 0.9; }
+
+/* Ideas index */
+.iad-citygrid { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.iad-citygrid__name { font-family: "Inter Tight", "Inter", system-ui, sans-serif; font-weight: 800; font-size: 1.5rem; letter-spacing: -0.01em; }
+.iad-citygrid__count { opacity: 0.9; font-size: 0.95rem; }
+
+/* City page */
+.iad-vibenav {
+  position: sticky; top: 10px; z-index: 5; display: flex; gap: 6px; padding: 6px; border-radius: 999px; overflow-x: auto; scrollbar-width: none; justify-self: center; max-width: 100%;
+  background: color-mix(in srgb, var(--iad-surface) 72%, transparent); border: 1px solid color-mix(in srgb, var(--iad-ink) 10%, transparent);
+  backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); box-shadow: 0 6px 20px color-mix(in srgb, var(--iad-ink) 10%, transparent);
+}
+.iad-vibenav a { flex: none; padding: 8px 14px; border-radius: 999px; color: var(--iad-wine); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.iad-vibenav a:hover { background: color-mix(in srgb, var(--iad-wine) 10%, transparent); }
+.iad-vibenav span { color: var(--iad-muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+.iad-vibe { display: grid; gap: 14px; scroll-margin-top: 72px; }
+.iad-spots { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.iad-spot { padding: 16px 18px; border-radius: 18px; background: var(--iad-surface); border: 1px solid color-mix(in srgb, var(--iad-ink) 10%, transparent); display: grid; gap: 6px; align-content: start; }
+.iad-spot__name { margin: 0; font-weight: 700; color: var(--iad-ink); font-size: 1.15rem; line-height: 1.2; overflow-wrap: anywhere; }
+.iad-spot__name a { color: var(--iad-wine); text-decoration: none; }
+.iad-spot__name a::after { content: " \2197"; font-size: 0.85em; opacity: 0.7; }
+.iad-spot__name a:hover { text-decoration: underline; }
+.iad-spot__why { margin: 0; line-height: 1.45; color: var(--iad-ink); font-size: 1rem; }
+.iad-spot__meta { margin: 0; font-weight: 500; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; color: var(--iad-muted); font-size: 0.9rem; }
+.iad-spot__badge { padding: 2px 10px; border-radius: 999px; background: var(--iad-wine); color: var(--iad-cream); font-weight: 600; font-size: 0.8rem; }
+.iad-ideas__note { margin: 0; text-align: center; color: var(--iad-muted); font-size: 0.9rem; }
+
+@media (max-width: 640px) {
+  .iad-land main { gap: 28px; }
+  .iad-scene { border-radius: 20px; }
+  .iad-scene--hero { aspect-ratio: 3 / 4; }
+  .iad-scene--short { aspect-ratio: 4 / 5; }
+  .iad-scene--band { aspect-ratio: 16 / 9; }
+  .iad-scene__text { padding: 72px 20px 22px; }
+  .iad-steps { gap: 8px; }
+  .iad-step img { border-radius: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .iad-cta, .iad-scene--card { transition: none; } }

@@ -51,6 +51,11 @@ export interface PhotoQuery {
   kind: SupplyKind | null;
   /** The place's city or neighbourhood when known (supply items); its words are not name words. */
   area?: string | null;
+  /**
+   * The place's id when its name and point came from Foursquare ("fsq:…"). The photo cache keys
+   * such places by the id alone, since Foursquare allows caching only ids (WO-0366).
+   */
+  cacheId?: string;
 }
 export type PhotoOutcome = PhotoResult & { status: "ok" | "timeout" | "error" };
 export const NO_PHOTO: PhotoResult = { img: null, imgCredit: null };

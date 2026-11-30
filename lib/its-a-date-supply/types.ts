@@ -1,3 +1,5 @@
+import type { FoursquareSpend } from "./spend";
+
 /**
  * It's a Date supply proxy: shared types. The contract lives in the date-planner project
  * (shared/SUPPLY-API.md, v1). The apps never call providers directly; they call
@@ -68,6 +70,15 @@ export interface AdapterContext {
   fetch: FetchLike;
   env: Env;
   timeoutMs: number;
+  /** The monthly Foursquare cap (WO-0367). Defaults to the instance-wide gate. */
+  spend?: FoursquareSpend;
 }
 
-export interface AdapterResult { status: SourceStatus; items: SupplyItem[] }
+export interface ProviderErrorDetail { httpStatus: number | null; providerCode: string | null }
+
+/** `error`: the HTTP status and provider code of a failure, for logs only (never sent to the apps). */
+/**
+ * `budget`: the monthly Foursquare cap stopped at least one call (WO-0367), for logs only. The apps
+ * see the usual failure status ("error"), so they fall back to their curated spots as they already do.
+ */
+export interface AdapterResult { status: SourceStatus; items: SupplyItem[]; error?: ProviderErrorDetail; budget?: boolean }

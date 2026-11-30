@@ -1,7 +1,8 @@
 import { tagUrl } from "./affiliate";
 import { KIND_CATEGORY_IDS, judgeFoursquarePlace, normalizeName } from "./date-worthy";
-import { arr, getJson, num, obj, round4, statusOf, str } from "./http";
-import type { AdapterContext, AdapterResult, SourceStatus, SupplyItem, SupplyKind, SupplyQuery } from "./types";
+import { arr, errorDetail, getJson, num, obj, round4, statusOf, str } from "./http";
+import { sharedFoursquareSpend, underBudget } from "./spend";
+import type { AdapterContext, AdapterResult, ProviderErrorDetail, SourceStatus, SupplyItem, SupplyKind, SupplyQuery } from "./types";
 import { classifyPlace } from "./verify";
 
 /**
@@ -116,10 +117,14 @@ export async function fetchFoursquare(query: SupplyQuery, ctx: AdapterContext): 
   const kinds = foursquareKinds(query);
   if (!kinds.length) return { status: "ok", items: [] };
   const headers = { authorization: `Bearer ${apiKey}`, "x-places-api-version": FOURSQUARE_API_VERSION };
+  const spend = ctx.spend ?? sharedFoursquareSpend();
   type Ranked = { item: SupplyItem; tier: number };
   const results = await Promise.all(kinds.map(async (kind) => {
     try {
-      const body = obj(await getJson(ctx, foursquareUrl(query, kind), headers));
+      // One Pro call per kind, under the monthly cap (WO-0367). Over the cap the kind reports "error".
+      const call = await underBudget(spend, "pro", () => getJson(ctx, foursquareUrl(query, kind), headers));
+      if (!call) return { status: "error" as SourceStatus, items: [] as Ranked[], error: undefined as ProviderErrorDetail | undefined, budget: true };
+      const body = obj(call.value);
       const items = arr(body?.results).flatMap((raw): Ranked[] => {
         const place = obj(raw);
         // DATE-WORTHY.md: takeout, fast food and counter places never reach the shelf.
@@ -127,9 +132,9 @@ export async function fetchFoursquare(query: SupplyQuery, ctx: AdapterContext): 
         const item = tier === null ? null : mapFoursquarePlace(place, kind, ctx.env);
         return item && tier !== null ? [{ item, tier }] : [];
       });
-      return { status: "ok" as SourceStatus, items };
+      return { status: "ok" as SourceStatus, items, error: undefined as ProviderErrorDetail | undefined, budget: false };
     } catch (error) {
-      return { status: statusOf(error) as SourceStatus, items: [] as Ranked[] };
+      return { status: statusOf(error) as SourceStatus, items: [] as Ranked[], error: errorDetail(error), budget: false };
     }
   }));
   const seen = new Set<string>();
@@ -146,5 +151,7 @@ export async function fetchFoursquare(query: SupplyQuery, ctx: AdapterContext): 
     .sort((a, b) => a.tier - b.tier)
     .map(({ item }) => item);
   const ok = results.some((r) => r.status === "ok");
-  return { status: ok ? "ok" : results[0].status, items };
+  const error = results.find((r) => r.error)?.error;
+  const budget = results.some((r) => r.budget);
+  return { status: ok ? "ok" : results[0].status, items, ...(error ? { error } : {}), ...(budget ? { budget } : {}) };
 }
