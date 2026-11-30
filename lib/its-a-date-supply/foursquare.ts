@@ -1,7 +1,7 @@
 import { tagUrl } from "./affiliate";
 import { KIND_CATEGORY_IDS, judgeFoursquarePlace, normalizeName } from "./date-worthy";
-import { arr, getJson, num, obj, round4, statusOf, str } from "./http";
-import type { AdapterContext, AdapterResult, SourceStatus, SupplyItem, SupplyKind, SupplyQuery } from "./types";
+import { arr, errorDetail, getJson, num, obj, round4, statusOf, str } from "./http";
+import type { AdapterContext, AdapterResult, ProviderErrorDetail, SourceStatus, SupplyItem, SupplyKind, SupplyQuery } from "./types";
 import { classifyPlace } from "./verify";
 
 /**
@@ -127,9 +127,9 @@ export async function fetchFoursquare(query: SupplyQuery, ctx: AdapterContext): 
         const item = tier === null ? null : mapFoursquarePlace(place, kind, ctx.env);
         return item && tier !== null ? [{ item, tier }] : [];
       });
-      return { status: "ok" as SourceStatus, items };
+      return { status: "ok" as SourceStatus, items, error: undefined as ProviderErrorDetail | undefined };
     } catch (error) {
-      return { status: statusOf(error) as SourceStatus, items: [] as Ranked[] };
+      return { status: statusOf(error) as SourceStatus, items: [] as Ranked[], error: errorDetail(error) };
     }
   }));
   const seen = new Set<string>();
@@ -146,5 +146,6 @@ export async function fetchFoursquare(query: SupplyQuery, ctx: AdapterContext): 
     .sort((a, b) => a.tier - b.tier)
     .map(({ item }) => item);
   const ok = results.some((r) => r.status === "ok");
-  return { status: ok ? "ok" : results[0].status, items };
+  const error = results.find((r) => r.error)?.error;
+  return { status: ok ? "ok" : results[0].status, items, ...(error ? { error } : {}) };
 }

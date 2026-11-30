@@ -67,4 +67,7 @@ export interface AdapterContext {
   timeoutMs: number;
 }
 
-export interface AdapterResult { status: SourceStatus; items: SupplyItem[] }
+export interface ProviderErrorDetail { httpStatus: number | null; providerCode: string | null }
+
+/** `error`: the HTTP status and provider code of a failure, for logs only (never sent to the apps). */
+export interface AdapterResult { status: SourceStatus; items: SupplyItem[]; error?: ProviderErrorDetail }

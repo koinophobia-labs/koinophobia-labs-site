@@ -7,7 +7,7 @@ import {
   HoursCache, MIN_OPEN_AFTER_START, PremiumMeter, hoursCacheEnabled, isHoursStart, isLateStart, isTimeZone, minutesOpenAfter,
   parseFoursquareHours, placeIdOf, premiumCap, resolveStart, type HoursInterval, type StartPoint,
 } from "./hours";
-import { arr, getJson, obj, statusOf, type Json } from "./http";
+import { arr, errorDetail, getJson, obj, statusOf, type Json } from "./http";
 import { cellOf, round2 } from "./input";
 import type { Env, FetchLike, SourceStatus } from "./types";
 import { classifyPlace, type DateWorthy, type TableService } from "./verify";
@@ -278,7 +278,7 @@ export async function buildLeads(
   query: LeadsQuery,
   deps: { fetch: FetchLike; env: Env; now: () => number; timeoutMs?: number; log?: (line: string) => void } & Partial<Omit<HoursDeps, "log">>,
   at: StartPoint | null = null,
-): Promise<LeadsResponse & { premium: boolean }> {
+): Promise<LeadsResponse & { premium: boolean; error?: { httpStatus: number | null; providerCode: string | null } }> {
   const base = {
     v: 1 as const, cell: query.cell, kind: query.kind, daypart: query.daypart, start: null, tz: null,
     fetched: new Date(deps.now()).toISOString().replace(/\.\d{3}Z$/, "Z"),
@@ -300,7 +300,7 @@ export async function buildLeads(
     try {
       body = obj(await getJson(ctx, leadsUrl(query, true), headers));
     } catch (error) {
-      log(JSON.stringify({ scope: "its-a-date-leads", event: "premium_failed", field: "hours", source: statusOf(error) }));
+      log(JSON.stringify({ scope: "its-a-date-leads", event: "premium_failed", field: "hours", source: statusOf(error), ...errorDetail(error) }));
       premium = false;
     }
   }
@@ -308,7 +308,7 @@ export async function buildLeads(
     try {
       body = obj(await getJson(ctx, leadsUrl(query), headers));
     } catch (error) {
-      return { ...base, items: [], source: statusOf(error), premium: false };
+      return { ...base, items: [], source: statusOf(error), premium: false, error: errorDetail(error) };
     }
   }
   const results = arr(body?.results);
@@ -410,12 +410,14 @@ export async function handleLeadsRequest(request: Request, deps: LeadsDeps): Pro
   let pool: LeadsResponse;
   let cache: "hit" | "miss";
   let premium = false;
+  let error: { httpStatus: number | null; providerCode: string | null } | undefined;
   if (failed?.fresh) {
     pool = failed.value;
     cache = "hit";
   } else {
     const built = await buildLeads(query, { ...deps, meter }, at);
     premium = built.premium;
+    error = built.error;
     pool = built;
     cache = "miss";
     if (built.source !== "ok") deps.cache.set(key, { ...built, items: [] }, DEGRADED_MS);
@@ -424,6 +426,7 @@ export async function handleLeadsRequest(request: Request, deps: LeadsDeps): Pro
   deps.log(JSON.stringify({
     scope: "its-a-date-leads", event: "served", cache, source: value.source, kind: value.kind, items: value.items.length,
     ...(wantsHours(query.daypart) ? { timed: !!at, premium, dropped, premiumToday: meter.countToday } : {}),
+    ...(error ? error : {}),
   }));
   const cacheControl = value.source !== "ok" ? LEADS_DEGRADED_CACHE_CONTROL : LEADS_NO_STORE;
   return json(value, 200, { "cache-control": cacheControl });

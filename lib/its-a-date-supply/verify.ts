@@ -7,7 +7,7 @@ import {
   normalizeName,
 } from "./date-worthy";
 import { FOURSQUARE_API_VERSION, FOURSQUARE_ENDPOINT } from "./foursquare";
-import { arr, getJson, num, obj, statusOf, str, type Json } from "./http";
+import { arr, errorDetail, getJson, num, obj, statusOf, str, type Json } from "./http";
 import { cleanName, round4 } from "./photo";
 import type { Env, FetchLike } from "./types";
 
@@ -261,7 +261,12 @@ export function classifyPlace(place: Json): VerifyResult {
 // ---------------------------------------------------------------------------------------------
 // Lookup and handler
 
-export interface VerifyOutcome { result: VerifyResult; status: "ok" | "no_key" | "timeout" | "error" }
+export interface VerifyOutcome {
+  result: VerifyResult;
+  status: "ok" | "no_key" | "timeout" | "error";
+  /** For logs only: the HTTP status and Foursquare's error code. */
+  error?: { httpStatus: number | null; providerCode: string | null };
+}
 
 export async function lookupPlace(query: VerifyQuery, deps: { fetch: FetchLike; env: Env; timeoutMs?: number }): Promise<VerifyOutcome> {
   const apiKey = deps.env.FOURSQUARE_API_KEY?.trim();
@@ -276,7 +281,7 @@ export async function lookupPlace(query: VerifyQuery, deps: { fetch: FetchLike; 
     return { result: place ? classifyPlace(place) : noMatch("no_match"), status: "ok" };
   } catch (error) {
     const status = statusOf(error);
-    return { result: noMatch(status), status };
+    return { result: noMatch(status), status, error: errorDetail(error) };
   }
 }
 
@@ -326,7 +331,10 @@ export async function handleVerifyRequest(request: Request, deps: VerifyDeps): P
     cache = "miss";
     if (!value.result.match) deps.cache.set(key, value, value.status === "ok" ? VERIFY_TTL_MS : DEGRADED_MS);
   }
-  deps.log(JSON.stringify({ scope: "its-a-date-verify", event: "served", cache, status: value.status, match: value.result.match, dateWorthy: value.result.dateWorthy }));
+  deps.log(JSON.stringify({
+    scope: "its-a-date-verify", event: "served", cache, status: value.status, match: value.result.match, dateWorthy: value.result.dateWorthy,
+    ...(cache === "miss" && value.error ? value.error : {}),
+  }));
   const cacheControl = value.result.match ? VERIFY_MATCH_CACHE_CONTROL : value.status === "ok" ? VERIFY_CACHE_CONTROL : VERIFY_DEGRADED_CACHE_CONTROL;
   return json(value.result, 200, { "cache-control": cacheControl });
 }

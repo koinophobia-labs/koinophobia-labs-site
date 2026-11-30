@@ -339,3 +339,40 @@ test("no Foursquare field is cached: /leads, hours, /verify, supply and photo ke
   assert.equal(key, `id:${venue.id}|${venue.kind}`, "a Foursquare venue's photo is keyed by its id only");
   assert.ok(!key.includes(venue.name.toLowerCase()) && !key.includes(String(venue.lat)));
 });
+
+// ---------------------------------------------------------------------------------------------
+// Production triage (2026-11-30): a Foursquare refusal is logged with its HTTP status and code
+
+test("a Foursquare refusal logs the HTTP status and Foursquare's code, never the key", async () => {
+  const SECRET = "FSQ3SECRETKEYabcdefghijklmnopqrstuvwxyz0123";
+  for (const [status, body, code] of [
+    [429, JSON.stringify({ message: "Rate limit exceeded. Quota for this key has been used." }), "Rate limit exceeded. Quota for this key has been used."],
+    [401, JSON.stringify({ message: `Invalid request token ${SECRET}` }), "Invalid request token [redacted]"],
+    [402, "Payment Required", "Payment Required"],
+  ] as const) {
+    const logs: string[] = [];
+    const fetch: FetchLike = async () => new Response(body, { status });
+    const leadsResponse = await handleLeadsRequest(new Request(`https://koinophobialabs.com/api/its-a-date/leads?${DEN}`, { headers: ip }), {
+      fetch, env: { FOURSQUARE_API_KEY: SECRET }, now: () => DEN_1900, cache: new SupplyCache<LeadsResponse>(), limiter: new RateLimiter(), log: (l) => logs.push(l),
+    });
+    assert.equal(((await leadsResponse.json()) as LeadsResponse).source, "error");
+    const served = logs.map((l) => JSON.parse(l)).find((l) => l.event === "served");
+    assert.equal(served.httpStatus, status);
+    assert.equal(served.providerCode, code);
+
+    const supplyLogs: string[] = [];
+    await handleSupplyRequest(new Request("https://koinophobialabs.com/api/its-a-date/supply?lat=41.88&lng=-87.63&from=2026-12-04&to=2026-12-06&kinds=drinks", { headers: ip }), {
+      fetch, env: { FOURSQUARE_API_KEY: SECRET }, now: () => DEN_1900, cache: new SupplyCache<SupplyResponse>(), limiter: new RateLimiter(), log: (l) => supplyLogs.push(l),
+    });
+    const supplyServed = JSON.parse(supplyLogs.at(-1)!);
+    assert.equal(supplyServed.sources.foursquare, "error");
+    assert.deepEqual(supplyServed.foursquareError, { httpStatus: status, providerCode: code });
+
+    const verifyLogs: string[] = [];
+    await handleVerifyRequest(new Request("https://koinophobialabs.com/api/its-a-date/verify?name=Kumiko&lat=41.8851&lng=-87.6521", { headers: ip }), {
+      fetch, env: { FOURSQUARE_API_KEY: SECRET }, cache: new SupplyCache<VerifyOutcome>(), limiter: new RateLimiter(), log: (l) => verifyLogs.push(l),
+    });
+    assert.equal(JSON.parse(verifyLogs.at(-1)!).httpStatus, status);
+    for (const line of [...logs, ...supplyLogs, ...verifyLogs]) assert.ok(!line.includes(SECRET) && !line.includes("SECRETKEY"), "the key never reaches the logs");
+  }
+});
