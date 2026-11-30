@@ -6,7 +6,7 @@ import { fetchFoursquare } from "./foursquare";
 import { parseSupplyQuery } from "./input";
 import { fetchSeatgeek } from "./seatgeek";
 import { fetchTicketmaster } from "./ticketmaster";
-import type { Env, FetchLike, SupplyItem, SupplyQuery, SupplyResponse } from "./types";
+import type { Env, FetchLike, ProviderErrorDetail, SupplyItem, SupplyQuery, SupplyResponse } from "./types";
 
 export const PROVIDER_TIMEOUT_MS = 4000;
 export const MAX_ITEMS = 100;
@@ -95,8 +95,11 @@ export async function buildEvents(query: SupplyQuery, deps: Pick<SupplyDeps, "fe
 }
 
 /** Adds this request's fresh Foursquare venues to the (possibly cached) events. */
-export async function withFoursquare(events: SupplyResponse, query: SupplyQuery, deps: Pick<SupplyDeps, "fetch" | "env" | "timeoutMs">): Promise<SupplyResponse> {
+export async function withFoursquare(
+  events: SupplyResponse, query: SupplyQuery, deps: Pick<SupplyDeps, "fetch" | "env" | "timeoutMs">, onError?: (error: ProviderErrorDetail) => void,
+): Promise<SupplyResponse> {
   const fsq = await fetchFoursquare(query, { fetch: deps.fetch, env: deps.env, timeoutMs: deps.timeoutMs ?? PROVIDER_TIMEOUT_MS });
+  if (fsq.error && onError) onError(fsq.error);
   return {
     ...events,
     items: [...events.items, ...fsq.items].slice(0, MAX_ITEMS),
@@ -137,12 +140,14 @@ export async function handleSupplyRequest(request: Request, deps: SupplyDeps): P
   }
 
   // Only the Ticketmaster and SeatGeek part is cached; Foursquare runs alongside it, uncached.
+  let foursquareError: ProviderErrorDetail | null = null;
   const [{ value: events, cache }, fresh] = await Promise.all([
     deps.cache.get(cacheKey(parsed.query), async () => {
       const response = await buildEvents(parsed.query, deps);
       return { value: response, ttl: degraded(response) ? DEGRADED_MS : FRESH_MS };
     }),
-    withFoursquare({ v: 1, cell: parsed.query.cell, fetched: "", items: [], sources: { ticketmaster: "ok", seatgeek: "ok", foursquare: "no_key" } }, parsed.query, deps),
+    withFoursquare({ v: 1, cell: parsed.query.cell, fetched: "", items: [], sources: { ticketmaster: "ok", seatgeek: "ok", foursquare: "no_key" } }, parsed.query, deps,
+      (error) => { foursquareError = error; }),
   ]);
   const value: SupplyResponse = {
     ...events,
@@ -162,7 +167,10 @@ export async function handleSupplyRequest(request: Request, deps: SupplyDeps): P
       else void fill().catch(() => { /* background fill never fails the response */ });
     }
   }
-  deps.log(JSON.stringify({ scope: "its-a-date-supply", event: "served", cache, sources: value.sources, items: value.items.length, photosPending: pending }));
+  deps.log(JSON.stringify({
+    scope: "its-a-date-supply", event: "served", cache, sources: value.sources, items: value.items.length, photosPending: pending,
+    ...(foursquareError ? { foursquareError } : {}),
+  }));
   // Foursquare venues are never kept at the edge. Otherwise, while photos are still filling, keep
   // the edge copy short so the next request picks them up.
   if (value.items.some((item) => item.src === "foursquare")) return json(body, 200, { "cache-control": NO_STORE });
