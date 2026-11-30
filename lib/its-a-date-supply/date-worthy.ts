@@ -3,13 +3,16 @@
  *
  * Source of truth: the date-planner project, shared/DATE-WORTHY.md and
  * shared/not-date-worthy.json (C:\Users\koino\OneDrive\Home Base\projects\date-planner\shared\).
- * ./not-date-worthy.json is a byte-for-byte copy of v7 (v3: fixed escapes, no express/gas/mart
+ * ./not-date-worthy.json is a copy of v9 (the same JSON; the shared file is saved with other line endings) (v3: fixed escapes, no express/gas/mart
  * patterns, "gas station" added, chainsExactOnly; v4: Buffalo Wild Wings is second tier, the
  * liquor pattern only means liquor stores, CVS Pharmacy and Target Store; v5: adult venues and
  * non-venues, markets and wings joints as counter, the broad American Restaurant name rule and
  * fast-casual chains such as Roti; v6: counter joints such as BBQ Joint, events and festivals
  * never a bar, counter categories by name, and joint, shack, stand and truck as counter names; v7: daytime-only places after 4 pm and late-friendly places, read by ./daypart.ts). Re-copy it when the shared file changes; the test compares
- * the two when the shared folder is on this machine.
+ * the two when the shared folder is on this machine. v9 (FIXES-BUILD-17 items 6 and 7): adult names
+ * ("Magic City") and addresses (adultAddresses), junk names (junkNamePatterns: a URL or domain, "Happy
+ * Hour", "Mezzanine 2"), government buildings whatever else they list, and places sharing a pin with
+ * an adult venue or a government building (pinDropReasons).
  */
 import { DINING_AND_DRINKING_IDS, FSQ_V5_CATEGORY_IDS } from "./fsq-categories";
 import rules from "./not-date-worthy.json";
@@ -181,6 +184,20 @@ export const COUNTER_NAME_PATTERNS = rules.broadSitDown.counterNamePatterns.map(
 export const hasCounterName = (name: string) => COUNTER_NAME_PATTERNS.some((re) => re.test(normalizeName(name)));
 export const matchesAdultName = (name: string) => ADULT_NAME_PATTERNS.some((re) => re.test(name) || re.test(normalizeName(name)));
 
+// v9 (FIXES-BUILD-17 items 6 and 7)
+/** "magic city" and the other adult name patterns are above; these are known adult venues' street addresses. */
+export const ADULT_ADDRESSES = rules.adultAddresses.map((a) => a.match.toLowerCase());
+/** Case-insensitive substring of the formatted street address ("241 Forsyth St SW, Atlanta, GA 30303"). */
+export const matchesAdultAddress = (address: string | null | undefined) => {
+  const text = (address ?? "").toLowerCase().replace(/\s+/g, " ");
+  return !!text && ADULT_ADDRESSES.some((match) => text.includes(match));
+};
+/** A place within this many metres of an adult venue or a government building shares its pin. */
+export const PIN_RADIUS_METERS: number = rules.adultPinRadiusMeters;
+/** Never a venue: a URL or domain, "Happy Hour", or a room or floor with a number at the end. */
+export const JUNK_NAME_PATTERNS = rules.junkNamePatterns.map((p) => new RegExp(p, "i"));
+export const matchesJunkName = (name: string) => JUNK_NAME_PATTERNS.some((re) => re.test(name));
+
 export interface CategoryRef { id: string | null; name: string | null }
 
 /** A place's categories as (id, name) pairs, from untrusted Foursquare JSON. */
@@ -191,6 +208,66 @@ export function categoryRefs(place: Json): CategoryRef[] {
 
 const inSet = (c: CategoryRef, ids: ReadonlySet<string>, names: ReadonlySet<string>) =>
   (!!c.id && ids.has(c.id)) || (!!c.name && names.has(c.name.toLowerCase()));
+
+/**
+ * v9: Government Building and its children (Capitol Building, City Hall, Courthouse…), by id or by name.
+ * Dropped whatever else the place lists: "Senate Mezzanine 2" is a Lounge pinned on the Georgia State Capitol.
+ * Names don't count ("Capitol Grille" and "Courthouse Pub" are real places): only categories and pins.
+ */
+export const GOVERNMENT_CATEGORY_IDS: ReadonlySet<string> = new Set(FSQ_V5_CATEGORY_IDS["Government Building"] ?? []);
+const GOVERNMENT_NAMES = /\b(government building|capitol building|city hall|town hall|courthouse|state house|capitol)\b/i;
+export const isGovernmentCategory = (c: CategoryRef) => (!!c.id && GOVERNMENT_CATEGORY_IDS.has(c.id)) || (!!c.name && GOVERNMENT_NAMES.test(c.name));
+/** A strip club, adult store, casino… (the v5 adult categories), by id or by name. */
+export const isAdultCategory = (c: CategoryRef) => inSet(c, ADULT_CATEGORY_IDS, ADULT_NAMES);
+
+/** The place's street address as Foursquare formats it (a Pro field), for the adult address list. */
+export function streetAddressOf(place: Json): string | null {
+  const location = obj(place.location);
+  return str(location?.formatted_address) ?? str(location?.address) ?? null;
+}
+
+/** Metres between two points (haversine). */
+export function distanceMeters(a: { lat: number; lng: number }, b: { lat: number; lng: number }): number {
+  const rad = Math.PI / 180;
+  const dLat = (b.lat - a.lat) * rad;
+  const dLng = (b.lng - a.lng) * rad;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLng / 2) ** 2;
+  return 2 * 6_371_000 * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+
+const pointOf = (place: Json) => {
+  const lat = typeof place.latitude === "number" ? place.latitude : null;
+  const lng = typeof place.longitude === "number" ? place.longitude : null;
+  return lat !== null && lng !== null && Number.isFinite(lat) && Number.isFinite(lng) ? { lat, lng } : null;
+};
+
+/**
+ * v9: places in one Foursquare answer that share a pin (within PIN_RADIUS_METERS) with an adult venue
+ * ("adult") or a government building ("not_a_venue"), by index. This only sees neighbours that are in
+ * the same answer, so the adult name and address lists in hardDropReason are the explicit check.
+ */
+export function pinDropReasons(places: (Json | null)[]): Map<number, "adult" | "not_a_venue"> {
+  const anchors: { point: { lat: number; lng: number }; reason: "adult" | "not_a_venue"; index: number }[] = [];
+  places.forEach((place, index) => {
+    if (!place) return;
+    const point = pointOf(place);
+    if (!point) return;
+    const cats = categoryRefs(place);
+    if (cats.some(isAdultCategory)) anchors.push({ point, reason: "adult", index });
+    else if (cats.some(isGovernmentCategory)) anchors.push({ point, reason: "not_a_venue", index });
+  });
+  const out = new Map<number, "adult" | "not_a_venue">();
+  if (!anchors.length) return out;
+  places.forEach((place, index) => {
+    const point = place ? pointOf(place) : null;
+    if (!point) return;
+    for (const anchor of anchors) {
+      if (anchor.index === index || distanceMeters(point, anchor.point) > PIN_RADIUS_METERS) continue;
+      if (anchor.reason === "adult" || !out.has(index)) out.set(index, anchor.reason);
+    }
+  });
+  return out;
+}
 
 /** v6: dropped, chain-only dropped and counter (unsure) categories, by id or by name. */
 export const isDropCategory = (c: CategoryRef) => inSet(c, DROP_CATEGORY_IDS, DROP_CATEGORY_NAMES);
@@ -206,8 +283,14 @@ export const isFastFoodCategory = (c: CategoryRef) => c.id === FSQ.fastFood || c
  * street fair or market) is `not_a_venue` whatever else it lists, and so is a festival-style name
  * on a place that lists a dining or drinks category ("Live On The Green Music Festival", "Bar").
  */
-export function hardDropReason(name: string, cats: CategoryRef[]): "adult" | "not_a_venue" | null {
+export function hardDropReason(name: string, cats: CategoryRef[], address: string | null = null): "adult" | "not_a_venue" | null {
   if (matchesAdultName(name)) return "adult";
+  // v9: a known adult venue's street address (Asai Magic City at 241 Forsyth St SW lists only restaurants).
+  if (matchesAdultAddress(address)) return "adult";
+  // v9: a promo or a room, not a venue ("Happy Hour - the5iveto9ine.com", "Senate Mezzanine 2").
+  if (matchesJunkName(name)) return "not_a_venue";
+  // v9: a capitol, city hall or courthouse is never a bar, whatever else it lists.
+  if (cats.some(isGovernmentCategory)) return "not_a_venue";
   if (cats.some((c) => inSet(c, ADULT_CATEGORY_IDS, ADULT_NAMES))) return "adult";
   const hookah = (c: CategoryRef) => inSet(c, ADULT_UNLESS_DINING_IDS, ADULT_UNLESS_DINING_NAMES);
   const dining = (c: CategoryRef) => !!c.id && DINING_AND_DRINKING_IDS.has(c.id) && !hookah(c);
@@ -300,7 +383,7 @@ export function judgeFoursquarePlace(place: Json): Verdict {
   const chains = arr(place.chains).map(obj).map((c) => str(c?.name)).filter((n): n is string => !!n);
   const isChain = arr(place.chains).length > 0;
 
-  const hard = hardDropReason(name, refs);
+  const hard = hardDropReason(name, refs, streetAddressOf(place));
   if (hard) return { keep: false, reason: hard };
   if (isBlockedChain(name) || chains.some(isBlockedChain)) return { keep: false, reason: "chain_counter" };
   if (matchesNamePattern(name)) return { keep: false, reason: "takeout_only" };

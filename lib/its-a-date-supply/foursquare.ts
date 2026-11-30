@@ -1,5 +1,5 @@
 import { tagUrl } from "./affiliate";
-import { KIND_CATEGORY_IDS, judgeFoursquarePlace, normalizeName } from "./date-worthy";
+import { KIND_CATEGORY_IDS, judgeFoursquarePlace, normalizeName, pinDropReasons } from "./date-worthy";
 import { arr, errorDetail, getJson, num, obj, round4, statusOf, str } from "./http";
 import { sharedFoursquareSpend, underBudget } from "./spend";
 import type { AdapterContext, AdapterResult, ProviderErrorDetail, SourceStatus, SupplyItem, SupplyKind, SupplyQuery } from "./types";
@@ -125,10 +125,12 @@ export async function fetchFoursquare(query: SupplyQuery, ctx: AdapterContext): 
       const call = await underBudget(spend, "pro", () => getJson(ctx, foursquareUrl(query, kind), headers));
       if (!call) return { status: "error" as SourceStatus, items: [] as Ranked[], error: undefined as ProviderErrorDetail | undefined, budget: true };
       const body = obj(call.value);
-      const items = arr(body?.results).flatMap((raw): Ranked[] => {
-        const place = obj(raw);
+      const raw = arr(body?.results).map(obj);
+      // v9: a place sharing a pin with an adult venue or a government building in the same answer drops.
+      const pinned = pinDropReasons(raw);
+      const items = raw.flatMap((place, index): Ranked[] => {
         // DATE-WORTHY.md: takeout, fast food and counter places never reach the shelf.
-        const tier = place ? shelfTier(place, kind) : null;
+        const tier = place && !pinned.has(index) ? shelfTier(place, kind) : null;
         const item = tier === null ? null : mapFoursquarePlace(place, kind, ctx.env);
         return item && tier !== null ? [{ item, tier }] : [];
       });

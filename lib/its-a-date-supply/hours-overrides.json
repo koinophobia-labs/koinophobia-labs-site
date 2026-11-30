@@ -1,0 +1,5894 @@
+{
+ "version": 1,
+ "about": "Researched opening hours for late /leads and plan stops (It's a Date build 17, FIXES-BUILD-17 item 2), checked 2026-11-30 from venue sites first, then OpenTable/booking pages, then listings (named in each note). Format matches the site's HoursInterval in lib/its-a-date-supply/hours.ts (parseFoursquareHours output) exactly: each interval is {day, open, close, nextDay} with day 1=Monday ... 7=Sunday, open/close as 24h 'HH:MM' in the place's local time, and nextDay true when the close falls after midnight (a midnight close is '00:00' with nextDay true). So minutesOpenAfter() takes `hours` as is. A closed day has no interval. `hours` is the door/bar close; `kitchenHours` is when food stops (null = not stated or same as hours). `unknownDays` lists days the sources don't cover: they have no interval, so they read as closed; treat them as unknown. `latestShow` (culture and music rooms) is the latest regular start per day {day, start, nextDay}. `hours: null` means not verified (see note): don't trust Foursquare's hours for it either. `permanentlyClosed: true` means drop the place. `name` is the name the /leads pool or plan used; `officialName` is the venue's own. Coordinates are OpenStreetMap geocodes of the street address, not Foursquare data.",
+ "places": [
+  {
+   "name": "Appaloosa Grill",
+   "city": "Denver",
+   "address": "535 16th St, Denver, CO",
+   "lat": 39.744485,
+   "lng": -104.990836,
+   "kind": "dinner",
+   "hours": [
+    {
+     "day": 1,
+     "open": "11:00",
+     "close": "01:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "11:00",
+     "close": "01:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "11:00",
+     "close": "01:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "11:00",
+     "close": "01:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "11:00",
+     "close": "01:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "11:00",
+     "close": "01:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "11:00",
+     "close": "01:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": [
+    {
+     "day": 1,
+     "open": "11:00",
+     "close": "00:30",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "11:00",
+     "close": "00:30",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "11:00",
+     "close": "00:30",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "11:00",
+     "close": "00:30",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "11:00",
+     "close": "00:30",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "11:00",
+     "close": "00:30",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "11:00",
+     "close": "00:30",
+     "nextDay": true
+    }
+   ],
+   "hoursSource": "https://www.appaloosagrill.com/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "Bar 1 am, kitchen 12:30 am nightly; live music 9 pm-midnight. Listings saying 2 am are out of date."
+  },
+  {
+   "name": "Ophelia's Electric Soapbox",
+   "city": "Denver",
+   "address": "1215 20th St, Denver, CO",
+   "lat": 39.752691,
+   "lng": -104.991884,
+   "kind": "dinner",
+   "hours": [
+    {
+     "day": 3,
+     "open": "17:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 4,
+     "open": "17:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 5,
+     "open": "17:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 6,
+     "open": "10:00",
+     "close": "14:00",
+     "nextDay": false
+    },
+    {
+     "day": 6,
+     "open": "17:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 7,
+     "open": "10:00",
+     "close": "14:00",
+     "nextDay": false
+    }
+   ],
+   "kitchenHours": null,
+   "hoursSource": "https://www.opentable.com/r/ophelias-electric-soapbox-denver",
+   "hoursChecked": "2026-11-30",
+   "confidence": "medium",
+   "note": "Dinner Wed-Sat 5-11 pm, brunch weekends. Mon/Tue open only on some show nights. Read from OpenTable's listing (page timed out). Official site posts no hours."
+  },
+  {
+   "name": "BEZEL Bar",
+   "officialName": "BEZEL",
+   "city": "Denver",
+   "address": "1550 Court Pl, Denver, CO",
+   "lat": 39.742415,
+   "lng": -104.989578,
+   "kind": "drinks",
+   "hours": [
+    {
+     "day": 2,
+     "open": "16:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 3,
+     "open": "16:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 4,
+     "open": "16:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 5,
+     "open": "16:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "17:00",
+     "close": "00:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": null,
+   "hoursSource": "https://www.opentable.com/r/bezel-denver",
+   "hoursChecked": "2026-11-30",
+   "confidence": "medium",
+   "note": "Official site blocked; Tue-Sat from OpenTable, Sun/Mon closed per other listings."
+  },
+  {
+   "name": "Comedy Works",
+   "officialName": "Comedy Works Downtown",
+   "city": "Denver",
+   "address": "1226 15th St, Denver, CO",
+   "lat": 39.747766,
+   "lng": -104.998113,
+   "kind": "culture",
+   "hours": null,
+   "kitchenHours": null,
+   "latestShow": [
+    {
+     "day": 1,
+     "start": "19:30",
+     "nextDay": false
+    },
+    {
+     "day": 2,
+     "start": "19:30",
+     "nextDay": false
+    },
+    {
+     "day": 3,
+     "start": "19:00",
+     "nextDay": false
+    },
+    {
+     "day": 4,
+     "start": "21:15",
+     "nextDay": false
+    },
+    {
+     "day": 5,
+     "start": "21:15",
+     "nextDay": false
+    },
+    {
+     "day": 6,
+     "start": "21:15",
+     "nextDay": false
+    },
+    {
+     "day": 7,
+     "start": "20:15",
+     "nextDay": false
+    }
+   ],
+   "hoursSource": "https://comedyworks.com/events?location=Downtown",
+   "hoursChecked": "2026-11-30",
+   "confidence": "medium",
+   "note": "Downtown club. Last show starts per the Dec 2026 calendar; some Mon/Sun nights are dark and some Thursdays have no late show. Mon has no show after 7:30 pm."
+  },
+  {
+   "name": "Satellite Bar",
+   "city": "Denver",
+   "address": "308 E Colfax Ave, Denver, CO",
+   "lat": 39.739891,
+   "lng": -104.983242,
+   "kind": "drinks",
+   "hours": null,
+   "kitchenHours": null,
+   "hoursSource": "https://www.westword.com/food-drink/colfax-dive-satellite-bar-has-a-new-owner-22997771/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "low",
+   "note": "Not verified: no official hours; only an undated article (4 pm-2 am)."
+  },
+  {
+   "name": "Colorado Campfire",
+   "city": "Denver",
+   "address": "400 E 19th Ave, Denver, CO",
+   "lat": 39.74601,
+   "lng": -104.98207,
+   "kind": "drinks",
+   "hours": null,
+   "kitchenHours": null,
+   "hoursSource": "https://campfiredenver.com/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "low",
+   "note": "Not verified: the official site shows two different schedules (11 pm/2 am vs 10/11 pm)."
+  },
+  {
+   "name": "Hudson Hill",
+   "city": "Denver",
+   "address": "619 E 13th Ave, Denver, CO",
+   "lat": 39.73697,
+   "lng": -104.979381,
+   "kind": "drinks",
+   "hours": null,
+   "kitchenHours": null,
+   "hoursSource": "https://hudsonhilldenver.com/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "low",
+   "note": "Not verified: official site shows no hours; listings conflict (one says 3 am). New owner since Oct 2024."
+  },
+  {
+   "name": "Death & Co.",
+   "officialName": "Death & Co Denver",
+   "city": "Denver",
+   "address": "1280 25th St, Denver, CO",
+   "lat": 39.757363,
+   "lng": -104.986527,
+   "kind": "drinks",
+   "hours": [
+    {
+     "day": 1,
+     "open": "15:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 2,
+     "open": "15:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 3,
+     "open": "15:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 4,
+     "open": "15:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 5,
+     "open": "15:00",
+     "close": "00:30",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "15:00",
+     "close": "00:30",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "15:00",
+     "close": "23:00",
+     "nextDay": false
+    }
+   ],
+   "kitchenHours": [
+    {
+     "day": 1,
+     "open": "15:00",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 2,
+     "open": "15:00",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 3,
+     "open": "15:00",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 4,
+     "open": "15:00",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 5,
+     "open": "15:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 6,
+     "open": "15:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 7,
+     "open": "15:00",
+     "close": "22:00",
+     "nextDay": false
+    }
+   ],
+   "hoursSource": "https://deathandcompany.com/news-item/denver",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "Lobby bar of the Ramble Hotel; dinner 5-10 pm (11 Fri/Sat). OpenTable's 7 am-2 am is the hotel."
+  },
+  {
+   "name": "Seven Grand",
+   "city": "Denver",
+   "address": "1855 Blake St, Denver, CO",
+   "lat": 39.75332,
+   "lng": -104.996092,
+   "kind": "drinks",
+   "hours": [
+    {
+     "day": 1,
+     "open": "15:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "15:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "15:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "15:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "15:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "15:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "15:00",
+     "close": "02:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": null,
+   "hoursSource": "https://sevengrandbars.com/denver",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "Open daily 3 pm-2 am."
+  },
+  {
+   "name": "Herb's Hideout",
+   "officialName": "Herb's",
+   "city": "Denver",
+   "address": "2057 Larimer St, Denver, CO",
+   "lat": 39.7539,
+   "lng": -104.991807,
+   "kind": "drinks",
+   "hours": null,
+   "kitchenHours": null,
+   "hoursSource": "https://www.herbsbar.com/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "low",
+   "note": "Not verified: official site gives no hours; listings conflict (1:30 am to 2 am, one says 11:45 pm)."
+  },
+  {
+   "name": "City O' City",
+   "officialName": "City, O' City",
+   "city": "Denver",
+   "address": "206 E 13th Ave, Denver, CO",
+   "lat": 39.736664,
+   "lng": -104.984473,
+   "kind": "dinner",
+   "hours": [
+    {
+     "day": 1,
+     "open": "10:00",
+     "close": "21:00",
+     "nextDay": false
+    },
+    {
+     "day": 2,
+     "open": "10:00",
+     "close": "21:00",
+     "nextDay": false
+    },
+    {
+     "day": 3,
+     "open": "10:00",
+     "close": "21:00",
+     "nextDay": false
+    },
+    {
+     "day": 4,
+     "open": "10:00",
+     "close": "21:00",
+     "nextDay": false
+    },
+    {
+     "day": 5,
+     "open": "10:00",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 6,
+     "open": "09:00",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 7,
+     "open": "09:00",
+     "close": "21:00",
+     "nextDay": false
+    }
+   ],
+   "kitchenHours": null,
+   "hoursSource": "https://www.cityocitydenver.com/about",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "Now closes 9-10 pm; no longer late-night."
+  },
+  {
+   "name": "Canon",
+   "city": "Seattle",
+   "address": "928 12th Ave, Seattle, WA",
+   "lat": 47.611273,
+   "lng": -122.316476,
+   "kind": "drinks",
+   "hours": [
+    {
+     "day": 3,
+     "open": "17:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "17:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "17:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "17:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "17:00",
+     "close": "00:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": null,
+   "hoursSource": "https://www.canonseattle.com/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "Wed-Sun from 5 pm to 'at least midnight'; closed Mon/Tue. The 2 am in listings is out of date."
+  },
+  {
+   "name": "Zig Zag Cafe",
+   "officialName": "Zig Zag Café",
+   "city": "Seattle",
+   "address": "1501 Western Ave, Seattle, WA",
+   "lat": 47.608321,
+   "lng": -122.341533,
+   "kind": "drinks",
+   "hours": [
+    {
+     "day": 1,
+     "open": "17:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "17:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "17:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "17:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "17:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "17:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "17:00",
+     "close": "00:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": [
+    {
+     "day": 1,
+     "open": "17:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 2,
+     "open": "17:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 3,
+     "open": "17:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 4,
+     "open": "17:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 5,
+     "open": "17:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 6,
+     "open": "17:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 7,
+     "open": "17:00",
+     "close": "23:00",
+     "nextDay": false
+    }
+   ],
+   "hoursSource": "https://zigzagseattle.com/info",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "Bar to midnight, kitchen to 11 pm nightly."
+  },
+  {
+   "name": "Tavern Law",
+   "city": "Seattle",
+   "address": "1406 12th Ave, Seattle, WA",
+   "lat": 47.613284,
+   "lng": -122.316628,
+   "kind": "drinks",
+   "hours": [
+    {
+     "day": 1,
+     "open": "17:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "17:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "17:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "17:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "17:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "17:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "17:00",
+     "close": "00:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": [
+    {
+     "day": 1,
+     "open": "17:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 2,
+     "open": "17:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 3,
+     "open": "17:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 4,
+     "open": "17:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 5,
+     "open": "17:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 6,
+     "open": "17:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 7,
+     "open": "17:00",
+     "close": "23:00",
+     "nextDay": false
+    }
+   ],
+   "hoursSource": "https://tavernlaw.com/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "Midnight close, kitchen to 11 pm. Older 2 am listings are out of date."
+  },
+  {
+   "name": "The Hideout",
+   "city": "Seattle",
+   "address": "1005 Boren Ave, Seattle, WA",
+   "lat": 47.609437,
+   "lng": -122.325446,
+   "kind": "drinks",
+   "hours": [
+    {
+     "day": 1,
+     "open": "16:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "16:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "16:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "16:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "16:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "18:00",
+     "close": "02:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": null,
+   "unknownDays": [
+    7
+   ],
+   "hoursSource": "https://hideoutseattle.com/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "medium",
+   "note": "Sunday not listed on the official site (sources disagree), so treated as unknown. No kitchen."
+  },
+  {
+   "name": "Bathtub Gin & Co.",
+   "city": "Seattle",
+   "address": "2205 2nd Ave, Seattle, WA",
+   "lat": 47.613227,
+   "lng": -122.344667,
+   "kind": "drinks",
+   "hours": [
+    {
+     "day": 1,
+     "open": "17:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "17:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "17:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "17:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "17:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "17:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "17:00",
+     "close": "02:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": null,
+   "hoursSource": "https://www.bathtubginseattle.com/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "Nightly 5 pm-2 am; alley door, walk-in only."
+  },
+  {
+   "name": "Underbelly",
+   "city": "Seattle",
+   "address": "119 1st Ave S, Seattle, WA",
+   "lat": 47.60106,
+   "lng": -122.334577,
+   "kind": "drinks",
+   "hours": [
+    {
+     "day": 1,
+     "open": "14:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "14:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "14:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "14:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "14:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "14:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "14:00",
+     "close": "00:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": null,
+   "hoursSource": "https://www.underbellyofseattle.com/location",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "Pioneer Square wine bar."
+  },
+  {
+   "name": "Honey Court Seafood",
+   "city": "Seattle",
+   "address": "516 Maynard Ave S, Seattle, WA",
+   "lat": 47.597811,
+   "lng": -122.324854,
+   "kind": "dinner",
+   "hours": null,
+   "kitchenHours": null,
+   "hoursSource": "https://www.restaurantji.com/wa/seattle/honey-court-seafood-restaurant-/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "medium",
+   "note": "Late kitchen is real (open past 1:30 am every night) but the exact close differs by source (1:30-3:30 am); no official page."
+  },
+  {
+   "name": "Quinn's Pub",
+   "city": "Seattle",
+   "address": "1001 E Pike St, Seattle, WA",
+   "lat": 47.613866,
+   "lng": -122.319229,
+   "kind": "dinner",
+   "hours": [
+    {
+     "day": 3,
+     "open": "17:00",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 4,
+     "open": "17:00",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 5,
+     "open": "17:00",
+     "close": "00:30",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "17:00",
+     "close": "00:30",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "17:00",
+     "close": "22:00",
+     "nextDay": false
+    }
+   ],
+   "kitchenHours": null,
+   "hoursSource": "https://www.quinnspubseattle.com/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "Closed Mon/Tue; 10 pm most nights."
+  },
+  {
+   "name": "Terra Plata",
+   "city": "Seattle",
+   "address": "1501 Melrose Ave, Seattle, WA",
+   "lat": 47.614387,
+   "lng": -122.32808,
+   "kind": "dinner",
+   "hours": [
+    {
+     "day": 1,
+     "open": "16:00",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 2,
+     "open": "16:00",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 3,
+     "open": "16:00",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 4,
+     "open": "16:00",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 5,
+     "open": "16:00",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 6,
+     "open": "09:30",
+     "close": "14:00",
+     "nextDay": false
+    },
+    {
+     "day": 6,
+     "open": "16:00",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 7,
+     "open": "09:30",
+     "close": "14:00",
+     "nextDay": false
+    },
+    {
+     "day": 7,
+     "open": "16:00",
+     "close": "21:00",
+     "nextDay": false
+    }
+   ],
+   "kitchenHours": null,
+   "hoursSource": "https://www.terraplata.com/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "Dinner ends 10 pm (Sun 9 pm); not a late spot."
+  },
+  {
+   "name": "Umi Sake House",
+   "city": "Seattle",
+   "address": "2230 1st Ave, Seattle, WA",
+   "lat": 47.613295,
+   "lng": -122.346055,
+   "kind": "dinner",
+   "hours": [
+    {
+     "day": 1,
+     "open": "16:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 2,
+     "open": "16:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 3,
+     "open": "16:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 4,
+     "open": "16:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 5,
+     "open": "16:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "16:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "16:00",
+     "close": "23:00",
+     "nextDay": false
+    }
+   ],
+   "kitchenHours": null,
+   "hoursSource": "https://www.umisakehouse.com/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "11 pm Sun-Thu, midnight Fri/Sat; OpenTable agrees."
+  },
+  {
+   "name": "Rhein Haus",
+   "city": "Seattle",
+   "address": "912 12th Ave, Seattle, WA",
+   "lat": 47.610924,
+   "lng": -122.31657,
+   "kind": "dinner",
+   "hours": [
+    {
+     "day": 1,
+     "open": "15:00",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 2,
+     "open": "15:00",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 3,
+     "open": "15:00",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 4,
+     "open": "15:00",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 5,
+     "open": "15:00",
+     "close": "01:30",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "12:00",
+     "close": "01:30",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "12:00",
+     "close": "22:00",
+     "nextDay": false
+    }
+   ],
+   "kitchenHours": null,
+   "hoursSource": "https://www.rheinhausseattle.com/about-rhein-haus",
+   "hoursChecked": "2026-11-30",
+   "confidence": "medium",
+   "note": "From the official About page; the homepage may list Monday as closed."
+  },
+  {
+   "name": "Linda's Tavern",
+   "city": "Seattle",
+   "address": "707 E Pine St, Seattle, WA",
+   "lat": 47.615066,
+   "lng": -122.323012,
+   "kind": "drinks",
+   "hours": [
+    {
+     "day": 1,
+     "open": "16:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "16:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "16:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "16:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "16:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "10:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "10:00",
+     "close": "02:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": [
+    {
+     "day": 1,
+     "open": "16:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "16:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "16:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "16:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "16:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "10:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "10:00",
+     "close": "00:00",
+     "nextDay": true
+    }
+   ],
+   "hoursSource": "https://www.lindastavern.com/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "Bar 2 am, kitchen midnight."
+  },
+  {
+   "name": "La Cantina Tequila & Botanas Bar",
+   "city": "Los Angeles",
+   "address": "416 E 1st St, Los Angeles, CA",
+   "lat": 34.049059,
+   "lng": -118.238839,
+   "kind": "dinner",
+   "hours": null,
+   "kitchenHours": null,
+   "hoursSource": "https://www.groupon.com/biz/los-angeles/senor-fish-1",
+   "hoursChecked": "2026-11-30",
+   "confidence": "low",
+   "note": "Not verified: no official site or posted hours; a listing showed it closed. Little Tokyo, not Olvera St."
+  },
+  {
+   "name": "La Fe",
+   "city": "Los Angeles",
+   "address": "1525 W Sunset Blvd, Los Angeles, CA",
+   "lat": 34.076248,
+   "lng": -118.255948,
+   "kind": "drinks",
+   "hours": [
+    {
+     "day": 2,
+     "open": "16:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "16:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "16:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "16:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": null,
+   "hoursSource": "https://joe.coffee/locations/ca/los-angeles/la-fe-los-angeles-442dfb86-6355-474e-bbb6-813e34388d6a/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "medium",
+   "note": "Echo Park. Official site (lafeonsunset.com) confirms closed Mondays and opening times but says only 'until late'; closes from a listing."
+  },
+  {
+   "name": "The Mermaid",
+   "city": "Los Angeles",
+   "address": "428 E 2nd St, Los Angeles, CA",
+   "lat": 34.046659,
+   "lng": -118.238503,
+   "kind": "drinks",
+   "hours": null,
+   "kitchenHours": null,
+   "hoursSource": "https://www.timeout.com/los-angeles/bars/the-mermaid",
+   "hoursChecked": "2026-11-30",
+   "confidence": "low",
+   "note": "Not verified: official site unreachable; only a 2018 listing (5 pm-2 am)."
+  },
+  {
+   "name": "La Cita Bar",
+   "city": "Los Angeles",
+   "address": "336 S Hill St, Los Angeles, CA",
+   "lat": 34.050682,
+   "lng": -118.249639,
+   "kind": "drinks",
+   "hours": null,
+   "kitchenHours": null,
+   "hoursSource": "https://www.timeout.com/los-angeles/bars/la-cita",
+   "hoursChecked": "2026-11-30",
+   "confidence": "low",
+   "note": "Not verified: official site unreachable; old listings agree on a 2 am close but not on opening."
+  },
+  {
+   "name": "The Escondite",
+   "city": "Los Angeles",
+   "address": "410 Boyd St, Los Angeles, CA",
+   "lat": 34.046106,
+   "lng": -118.242205,
+   "kind": "drinks",
+   "hours": null,
+   "kitchenHours": null,
+   "permanentlyClosed": true,
+   "hoursSource": "https://www.theescondite.com/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "Permanently closed (official site)."
+  },
+  {
+   "name": "Library Bar",
+   "city": "Los Angeles",
+   "address": "630 W 6th St, Los Angeles, CA",
+   "lat": 34.04904,
+   "lng": -118.256006,
+   "kind": "drinks",
+   "hours": [
+    {
+     "day": 1,
+     "open": "15:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "15:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "15:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "15:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "15:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "15:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "15:00",
+     "close": "00:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": [
+    {
+     "day": 1,
+     "open": "15:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 2,
+     "open": "15:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 3,
+     "open": "15:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 4,
+     "open": "15:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 5,
+     "open": "15:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 6,
+     "open": "15:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 7,
+     "open": "15:00",
+     "close": "23:00",
+     "nextDay": false
+    }
+   ],
+   "hoursSource": "https://www.librarybarla.com/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "Kitchen 11 pm nightly; bar midnight, 2 am Fri/Sat."
+  },
+  {
+   "name": "Melody Lounge",
+   "city": "Los Angeles",
+   "address": "939 N Hill St, Los Angeles, CA",
+   "lat": 34.06563,
+   "lng": -118.238216,
+   "kind": "drinks",
+   "hours": null,
+   "kitchenHours": null,
+   "hoursSource": "https://www.timeout.com/los-angeles/bars/melody-lounge",
+   "hoursChecked": "2026-11-30",
+   "confidence": "low",
+   "note": "Not verified: no official site; only a 2017 listing."
+  },
+  {
+   "name": "Golden Gopher",
+   "city": "Los Angeles",
+   "address": "417 W 8th St, Los Angeles, CA",
+   "lat": 34.044946,
+   "lng": -118.256277,
+   "kind": "drinks",
+   "hours": [
+    {
+     "day": 1,
+     "open": "15:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "15:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "15:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "15:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "15:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "15:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "15:00",
+     "close": "02:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": null,
+   "hoursSource": "https://www.goldengopherla.com/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "3 pm-2 am every day."
+  },
+  {
+   "name": "Death & Co",
+   "officialName": "Death & Co Los Angeles",
+   "city": "Los Angeles",
+   "address": "818 E 3rd St, Los Angeles, CA",
+   "lat": 34.045805,
+   "lng": -118.235348,
+   "kind": "drinks",
+   "hours": [
+    {
+     "day": 1,
+     "open": "18:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "18:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "18:00",
+     "close": "01:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "18:00",
+     "close": "01:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "18:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "18:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "18:00",
+     "close": "00:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": null,
+   "hoursSource": "https://www.deathandcompany.com/location/dtla/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "Arts District; has food but kitchen close not stated."
+  },
+  {
+   "name": "Wolf & Crane Bar",
+   "city": "Los Angeles",
+   "address": "366 E 2nd St, Los Angeles, CA",
+   "lat": 34.047892,
+   "lng": -118.239786,
+   "kind": "drinks",
+   "hours": [
+    {
+     "day": 1,
+     "open": "17:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "17:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "17:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "17:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "17:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "16:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "16:00",
+     "close": "02:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": null,
+   "hoursSource": "https://downtownla.com/go/wolf-crane",
+   "hoursChecked": "2026-11-30",
+   "confidence": "medium",
+   "note": "From the Downtown LA district listing; official site unreachable; one listing says 11:45 pm."
+  },
+  {
+   "name": "Tony's Saloon",
+   "city": "Los Angeles",
+   "address": "2017 E 7th St, Los Angeles, CA",
+   "lat": 34.034717,
+   "lng": -118.231658,
+   "kind": "drinks",
+   "hours": null,
+   "kitchenHours": null,
+   "hoursSource": "https://www.timeout.com/los-angeles/bars/tonys-saloon",
+   "hoursChecked": "2026-11-30",
+   "confidence": "low",
+   "note": "Not verified: no official site; a 2022 listing says 5 pm-2 am daily."
+  },
+  {
+   "name": "Traxx Bar",
+   "city": "Los Angeles",
+   "address": "800 N Alameda St, Los Angeles, CA",
+   "lat": 34.056058,
+   "lng": -118.235896,
+   "kind": "drinks",
+   "hours": null,
+   "kitchenHours": null,
+   "permanentlyClosed": true,
+   "hoursSource": "https://lamag.com/dining/traxx-union-station/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "medium",
+   "note": "Closed in 2019 per LA Magazine; listings still showing hours are stale."
+  },
+  {
+   "name": "Lavaca Street Bar & Grill",
+   "officialName": "Lavaca Street Bar",
+   "city": "Austin",
+   "address": "405 Lavaca St, Austin, TX",
+   "lat": 30.267085,
+   "lng": -97.745623,
+   "kind": "dinner",
+   "hours": [
+    {
+     "day": 1,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "11:30",
+     "close": "02:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": [
+    {
+     "day": 1,
+     "open": "11:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 2,
+     "open": "11:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 3,
+     "open": "11:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 4,
+     "open": "11:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 5,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "11:00",
+     "close": "23:00",
+     "nextDay": false
+    }
+   ],
+   "hoursSource": "https://www.lavacastdowntown.com/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "Kitchen 11 pm (midnight Fri/Sat); bar 2 am."
+  },
+  {
+   "name": "Living Room",
+   "officialName": "Living Room Bar (W Austin)",
+   "city": "Austin",
+   "address": "200 Lavaca St, Austin, TX",
+   "lat": 30.265554,
+   "lng": -97.747005,
+   "kind": "drinks",
+   "hours": [
+    {
+     "day": 1,
+     "open": "15:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "15:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "15:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "15:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "15:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "15:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "15:00",
+     "close": "00:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": null,
+   "hoursSource": "https://www.marriott.com/en-us/hotels/auswh-w-austin/dining/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "W Austin lobby bar; midnight close."
+  },
+  {
+   "name": "24 Diner",
+   "city": "Austin",
+   "address": "600 N Lamar Blvd, Austin, TX",
+   "lat": 30.271807,
+   "lng": -97.754027,
+   "kind": "dinner",
+   "hours": [
+    {
+     "day": 1,
+     "open": "07:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 2,
+     "open": "07:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 3,
+     "open": "07:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "00:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "00:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "00:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "00:00",
+     "close": "23:00",
+     "nextDay": false
+    }
+   ],
+   "kitchenHours": null,
+   "hoursSource": "https://www.24diner.com/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "No longer 24/7: closes 11 pm Mon/Tue (and Sun night); round the clock Wed 7 am to Sun 11 pm."
+  },
+  {
+   "name": "Aussie's Volleybar & Grill",
+   "officialName": "Aussie's Bar & Grill",
+   "city": "Austin",
+   "address": "306 Barton Springs Rd, Austin, TX",
+   "lat": 30.259061,
+   "lng": -97.748235,
+   "kind": "dinner",
+   "hours": [
+    {
+     "day": 1,
+     "open": "11:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 2,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "10:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "10:00",
+     "close": "23:00",
+     "nextDay": false
+    }
+   ],
+   "kitchenHours": null,
+   "hoursSource": "https://www.aussiesaustin.com/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "Closes 11 pm-midnight, not 2 am. Kitchen close not stated."
+  },
+  {
+   "name": "Halcyon Coffee, Bar & Lounge",
+   "city": "Austin",
+   "address": "218 W 4th St, Austin, TX",
+   "lat": 30.266728,
+   "lng": -97.745061,
+   "kind": "drinks",
+   "hours": null,
+   "kitchenHours": null,
+   "hoursSource": "https://joe.coffee/locations/tx/austin/halcyon-austin",
+   "hoursChecked": "2026-11-30",
+   "confidence": "low",
+   "note": "Not verified: official site gives no hours; listings say midnight or 2 am."
+  },
+  {
+   "name": "Péché",
+   "city": "Austin",
+   "address": "208 W 4th St, Austin, TX",
+   "lat": 30.266986,
+   "lng": -97.74525,
+   "kind": "drinks",
+   "hours": null,
+   "kitchenHours": [
+    {
+     "day": 1,
+     "open": "16:00",
+     "close": "22:30",
+     "nextDay": false
+    },
+    {
+     "day": 2,
+     "open": "16:00",
+     "close": "22:30",
+     "nextDay": false
+    },
+    {
+     "day": 3,
+     "open": "16:00",
+     "close": "22:30",
+     "nextDay": false
+    },
+    {
+     "day": 4,
+     "open": "16:00",
+     "close": "22:30",
+     "nextDay": false
+    },
+    {
+     "day": 5,
+     "open": "16:00",
+     "close": "23:30",
+     "nextDay": false
+    },
+    {
+     "day": 6,
+     "open": "17:00",
+     "close": "23:30",
+     "nextDay": false
+    },
+    {
+     "day": 7,
+     "open": "17:00",
+     "close": "22:30",
+     "nextDay": false
+    }
+   ],
+   "hoursSource": "https://www.pecheaustin.com/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "medium",
+   "note": "Official site gives opening and food hours (10:30/11:30 pm) but no bar close."
+  },
+  {
+   "name": "Garage",
+   "city": "Austin",
+   "address": "503 Colorado St, Austin, TX",
+   "lat": 30.267873,
+   "lng": -97.744178,
+   "kind": "drinks",
+   "hours": [
+    {
+     "day": 1,
+     "open": "17:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "17:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "17:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "17:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "17:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "17:00",
+     "close": "02:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": null,
+   "hoursSource": "https://www.garagetx.com/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "Closed Sundays. OpenTable says midnight Mon/Tue."
+  },
+  {
+   "name": "Half Step",
+   "city": "Austin",
+   "address": "75 1/2 Rainey St, Austin, TX",
+   "lat": 30.25859,
+   "lng": -97.73859,
+   "kind": "drinks",
+   "hours": [
+    {
+     "day": 1,
+     "open": "16:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "16:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "16:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "16:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "12:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "12:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "12:00",
+     "close": "02:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": null,
+   "hoursSource": "https://www.halfstepbar.com/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "2 am nightly."
+  },
+  {
+   "name": "Elephant Room",
+   "city": "Austin",
+   "address": "315 Congress Ave, Austin, TX",
+   "lat": 30.26558,
+   "lng": -97.743271,
+   "kind": "drinks",
+   "hours": [
+    {
+     "day": 1,
+     "open": "17:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "17:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "17:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "17:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "17:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "20:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "19:00",
+     "close": "01:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": null,
+   "hoursSource": "https://www.elephantroom.com/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "Jazz basement; Sunday closes 1 am."
+  },
+  {
+   "name": "Driskill Grill",
+   "officialName": "The Driskill Grill",
+   "city": "Austin",
+   "address": "604 Brazos St, Austin, TX",
+   "lat": 30.268138,
+   "lng": -97.741707,
+   "kind": "dinner",
+   "hours": [
+    {
+     "day": 1,
+     "open": "16:30",
+     "close": "22:30",
+     "nextDay": false
+    },
+    {
+     "day": 2,
+     "open": "16:30",
+     "close": "22:30",
+     "nextDay": false
+    },
+    {
+     "day": 3,
+     "open": "16:30",
+     "close": "22:30",
+     "nextDay": false
+    },
+    {
+     "day": 4,
+     "open": "16:30",
+     "close": "22:30",
+     "nextDay": false
+    },
+    {
+     "day": 5,
+     "open": "16:30",
+     "close": "22:30",
+     "nextDay": false
+    },
+    {
+     "day": 6,
+     "open": "16:30",
+     "close": "22:30",
+     "nextDay": false
+    },
+    {
+     "day": 7,
+     "open": "16:30",
+     "close": "22:30",
+     "nextDay": false
+    }
+   ],
+   "kitchenHours": null,
+   "hoursSource": "https://driskillhotel.com/dining/the-driskill-grill/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "Dinner 4:30-10:30 pm nightly (lunch Thu-Sun not included)."
+  },
+  {
+   "name": "The Driskill Bar",
+   "city": "Austin",
+   "address": "604 Brazos St, Austin, TX",
+   "lat": 30.268138,
+   "lng": -97.741707,
+   "kind": "drinks",
+   "hours": [
+    {
+     "day": 1,
+     "open": "16:30",
+     "close": "22:30",
+     "nextDay": false
+    },
+    {
+     "day": 2,
+     "open": "16:30",
+     "close": "22:30",
+     "nextDay": false
+    },
+    {
+     "day": 3,
+     "open": "16:30",
+     "close": "22:30",
+     "nextDay": false
+    },
+    {
+     "day": 4,
+     "open": "11:00",
+     "close": "22:30",
+     "nextDay": false
+    },
+    {
+     "day": 5,
+     "open": "11:00",
+     "close": "22:30",
+     "nextDay": false
+    },
+    {
+     "day": 6,
+     "open": "11:00",
+     "close": "22:30",
+     "nextDay": false
+    },
+    {
+     "day": 7,
+     "open": "11:00",
+     "close": "22:30",
+     "nextDay": false
+    }
+   ],
+   "kitchenHours": null,
+   "hoursSource": "https://www.hyatt.com/unbound-collection/en-US/aushd-the-driskill/dining/the-driskill-grill",
+   "hoursChecked": "2026-11-30",
+   "confidence": "medium",
+   "note": "Closes 10:30 pm nightly per the hotel (page read through search). Old 2 am listings are out of date."
+  },
+  {
+   "name": "The Continental Club",
+   "city": "Austin",
+   "address": "1315 S Congress Ave, Austin, TX",
+   "lat": 30.250501,
+   "lng": -97.749034,
+   "kind": "drinks",
+   "hours": null,
+   "kitchenHours": null,
+   "hoursSource": "https://www.timeout.com/austin/nightlife/the-continental-club",
+   "hoursChecked": "2026-11-30",
+   "confidence": "low",
+   "note": "Not verified: official site gives no hours; only a 2016 listing."
+  },
+  {
+   "name": "Esther's Follies",
+   "city": "Austin",
+   "address": "525 E 6th St, Austin, TX",
+   "lat": 30.266309,
+   "lng": -97.737469,
+   "kind": "culture",
+   "hours": null,
+   "kitchenHours": null,
+   "latestShow": [
+    {
+     "day": 4,
+     "start": "19:00",
+     "nextDay": false
+    },
+    {
+     "day": 5,
+     "start": "21:00",
+     "nextDay": false
+    },
+    {
+     "day": 6,
+     "start": "21:00",
+     "nextDay": false
+    }
+   ],
+   "hoursSource": "https://www.esthersfollies.com/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "Shows Thu-Sat only: Thu 7 pm; Fri/Sat 7 and 9 pm (about 90 min)."
+  },
+  {
+   "name": "Lolita Cocina & Tequila Bar",
+   "officialName": "Lolita Cocina & Tequila Bar (Fort Point)",
+   "city": "Boston",
+   "address": "253 Summer St, Boston, MA",
+   "lat": 42.350162,
+   "lng": -71.051344,
+   "kind": "dinner",
+   "hours": [
+    {
+     "day": 1,
+     "open": "11:00",
+     "close": "01:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "11:00",
+     "close": "01:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "11:00",
+     "close": "01:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "11:00",
+     "close": "01:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "11:00",
+     "close": "01:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": [
+    {
+     "day": 1,
+     "open": "11:00",
+     "close": "14:30",
+     "nextDay": false
+    },
+    {
+     "day": 1,
+     "open": "16:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 2,
+     "open": "11:00",
+     "close": "14:30",
+     "nextDay": false
+    },
+    {
+     "day": 2,
+     "open": "16:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 3,
+     "open": "11:00",
+     "close": "14:30",
+     "nextDay": false
+    },
+    {
+     "day": 3,
+     "open": "16:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 4,
+     "open": "11:00",
+     "close": "14:30",
+     "nextDay": false
+    },
+    {
+     "day": 4,
+     "open": "16:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "11:00",
+     "close": "14:30",
+     "nextDay": false
+    },
+    {
+     "day": 5,
+     "open": "16:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "11:00",
+     "close": "15:00",
+     "nextDay": false
+    },
+    {
+     "day": 6,
+     "open": "16:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "11:00",
+     "close": "15:00",
+     "nextDay": false
+    },
+    {
+     "day": 7,
+     "open": "16:00",
+     "close": "23:00",
+     "nextDay": false
+    }
+   ],
+   "hoursSource": "http://www.lolitamexican.com/location/lolita-fort-point/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "Fort Point. Not open 24 hours: bar 1 am (2 am Fri/Sat), dinner 11 pm (midnight Thu-Sat)."
+  },
+  {
+   "name": "Lolita Cocina & Tequila Bar",
+   "officialName": "Lolita Cocina & Tequila Bar (Back Bay)",
+   "city": "Boston",
+   "address": "271 Dartmouth St, Boston, MA",
+   "lat": 42.350685,
+   "lng": -71.077404,
+   "kind": "dinner",
+   "hours": [
+    {
+     "day": 1,
+     "open": "11:00",
+     "close": "01:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "11:00",
+     "close": "01:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "11:00",
+     "close": "01:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "11:00",
+     "close": "01:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "11:00",
+     "close": "01:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": [
+    {
+     "day": 1,
+     "open": "11:00",
+     "close": "14:30",
+     "nextDay": false
+    },
+    {
+     "day": 1,
+     "open": "16:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 2,
+     "open": "11:00",
+     "close": "14:30",
+     "nextDay": false
+    },
+    {
+     "day": 2,
+     "open": "16:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 3,
+     "open": "11:00",
+     "close": "14:30",
+     "nextDay": false
+    },
+    {
+     "day": 3,
+     "open": "16:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 4,
+     "open": "11:00",
+     "close": "14:30",
+     "nextDay": false
+    },
+    {
+     "day": 4,
+     "open": "16:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "11:00",
+     "close": "14:30",
+     "nextDay": false
+    },
+    {
+     "day": 5,
+     "open": "16:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "11:00",
+     "close": "15:00",
+     "nextDay": false
+    },
+    {
+     "day": 6,
+     "open": "16:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "11:00",
+     "close": "15:00",
+     "nextDay": false
+    },
+    {
+     "day": 7,
+     "open": "16:00",
+     "close": "23:00",
+     "nextDay": false
+    }
+   ],
+   "hoursSource": "http://www.lolitamexican.com/location/lolita-back-bay/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "Back Bay. Same schedule as Fort Point."
+  },
+  {
+   "name": "Yvonne's",
+   "city": "Boston",
+   "address": "2 Winter Pl, Boston, MA",
+   "lat": 42.355427,
+   "lng": -71.061372,
+   "kind": "dinner",
+   "hours": [
+    {
+     "day": 1,
+     "open": "17:00",
+     "close": "01:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "17:00",
+     "close": "01:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "17:00",
+     "close": "01:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "17:00",
+     "close": "01:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "16:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "16:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "16:00",
+     "close": "01:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": [
+    {
+     "day": 1,
+     "open": "17:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 2,
+     "open": "17:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 3,
+     "open": "17:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 4,
+     "open": "17:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 5,
+     "open": "16:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 6,
+     "open": "16:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 7,
+     "open": "17:00",
+     "close": "23:00",
+     "nextDay": false
+    }
+   ],
+   "hoursSource": "https://www.yvonnesboston.com/location/yvonnes-boston/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "Supper until 11 pm nightly; bar 1 am (2 am Fri/Sat)."
+  },
+  {
+   "name": "jm Curley",
+   "city": "Boston",
+   "address": "21 Temple Pl, Boston, MA",
+   "lat": 42.35525,
+   "lng": -71.062337,
+   "kind": "dinner",
+   "hours": null,
+   "kitchenHours": [
+    {
+     "day": 1,
+     "open": "11:00",
+     "close": "01:30",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "11:00",
+     "close": "01:30",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "11:00",
+     "close": "01:30",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "11:00",
+     "close": "01:30",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "11:00",
+     "close": "01:30",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "16:00",
+     "close": "01:30",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "16:00",
+     "close": "01:30",
+     "nextDay": true
+    }
+   ],
+   "hoursSource": "https://www.jmcurleyboston.com/location/jm-curley/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "medium",
+   "note": "Late-night kitchen to 1:30 am every night; the bar close isn't posted."
+  },
+  {
+   "name": "Carrie Nation Cocktail Club",
+   "city": "Boston",
+   "address": "11 Beacon St, Boston, MA",
+   "lat": 42.358543,
+   "lng": -71.061763,
+   "kind": "drinks",
+   "hours": [
+    {
+     "day": 2,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "16:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "11:00",
+     "close": "17:00",
+     "nextDay": false
+    }
+   ],
+   "kitchenHours": null,
+   "unknownDays": [
+    1
+   ],
+   "hoursSource": "https://www.carrienationcocktailclub.com/contact",
+   "hoursChecked": "2026-11-30",
+   "confidence": "medium",
+   "note": "Monday not listed; Sunday is a daytime drag brunch only."
+  },
+  {
+   "name": "Bell In Hand Tavern",
+   "city": "Boston",
+   "address": "45 Union St, Boston, MA",
+   "lat": 42.361487,
+   "lng": -71.057078,
+   "kind": "drinks",
+   "hours": null,
+   "kitchenHours": null,
+   "hoursSource": "https://www.timeout.com/boston/bars/bell-in-hand-tavern",
+   "hoursChecked": "2026-11-30",
+   "confidence": "low",
+   "note": "Not verified: official site blocked; only an editorial listing (11 am-2 am)."
+  },
+  {
+   "name": "Granary Tavern",
+   "city": "Boston",
+   "address": "170 Milk St, Boston, MA",
+   "lat": 42.358731,
+   "lng": -71.052593,
+   "kind": "dinner",
+   "hours": [
+    {
+     "day": 1,
+     "open": "11:00",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 2,
+     "open": "11:00",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 3,
+     "open": "11:00",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 4,
+     "open": "11:00",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 5,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "10:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "10:00",
+     "close": "22:00",
+     "nextDay": false
+    }
+   ],
+   "kitchenHours": null,
+   "hoursSource": "https://www.granarytavern.com/location/granary-tavern/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "10 pm most nights, midnight Fri/Sat; kitchen closes earlier (not stated)."
+  },
+  {
+   "name": "Boston Sail Loft",
+   "officialName": "The Boston Sail Loft",
+   "city": "Boston",
+   "address": "80 Atlantic Ave, Boston, MA",
+   "lat": 42.362456,
+   "lng": -71.050509,
+   "kind": "dinner",
+   "hours": [
+    {
+     "day": 1,
+     "open": "11:30",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "11:30",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "11:30",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "11:30",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "11:30",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "11:30",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "11:30",
+     "close": "02:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": [
+    {
+     "day": 1,
+     "open": "11:30",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 2,
+     "open": "11:30",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 3,
+     "open": "11:30",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 4,
+     "open": "11:30",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 5,
+     "open": "11:30",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 6,
+     "open": "11:30",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 7,
+     "open": "11:30",
+     "close": "22:00",
+     "nextDay": false
+    }
+   ],
+   "hoursSource": "http://thebostonsailloft.com/location/boston-sail-loft/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "medium",
+   "note": "Kitchen 10 pm, bar 2 am (one schedule for all days)."
+  },
+  {
+   "name": "Cheers",
+   "officialName": "Cheers Beacon Hill",
+   "city": "Boston",
+   "address": "84 Beacon St, Boston, MA",
+   "lat": 42.355953,
+   "lng": -71.071258,
+   "kind": "dinner",
+   "hours": null,
+   "kitchenHours": null,
+   "hoursSource": "https://www.cheersboston.com/location/cheers-boston/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "low",
+   "note": "Beacon Hill (Faneuil Hall location closed 2020). Opens 11 am; closing time not posted."
+  },
+  {
+   "name": "Lucky's Lounge",
+   "city": "Boston",
+   "address": "355 Congress St, Boston, MA",
+   "lat": 42.350042,
+   "lng": -71.048485,
+   "kind": "drinks",
+   "hours": [
+    {
+     "day": 1,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "16:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": [
+    {
+     "day": 1,
+     "open": "11:00",
+     "close": "01:30",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "11:00",
+     "close": "01:30",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "11:00",
+     "close": "01:30",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "11:00",
+     "close": "01:30",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "11:00",
+     "close": "01:30",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "16:00",
+     "close": "01:30",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "11:00",
+     "close": "14:00",
+     "nextDay": false
+    },
+    {
+     "day": 7,
+     "open": "16:00",
+     "close": "23:00",
+     "nextDay": false
+    }
+   ],
+   "hoursSource": "https://www.luckyslounge.com",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "Kitchen 1:30 am except Sunday (11 pm). Music venue."
+  },
+  {
+   "name": "Wink and Nod",
+   "officialName": "Wink & Nod",
+   "city": "Boston",
+   "address": "3 Appleton St, Boston, MA",
+   "lat": 42.346745,
+   "lng": -71.069678,
+   "kind": "drinks",
+   "hours": null,
+   "kitchenHours": null,
+   "hoursSource": "http://www.winkandnod.com",
+   "hoursChecked": "2026-11-30",
+   "confidence": "low",
+   "note": "Not verified: official site says only 'open 5 pm daily'; closes listed as midnight or 2 am."
+  },
+  {
+   "name": "The Merchant Kitchen & Drinks",
+   "city": "Boston",
+   "address": "60 Franklin St, Boston, MA",
+   "lat": 42.355776,
+   "lng": -71.058355,
+   "kind": "dinner",
+   "hours": [
+    {
+     "day": 1,
+     "open": "11:30",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 2,
+     "open": "11:30",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 3,
+     "open": "11:30",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 4,
+     "open": "11:30",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 5,
+     "open": "11:30",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 6,
+     "open": "12:00",
+     "close": "23:00",
+     "nextDay": false
+    }
+   ],
+   "kitchenHours": [
+    {
+     "day": 1,
+     "open": "11:30",
+     "close": "22:30",
+     "nextDay": false
+    },
+    {
+     "day": 2,
+     "open": "11:30",
+     "close": "22:30",
+     "nextDay": false
+    },
+    {
+     "day": 3,
+     "open": "11:30",
+     "close": "22:30",
+     "nextDay": false
+    },
+    {
+     "day": 4,
+     "open": "11:30",
+     "close": "22:30",
+     "nextDay": false
+    },
+    {
+     "day": 5,
+     "open": "11:30",
+     "close": "22:30",
+     "nextDay": false
+    },
+    {
+     "day": 6,
+     "open": "12:00",
+     "close": "22:30",
+     "nextDay": false
+    }
+   ],
+   "hoursSource": "https://www.themerchantboston.com/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "medium",
+   "note": "Food to 10:30 pm, close 11 pm; Sunday closed."
+  },
+  {
+   "name": "Club Intercontinental",
+   "officialName": "Club InterContinental",
+   "city": "Boston",
+   "address": "510 Atlantic Ave, Boston, MA",
+   "lat": 42.353792,
+   "lng": -71.052007,
+   "kind": "drinks",
+   "hours": [
+    {
+     "day": 1,
+     "open": "07:00",
+     "close": "21:00",
+     "nextDay": false
+    },
+    {
+     "day": 2,
+     "open": "07:00",
+     "close": "21:00",
+     "nextDay": false
+    },
+    {
+     "day": 3,
+     "open": "07:00",
+     "close": "21:00",
+     "nextDay": false
+    },
+    {
+     "day": 4,
+     "open": "07:00",
+     "close": "21:00",
+     "nextDay": false
+    },
+    {
+     "day": 5,
+     "open": "07:00",
+     "close": "21:00",
+     "nextDay": false
+    },
+    {
+     "day": 6,
+     "open": "07:00",
+     "close": "21:00",
+     "nextDay": false
+    },
+    {
+     "day": 7,
+     "open": "07:00",
+     "close": "21:00",
+     "nextDay": false
+    }
+   ],
+   "kitchenHours": null,
+   "hoursSource": "https://www.ihg.com/intercontinental/hotels/us/en/boston/bosha/hoteldetail/amenities/club-intercontinental",
+   "hoursChecked": "2026-11-30",
+   "confidence": "low",
+   "note": "Club-level guest lounge, not a public bar; should not be a lead. The hotel's public bar is Bar Fellini."
+  },
+  {
+   "name": "The Paris Cafe",
+   "city": "New York",
+   "address": "119 South St, New York, NY",
+   "lat": 40.707319,
+   "lng": -74.001472,
+   "kind": "dinner",
+   "hours": [
+    {
+     "day": 3,
+     "open": "16:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 4,
+     "open": "16:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 5,
+     "open": "16:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "11:00",
+     "close": "16:00",
+     "nextDay": false
+    },
+    {
+     "day": 6,
+     "open": "17:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "11:00",
+     "close": "16:00",
+     "nextDay": false
+    }
+   ],
+   "kitchenHours": null,
+   "hoursSource": "https://www.opentable.com/r/the-paris-cafe-new-york",
+   "hoursChecked": "2026-11-30",
+   "confidence": "low",
+   "note": "Reopened 2025 after renovation; the old 4 am hours are gone. From OpenTable (read via search); Mon/Tue not listed there."
+  },
+  {
+   "name": "Fish Market",
+   "city": "New York",
+   "address": "111 South St, New York, NY",
+   "lat": 40.707178,
+   "lng": -74.001924,
+   "kind": "dinner",
+   "hours": null,
+   "kitchenHours": null,
+   "hoursSource": "https://www.timeout.com/newyork/restaurants/fish-market",
+   "hoursChecked": "2026-11-30",
+   "confidence": "low",
+   "note": "Not verified: no official site; listings say midnight or 11:30 pm, not 4 am."
+  },
+  {
+   "name": "O'Hara's Restaurant and Pub",
+   "city": "New York",
+   "address": "120 Cedar St, New York, NY",
+   "lat": 40.709546,
+   "lng": -74.012628,
+   "kind": "dinner",
+   "hours": null,
+   "kitchenHours": null,
+   "hoursSource": "https://atmosfy.io/location/new-york/o-hara-s",
+   "hoursChecked": "2026-11-30",
+   "confidence": "low",
+   "note": "Not verified: no working official site; closes listed as 12:20, 1 or 2 am."
+  },
+  {
+   "name": "The Porterhouse at Fraunces Tavern",
+   "city": "New York",
+   "address": "54 Pearl St, New York, NY",
+   "lat": 40.703394,
+   "lng": -74.011335,
+   "kind": "dinner",
+   "hours": null,
+   "kitchenHours": null,
+   "hoursSource": "https://www.frauncestavern.com/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "low",
+   "note": "Not verified: official site gives no hours; listings range from 9 pm to 2 am."
+  },
+  {
+   "name": "Ear Inn",
+   "officialName": "The Ear Inn",
+   "city": "New York",
+   "address": "326 Spring St, New York, NY",
+   "lat": 40.725903,
+   "lng": -74.009487,
+   "kind": "dinner",
+   "hours": [
+    {
+     "day": 1,
+     "open": "11:30",
+     "close": "04:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "11:30",
+     "close": "04:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "11:30",
+     "close": "04:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "11:30",
+     "close": "04:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "11:30",
+     "close": "04:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "11:30",
+     "close": "04:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "11:30",
+     "close": "04:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": [
+    {
+     "day": 1,
+     "open": "11:30",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "11:30",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "11:30",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "11:30",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "11:30",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "11:30",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "11:30",
+     "close": "02:00",
+     "nextDay": true
+    }
+   ],
+   "hoursSource": "https://earinn.com/menu",
+   "hoursChecked": "2026-11-30",
+   "confidence": "medium",
+   "note": "Kitchen 2 am, bar 4 am (official text read via search)."
+  },
+  {
+   "name": "Mother's Ruin",
+   "city": "New York",
+   "address": "18 Spring St, New York, NY",
+   "lat": 40.721343,
+   "lng": -73.995005,
+   "kind": "drinks",
+   "hours": [
+    {
+     "day": 1,
+     "open": "11:00",
+     "close": "04:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "11:00",
+     "close": "04:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "11:00",
+     "close": "04:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "11:00",
+     "close": "04:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "11:00",
+     "close": "04:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "11:00",
+     "close": "04:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "11:00",
+     "close": "04:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": [
+    {
+     "day": 1,
+     "open": "11:00",
+     "close": "03:30",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "11:00",
+     "close": "03:30",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "11:00",
+     "close": "03:30",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "11:00",
+     "close": "03:30",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "11:00",
+     "close": "03:30",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "11:00",
+     "close": "03:30",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "11:00",
+     "close": "03:30",
+     "nextDay": true
+    }
+   ],
+   "hoursSource": "https://www.mothersruinnyc.com/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "4 am nightly; food to 3:30 am."
+  },
+  {
+   "name": "The Dead Rabbit",
+   "city": "New York",
+   "address": "30 Water St, New York, NY",
+   "lat": 40.703276,
+   "lng": -74.011016,
+   "kind": "drinks",
+   "hours": [
+    {
+     "day": 1,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "11:00",
+     "close": "03:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "11:00",
+     "close": "03:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": [
+    {
+     "day": 1,
+     "open": "12:00",
+     "close": "01:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "12:00",
+     "close": "01:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "12:00",
+     "close": "01:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "12:00",
+     "close": "01:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "12:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "12:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "12:00",
+     "close": "01:00",
+     "nextDay": true
+    }
+   ],
+   "hoursSource": "https://www.thedeadrabbit.com/help",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "Taproom hours; late-night menu after midnight. Upstairs Parlor keeps shorter hours."
+  },
+  {
+   "name": "Fresh Salt",
+   "city": "New York",
+   "address": "146 Beekman St, New York, NY",
+   "lat": 40.707068,
+   "lng": -74.002455,
+   "kind": "drinks",
+   "hours": null,
+   "kitchenHours": null,
+   "hoursSource": "https://www.freshsalt.com/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "low",
+   "note": "Not verified: official site lists only happy hour; listings range from midnight to 4 am."
+  },
+  {
+   "name": "The Dancer",
+   "city": "New York",
+   "address": "202 Clinton St, New York, NY",
+   "lat": 40.713973,
+   "lng": -73.987032,
+   "kind": "drinks",
+   "hours": [
+    {
+     "day": 1,
+     "open": "18:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "18:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "18:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "18:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "18:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "18:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "18:00",
+     "close": "02:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": null,
+   "hoursSource": "https://thedancernyc.com/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "Lower East Side, 6 pm-2 am nightly."
+  },
+  {
+   "name": "Smalls Jazz Club",
+   "city": "New York",
+   "address": "183 W 10th St, New York, NY",
+   "lat": 40.734388,
+   "lng": -74.002703,
+   "kind": "culture",
+   "hours": null,
+   "kitchenHours": null,
+   "latestShow": [
+    {
+     "day": 1,
+     "start": "01:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "start": "01:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "start": "01:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "start": "01:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "start": "01:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "start": "01:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "start": "01:00",
+     "nextDay": true
+    }
+   ],
+   "hoursSource": "https://www.smallslive.com/tickets",
+   "hoursChecked": "2026-11-30",
+   "confidence": "medium",
+   "note": "Late jam starts 1 am every night and runs to close (door close not posted)."
+  },
+  {
+   "name": "Whiskey Tavern",
+   "city": "New York",
+   "address": "79 Baxter St, New York, NY",
+   "lat": 40.71649,
+   "lng": -73.999768,
+   "kind": "drinks",
+   "hours": [
+    {
+     "day": 1,
+     "open": "12:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "12:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "12:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "12:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "12:00",
+     "close": "04:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "12:00",
+     "close": "04:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "12:00",
+     "close": "04:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": null,
+   "hoursSource": "https://www.whiskeytavernnyc.com/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "2 am Mon-Thu, 4 am Fri-Sun."
+  },
+  {
+   "name": "Nancy Whiskey Pub",
+   "city": "New York",
+   "address": "1 Lispenard St, New York, NY",
+   "lat": 40.72064,
+   "lng": -74.00497,
+   "kind": "drinks",
+   "hours": [
+    {
+     "day": 1,
+     "open": "11:00",
+     "close": "04:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "11:00",
+     "close": "04:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "11:00",
+     "close": "04:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "11:00",
+     "close": "04:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "11:00",
+     "close": "04:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "11:00",
+     "close": "04:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "12:00",
+     "close": "04:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": null,
+   "hoursSource": "https://nancywhiskeypub.nyc/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "4 am nightly."
+  },
+  {
+   "name": "The Rum Bar BK",
+   "officialName": "The Rum Bar",
+   "city": "New York",
+   "address": "733 Franklin Ave, Brooklyn, NY",
+   "lat": 40.673566,
+   "lng": -73.956704,
+   "kind": "drinks",
+   "hours": [
+    {
+     "day": 1,
+     "open": "16:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "16:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "16:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "16:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "14:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "14:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "14:00",
+     "close": "02:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": null,
+   "hoursSource": "https://www.instagram.com/therumbarbk/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "Crown Heights. 2 am nightly; opens 4 pm weekdays (not 2 pm daily). Curated spot nyc-the-rum-bar-bk."
+  },
+  {
+   "name": "Chicago Cut Steakhouse",
+   "city": "Chicago",
+   "address": "300 N LaSalle St, Chicago, IL",
+   "lat": 41.888179,
+   "lng": -87.633371,
+   "kind": "dinner",
+   "hours": [
+    {
+     "day": 1,
+     "open": "07:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 2,
+     "open": "07:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 3,
+     "open": "07:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 4,
+     "open": "07:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 5,
+     "open": "07:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 6,
+     "open": "10:00",
+     "close": "23:00",
+     "nextDay": false
+    }
+   ],
+   "kitchenHours": [
+    {
+     "day": 1,
+     "open": "07:00",
+     "close": "10:30",
+     "nextDay": false
+    },
+    {
+     "day": 1,
+     "open": "11:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 2,
+     "open": "07:00",
+     "close": "10:30",
+     "nextDay": false
+    },
+    {
+     "day": 2,
+     "open": "11:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 3,
+     "open": "07:00",
+     "close": "10:30",
+     "nextDay": false
+    },
+    {
+     "day": 3,
+     "open": "11:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 4,
+     "open": "07:00",
+     "close": "10:30",
+     "nextDay": false
+    },
+    {
+     "day": 4,
+     "open": "11:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 5,
+     "open": "07:00",
+     "close": "10:30",
+     "nextDay": false
+    },
+    {
+     "day": 5,
+     "open": "11:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 6,
+     "open": "10:00",
+     "close": "23:00",
+     "nextDay": false
+    }
+   ],
+   "hoursSource": "https://www.chicagocutsteakhouse.com/contact-us/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "Dinner to 11 pm Mon-Sat, closed Sunday. Not open to 2 am."
+  },
+  {
+   "name": "Music Box Theatre",
+   "city": "Chicago",
+   "address": "3733 N Southport Ave, Chicago, IL",
+   "lat": 41.949703,
+   "lng": -87.663622,
+   "kind": "culture",
+   "hours": null,
+   "kitchenHours": null,
+   "latestShow": [
+    {
+     "day": 1,
+     "start": "21:30",
+     "nextDay": false
+    },
+    {
+     "day": 2,
+     "start": "21:30",
+     "nextDay": false
+    },
+    {
+     "day": 3,
+     "start": "21:30",
+     "nextDay": false
+    },
+    {
+     "day": 4,
+     "start": "21:45",
+     "nextDay": false
+    },
+    {
+     "day": 5,
+     "start": "21:15",
+     "nextDay": false
+    },
+    {
+     "day": 6,
+     "start": "22:15",
+     "nextDay": false
+    },
+    {
+     "day": 7,
+     "start": "18:15",
+     "nextDay": false
+    }
+   ],
+   "hoursSource": "https://musicboxtheatre.com/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "medium",
+   "note": "Last regular show start for Nov 30-Dec 6, 2026; occasional 11:59 pm Fri/Sat midnight movies. Nothing starts at 11:30 pm Mon. Curated spot chicago-music-box-theatre."
+  },
+  {
+   "name": "Miller's Pub",
+   "city": "Chicago",
+   "address": "134 S Wabash Ave, Chicago, IL",
+   "lat": 41.879824,
+   "lng": -87.62636,
+   "kind": "dinner",
+   "hours": [
+    {
+     "day": 1,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": [
+    {
+     "day": 1,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    }
+   ],
+   "hoursSource": "https://www.millerspub.com/location/millers-pub/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "Kitchen midnight, bar 2 am."
+  },
+  {
+   "name": "Lone Wolf",
+   "city": "Chicago",
+   "address": "806 W Randolph St, Chicago, IL",
+   "lat": 41.884742,
+   "lng": -87.647862,
+   "kind": "drinks",
+   "hours": [
+    {
+     "day": 1,
+     "open": "16:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "16:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "16:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "16:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "16:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "12:00",
+     "close": "03:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "12:00",
+     "close": "03:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": null,
+   "hoursSource": "https://www.lonewolftavern.com",
+   "hoursChecked": "2026-11-30",
+   "confidence": "medium",
+   "note": "2 am weekdays, 3 am weekend nights."
+  },
+  {
+   "name": "Quartino Ristorante",
+   "city": "Chicago",
+   "address": "626 N State St, Chicago, IL",
+   "lat": 41.893435,
+   "lng": -87.628306,
+   "kind": "dinner",
+   "hours": null,
+   "kitchenHours": null,
+   "hoursSource": "https://www.opentable.com/r/quartino-chicago",
+   "hoursChecked": "2026-11-30",
+   "confidence": "low",
+   "note": "Not verified: no official hours; OpenTable says 12:30 am, Choose Chicago says 11 pm."
+  },
+  {
+   "name": "Arbella",
+   "city": "Chicago",
+   "address": "112 W Grand Ave, Chicago, IL",
+   "lat": 41.891874,
+   "lng": -87.631764,
+   "kind": "drinks",
+   "hours": null,
+   "kitchenHours": null,
+   "hoursSource": "https://arbellachicago.com/menu",
+   "hoursChecked": "2026-11-30",
+   "confidence": "low",
+   "note": "Not verified: official times are under a happy-hour heading and conflict with OpenTable (1 am)."
+  },
+  {
+   "name": "Kasey's Tavern",
+   "city": "Chicago",
+   "address": "701 S Dearborn St, Chicago, IL",
+   "lat": 41.873175,
+   "lng": -87.628952,
+   "kind": "drinks",
+   "hours": [
+    {
+     "day": 1,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "11:00",
+     "close": "03:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": null,
+   "hoursSource": "https://www.kaseystavern.com",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "Printer's Row."
+  },
+  {
+   "name": "Andy's Jazz Club",
+   "city": "Chicago",
+   "address": "11 E Hubbard St, Chicago, IL",
+   "lat": 41.889935,
+   "lng": -87.627363,
+   "kind": "drinks",
+   "hours": null,
+   "kitchenHours": null,
+   "latestShow": [
+    {
+     "day": 1,
+     "start": "20:15",
+     "nextDay": false
+    },
+    {
+     "day": 2,
+     "start": "20:15",
+     "nextDay": false
+    },
+    {
+     "day": 3,
+     "start": "22:30",
+     "nextDay": false
+    },
+    {
+     "day": 4,
+     "start": "22:30",
+     "nextDay": false
+    },
+    {
+     "day": 5,
+     "start": "22:30",
+     "nextDay": false
+    },
+    {
+     "day": 6,
+     "start": "22:30",
+     "nextDay": false
+    },
+    {
+     "day": 7,
+     "start": "22:30",
+     "nextDay": false
+    }
+   ],
+   "hoursSource": "https://andysjazzclub.com/music-calendar/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "medium",
+   "note": "Sets 6:00, 8:15, 10:30 pm (no 10:30 set Mon/Tue), 75 min each; room clears after the last set. Door close not posted."
+  },
+  {
+   "name": "Brando's Speakeasy",
+   "city": "Chicago",
+   "address": "343 S Dearborn St, Chicago, IL",
+   "lat": 41.877122,
+   "lng": -87.628999,
+   "kind": "drinks",
+   "hours": [
+    {
+     "day": 1,
+     "open": "16:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "16:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "16:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "16:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "16:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "17:00",
+     "close": "03:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "17:00",
+     "close": "02:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": null,
+   "hoursSource": "https://brandoschicago.com/loop/hours/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "Fisher Building."
+  },
+  {
+   "name": "Headquarters Beercade",
+   "city": "Chicago",
+   "address": "213 W Institute Pl, Chicago, IL",
+   "lat": 41.897188,
+   "lng": -87.635509,
+   "kind": "drinks",
+   "hours": [
+    {
+     "day": 1,
+     "open": "16:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "16:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "16:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "16:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "16:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "16:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "16:00",
+     "close": "02:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": null,
+   "hoursSource": "https://www.choosechicago.com/listing/headquarters-beercade/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "medium",
+   "note": "Official site says open daily at 4 pm; the 2 am close is from Choose Chicago."
+  },
+  {
+   "name": "Three Dots and a Dash",
+   "city": "Chicago",
+   "address": "435 N Clark St, Chicago, IL",
+   "lat": 41.889792,
+   "lng": -87.630701,
+   "kind": "drinks",
+   "hours": [
+    {
+     "day": 1,
+     "open": "16:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "16:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "16:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "16:00",
+     "close": "01:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "16:00",
+     "close": "01:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "14:00",
+     "close": "01:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "16:00",
+     "close": "00:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": null,
+   "hoursSource": "https://www.threedotschicago.com",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "River North tiki bar, alley entrance."
+  },
+  {
+   "name": "Hudson Grille",
+   "officialName": "Hudson Grille Downtown",
+   "city": "Atlanta",
+   "address": "120 Marietta St NW, Atlanta, GA",
+   "lat": 33.757327,
+   "lng": -84.393318,
+   "kind": "dinner",
+   "hours": [
+    {
+     "day": 1,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": null,
+   "hoursSource": "https://hudsongrille.com/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "medium",
+   "note": "Downtown; midnight close, not 2 am. Kitchen close not stated."
+  },
+  {
+   "name": "The Vick",
+   "officialName": "The Vick at Healey",
+   "city": "Atlanta",
+   "address": "57 Forsyth St NW, Atlanta, GA",
+   "lat": 33.756019,
+   "lng": -84.389785,
+   "kind": "dinner",
+   "hours": null,
+   "kitchenHours": null,
+   "permanentlyClosed": true,
+   "hoursSource": "https://www.ajc.com/food-and-dining/2026/10/atlanta-restaurant-news-october-3-2026/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "medium",
+   "note": "Downtown location closed early Oct 2026 (AJC); only Roswell remains."
+  },
+  {
+   "name": "Sister Louisa’s Church of the Living Room and Ping Pong Emporium",
+   "city": "Atlanta",
+   "address": "466 Edgewood Ave SE, Atlanta, GA",
+   "lat": 33.754484,
+   "lng": -84.372352,
+   "kind": "drinks",
+   "hours": [
+    {
+     "day": 1,
+     "open": "17:00",
+     "close": "03:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "17:00",
+     "close": "03:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "17:00",
+     "close": "03:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "17:00",
+     "close": "03:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "17:00",
+     "close": "03:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "17:00",
+     "close": "03:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "17:00",
+     "close": "00:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": null,
+   "hoursSource": "https://www.sisterlouisaschurch.com/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "3 am Mon-Sat, midnight Sunday."
+  },
+  {
+   "name": "Gibney's Pub",
+   "city": "Atlanta",
+   "address": "231 Peachtree Center Ave NE, Atlanta, GA",
+   "lat": 33.759919,
+   "lng": -84.386222,
+   "kind": "drinks",
+   "hours": [
+    {
+     "day": 1,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "16:30",
+     "close": "02:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": null,
+   "unknownDays": [
+    7
+   ],
+   "hoursSource": "https://www.gibneyspub.com/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "medium",
+   "note": "Sunday not posted."
+  },
+  {
+   "name": "Joystick Gamebar",
+   "city": "Atlanta",
+   "address": "427 Edgewood Ave SE, Atlanta, GA",
+   "lat": null,
+   "lng": null,
+   "kind": "drinks",
+   "hours": null,
+   "kitchenHours": null,
+   "permanentlyClosed": true,
+   "hoursSource": "https://roughdraftatlanta.com/2026/07/20/joystick-gamebar-edgewood-avenue-relocating-east-atlanta-village/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "Edgewood bar closed July 12, 2026; moving to 485 Flat Shoals Ave (opening unconfirmed)."
+  },
+  {
+   "name": "Parlor",
+   "city": "Atlanta",
+   "address": "249 Peters St SW, Atlanta, GA",
+   "lat": 33.747889,
+   "lng": -84.401607,
+   "kind": "drinks",
+   "hours": null,
+   "kitchenHours": null,
+   "hoursSource": "https://www.opentable.com/r/parlor-atlanta",
+   "hoursChecked": "2026-11-30",
+   "confidence": "low",
+   "note": "Probably closed (domain lapsed, listed temporarily closed); not confirmed."
+  },
+  {
+   "name": "Sky Lounge At The Glenn Hotel",
+   "officialName": "SkyLounge at Glenn Hotel",
+   "city": "Atlanta",
+   "address": "110 Marietta St NW, Atlanta, GA",
+   "lat": 33.757013,
+   "lng": -84.39298,
+   "kind": "drinks",
+   "hours": [
+    {
+     "day": 5,
+     "open": "18:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "18:00",
+     "close": "00:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": null,
+   "hoursSource": "https://www.marriott.com/en-us/hotels/atlak-glenn-hotel-autograph-collection/dining",
+   "hoursChecked": "2026-11-30",
+   "confidence": "medium",
+   "note": "Fri/Sat only per the hotel."
+  },
+  {
+   "name": "Six Feet Under Pub & Fish House",
+   "city": "Atlanta",
+   "address": "437 Memorial Dr SE, Atlanta, GA",
+   "lat": 33.746562,
+   "lng": -84.373189,
+   "kind": "dinner",
+   "hours": null,
+   "kitchenHours": null,
+   "hoursSource": "https://exploregeorgia.org/atlanta/food-drink/casual-full-service/six-feet-under-pub-fish-house-grant-park",
+   "hoursChecked": "2026-11-30",
+   "confidence": "low",
+   "note": "Not verified: official site blocked; listings disagree (10 pm-2 am)."
+  },
+  {
+   "name": "Max Lager's Wood-Fired Grill & Brewery",
+   "city": "Atlanta",
+   "address": "320 Peachtree St NE, Atlanta, GA",
+   "lat": 33.763271,
+   "lng": -84.38697,
+   "kind": "dinner",
+   "hours": null,
+   "kitchenHours": null,
+   "hoursSource": "https://www.opentable.com/max-lagers-wood-fired-grill-and-brewery",
+   "hoursChecked": "2026-11-30",
+   "confidence": "low",
+   "note": "Not verified: sources disagree (10 pm, 10:30 pm, midnight)."
+  },
+  {
+   "name": "Der Biergarten",
+   "city": "Atlanta",
+   "address": "300 Marietta St NW, Atlanta, GA",
+   "lat": 33.761736,
+   "lng": -84.396569,
+   "kind": "dinner",
+   "hours": [
+    {
+     "day": 3,
+     "open": "16:00",
+     "close": "21:00",
+     "nextDay": false
+    },
+    {
+     "day": 4,
+     "open": "16:00",
+     "close": "21:00",
+     "nextDay": false
+    },
+    {
+     "day": 5,
+     "open": "16:00",
+     "close": "21:00",
+     "nextDay": false
+    },
+    {
+     "day": 6,
+     "open": "12:00",
+     "close": "21:00",
+     "nextDay": false
+    },
+    {
+     "day": 7,
+     "open": "12:00",
+     "close": "21:00",
+     "nextDay": false
+    }
+   ],
+   "kitchenHours": null,
+   "hoursSource": "https://www.derbiergarten.com/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "Closes 9 pm; closed Mon/Tue."
+  },
+  {
+   "name": "Skol Brewing Company",
+   "city": "Atlanta",
+   "address": "155 Carnegie Way NW, Atlanta, GA",
+   "lat": 33.758025,
+   "lng": -84.388043,
+   "kind": "drinks",
+   "hours": [
+    {
+     "day": 1,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": [
+    {
+     "day": 1,
+     "open": "11:00",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 2,
+     "open": "11:00",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 3,
+     "open": "11:00",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 4,
+     "open": "11:00",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 5,
+     "open": "11:00",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 6,
+     "open": "11:00",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 7,
+     "open": "11:00",
+     "close": "22:00",
+     "nextDay": false
+    }
+   ],
+   "hoursSource": "https://www.skolbrew.com/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "Midnight close; kitchen 'most nights' 10 pm."
+  },
+  {
+   "name": "Fleet Street Pub",
+   "city": "Nashville",
+   "address": "207 Printers Alley, Nashville, TN",
+   "lat": 36.164388,
+   "lng": -86.77855,
+   "kind": "dinner",
+   "hours": [
+    {
+     "day": 1,
+     "open": "11:00",
+     "close": "01:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "11:00",
+     "close": "01:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "11:00",
+     "close": "01:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "11:00",
+     "close": "01:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "11:00",
+     "close": "01:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": [
+    {
+     "day": 1,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    }
+   ],
+   "hoursSource": "https://fleetstreetpub.com/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "Kitchen midnight; bar 1 am (2 am Fri/Sat)."
+  },
+  {
+   "name": "Ole Red",
+   "officialName": "Ole Red Nashville",
+   "city": "Nashville",
+   "address": "300 Broadway, Nashville, TN",
+   "lat": 36.161724,
+   "lng": -86.776294,
+   "kind": "dinner",
+   "hours": [
+    {
+     "day": 1,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": null,
+   "hoursSource": "https://www.olered.com/nashville/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "medium",
+   "note": "Kitchen close not stated ('11 am-close')."
+  },
+  {
+   "name": "Dierks Bentley's Whiskey Row",
+   "city": "Nashville",
+   "address": "400 Broadway, Nashville, TN",
+   "lat": 36.161164,
+   "lng": -86.777488,
+   "kind": "dinner",
+   "hours": [
+    {
+     "day": 1,
+     "open": "11:00",
+     "close": "03:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "11:00",
+     "close": "03:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "11:00",
+     "close": "03:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "11:00",
+     "close": "03:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "10:00",
+     "close": "03:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "10:00",
+     "close": "03:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "10:00",
+     "close": "03:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": null,
+   "hoursSource": "https://dierkswhiskeyrow.com/nashville-tn",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "3 am nightly; kitchen close not stated."
+  },
+  {
+   "name": "Honky Tonk Central",
+   "city": "Nashville",
+   "address": "329 Broadway, Nashville, TN",
+   "lat": 36.160868,
+   "lng": -86.77684,
+   "kind": "drinks",
+   "hours": [
+    {
+     "day": 1,
+     "open": "11:00",
+     "close": "03:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "11:00",
+     "close": "03:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "11:00",
+     "close": "03:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "11:00",
+     "close": "03:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "10:00",
+     "close": "03:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "10:00",
+     "close": "03:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "11:00",
+     "close": "03:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": [
+    {
+     "day": 1,
+     "open": "11:00",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 2,
+     "open": "11:00",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 3,
+     "open": "11:00",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 4,
+     "open": "11:00",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 5,
+     "open": "10:00",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 6,
+     "open": "10:00",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 7,
+     "open": "11:00",
+     "close": "22:00",
+     "nextDay": false
+    }
+   ],
+   "hoursSource": "https://www.honkytonkcentral.com/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "Kitchen 10 pm; bar 3 am."
+  },
+  {
+   "name": "Tootsie's World Famous Orchid Lounge",
+   "officialName": "Tootsie's Orchid Lounge",
+   "city": "Nashville",
+   "address": "422 Broadway, Nashville, TN",
+   "lat": 36.160889,
+   "lng": -86.778284,
+   "kind": "drinks",
+   "hours": [
+    {
+     "day": 1,
+     "open": "09:30",
+     "close": "03:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "09:30",
+     "close": "03:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "09:30",
+     "close": "03:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "09:30",
+     "close": "03:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "09:30",
+     "close": "03:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "09:30",
+     "close": "03:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "09:30",
+     "close": "03:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": [
+    {
+     "day": 1,
+     "open": "10:00",
+     "close": "01:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "10:00",
+     "close": "01:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "10:00",
+     "close": "01:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "10:00",
+     "close": "01:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "10:00",
+     "close": "01:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "10:00",
+     "close": "01:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "10:00",
+     "close": "01:00",
+     "nextDay": true
+    }
+   ],
+   "hoursSource": "https://www.tootsies.net/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "3 am daily; kitchen to 1 am. Honky-tonk, loud."
+  },
+  {
+   "name": "Acme Feed & Seed",
+   "city": "Nashville",
+   "address": "101 Broadway, Nashville, TN",
+   "lat": 36.161959,
+   "lng": -86.774487,
+   "kind": "dinner",
+   "hours": [
+    {
+     "day": 1,
+     "open": "11:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 2,
+     "open": "11:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 3,
+     "open": "11:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 4,
+     "open": "11:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 5,
+     "open": "11:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 6,
+     "open": "11:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 7,
+     "open": "11:00",
+     "close": "21:00",
+     "nextDay": false
+    }
+   ],
+   "kitchenHours": null,
+   "hoursSource": "https://acmefeedandseed.com/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "First floor; no longer open to 2 am. Upper floors close earlier."
+  },
+  {
+   "name": "Jason Aldean's Kitchen + Rooftop Bar",
+   "city": "Nashville",
+   "address": "307 Broadway, Nashville, TN",
+   "lat": 36.161109,
+   "lng": -86.776033,
+   "kind": "dinner",
+   "hours": null,
+   "kitchenHours": [
+    {
+     "day": 1,
+     "open": "11:00",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 2,
+     "open": "11:00",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 3,
+     "open": "11:00",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 4,
+     "open": "10:00",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 5,
+     "open": "10:00",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 6,
+     "open": "10:00",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 7,
+     "open": "10:00",
+     "close": "22:00",
+     "nextDay": false
+    }
+   ],
+   "hoursSource": "https://www.jasonaldeansbar.com/nashville/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "medium",
+   "note": "Dining ends 10 pm; bar close not posted ('10 am-close')."
+  },
+  {
+   "name": "Pinewood Social",
+   "city": "Nashville",
+   "address": "33 Peabody St, Nashville, TN",
+   "lat": 36.158099,
+   "lng": -86.768835,
+   "kind": "drinks",
+   "hours": [
+    {
+     "day": 1,
+     "open": "09:00",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 2,
+     "open": "09:00",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 3,
+     "open": "09:00",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 4,
+     "open": "09:00",
+     "close": "22:00",
+     "nextDay": false
+    },
+    {
+     "day": 5,
+     "open": "09:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 6,
+     "open": "09:00",
+     "close": "23:00",
+     "nextDay": false
+    },
+    {
+     "day": 7,
+     "open": "09:00",
+     "close": "22:00",
+     "nextDay": false
+    }
+   ],
+   "kitchenHours": null,
+   "hoursSource": "https://pinewoodsocial.com/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "Now closes 10 pm (11 Fri/Sat); not late."
+  },
+  {
+   "name": "Barlines",
+   "city": "Nashville",
+   "address": "250 Rep John Lewis Way S, Nashville, TN",
+   "lat": 36.157476,
+   "lng": -86.775655,
+   "kind": "dinner",
+   "hours": [
+    {
+     "day": 1,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": [
+    {
+     "day": 1,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "11:00",
+     "close": "00:00",
+     "nextDay": true
+    }
+   ],
+   "unknownDays": [
+    6
+   ],
+   "hoursSource": "https://www.barlinesnashville.com/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "medium",
+   "note": "Omni Nashville; Saturday not stated; hours may change for events. Not 24 hours."
+  },
+  {
+   "name": "Bourbon Street Blues and Boogie Bar",
+   "city": "Nashville",
+   "address": "220 Printers Alley, Nashville, TN",
+   "lat": 36.164518,
+   "lng": -86.778854,
+   "kind": "drinks",
+   "hours": null,
+   "kitchenHours": null,
+   "hoursSource": "https://nashvilledowntown.com/go/bourbon-street-blues-and-boogie-bar",
+   "hoursChecked": "2026-11-30",
+   "confidence": "low",
+   "note": "Not verified: official site down; listings say 1 am or 3 am."
+  },
+  {
+   "name": "Mother's Ruin",
+   "officialName": "Mother's Ruin Nashville",
+   "city": "Nashville",
+   "address": "1239 6th Ave N, Nashville, TN",
+   "lat": 36.17611,
+   "lng": -86.790302,
+   "kind": "drinks",
+   "hours": [
+    {
+     "day": 1,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "11:00",
+     "close": "02:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": [
+    {
+     "day": 1,
+     "open": "11:00",
+     "close": "01:30",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "11:00",
+     "close": "01:30",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "11:00",
+     "close": "01:30",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "11:00",
+     "close": "01:30",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "11:00",
+     "close": "01:30",
+     "nextDay": true
+    }
+   ],
+   "unknownDays": [
+    6,
+    7
+   ],
+   "hoursSource": "https://www.mothersruinnashville.com/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "medium",
+   "note": "Germantown. Open to 2 am every night (food 1:30 am); weekend opening time not posted."
+  },
+  {
+   "name": "Legends Corner",
+   "city": "Nashville",
+   "address": "428 Broadway, Nashville, TN",
+   "lat": 36.160848,
+   "lng": -86.778441,
+   "kind": "drinks",
+   "hours": [
+    {
+     "day": 1,
+     "open": "10:00",
+     "close": "03:00",
+     "nextDay": true
+    },
+    {
+     "day": 2,
+     "open": "10:00",
+     "close": "03:00",
+     "nextDay": true
+    },
+    {
+     "day": 3,
+     "open": "10:00",
+     "close": "03:00",
+     "nextDay": true
+    },
+    {
+     "day": 4,
+     "open": "10:00",
+     "close": "03:00",
+     "nextDay": true
+    },
+    {
+     "day": 5,
+     "open": "10:00",
+     "close": "03:00",
+     "nextDay": true
+    },
+    {
+     "day": 6,
+     "open": "10:00",
+     "close": "03:00",
+     "nextDay": true
+    },
+    {
+     "day": 7,
+     "open": "10:00",
+     "close": "03:00",
+     "nextDay": true
+    }
+   ],
+   "kitchenHours": null,
+   "hoursSource": "https://www.legendscorner.com/",
+   "hoursChecked": "2026-11-30",
+   "confidence": "high",
+   "note": "3 am daily; 21+ after 6 pm."
+  }
+ ]
+}
