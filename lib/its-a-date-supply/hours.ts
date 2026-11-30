@@ -2,7 +2,8 @@
  * Opening hours for /leads (date-planner playtest/FIXES-BUILD-16.md A1, shared/SUPPLY-API.md "Hours").
  *
  * Foursquare's `hours` field is Places Premium (about $18.75 per 1,000 calls at the first volume
- * tier). Its documented shape is
+ * tier). It is requested only for evening and late `/leads` with a start from 9:30 pm, and it is
+ * not cached (HOURS_TTL_MS is 0 until Foursquare allows it). Its documented shape is
  *   {"display":"Mon-Fri 7:00 AM-6:00 PM","is_local_holiday":false,"open_now":true,
  *    "regular":[{"day":1,"open":"0700","close":"1800"}, …]}
  * with `day` 1 = Monday … 7 = Sunday and `open`/`close` as 24-hour "HHMM" in the place's own local
@@ -18,6 +19,11 @@ export const WEEK = 7 * 24 * 60;
 const DAY = 24 * 60;
 /** A place closing within this many minutes of the start is dropped. */
 export const MIN_OPEN_AFTER_START = 60;
+/**
+ * Cost guard: hours are fetched only for a start from 9:30 pm to 5 am local time. Before 9:30 pm
+ * unknown hours are fine, so nothing is paid for.
+ */
+export const HOURS_FROM = 21 * 60 + 30;
 /** From 10:30 pm to 5 am, unknown hours are allowed only for bars and late-friendly places. */
 export const LATE_UNKNOWN_FROM = 22 * 60 + 30;
 export const LATE_UNKNOWN_UNTIL = 5 * 60;
@@ -130,14 +136,23 @@ export function resolveStart(start: string, tz: string, nowMs: number): StartPoi
   return { weekMinute: (isoDay - 1) * DAY + dayMinute, dayMinute, isoDay };
 }
 
+/** 9:30 pm to 5 am: the only starts that pay for hours. */
+export const isHoursStart = (dayMinute: number) => dayMinute >= HOURS_FROM || dayMinute < LATE_UNKNOWN_UNTIL;
+
 /** 10:30 pm to 5 am: when unknown hours are allowed only for bars and late-friendly places. */
 export const isLateStart = (dayMinute: number) => dayMinute >= LATE_UNKNOWN_FROM || dayMinute < LATE_UNKNOWN_UNTIL;
 
 // ---------------------------------------------------------------------------------------------
-// Per-place hours cache (7 days) and the Premium call meter
+// Per-place hours cache (off) and the Premium call meter
 
-/** Hours are kept per place for 7 days (Blake, 2026-11-30). Unknown hours are cached too. */
-export const HOURS_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+/**
+ * 0: hours are not cached (WO-0366). Foursquare's Usage Guidelines let a self-service account
+ * cache only ids, so the server keeps no hours until Foursquare agrees in writing. Blake asked for
+ * 7 days (7 * 24 * 60 * 60 * 1000) once that permission exists; `HoursCache` and the code that
+ * fills it stay in place and run again when this is above 0.
+ */
+export const HOURS_TTL_MS = 0;
+export const hoursCacheEnabled = () => HOURS_TTL_MS > 0;
 const MAX_HOURS_ENTRIES = 5000;
 
 export class HoursCache {
@@ -167,7 +182,7 @@ export class HoursCache {
 }
 
 /** Default per-instance daily ceiling on Premium calls; FOURSQUARE_PREMIUM_DAILY_CAP overrides it. */
-export const DEFAULT_PREMIUM_DAILY_CAP = 500;
+export const DEFAULT_PREMIUM_DAILY_CAP = 300;
 
 /**
  * Counts Foursquare Premium calls in memory (per server instance) and logs each one. Past the

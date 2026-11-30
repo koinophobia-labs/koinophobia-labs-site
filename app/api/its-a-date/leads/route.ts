@@ -5,8 +5,9 @@ import { handleLeadsRequest, type LeadsResponse } from "@/lib/its-a-date-supply/
 // It's a Date trusted leads (date-planner playtest/FIXES-BUILD-12.md S3, shared/SUPPLY-API.md "Leads").
 // Up to 15 Foursquare places near a rounded point (2 decimals) that already pass the sit-down or
 // bar rules: the apps' candidate pool for food and drinks leads. Nothing about the user is sent.
-// Evening and late also carry opening hours (FIXES-BUILD-16 A1): a Premium field, cached per place
-// for 7 days, with every Premium call counted in memory and logged.
+// Evening and late with a start from 9:30 pm also carry opening hours (FIXES-BUILD-16 A1): a Premium
+// field, never cached (WO-0366: Foursquare lets a self-service account cache only ids), with every
+// Premium call counted in memory and logged. `hoursCache` stays dormant while HOURS_TTL_MS is 0.
 const limiter = new RateLimiter();
 const cache = new SupplyCache<LeadsResponse>();
 const hoursCache = new HoursCache();
