@@ -100,19 +100,11 @@
 .iad-scene__text h2 { margin: 0; font-weight: 800; font-size: clamp(1.6rem, 4.5vw, 2.4rem); line-height: 1.1; color: var(--iad-cream); }
 .iad-scene--hero { aspect-ratio: 4 / 3; max-height: 86vh; width: 100%; }
 .iad-scene--short { aspect-ratio: 16 / 9; }
-.iad-scene--wide { aspect-ratio: 4 / 3; }
-.iad-scene--tall { aspect-ratio: 3 / 4; }
-.iad-scene--solo { max-width: 620px; width: 100%; margin: 0 auto; }
 .iad-scene--band { aspect-ratio: 21 / 8; }
 .iad-scene--band .iad-scene__text { padding: 56px 24px 20px; }
 .iad-scene--card { aspect-ratio: 4 / 3; transition: transform 200ms ease; }
 .iad-scene--card:hover { transform: translateY(-3px); }
 .iad-scene--card .iad-scene__text { padding: 64px 20px 18px; gap: 2px; }
-.iad-scene__tag {
-  position: absolute; left: 16px; bottom: 16px; padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 0.95rem;
-  color: var(--iad-cream); background: color-mix(in srgb, var(--iad-wine) 62%, transparent);
-  border: 1px solid color-mix(in srgb, var(--iad-cream) 45%, transparent); backdrop-filter: blur(12px) saturate(1.4); -webkit-backdrop-filter: blur(12px) saturate(1.4);
-}
 
 .iad-land__eyebrow { margin: 0; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.8rem; font-weight: 600; color: var(--iad-cream); opacity: 0.95; }
 .iad-land__eyebrow a { color: inherit; }
@@ -120,9 +112,6 @@
 .iad-land__hook--city { font-size: clamp(1.9rem, 5.4vw, 3.4rem); max-width: 22ch; }
 .iad-land__line { margin: 0; color: var(--iad-cream); opacity: 0.94; font-size: clamp(1rem, 2.2vw, 1.15rem); line-height: 1.45; max-width: 46ch; }
 .iad-land__section { display: grid; gap: 16px; }
-.iad-land__caption { text-align: center; }
-.iad-land__caption h2 { margin: 0 0 6px; font-weight: 800; font-size: clamp(1.6rem, 4.5vw, 2.4rem); color: var(--iad-ink); }
-.iad-land__caption p { margin: 0; color: var(--iad-muted); font-size: 1.05rem; }
 .iad-land__studio { text-align: center; margin: 0; }
 
 .iad-cta {
@@ -131,31 +120,18 @@
   box-shadow: 0 8px 24px color-mix(in srgb, black 22%, transparent); transition: transform 160ms ease;
 }
 .iad-cta:hover { transform: translateY(-1px); }
-.iad-cta--ghost { background: color-mix(in srgb, var(--iad-cream) 18%, transparent); color: var(--iad-cream); border: 1px solid color-mix(in srgb, var(--iad-cream) 60%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: none; }
 .iad-cta--big { min-height: 60px; padding: 16px 40px; font-size: 1.25rem; }
 
-/* This-or-that pair */
-.iad-pair { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.iad-pair__or {
-  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center;
-  font-family: "Inter Tight", "Inter", system-ui, sans-serif; font-weight: 800; font-size: 1.2rem; color: var(--iad-wine);
-  background: color-mix(in srgb, var(--iad-cream) 78%, transparent); border: 1px solid color-mix(in srgb, white 70%, transparent);
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 8px 24px color-mix(in srgb, black 20%, transparent);
-}
-
-/* The glass vibe bar, drawn over the painting */
-.iad-glass {
-  position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); display: flex; gap: 6px; padding: 6px; border-radius: 999px; max-width: calc(100% - 24px); overflow: hidden;
-  background: color-mix(in srgb, var(--iad-wine) 58%, transparent); border: 1px solid color-mix(in srgb, white 45%, transparent);
-  backdrop-filter: blur(18px) saturate(1.6); -webkit-backdrop-filter: blur(18px) saturate(1.6); box-shadow: 0 12px 32px color-mix(in srgb, black 25%, transparent), inset 0 1px 0 color-mix(in srgb, white 50%, transparent);
-}
-.iad-glass__chip { padding: 10px 16px; border-radius: 999px; color: var(--iad-cream); font-weight: 600; font-size: 0.95rem; white-space: nowrap; }
-.iad-glass__chip.is-on { background: var(--iad-cream); color: var(--iad-wine); }
-
-/* Demo slot */
+/* Demo slot (not rendered until there is a clip; see lib/its-a-date-demo.ts) */
 .iad-demo { position: relative; margin: 0; border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 3; max-width: 720px; width: 100%; justify-self: center; background: var(--iad-wine); }
 .iad-demo img, .iad-demo video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .iad-demo__soon { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 12px 20px; border-radius: 999px; font-weight: 700; color: var(--iad-wine); background: color-mix(in srgb, var(--iad-cream) 82%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); white-space: nowrap; }
+
+/* How it works: three small picture tiles */
+.iad-steps { margin: 0 auto; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; width: 100%; max-width: 720px; }
+.iad-step { display: grid; gap: 10px; justify-items: center; text-align: center; }
+.iad-step img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; border-radius: 20px; display: block; background: color-mix(in srgb, var(--iad-wine) 12%, var(--iad-cream)); }
+.iad-step__label { font-family: "Inter Tight", "Inter", system-ui, sans-serif; font-weight: 700; font-size: clamp(0.95rem, 2.4vw, 1.15rem); color: var(--iad-ink); letter-spacing: -0.01em; }
 
 /* City links */
 .iad-cities { text-align: center; }
@@ -203,10 +179,7 @@
   .iad-scene--short { aspect-ratio: 4 / 5; }
   .iad-scene--band { aspect-ratio: 16 / 9; }
   .iad-scene__text { padding: 72px 20px 22px; }
-  .iad-pair { gap: 8px; }
-  .iad-pair__or { width: 52px; height: 52px; font-size: 1rem; }
-  .iad-scene__tag { left: 10px; bottom: 10px; font-size: 0.85rem; padding: 6px 10px; }
-  .iad-glass { bottom: 16px; gap: 2px; padding: 4px; }
-  .iad-glass__chip { padding: 8px 10px; font-size: 0.8rem; }
+  .iad-steps { gap: 8px; }
+  .iad-step img { border-radius: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .iad-cta, .iad-scene--card { transition: none; } }

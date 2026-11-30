@@ -99,6 +99,13 @@ test("the landing page and the ideas index render, are indexable and are in the 
   assert.equal(landing("h1").text(), "Your wingman for real dates.");
   assert.equal(landing("a.iad-cta").first().text(), "Join the beta");
   assert.equal(landing(".iad-cities a").length, 10);
+  assert.equal(landing(".iad-cities h2").text(), "Date ideas near you");
+  // Calm and picture-led: one hero, three how-it-works tiles, city chips, one closing CTA; no demo slot.
+  assert.deepEqual(landing(".iad-step__label").map((_, el) => landing(el).text()).get(), ["Pick your vibe", "Get a real plan", "Go."]);
+  assert.equal(landing(".iad-scene").length, 1);
+  assert.equal(landing(".iad-demo").length, 0);
+  assert.equal(landing(".iad-band").length, 1);
+  assert.ok(landing(".iad-scene .iad-land__line").text().split(/\s+/).length <= 8);
   assert.deepEqual(landingMetadata.robots, { index: true, follow: true });
 
   const index = load(renderToStaticMarkup(IdeasIndexPage()));
@@ -116,7 +123,7 @@ test("every painting the new pages use is WebP under 150 KB", () => {
   for (const file of ["app/its-a-date/page.tsx", "app/its-a-date/ideas/page.tsx", "app/its-a-date/ideas/[city]/page.tsx", "app/its-a-date/ideas/opengraph-image.tsx", "lib/its-a-date-ideas/index.ts", "lib/its-a-date-demo.ts"]) {
     for (const match of fs.readFileSync(path.join(root, file), "utf8").matchAll(/\/its-a-date\/art\/([a-z-]+\.webp)/g)) used.add(match[1]);
   }
-  assert.ok(used.size >= 12);
+  assert.ok(used.size >= 10);
   for (const name of used) {
     const bytes = fs.readFileSync(path.join(root, "public/its-a-date/art", name));
     assert.equal(bytes.subarray(8, 12).toString("ascii"), "WEBP", name);
