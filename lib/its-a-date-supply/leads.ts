@@ -9,6 +9,7 @@ import {
 } from "./hours";
 import { arr, errorDetail, getJson, obj, statusOf, type Json } from "./http";
 import { cellOf, round2 } from "./input";
+import { sharedFoursquareSpend, underBudget, type FoursquareSpend } from "./spend";
 import type { Env, FetchLike, SourceStatus } from "./types";
 import { classifyPlace, type DateWorthy, type TableService } from "./verify";
 
@@ -264,6 +265,8 @@ export interface HoursDeps {
   /** Dormant while HOURS_TTL_MS is 0 (see hours.ts); filled again only when caching is allowed. */
   hoursCache: HoursCache;
   meter: PremiumMeter;
+  /** The monthly Foursquare cap (WO-0367), on top of the daily Premium cap. */
+  spend: FoursquareSpend;
   log: (line: string) => void;
 }
 
@@ -273,12 +276,16 @@ const rawId = (lead: Lead) => lead.id.replace(/^fsq:/, "");
  * One search for the pool: Pro fields, or Pro plus `hours` (one Premium call) when the start is from
  * 9:30 pm and the daily cap allows it. A failed Premium search falls back to the Pro search, so the
  * pool still comes back, with unknown hours.
+ *
+ * WO-0367: every search also goes through the monthly Foursquare cap. When it can't cover the Premium
+ * search, the Pro search runs instead; when it can't cover the Pro search either, nothing is called
+ * and the answer is the usual failure (`source: "error"`), so the apps use their curated spots.
  */
 export async function buildLeads(
   query: LeadsQuery,
   deps: { fetch: FetchLike; env: Env; now: () => number; timeoutMs?: number; log?: (line: string) => void } & Partial<Omit<HoursDeps, "log">>,
   at: StartPoint | null = null,
-): Promise<LeadsResponse & { premium: boolean; error?: { httpStatus: number | null; providerCode: string | null } }> {
+): Promise<LeadsResponse & { premium: boolean; budget?: boolean; error?: { httpStatus: number | null; providerCode: string | null } }> {
   const base = {
     v: 1 as const, cell: query.cell, kind: query.kind, daypart: query.daypart, start: null, tz: null,
     fetched: new Date(deps.now()).toISOString().replace(/\.\d{3}Z$/, "Z"),
@@ -288,25 +295,36 @@ export async function buildLeads(
   const headers = { authorization: `Bearer ${apiKey}`, "x-places-api-version": FOURSQUARE_API_VERSION };
   const log = deps.log ?? (() => {});
   const meter = deps.meter ?? new PremiumMeter(deps.now);
+  const spend = deps.spend ?? sharedFoursquareSpend();
   const ctx = { fetch: deps.fetch, env: deps.env, timeoutMs: deps.timeoutMs ?? LEADS_TIMEOUT_MS };
   let premium = false;
-  if (needsHours(query.daypart, at)) {
-    if (meter.allow(premiumCap(deps.env))) premium = true;
-    else log(JSON.stringify({ scope: "its-a-date-leads", event: "premium_capped", field: "hours" }));
-  }
   let body: Json | null = null;
-  if (premium) {
-    meter.record("hours", log);
-    try {
-      body = obj(await getJson(ctx, leadsUrl(query, true), headers));
-    } catch (error) {
-      log(JSON.stringify({ scope: "its-a-date-leads", event: "premium_failed", field: "hours", source: statusOf(error), ...errorDetail(error) }));
-      premium = false;
+  if (needsHours(query.daypart, at)) {
+    if (!meter.allow(premiumCap(deps.env))) {
+      log(JSON.stringify({ scope: "its-a-date-leads", event: "premium_capped", field: "hours" }));
+    } else {
+      try {
+        const call = await underBudget(spend, "premium", () => {
+          meter.record("hours", log);
+          return getJson(ctx, leadsUrl(query, true), headers);
+        });
+        if (call) {
+          premium = true;
+          body = obj(call.value);
+        } else {
+          log(JSON.stringify({ scope: "its-a-date-leads", event: "premium_capped", field: "hours", cap: "monthly" }));
+        }
+      } catch (error) {
+        log(JSON.stringify({ scope: "its-a-date-leads", event: "premium_failed", field: "hours", source: statusOf(error), ...errorDetail(error) }));
+      }
     }
   }
   if (!body) {
+    premium = false;
     try {
-      body = obj(await getJson(ctx, leadsUrl(query), headers));
+      const call = await underBudget(spend, "pro", () => getJson(ctx, leadsUrl(query), headers));
+      if (!call) return { ...base, items: [], source: "error", premium: false, budget: true };
+      body = obj(call.value);
     } catch (error) {
       return { ...base, items: [], source: statusOf(error), premium: false, error: errorDetail(error) };
     }
@@ -375,6 +393,8 @@ export interface LeadsDeps {
   hoursCache?: HoursCache;
   /** Counts Premium calls (in memory and in the logs). */
   meter?: PremiumMeter;
+  /** The monthly Foursquare cap (WO-0367). Defaults to the instance-wide gate. */
+  spend?: FoursquareSpend;
 }
 
 function json(body: unknown, status: number, headers: Record<string, string>): Response {
@@ -404,19 +424,22 @@ export async function handleLeadsRequest(request: Request, deps: LeadsDeps): Pro
   const { query } = parsed;
   const at = query.start && query.tz ? resolveStart(query.start, query.tz, deps.now()) : null;
   const meter = deps.meter ?? new PremiumMeter(deps.now);
+  const spend = deps.spend ?? sharedFoursquareSpend();
   // Only a recent failure is cached (it has no Foursquare fields); a pool is built fresh every time.
   const key = leadsKey(query);
   const failed = deps.cache.peek(key);
   let pool: LeadsResponse;
   let cache: "hit" | "miss";
   let premium = false;
+  let budget = false;
   let error: { httpStatus: number | null; providerCode: string | null } | undefined;
   if (failed?.fresh) {
     pool = failed.value;
     cache = "hit";
   } else {
-    const built = await buildLeads(query, { ...deps, meter }, at);
+    const built = await buildLeads(query, { ...deps, meter, spend }, at);
     premium = built.premium;
+    budget = !!built.budget;
     error = built.error;
     pool = built;
     cache = "miss";
@@ -427,6 +450,8 @@ export async function handleLeadsRequest(request: Request, deps: LeadsDeps): Pro
     scope: "its-a-date-leads", event: "served", cache, source: value.source, kind: value.kind, items: value.items.length,
     ...(wantsHours(query.daypart) ? { timed: !!at, premium, dropped, premiumToday: meter.countToday } : {}),
     ...(error ? error : {}),
+    ...(budget ? { budget } : {}),
+    spend: spend.snapshot(),
   }));
   const cacheControl = value.source !== "ok" ? LEADS_DEGRADED_CACHE_CONTROL : LEADS_NO_STORE;
   return json(value, 200, { "cache-control": cacheControl });
