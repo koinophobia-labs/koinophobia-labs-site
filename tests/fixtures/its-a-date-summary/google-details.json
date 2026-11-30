@@ -1,0 +1,13 @@
+{
+ "id": "ChIJN1t_tDeuEmsRUsoyG83frY4",
+ "displayName": { "text": "Tre Dita", "languageCode": "en" },
+ "reviewSummary": {
+  "text": {
+   "text": "People say this restaurant serves handmade pasta and dry-aged steak in an elegant room. They highlight the attentive service and river views.",
+   "languageCode": "en-US"
+  },
+  "flagContentUri": "https://www.google.com/local/review/rap/report?postId=5%401:CAIQACodChtyc19oOnNwOUFtUVhIX1BoTEZjTFg0MmNXNEE&d=17924085&t=8",
+  "disclosureText": { "text": "Summarized with Gemini", "languageCode": "en-US" },
+  "reviewsUri": "https://www.google.com/maps/place//data=!4m4!3m3!1s0x89d14bb69376690f:0x53d61573fb1dcd0b!9m1!1b1"
+ }
+}

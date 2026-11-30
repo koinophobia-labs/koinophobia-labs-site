@@ -1,0 +1,17 @@
+{
+  "wo": "WO-0365",
+  "owned": [
+    ".studio/scope/WO-0365.json",
+    "app/api/its-a-date/summary/route.ts",
+    "lib/its-a-date-supply/summary.ts",
+    "lib/its-a-date-supply/summary-model.ts",
+    "lib/its-a-date-supply/google-places.ts",
+    "lib/its-a-date-supply/http.ts",
+    "lib/its-a-date-supply/types.ts",
+    "lib/its-a-date-ideas/spots/*.json",
+    "tests/its-a-date-summary.test.ts",
+    "tests/fixtures/its-a-date-summary/*",
+    "package.json",
+    "package-lock.json"
+  ]
+}
