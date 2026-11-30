@@ -1,6 +1,7 @@
 import { trustedClientKey } from "@/lib/acquisition/intake-abuse";
 import { DEGRADED_MS, FRESH_MS, RateLimiter, SupplyCache } from "./cache";
-import { KIND_CATEGORY_IDS, judgeFoursquarePlace } from "./date-worthy";
+import { FSQ_V7, isDaytimeOnly, isFoodCategory, isLateFriendly } from "./daypart";
+import { FSQ, KIND_CATEGORY_IDS, categoryRefs, judgeFoursquarePlace } from "./date-worthy";
 import { FOURSQUARE_API_VERSION, FOURSQUARE_ATTR, FOURSQUARE_ENDPOINT, mapFoursquarePlace, placeNameKey } from "./foursquare";
 import { arr, getJson, obj, statusOf, type Json } from "./http";
 import { cellOf, round2 } from "./input";
@@ -16,6 +17,11 @@ import { classifyPlace, type DateWorthy, type TableService } from "./verify";
  * sit-down rule (the /verify rules with tableService "yes"); drinks uses the shelf's bar filter
  * and must also be `keep` or `second` under /verify. The point is rounded to 2 decimals (about
  * 1 km, the supply cell), and nothing about the user is sent or logged.
+ *
+ * v7 (FIXES-BUILD-15 items 2 and 3): `daypart=evening|late` drops daytime-only places (breakfast,
+ * bagel, brunch, bakery, juice bar, café-only, and diners that don't say late-night or 24-hour),
+ * and `daypart=late` ranks late-friendly places first (restaurant plus bar, gastropub, pizza,
+ * izakaya, late-night diner, cocktail bar with food).
  */
 export const LEADS_KINDS = ["dinner", "drinks"] as const;
 export type LeadsKind = (typeof LEADS_KINDS)[number];
@@ -70,13 +76,25 @@ export function leadsSearchText(query: Pick<LeadsQuery, "kind" | "daypart">): st
   return null;
 }
 
+/** Late dinner also asks for the late-running kinds: diners, pizza and cocktail bars (judged below). */
+export const LATE_DINNER_EXTRA_IDS = [FSQ.pizzeria, FSQ_V7.diner, FSQ.cocktailBar];
+
+/** Evening and late: the dayparts after 4 pm, when daytime-only places never lead or follow. */
+export const isAfterFour = (daypart: LeadsDaypart | null) => daypart === "evening" || daypart === "late";
+
+export function leadsCategoryIds(query: Pick<LeadsQuery, "kind" | "daypart">): string[] {
+  if (query.kind === "drinks") return KIND_CATEGORY_IDS.drinks ?? [];
+  const food = KIND_CATEGORY_IDS.food ?? [];
+  return query.daypart === "late" ? [...food, ...LATE_DINNER_EXTRA_IDS] : food;
+}
+
 export function leadsUrl(query: LeadsQuery): string {
   const params = new URLSearchParams({
     ll: `${query.lat.toFixed(2)},${query.lng.toFixed(2)}`,
     radius: String(LEADS_RADIUS_METERS),
     limit: String(LEADS_FETCH_LIMIT),
     fields: LEADS_FIELDS,
-    fsq_category_ids: (query.kind === "dinner" ? KIND_CATEGORY_IDS.food : KIND_CATEGORY_IDS.drinks)?.join(",") ?? "",
+    fsq_category_ids: leadsCategoryIds(query).join(","),
   });
   const text = leadsSearchText(query);
   if (text) params.set("query", text);
@@ -95,6 +113,8 @@ export interface Lead {
   chainName: string | null;
   dateWorthy: Extract<DateWorthy, "keep" | "second">;
   tableService: TableService;
+  /** v7: runs late (restaurant plus bar, gastropub, pizza, izakaya, late-night diner, cocktail bar with food). */
+  lateFriendly: boolean;
   url: string;
   attr: string;
 }
@@ -113,16 +133,29 @@ export interface LeadsResponse {
  * A place that can lead, or null. Dinner: a sit-down category (tableService "yes") and `keep`
  * or `second`. Drinks: the shelf's bar filter, and `keep` or `second`. Adult venues and
  * non-venues are dropped by both (not-date-worthy.json v5).
+ *
+ * v7: evening and late drop daytime-only places. A dinner lead needs a food category (a cocktail
+ * bar alone isn't dinner). Late dinner also takes a late-friendly place whose table service
+ * Foursquare can't tell (an izakaya, a 24-hour diner), but never a counter (`tableService` `no`).
+ * Late ranks late-friendly places first: tier 0 and 1 late-friendly, 2 and 3 the rest.
  */
-export function judgeLead(place: Json, kind: LeadsKind, env: Env): { lead: Lead; tier: number } | null {
+export function judgeLead(place: Json, kind: LeadsKind, env: Env, daypart: LeadsDaypart | null = null): { lead: Lead; tier: number } | null {
   const verdict = classifyPlace(place);
   if (verdict.dateWorthy !== "keep" && verdict.dateWorthy !== "second") return null;
-  if (kind === "dinner" && verdict.tableService !== "yes") return null;
+  const name = typeof place.name === "string" ? place.name : "";
+  const refs = categoryRefs(place).filter((c) => c.id || c.name);
+  if (isAfterFour(daypart) && isDaytimeOnly(name, refs)) return null;
+  const lateFriendly = isLateFriendly(name, refs);
+  if (kind === "dinner") {
+    if (!refs.some(isFoodCategory)) return null;
+    const lateUnknown = daypart === "late" && lateFriendly && verdict.tableService === "unknown";
+    if (verdict.tableService !== "yes" && !lateUnknown) return null;
+  }
   if (kind === "drinks" && !judgeFoursquarePlace(place).keep) return null;
   const item = mapFoursquarePlace(place, kind === "dinner" ? "food" : "drinks", env);
   if (!item) return null;
   return {
-    tier: verdict.dateWorthy === "keep" ? 0 : 1,
+    tier: (daypart === "late" && !lateFriendly ? 2 : 0) + (verdict.dateWorthy === "keep" ? 0 : 1),
     lead: {
       id: item.id,
       name: item.name,
@@ -134,19 +167,23 @@ export function judgeLead(place: Json, kind: LeadsKind, env: Env): { lead: Lead;
       chainName: verdict.chainName,
       dateWorthy: verdict.dateWorthy,
       tableService: verdict.tableService,
+      lateFriendly,
       url: item.url,
       attr: FOURSQUARE_ATTR,
     },
   };
 }
 
-/** Independents (`keep`) first, then sit-down chains (`second`); Foursquare's order within each. One per place name. */
-export function rankLeads(results: unknown[], kind: LeadsKind, env: Env): Lead[] {
+/**
+ * Independents (`keep`) first, then sit-down chains (`second`); Foursquare's order within each. One
+ * per place name. For daypart `late`, late-friendly places come before all the others.
+ */
+export function rankLeads(results: unknown[], kind: LeadsKind, env: Env, daypart: LeadsDaypart | null = null): Lead[] {
   const seen = new Set<string>();
   return results
     .map(obj)
     .flatMap((place) => {
-      const judged = place ? judgeLead(place, kind, env) : null;
+      const judged = place ? judgeLead(place, kind, env, daypart) : null;
       return judged ? [judged] : [];
     })
     .filter(({ lead }) => {
@@ -171,7 +208,7 @@ export async function buildLeads(query: LeadsQuery, deps: { fetch: FetchLike; en
       leadsUrl(query),
       { authorization: `Bearer ${apiKey}`, "x-places-api-version": FOURSQUARE_API_VERSION },
     ));
-    return { ...base, items: rankLeads(arr(body?.results), query.kind, deps.env), source: "ok" };
+    return { ...base, items: rankLeads(arr(body?.results), query.kind, deps.env, query.daypart), source: "ok" };
   } catch (error) {
     return { ...base, items: [], source: statusOf(error) };
   }

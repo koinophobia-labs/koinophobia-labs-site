@@ -66,7 +66,7 @@ async function verifyWith(name: string, results: object[]): Promise<VerifyResult
 // The rules file
 
 test("v6: counter joints are unsure, Food Truck stays a drop, and the Event tree is listed", () => {
-  assert.equal(DATE_WORTHY_VERSION, 6);
+  assert.ok(DATE_WORTHY_VERSION >= 6);
   for (const id of [FSQ.bbqJoint, FSQ.hotDog, FSQ.friedChicken]) {
     assert.ok(UNSURE_CATEGORY_IDS.has(id), id);
     assert.ok(!DROP_CATEGORY_IDS.has(id), id);

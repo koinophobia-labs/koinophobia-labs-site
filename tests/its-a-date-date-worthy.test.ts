@@ -24,7 +24,7 @@ const places = JSON.parse(PLACES).results as Record<string, unknown>[];
 const byName = (name: string) => places.find((p) => p.name === name) as Record<string, unknown>;
 
 test("the rules copy is v6 and matches the shared copy when it is on this machine", (t) => {
-  assert.equal(DATE_WORTHY_VERSION, 6);
+  assert.equal(DATE_WORTHY_VERSION, 7);
   const copy = JSON.parse(fs.readFileSync(COPY, "utf8"));
   assert.ok(copy.secondTierChains.includes("Buffalo Wild Wings") && !copy.chains.includes("Buffalo Wild Wings"), "v4");
   assert.ok(copy.secondTierChains.includes("Starbucks"), "v2: coffee chains are second tier");

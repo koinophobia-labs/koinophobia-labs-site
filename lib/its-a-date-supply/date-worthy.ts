@@ -3,12 +3,12 @@
  *
  * Source of truth: the date-planner project, shared/DATE-WORTHY.md and
  * shared/not-date-worthy.json (C:\Users\koino\OneDrive\Home Base\projects\date-planner\shared\).
- * ./not-date-worthy.json is a byte-for-byte copy of v6 (v3: fixed escapes, no express/gas/mart
+ * ./not-date-worthy.json is a byte-for-byte copy of v7 (v3: fixed escapes, no express/gas/mart
  * patterns, "gas station" added, chainsExactOnly; v4: Buffalo Wild Wings is second tier, the
  * liquor pattern only means liquor stores, CVS Pharmacy and Target Store; v5: adult venues and
  * non-venues, markets and wings joints as counter, the broad American Restaurant name rule and
  * fast-casual chains such as Roti; v6: counter joints such as BBQ Joint, events and festivals
- * never a bar, counter categories by name, and joint, shack, stand and truck as counter names). Re-copy it when the shared file changes; the test compares
+ * never a bar, counter categories by name, and joint, shack, stand and truck as counter names; v7: daytime-only places after 4 pm and late-friendly places, read by ./daypart.ts). Re-copy it when the shared file changes; the test compares
  * the two when the shared folder is on this machine.
  */
 import { DINING_AND_DRINKING_IDS, FSQ_V5_CATEGORY_IDS } from "./fsq-categories";
