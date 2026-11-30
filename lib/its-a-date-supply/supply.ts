@@ -5,6 +5,7 @@ import { dedupeEvents } from "./dedupe";
 import { fetchFoursquare } from "./foursquare";
 import { parseSupplyQuery } from "./input";
 import { fetchSeatgeek } from "./seatgeek";
+import type { FoursquareSpend } from "./spend";
 import { fetchTicketmaster } from "./ticketmaster";
 import type { Env, FetchLike, ProviderErrorDetail, SupplyItem, SupplyQuery, SupplyResponse } from "./types";
 
@@ -44,6 +45,8 @@ export interface SupplyDeps {
   photos?: SupplyPhotos;
   /** Runs work after the response is sent (Next's `after`, i.e. waitUntil on Vercel). */
   defer?: (task: () => Promise<unknown>) => void;
+  /** The monthly Foursquare cap (WO-0367). Defaults to the instance-wide gate. */
+  spend?: FoursquareSpend;
 }
 
 export function cacheKey(query: SupplyQuery): string {
@@ -96,10 +99,12 @@ export async function buildEvents(query: SupplyQuery, deps: Pick<SupplyDeps, "fe
 
 /** Adds this request's fresh Foursquare venues to the (possibly cached) events. */
 export async function withFoursquare(
-  events: SupplyResponse, query: SupplyQuery, deps: Pick<SupplyDeps, "fetch" | "env" | "timeoutMs">, onError?: (error: ProviderErrorDetail) => void,
+  events: SupplyResponse, query: SupplyQuery, deps: Pick<SupplyDeps, "fetch" | "env" | "timeoutMs" | "spend">, onError?: (error: ProviderErrorDetail) => void,
+  onBudget?: () => void,
 ): Promise<SupplyResponse> {
-  const fsq = await fetchFoursquare(query, { fetch: deps.fetch, env: deps.env, timeoutMs: deps.timeoutMs ?? PROVIDER_TIMEOUT_MS });
+  const fsq = await fetchFoursquare(query, { fetch: deps.fetch, env: deps.env, timeoutMs: deps.timeoutMs ?? PROVIDER_TIMEOUT_MS, spend: deps.spend });
   if (fsq.error && onError) onError(fsq.error);
+  if (fsq.budget && onBudget) onBudget();
   return {
     ...events,
     items: [...events.items, ...fsq.items].slice(0, MAX_ITEMS),
@@ -107,7 +112,7 @@ export async function withFoursquare(
   };
 }
 
-export async function buildSupply(query: SupplyQuery, deps: Pick<SupplyDeps, "fetch" | "env" | "now" | "timeoutMs">): Promise<SupplyResponse> {
+export async function buildSupply(query: SupplyQuery, deps: Pick<SupplyDeps, "fetch" | "env" | "now" | "timeoutMs" | "spend">): Promise<SupplyResponse> {
   return withFoursquare(await buildEvents(query, deps), query, deps);
 }
 
@@ -141,13 +146,14 @@ export async function handleSupplyRequest(request: Request, deps: SupplyDeps): P
 
   // Only the Ticketmaster and SeatGeek part is cached; Foursquare runs alongside it, uncached.
   let foursquareError: ProviderErrorDetail | null = null;
+  let foursquareBudget = false;
   const [{ value: events, cache }, fresh] = await Promise.all([
     deps.cache.get(cacheKey(parsed.query), async () => {
       const response = await buildEvents(parsed.query, deps);
       return { value: response, ttl: degraded(response) ? DEGRADED_MS : FRESH_MS };
     }),
     withFoursquare({ v: 1, cell: parsed.query.cell, fetched: "", items: [], sources: { ticketmaster: "ok", seatgeek: "ok", foursquare: "no_key" } }, parsed.query, deps,
-      (error) => { foursquareError = error; }),
+      (error) => { foursquareError = error; }, () => { foursquareBudget = true; }),
   ]);
   const value: SupplyResponse = {
     ...events,
@@ -170,6 +176,7 @@ export async function handleSupplyRequest(request: Request, deps: SupplyDeps): P
   deps.log(JSON.stringify({
     scope: "its-a-date-supply", event: "served", cache, sources: value.sources, items: value.items.length, photosPending: pending,
     ...(foursquareError ? { foursquareError } : {}),
+    ...(foursquareBudget ? { foursquareBudget } : {}),
   }));
   // Foursquare venues are never kept at the edge. Otherwise, while photos are still filling, keep
   // the edge copy short so the next request picks them up.

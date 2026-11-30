@@ -9,6 +9,7 @@ import {
 import { FOURSQUARE_API_VERSION, FOURSQUARE_ENDPOINT } from "./foursquare";
 import { arr, errorDetail, getJson, num, obj, statusOf, str, type Json } from "./http";
 import { cleanName, round4 } from "./photo";
+import { sharedFoursquareSpend, underBudget, type FoursquareSpend } from "./spend";
 import type { Env, FetchLike } from "./types";
 
 /**
@@ -266,17 +267,24 @@ export interface VerifyOutcome {
   status: "ok" | "no_key" | "timeout" | "error";
   /** For logs only: the HTTP status and Foursquare's error code. */
   error?: { httpStatus: number | null; providerCode: string | null };
+  /** For logs only: the monthly Foursquare cap stopped the lookup (WO-0367); the app sees "error". */
+  budget?: boolean;
 }
 
-export async function lookupPlace(query: VerifyQuery, deps: { fetch: FetchLike; env: Env; timeoutMs?: number }): Promise<VerifyOutcome> {
+export async function lookupPlace(
+  query: VerifyQuery, deps: { fetch: FetchLike; env: Env; timeoutMs?: number; spend?: FoursquareSpend },
+): Promise<VerifyOutcome> {
   const apiKey = deps.env.FOURSQUARE_API_KEY?.trim();
   if (!apiKey) return { result: noMatch("no_key"), status: "no_key" };
   try {
-    const body = obj(await getJson(
+    // One Pro call under the monthly cap (WO-0367). Over the cap the answer is the usual failure.
+    const call = await underBudget(deps.spend ?? sharedFoursquareSpend(), "pro", () => getJson(
       { fetch: deps.fetch, env: deps.env, timeoutMs: deps.timeoutMs ?? VERIFY_TIMEOUT_MS },
       verifyUrl(query),
       { authorization: `Bearer ${apiKey}`, "x-places-api-version": FOURSQUARE_API_VERSION },
     ));
+    if (!call) return { result: noMatch("error"), status: "error", budget: true };
+    const body = obj(call.value);
     const place = pickMatch(query.name, arr(body?.results));
     return { result: place ? classifyPlace(place) : noMatch("no_match"), status: "ok" };
   } catch (error) {
@@ -292,6 +300,8 @@ export interface VerifyDeps {
   limiter: RateLimiter;
   log: (line: string) => void;
   timeoutMs?: number;
+  /** The monthly Foursquare cap (WO-0367). Defaults to the instance-wide gate. */
+  spend?: FoursquareSpend;
 }
 
 function json(body: unknown, status: number, headers: Record<string, string>): Response {
@@ -334,6 +344,7 @@ export async function handleVerifyRequest(request: Request, deps: VerifyDeps): P
   deps.log(JSON.stringify({
     scope: "its-a-date-verify", event: "served", cache, status: value.status, match: value.result.match, dateWorthy: value.result.dateWorthy,
     ...(cache === "miss" && value.error ? value.error : {}),
+    ...(cache === "miss" && value.budget ? { budget: true } : {}),
   }));
   const cacheControl = value.result.match ? VERIFY_MATCH_CACHE_CONTROL : value.status === "ok" ? VERIFY_CACHE_CONTROL : VERIFY_DEGRADED_CACHE_CONTROL;
   return json(value.result, 200, { "cache-control": cacheControl });
