@@ -4,7 +4,7 @@ import path from "node:path";
 import test from "node:test";
 import { ANALYTICS_EVENTS } from "../components/studio/AnalyticsBridge";
 
-// Sixteen events, each tied to a decision. An event that nothing fires is
+// Seventeen events, each tied to a decision. An event that nothing fires is
 // analytics theatre; an event fired under a name not on this list is noise.
 
 const root = path.resolve(import.meta.dirname, "..");
@@ -17,9 +17,9 @@ const walk = (dir: string): string[] =>
 
 const sources = [...walk("app"), ...walk("components"), ...walk("lib")].map((file) => [file, read(file)] as const);
 
-test("the bridge declares exactly sixteen events", () => {
-  assert.equal(ANALYTICS_EVENTS.length, 16);
-  assert.equal(new Set(ANALYTICS_EVENTS).size, 16);
+test("the bridge declares exactly seventeen events", () => {
+  assert.equal(ANALYTICS_EVENTS.length, 17);
+  assert.equal(new Set(ANALYTICS_EVENTS).size, 17);
 });
 
 test("every declared event is fired somewhere on the site", () => {
