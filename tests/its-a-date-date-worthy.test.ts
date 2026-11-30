@@ -23,8 +23,8 @@ const PLACES = fs.readFileSync(path.join(__dirname, "fixtures", "its-a-date-supp
 const places = JSON.parse(PLACES).results as Record<string, unknown>[];
 const byName = (name: string) => places.find((p) => p.name === name) as Record<string, unknown>;
 
-test("the rules copy is v5 and matches the shared copy when it is on this machine", (t) => {
-  assert.equal(DATE_WORTHY_VERSION, 5);
+test("the rules copy is v6 and matches the shared copy when it is on this machine", (t) => {
+  assert.equal(DATE_WORTHY_VERSION, 6);
   const copy = JSON.parse(fs.readFileSync(COPY, "utf8"));
   assert.ok(copy.secondTierChains.includes("Buffalo Wild Wings") && !copy.chains.includes("Buffalo Wild Wings"), "v4");
   assert.ok(copy.secondTierChains.includes("Starbucks"), "v2: coffee chains are second tier");
@@ -35,7 +35,9 @@ test("the rules copy is v5 and matches the shared copy when it is on this machin
   for (const chain of ["Roti", "Roti Modern Mediterranean", "American Deli"]) assert.ok(copy.chains.includes(chain), `v5: ${chain}`);
   assert.ok(copy.foursquareCategories.adult.includes("Strip Club"), "v5: adult");
   assert.ok(copy.foursquareCategories.notAVenue.includes("Structure"), "v5: not a venue");
-  for (const p of [...copy.adultNamePatterns, ...copy.broadSitDown.counterNamePatterns]) assert.ok(!p.includes(""), "v5: real \b escapes");
+  assert.ok(copy.foursquareCategories.unsureNotLead.includes("BBQ Joint"), "v6: counter joints");
+  assert.ok(copy.foursquareCategories.event.includes("Music Festival"), "v6: events");
+  for (const p of [...copy.adultNamePatterns, ...copy.eventNamePatterns, ...copy.broadSitDown.counterNamePatterns]) assert.ok(!p.includes(""), "v5: real \b escapes");
   assert.ok(copy.namePatterns.every((p: string) => !p.includes("")), "v3: real \b escapes");
   if (!fs.existsSync(SHARED)) {
     t.skip("shared date-planner folder not on this machine");
@@ -47,7 +49,7 @@ test("the rules copy is v5 and matches the shared copy when it is on this machin
 test("every shared Foursquare category resolves to an official id", () => {
   const copy = JSON.parse(fs.readFileSync(COPY, "utf8"));
   const fc = copy.foursquareCategories;
-  for (const name of [...fc.drop, ...fc.unsureNotLead, ...fc.adult, ...fc.adultUnlessDining, ...fc.notAVenue]) {
+  for (const name of [...fc.drop, ...fc.unsureNotLead, ...fc.adult, ...fc.adultUnlessDining, ...fc.notAVenue, ...fc.event]) {
     const bare = name.replace(/\s*\(chain only\)\s*$/i, "");
     const ids = CATEGORY_IDS[bare] ?? FSQ_V5_CATEGORY_IDS[bare];
     assert.ok(ids?.length && ids.every((id) => /^[0-9a-f]{24}$/.test(id)), name);

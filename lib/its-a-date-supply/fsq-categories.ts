@@ -2,7 +2,8 @@
  * Generated from the official Foursquare Places category table (docs.foursquare.com/data-products/docs/categories,
  * "Places Open Source and Pro/Premium Flat File", fsq-places-os-categories.csv, read 2026-11-29). Each v5 name in
  * not-date-worthy.json maps to its own id plus every child id, because Place Search returns only a place's most
- * granular categories. Regenerate when the shared list gains a category.
+ * granular categories. Regenerate when the shared list gains a category. v6 adds the counter joints and the
+ * whole Event tree (FIXES-BUILD-13 S14), from the same table.
  */
 export const FSQ_V5_CATEGORY_IDS: Record<string, string[]> = {
   "Strip Club": ["4bf58dd8d48988d1d6941735"],
@@ -43,6 +44,35 @@ export const FSQ_V5_CATEGORY_IDS: Record<string, string[]> = {
   "Night Market": ["53e510b7498ebcb1801b55d4"],
   "Farmers Market": ["4bf58dd8d48988d1fa941735"],
   "Marketplace": ["63be6904847c3692a84b9bb8", "52f2ab2ebcbc57f1066b8b3b", "52f2ab2ebcbc57f1066b8b54", "5267e4d8e4b0ec79466e48c5", "53e0feef498e5aac066fd8a9", "5bae9231bedf3950379f89c3"],
+  // v6 counter joints (no children in the taxonomy).
+  "BBQ Joint": ["4bf58dd8d48988d1df931735"],
+  "Peruvian Roast Chicken Joint": ["5f2c1c31b6d05514c704334c"],
+  "Bratwurst Joint": ["56aa371ce4b08b9a8d57358e"],
+  "Currywurst Joint": ["56aa371ce4b08b9a8d57358b"],
+  "Mac and Cheese Joint": ["4bf58dd8d48988d1bf941735"],
+  // v6 events: "Event" and every child.
+  "Event": [
+    "4d4b7105d754a06373d81259", "5267e4d9e4b0ec79466e48c6", "5267e4d9e4b0ec79466e48c9", "63be6904847c3692a84b9bb7",
+    "5267e4d9e4b0ec79466e48c7", "62d587aeda6648532de2b88c", "5267e4d9e4b0ec79466e48d1", "52741d85e4b0d5d1e3c6a6d9",
+    "5bae9231bedf3950379f89c5", "58daa1558bbb0b01f18ec1fa", "63be6904847c3692a84b9bb8", "52f2ab2ebcbc57f1066b8b3b",
+    "52f2ab2ebcbc57f1066b8b54", "5267e4d8e4b0ec79466e48c5", "53e0feef498e5aac066fd8a9", "5bae9231bedf3950379f89c3",
+    "5267e4d9e4b0ec79466e48c8",
+  ],
+  "Entertainment Event": ["63be6904847c3692a84b9bb7", "5267e4d9e4b0ec79466e48c7", "62d587aeda6648532de2b88c", "5267e4d9e4b0ec79466e48d1", "52741d85e4b0d5d1e3c6a6d9", "5bae9231bedf3950379f89c5"],
+  "Festival": ["5267e4d9e4b0ec79466e48c7", "62d587aeda6648532de2b88c"],
+  "Beer Festival": ["62d587aeda6648532de2b88c"],
+  "Music Festival": ["5267e4d9e4b0ec79466e48d1"],
+  "Parade": ["52741d85e4b0d5d1e3c6a6d9"],
+  "Sporting Event": ["5bae9231bedf3950379f89c5"],
+  "Conference": ["5267e4d9e4b0ec79466e48c6"],
+  "Convention": ["5267e4d9e4b0ec79466e48c9"],
+  "Line": ["58daa1558bbb0b01f18ec1fa"],
+  "Other Event": ["5267e4d9e4b0ec79466e48c8"],
+  "Christmas Market": ["52f2ab2ebcbc57f1066b8b3b"],
+  "Stoop Sale": ["52f2ab2ebcbc57f1066b8b54"],
+  "Street Fair": ["5267e4d8e4b0ec79466e48c5"],
+  "Street Food Gathering": ["53e0feef498e5aac066fd8a9"],
+  "Trade Fair": ["5bae9231bedf3950379f89c3"],
 };
 
 /** Every category under Dining and Drinking (393 ids), the top level included. */

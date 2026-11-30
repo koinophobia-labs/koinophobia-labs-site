@@ -83,6 +83,9 @@ jobs:
       - name: Test It's a Date trusted leads (adult and non-venue drops, names, shelf food, photos)
         run: npm run test:its-a-date-leads
 
+      - name: Test It's a Date counter food and events (not-date-worthy v6)
+        run: npm run test:its-a-date-counter
+
       - name: Test migrations
         run: npm run test:migrations
 

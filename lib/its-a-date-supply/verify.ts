@@ -3,7 +3,8 @@ import { DEGRADED_MS, RateLimiter, SupplyCache } from "./cache";
 import { distinctiveWords, words } from "./commons";
 import {
   CHAIN_DROP_CATEGORY_IDS, DROP_CATEGORY_IDS, FSQ, UNSURE_CATEGORY_IDS, categoryRefs, hardDropReason, hasCounterName, hasDiningCategory,
-  isBlockedChain, isSecondTierChain, matchesNamePattern, normalizeName,
+  isBlockedChain, isChainDropCategory, isDropCategory, isFastFoodCategory, isSecondTierChain, isUnsureCategory, matchesNamePattern,
+  normalizeName,
 } from "./date-worthy";
 import { FOURSQUARE_API_VERSION, FOURSQUARE_ENDPOINT } from "./foursquare";
 import { arr, getJson, num, obj, statusOf, str, type Json } from "./http";
@@ -36,7 +37,8 @@ export const MIN_NAME_SIMILARITY = 0.8;
 // Categories (official Foursquare ids; Place Search returns only the most granular ones)
 
 /**
- * Counter-style categories that can't lead: the shared `unsureNotLead` list plus taco, dumpling,
+ * Counter-style categories that can't lead: the shared `unsureNotLead` list (v6: BBQ, hot dog,
+ * fried chicken and the other counter joints too) plus taco, dumpling,
  * ramen, noodle, burger, pizza, sandwich, bowl (poke, acai) and food-court places. Sandwich Spot
  * and Food Court are on the shared drop list, so they come out `drop` first. The taxonomy has no
  * "fast casual" category; Fast Food Restaurant is dropped.
@@ -214,9 +216,9 @@ export function noMatch(reason: VerifyReason): VerifyResult {
  */
 export function classifyPlace(place: Json): VerifyResult {
   const name = str(place.name) ?? "";
-  const cats = arr(place.categories).map(obj).filter((c): c is Json => !!c);
-  const ids = cats.map((c) => str(c.fsq_category_id) ?? str(c.id)).filter((id): id is string => !!id);
-  const categories = cats.map((c) => str(c.name)).filter((n): n is string => !!n);
+  const refs = categoryRefs(place).filter((c) => c.id || c.name);
+  const ids = refs.map((c) => c.id).filter((id): id is string => !!id);
+  const categories = refs.map((c) => c.name).filter((n): n is string => !!n);
   const chainNames = arr(place.chains).map(obj).map((c) => str(c?.name)).filter((n): n is string => !!n);
   const chain = arr(place.chains).length > 0;
   const chainName = chainNames[0] ?? null;
@@ -225,24 +227,26 @@ export function classifyPlace(place: Json): VerifyResult {
   const broad = ids.some((id) => BROAD_SIT_DOWN_IDS.has(id));
   // v5: "American Deli", "2 Peachtree Cafe": the broad category with a counter name is counter food.
   const counterName = !strictSitDown && broad && hasCounterName(name);
-  const counter = ids.some((id) => COUNTER_IDS.has(id)) || counterName;
+  // v6: counter categories count by name too, so an unknown id can't make a counter place sit-down.
+  const counterCategory = ids.some((id) => VERIFY_UNSURE_IDS.has(id)) || refs.some(isUnsureCategory);
+  const counter = ids.some((id) => COUNTER_IDS.has(id)) || counterCategory || refs.some(isDropCategory) || refs.some(isChainDropCategory) || counterName;
   const sitDown = strictSitDown || (!counter && broad);
   const tableService: TableService = sitDown ? "yes" : counter ? "no" : "unknown";
   const result = (dateWorthy: DateWorthy, reason: VerifyReason): VerifyResult =>
     ({ v: 1, match: true, name: name || null, categories, chain, chainName, tableService, dateWorthy, reason });
 
-  const hard = hardDropReason(name, categoryRefs(place));
+  const hard = hardDropReason(name, refs);
   // Never a lead in any role, so no table-service claim either.
   if (hard) return { ...result("drop", hard), tableService: "unknown" };
 
   if (isBlockedChain(name) || chainNames.some(isBlockedChain)) return result("drop", "chain_counter");
   if (matchesNamePattern(name)) return result("drop", "takeout_only");
-  if (ids.some((id) => DROP_CATEGORY_IDS.has(id))) return result("drop", ids.includes(FSQ.fastFood) ? "fast_food" : "not_a_venue");
+  if (refs.some(isDropCategory)) return result("drop", refs.some(isFastFoodCategory) ? "fast_food" : "not_a_venue");
   const secondTier = isSecondTierChain(name) || chainNames.some(isSecondTierChain);
-  if ((chain || secondTier) && ids.some((id) => CHAIN_DROP_CATEGORY_IDS.has(id))) return result("drop", "chain_counter");
+  if ((chain || secondTier) && refs.some(isChainDropCategory)) return result("drop", "chain_counter");
   if (secondTier) return result("second", "second_tier_chain");
-  if (!ids.length) return result("unsure", "no_category");
-  if (!sitDown && (counterName || ids.some((id) => VERIFY_UNSURE_IDS.has(id)))) return result("unsure", "unsure_not_lead");
+  if (!refs.length) return result("unsure", "no_category");
+  if (!sitDown && (counterName || counterCategory)) return result("unsure", "unsure_not_lead");
   // A sit-down chain (Gibsons, RPM) is a real date, but ranked behind independents.
   if (chain) return sitDown ? result("second", "second_tier_chain") : result("unsure", "chain_unconfirmed");
   return result("keep", sitDown ? "sit_down" : "date_worthy");

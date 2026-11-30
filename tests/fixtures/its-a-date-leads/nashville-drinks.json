@@ -1,0 +1,95 @@
+{
+ "_about": "Nashville cell 36.16,-86.78, /leads kind=drinks&daypart=late (FIXES-BUILD-13 S14). Live On The Green Music Festival is an event Foursquare also lists as a bar; it was in the v5 drinks pool and must drop. Alley Taps led a build 12 Nashville drinks plan and must stay. RECONSTRUCTED in the live Places API response shape (X-Places-Api-Version 2025-06-17, Pro fields), not a raw recording: FOURSQUARE_API_KEY is a Production-only sensitive Vercel variable, and the build 12 leads logs (p*-leads.txt) are not on this machine. Names and outcomes are from PLAYTEST-BUILD12.md; ids are synthetic, points approximate, category ids from the official taxonomy (fsq-places-os-categories.csv).",
+ "results": [
+  {
+   "fsq_place_id": "5f9a1b2c3d4e5f6a7b8c9f01",
+   "name": "Live On The Green Music Festival",
+   "latitude": 36.1627,
+   "longitude": -86.7816,
+   "categories": [
+    {
+     "fsq_category_id": "5267e4d9e4b0ec79466e48d1",
+     "name": "Music Festival",
+     "short_name": "Music Festival",
+     "plural_name": "Music Festivals",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/event/musicfestival_",
+      "suffix": ".png"
+     }
+    },
+    {
+     "fsq_category_id": "4bf58dd8d48988d116941735",
+     "name": "Bar",
+     "short_name": "Bar",
+     "plural_name": "Bars",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/nightlife/pub_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [],
+   "location": {
+    "address": "1 Public Sq",
+    "locality": "Nashville",
+    "region": "TN",
+    "country": "US",
+    "formatted_address": "1 Public Sq, Nashville, TN",
+    "neighborhood": [
+     "Downtown"
+    ]
+   },
+   "distance": 300
+  },
+  {
+   "fsq_place_id": "5f9a1b2c3d4e5f6a7b8c9f02",
+   "name": "Alley Taps",
+   "latitude": 36.163,
+   "longitude": -86.779,
+   "categories": [
+    {
+     "fsq_category_id": "4bf58dd8d48988d11b941735",
+     "name": "Pub",
+     "short_name": "Pub",
+     "plural_name": "Pubs",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/nightlife/pub_",
+      "suffix": ".png"
+     }
+    },
+    {
+     "fsq_category_id": "4bf58dd8d48988d1e5931735",
+     "name": "Music Venue",
+     "short_name": "Music Venue",
+     "plural_name": "Music Venues",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/arts_entertainment/musicvenue_",
+      "suffix": ".png"
+     }
+    },
+    {
+     "fsq_category_id": "4bf58dd8d48988d121941735",
+     "name": "Lounge",
+     "short_name": "Lounge",
+     "plural_name": "Lounges",
+     "icon": {
+      "prefix": "https://ss3.4sqi.net/img/categories_v2/nightlife/default_",
+      "suffix": ".png"
+     }
+    }
+   ],
+   "chains": [],
+   "location": {
+    "address": "162 4th Ave N",
+    "locality": "Nashville",
+    "region": "TN",
+    "country": "US",
+    "formatted_address": "162 4th Ave N, Nashville, TN",
+    "neighborhood": [
+     "Printers Alley"
+    ]
+   },
+   "distance": 260
+  }
+ ]
+}
