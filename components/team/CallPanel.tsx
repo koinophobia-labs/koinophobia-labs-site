@@ -9,6 +9,7 @@ import type { TeamSnapshot } from "@/lib/team/store";
 import {
   CALL_OUTCOMES,
   phoneNumber,
+  callBlockReason,
   smsLink,
   dealText,
   type CallState,
@@ -284,13 +285,16 @@ export function CallPanel({
               </section>}
               <label style={{display:"flex",alignItems:"center",gap:12}}><input style={{width:20,height:20,minHeight:20,flexShrink:0}} type="checkbox" checked={textConsent===lead.id} disabled={busy || stale || !["A","B"].includes(state.hook_tier??"")} onChange={e=>setTextConsent(e.target.checked?lead.id:null)} /> Consent to text: yes — a clear verbal yes on this call</label>
               <div className="call-primary-actions">
-                {tel && !data.readonly && !stale && (state.hook_tier === "A" || state.hook_tier === "B") ? (
-                  <a className="team-button" href={`tel:${tel}`}>
-                    Call
-                  </a>
-                ) : (
-                  <span>{data.readonly?"Preview · calls disabled":"No callable business number"}</span>
-                )}
+                {(() => {
+                  const blocked = callBlockReason(lead.phone, state.hook_tier, state.checked_at, new Date(), { readonly: data.readonly, stale });
+                  return tel && !blocked ? (
+                    <a className="team-button" href={`tel:${tel}`}>
+                      Call
+                    </a>
+                  ) : (
+                    <span role="status">{blocked}</span>
+                  );
+                })()}
                 {sms && text && url && !stale && textConsent === lead.id && Boolean(state.page?.proof_reviewed_by) && (state.hook_tier === "A" || state.hook_tier === "B") ? (
                   <a className="team-button" href={sms}>
                     Text link
