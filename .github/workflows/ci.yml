@@ -101,6 +101,9 @@ jobs:
       - name: Test It's a Date landing and city date-idea pages
         run: npm run test:its-a-date-ideas
 
+      - name: Test Messiah offer-code attribution (SAIIKHOTIC offers)
+        run: npm run test:appstore-offers
+
       - name: Test migrations
         run: npm run test:migrations
 

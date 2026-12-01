@@ -1,0 +1,12 @@
+{
+  "wo": "WO-0369",
+  "owned": [
+    ".studio/scope/WO-0369.json",
+    "lib/appstore/apps.json",
+    "lib/appstore/config.ts",
+    "lib/appstore/apple.ts",
+    "tests/appstore-saiikhotic-offers.test.ts",
+    "package.json",
+    ".github/workflows/ci.yml"
+  ]
+}

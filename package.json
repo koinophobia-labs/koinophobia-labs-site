@@ -25,6 +25,7 @@
     "test:its-a-date-hours": "tsx --test tests/its-a-date-hours.test.ts",
     "test:its-a-date-spend": "tsx --test tests/its-a-date-spend.test.ts",
     "test:its-a-date-build17": "tsx --test tests/its-a-date-build17.test.ts",
+    "test:appstore-offers": "tsx --test tests/appstore-saiikhotic-offers.test.ts tests/appstore-verification.test.ts tests/appstore-option-a.test.ts",
     "test:concierge": "tsx --test tests/concierge-routing.test.ts tests/concierge-isolation.test.ts tests/concierge-intake.test.ts",
     "verify:founder-packets": "node --import tsx scripts/capture-founder-packet-evidence.ts",
     "test:release-qa": "node scripts/blake-release-qa.mjs",

@@ -1,5 +1,5 @@
 import configuredApps from './apps.json';
-export type ProductConfig = {id:string; resourceId:string; kind:'subscription'|'one_time'|'consumable'; offerId?:string};
+export type ProductConfig = {id:string; resourceId:string; kind:'subscription'|'one_time'|'non_renewing'|'consumable'; offerId?:string};
 export type AppConfig = { key: string; bundleId: string; appAppleId: number; offerIdentifiers: string[]; products?:ProductConfig[]; oneTimeProductIds?:string[]; revenueShare?:boolean };
 export function apps(): AppConfig[] {
   const value = JSON.parse(process.env.APPSTORE_APPS_JSON || JSON.stringify(configuredApps)) as AppConfig[];
