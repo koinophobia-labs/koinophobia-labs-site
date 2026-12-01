@@ -98,6 +98,9 @@ jobs:
       - name: Test It's a Date build 17 hours, adult and junk filters (not-date-worthy v9)
         run: npm run test:its-a-date-build17
 
+      - name: Test It's a Date build 21 verified hours late, strict boundary, GA cap and junk (not-date-worthy v10)
+        run: npm run test:its-a-date-build21
+
       - name: Test It's a Date landing and city date-idea pages
         run: npm run test:its-a-date-ideas
 

@@ -1,0 +1,21 @@
+{
+  "wo": "WO-0370",
+  "owned": [
+    ".studio/scope/WO-0370.json",
+    "lib/its-a-date-supply/date-worthy.ts",
+    "lib/its-a-date-supply/hours-overrides.ts",
+    "lib/its-a-date-supply/hours-overrides.json",
+    "lib/its-a-date-supply/last-call.ts",
+    "lib/its-a-date-supply/last-call.json",
+    "lib/its-a-date-supply/leads.ts",
+    "lib/its-a-date-supply/not-date-worthy.json",
+    "lib/its-a-date-supply/supply.ts",
+    "lib/its-a-date-supply/verify.ts",
+    "tests/its-a-date-build17.test.ts",
+    "tests/its-a-date-build21.test.ts",
+    "tests/its-a-date-date-worthy.test.ts",
+    "tests/its-a-date-hours.test.ts",
+    "package.json",
+    ".github/workflows/ci.yml"
+  ]
+}

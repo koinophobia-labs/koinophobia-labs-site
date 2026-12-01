@@ -23,6 +23,12 @@
  *
  * A Foursquare place matches an override with the same placeNameKey within 150 m, and the override's
  * hours replace Foursquare's.
+ *
+ * Build 21 (FIXES-BUILD-21 item 3, WO-0370): `"status": "permanently_closed"` (Seven Grand Austin) reads
+ * like `permanentlyClosed: true`, and `"membersOnly": true` (Mercury @ MachineWerks) marks a private
+ * club. Both drop the matched place at every hour on /leads, /supply and /verify (see `blockOf`). An
+ * entry with either flag is kept even when its hours can't be read, since the flag alone decides.
+ * Hours from an override are the only verified hours on the site (`hoursVerified` on /leads).
  */
 import { distanceMeters } from "./date-worthy";
 import { placeNameKey } from "./foursquare";
@@ -46,8 +52,10 @@ export interface HoursOverride {
   closedDays: number[];
   /** ISO days the sources don't cover: no interval, but not closed (Foursquare's hours stand in). */
   unknownDays: number[];
-  /** Always dropped. */
+  /** Always dropped: `permanentlyClosed: true` or `"status": "permanently_closed"`. */
   permanentlyClosed: boolean;
+  /** Build 21: a members-only club (`"membersOnly": true`), never a date stop. Always dropped. */
+  membersOnly: boolean;
   /** Culture: the latest regular show start per day. Stored only; /leads serves no culture kinds. */
   latestShow: { day: number; start: string; nextDay: boolean }[];
   hoursSource: string | null;
@@ -131,9 +139,12 @@ export function loadOverrides(raw: unknown): HoursOverride[] {
     const lat = typeof place.lat === "number" ? place.lat : NaN;
     const lng = typeof place.lng === "number" ? place.lng : NaN;
     if (!name || !Number.isFinite(lat) || !Number.isFinite(lng)) continue;
-    const permanentlyClosed = place.permanentlyClosed === true;
+    const status = typeof place.status === "string" ? place.status.trim().toLowerCase().replace(/[\s-]+/g, "_") : "";
+    const permanentlyClosed = place.permanentlyClosed === true || status === "permanently_closed" || status === "closed_permanently";
+    const membersOnly = place.membersOnly === true;
     // `hours: null` means no researched hours (Foursquare's stay), unless the place is gone.
-    const parsed = place.hours === null || place.hours === undefined ? { hours: null, closedDays: [] } : parseOverrideHours(place.hours);
+    const flagged = permanentlyClosed || membersOnly;
+    const parsed = place.hours === null || place.hours === undefined ? { hours: null, closedDays: [] } : parseOverrideHours(place.hours) ?? (flagged ? { hours: null, closedDays: [] } : null);
     if (!parsed) continue;
     const unknownDays = dayList(place.unknownDays);
     const kitchen = place.kitchenHours === null || place.kitchenHours === undefined ? null : parseOverrideHours(place.kitchenHours);
@@ -143,12 +154,28 @@ export function loadOverrides(raw: unknown): HoursOverride[] {
       kitchenHours: kitchen?.hours?.length ? kitchen.hours : null,
       // A day the sources don't cover isn't closed.
       closedDays: parsed.closedDays.filter((d) => !unknownDays.includes(d)),
-      unknownDays, permanentlyClosed, latestShow: latestShows(place.latestShow),
+      unknownDays, permanentlyClosed, membersOnly, latestShow: latestShows(place.latestShow),
       hoursSource: typeof place.hoursSource === "string" ? place.hoursSource : null,
       hoursChecked: typeof place.hoursChecked === "string" ? place.hoursChecked : null,
     });
   }
   return out;
+}
+
+/** Build 21: why an override drops its place at every hour, or null. */
+export type OverrideBlock = "permanently_closed" | "members_only";
+export const blockOf = (o: HoursOverride | null | undefined): OverrideBlock | null =>
+  !o ? null : o.permanentlyClosed ? "permanently_closed" : o.membersOnly ? "members_only" : null;
+
+/**
+ * Build 21: true when the override has researched hours for this night (1 = Monday): rows that aren't
+ * all closed, with the night neither closed nor one the research didn't cover. A closed night counts
+ * as verified too (the place is known closed, so it drops as closed).
+ */
+export function verifiedOn(o: HoursOverride | null | undefined, night: number): boolean {
+  if (!o || blockOf(o)) return false;
+  if (o.closedDays.includes(night)) return true;
+  return !!o.hours?.length && !o.unknownDays.includes(night);
 }
 
 export class HoursOverrides {

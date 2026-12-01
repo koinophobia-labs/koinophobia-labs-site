@@ -1,5 +1,5 @@
 {
- "version": 9,
+ "version": 10,
  "about": "Places that are never a date stop (hard) or never lead (secondTier). See DATE-WORTHY.md. Match names case-insensitively after removing punctuation; a chain matches if the place name equals it or starts with it followed by a space or location suffix. v2 (Blake 2026-11-29: 'coffee is fine'): coffee shops are date stops; coffee chains are allowed as second tier (independents preferred). v3: removed express/gas/mart patterns (they caught Merchandise Mart etc.), added 'gas station'; chainsExactOnly lists chain names that only match the whole name (so Target Field and Speedway-named venues survive). v4: Buffalo Wild Wings -> secondTier; liquor pattern narrowed to liquor stores; CVS Pharmacy/Target Store added; OSM coffee exception (coffee is fine). v5 (FIXES-BUILD-12 S1-S4): adult venues (foursquareCategories.adult, adultNamePatterns; hookah only when it is the place's only dining category) and non-venues (foursquareCategories.notAVenue: buildings, structures, offices, banks, parking) are dropped with reasons adult and not_a_venue; markets and wings joints are counter (unsureNotLead); American Restaurant alone is not sit-down when the name has a counter word (broadSitDown.counterNamePatterns); fast-casual chains added (Roti Modern Mediterranean and similar); Roti, Dig and Lemonade match only the whole name. v6 (FIXES-BUILD-13 S14): counter joints (BBQ Joint, Hot Dog Joint, Fried Chicken Joint, Peruvian Roast Chicken Joint, Bratwurst Joint, Currywurst Joint, Mac and Cheese Joint) are unsureNotLead, so they never lead unless a sit-down category is also present (Hot Dog and Fried Chicken moved there from drop; Food Truck and Food Stand stay drop); events and festivals (foursquareCategories.event, eventNamePatterns) are never a bar or a restaurant and drop as not_a_venue; counter categories also match by name, not only by id; joint, shack, stand and truck are counter name words. v7 (FIXES-BUILD-15 items 2 and 3): daytime-only places (foursquareCategories.eveningExclude: Breakfast Spot, Bagel Shop, Brunch, Bakery, Juice Bar; Cafe when it is the only dining category; Diner unless the name or a category says 24-hour or late-night, lateNamePatterns) are never evening or late stops, so /leads?daypart=evening|late drops them; a bar or pub category rescues them. Late dinner prefers late-friendly places (foursquareCategories.lateFriendly): a restaurant that also lists a bar, gastropub, pizza, izakaya, a late-night diner, or a cocktail bar with food. v8 (FIXES-BUILD-16 item 4): names count too. A place whose name says Breakfast Club, pancake, waffle, brunch, bagel or donut (daytimeNamePatterns) is a daytime-only place after 4 pm even when its only category is the broad American Restaurant (Atlanta Breakfast Club). A bar or pub category still rescues it, and a name that also says 24-hour or late-night (lateNamePatterns) is not daytime.",
  "chains": [
   "&pizza",
@@ -451,7 +451,24 @@
  "junkNamePatterns": [
   "(https?://|www\\.|\\.(com|net|org|io|co)\\b)",
   "\\bhappy hour\\b",
-  "\\b(mezzanine|suite|floor|level|room)\\s*\\d+\\s*$"
+  "\\b(mezzanine|suite|floor|level|room)\\s*\\d+\\s*$",
+  "([a-z])\\1{3,}",
+  "\\bevents? (loft|space|hall|room|venue|center|centre|studio|rental)s?\\b",
+  "\\b(banquet|reception) (hall|room|center|centre)s?\\b",
+  "\\b(venue|room|space|hall) (rental|for rent|hire)s?\\b"
  ],
- "junkNote": "v9 (build 17): 'Senate Mezzanine 2' (pinned at the Georgia State Capitol) and 'Happy Hour - the5iveto9ine.com' led late drinks. A name matching junkNamePatterns is never a venue. After 10:30 pm an unknown-hours lead also needs a popularity signal (site decides the threshold). Government buildings are caught by category or by sharing a pin with a Government Building / Capitol Building place (same radius as adultPinRadiusMeters), not by name: 'Capitol Grille' and 'Courthouse Pub' are real places."
+ "junkNote": "v9 (build 17): 'Senate Mezzanine 2' (pinned at the Georgia State Capitol) and 'Happy Hour - the5iveto9ine.com' led late drinks. A name matching junkNamePatterns is never a venue. After 10:30 pm an unknown-hours lead also needs a popularity signal (site decides the threshold). Government buildings are caught by category or by sharing a pin with a Government Building / Capitol Building place (same radius as adultPinRadiusMeters), not by name: 'Capitol Grille' and 'Courthouse Pub' are real places. v10 (build 21, PLAYTEST-BUILD20-LIVE new issue #9): a letter repeated 4 or more times in a row ('Savanssssss Hood', no real venue) and event-rental rooms ('Event Loft at Underground', 'Event Space', 'Banquet Hall', 'Venue Rental') are junk too. Patterns are tested case-insensitively on the raw name. Names that must survive: 'Brrr Ice Cream' (3 letters), 'The Event Horizon', 'Hall of Fame Bar', 'Eventide Oyster Co'. Members-only clubs (Mercury @ MachineWerks) are flagged in hours-overrides.json (membersOnly true) and drop at every hour, like status permanently_closed.",
+ "socialOnlyHosts": [
+  "facebook.com",
+  "fb.com",
+  "fb.me",
+  "instagram.com",
+  "instagr.am",
+  "tiktok.com",
+  "twitter.com",
+  "x.com",
+  "linktr.ee",
+  "linkin.bio"
+ ],
+ "socialOnlyNote": "v10 (build 21, PLAYTEST-BUILD20-LIVE new issue #9: 'Mediatainment', a corporate Facebook page, led a Chicago culture plan with a 'Website' link). A URL is social when its host, without www. or m., is one of socialOnlyHosts or ends with '.' plus one. A culture venue (gallery, museum, theatre, music or comedy venue, cinema: no dining or drinks category) with at least one URL, every one of them social, is not a venue (not_a_venue). Dining and drinks places keep their social-only links."
 }
