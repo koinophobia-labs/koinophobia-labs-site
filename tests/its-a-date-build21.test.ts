@@ -430,3 +430,17 @@ test("late params: start needs tz, both must be valid, and neither is fine", () 
   assert.equal(parseLateParams(new URLSearchParams("start=25:00&tz=America/New_York")).ok, false);
   assert.equal(parseLateParams(new URLSearchParams("start=23:45&tz=Mars/Base")).ok, false);
 });
+
+test("the real overrides (v2): status and membersOnly are read, Greenwich Hotel and Mercury are members-only", () => {
+  const copy = JSON.parse(fs.readFileSync(path.join(LIB, "hours-overrides.json"), "utf8"));
+  assert.ok(copy.version >= 2);
+  // An entry without coordinates can't be matched (the loader skips it), so only located ones are checked.
+  const places = (copy.places as { name: string; lat: unknown; lng: unknown; status?: string; membersOnly?: boolean }[])
+    .filter((p): p is { name: string; lat: number; lng: number; status?: string; membersOnly?: boolean } => typeof p.lat === "number" && typeof p.lng === "number");
+  const members = places.filter((p) => p.membersOnly === true);
+  const closed = places.filter((p) => p.status === "permanently_closed");
+  assert.ok(members.some((p) => p.name === "Mercury @ MachineWerks") && members.some((p) => p.name === "Greenwich Hotel"));
+  for (const p of members) assert.equal(blockOf(sharedHoursOverrides.find(p.name, p.lat, p.lng)), "members_only", p.name);
+  assert.ok(closed.length > 0);
+  for (const p of closed) assert.equal(blockOf(sharedHoursOverrides.find(p.name, p.lat, p.lng)), "permanently_closed", p.name);
+});
