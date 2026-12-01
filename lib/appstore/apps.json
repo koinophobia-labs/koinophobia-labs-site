@@ -4,7 +4,8 @@
     "bundleId": "app.aic.mobile",
     "appAppleId": 6776299336,
     "offerIdentifiers": [
-      "SAIIKHOTIC 10 percent first month"
+      "SAIIKHOTIC 10 percent first month",
+      "SAIIKHOTICYEAR 10 percent first year"
     ],
     "products": [
       {
@@ -20,7 +21,9 @@
     "bundleId": "com.koinophobialabs.preachingtothechoir",
     "appAppleId": 6808442357,
     "offerIdentifiers": [
-      "SAIIKHOTIC 10 percent first month"
+      "SAIIKHOTIC 10 percent first month",
+      "SAIIKHOTICYEAR 10 percent first year",
+      "SAIIKHOTICYEAR 10 percent one-time"
     ],
     "products": [
       {
@@ -36,7 +39,9 @@
     "bundleId": "com.koinophobialabs.forgetaboutit",
     "appAppleId": 6804360983,
     "offerIdentifiers": [
-      "SAIIKHOTIC 10 percent first month"
+      "SAIIKHOTIC 10 percent first month",
+      "SAIIKHOTIC FAI monthly 3.99 first month",
+      "SAIIKHOTICYEAR 10 percent first year"
     ],
     "products": [
       {
@@ -52,7 +57,8 @@
     "bundleId": "com.koinophobia.teacherspet",
     "appAppleId": 6808981717,
     "offerIdentifiers": [
-      "SAIIKHOTIC 10 percent first month"
+      "SAIIKHOTIC 10 percent first month",
+      "SAIIKHOTICYEAR 10 percent first year"
     ],
     "products": [
       {
@@ -68,7 +74,8 @@
     "bundleId": "com.koinophobialabs.careerapp",
     "appAppleId": 6807942376,
     "offerIdentifiers": [
-      "SAIIKHOTIC 10 percent one-time unlock"
+      "SAIIKHOTIC 10 percent one-time unlock",
+      "SAIIKHOTICYEAR 10 percent one-time"
     ],
     "oneTimeProductIds": [
       "com.koinophobialabs.careerapp.resume_toolkit"
