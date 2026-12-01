@@ -2,6 +2,8 @@
 // hours on /leads (Foursquare Premium `hours`, only for a start from 9:30 pm, never cached), the
 // start-time drops, the unknown-hours rule after 10:30 pm, the v8 daytime name rule, the Premium
 // cost guard, and (WO-0366) that no Foursquare field is cached anywhere on the server.
+// Build 21 (WO-0370): from a 22:30 start only verified (researched override) hours stay, so these
+// Foursquare-only fixtures are checked before 22:30, and after it they must all drop (unverified_late).
 // Fixtures use the documented hours shape (see each file's _about); the network is never touched.
 import assert from "node:assert/strict";
 import test from "node:test";
@@ -122,38 +124,50 @@ test("hours: the start resolves in the place's time zone; hours from 9:30 pm, la
 // ---------------------------------------------------------------------------------------------
 // /leads with hours
 
-test("Delmonico's (Sunday close 9 pm) drops at 12:01 am; the bar open until 2 am stays", async () => {
+test("Delmonico's (Sunday close 9 pm) drops at 12:01 am; the bar open until 2 am stays at 9:45 pm and drops unverified at 12:01 am", async () => {
   const h = harness("nyc-late-dinner.json", { now: NYC_0001 });
   const { body, response } = await h.ask(`${NYC}&kind=dinner&daypart=late&start=00:01&${NY_TZ}`);
-  const got = names(body);
-  assert.ok(!got.includes("Delmonico's"), got.join(", "));
-  assert.equal(item(body, "Night Owl Tavern")?.openUntil, 119);
-  assert.equal(item(body, "Night Owl Tavern")?.hoursUnknown, false);
-  assert.deepEqual(item(body, "Night Owl Tavern")?.hours?.[0], { day: 1, open: "16:00", close: "02:00", nextDay: true });
+  assert.deepEqual(names(body), [], "build 21: Foursquare hours alone never lead after 10:30 pm");
+  const served = () => h.logs.map((l) => JSON.parse(l)).filter((l) => l.event === "served").at(-1).dropped;
+  assert.deepEqual(served(), { closed: 1, closing_soon: 0, unknown_late: 1, weak_late: 0, unverified_late: 2 }, "Delmonico's closed; Night Owl and Bar Sardinia unverified");
   assert.equal(body.start, "00:01");
   assert.equal(body.tz, "America/New_York");
   assert.equal(response.headers.get("cache-control"), "no-store", "Foursquare places are never kept at the edge (WO-0366)");
   assert.equal(h.calls.length, 1, "one search: the Premium one, in place of the Pro search");
   assert.equal(h.premium(), 1);
+  // Monday 9:45 pm (before 10:30 pm): Foursquare's hours still count.
+  const early = (await h.ask(`${NYC}&kind=dinner&daypart=late&start=21:45&${NY_TZ}`)).body;
+  assert.ok(!names(early).includes("Delmonico's"), "closes at 10 pm: 15 minutes is too close");
+  assert.equal(item(early, "Night Owl Tavern")?.openUntil, 255);
+  assert.equal(item(early, "Night Owl Tavern")?.hoursUnknown, false);
+  assert.equal(item(early, "Night Owl Tavern")?.hoursVerified, false);
+  assert.deepEqual(item(early, "Night Owl Tavern")?.hours?.[0], { day: 1, open: "16:00", close: "02:00", nextDay: true });
 });
 
-test("unknown hours after 10:30 pm: a plain restaurant drops, a late-friendly one stays flagged", async () => {
+test("unknown hours after 10:30 pm: a plain restaurant drops as unknown_late, and build 21 drops the late-friendly one too", async () => {
   const h = harness("nyc-late-dinner.json", { now: NYC_2255 });
   const { body } = await h.ask(`${NYC}&kind=dinner&daypart=late&start=23:00&${NY_TZ}`);
-  const got = names(body);
-  assert.ok(!got.includes("Corner Trattoria"), got.join(", "));
-  assert.equal(item(body, "Bar Sardinia")?.hoursUnknown, true);
-  assert.equal(item(body, "Bar Sardinia")?.openUntil, null);
-  assert.equal(item(body, "Bar Sardinia")?.hours, null);
-  assert.ok(!got.includes("Delmonico's"), "closed at 11 pm on Sunday too");
+  assert.deepEqual(names(body), []);
+  const dropped = h.logs.map((l) => JSON.parse(l)).filter((l) => l.event === "served").at(-1).dropped;
+  assert.equal(dropped.closed, 1, "Delmonico's: closed at 11 pm on Sunday too");
+  assert.equal(dropped.unknown_late, 1, "Corner Trattoria");
+  assert.equal(dropped.unverified_late, 2, "Night Owl (Foursquare hours) and Bar Sardinia (unknown)");
+  // 10:15 pm: before the verified-only rule, the late-friendly place with unknown hours stays flagged.
+  const early = (await h.ask(`${NYC}&kind=dinner&daypart=late&start=22:15&${NY_TZ}`)).body;
+  assert.equal(item(early, "Bar Sardinia")?.hoursUnknown, true);
+  assert.equal(item(early, "Bar Sardinia")?.openUntil, null);
+  assert.equal(item(early, "Bar Sardinia")?.hours, null);
+  assert.equal(item(early, "Bar Sardinia")?.hoursVerified, false);
 });
 
-test("unknown hours at 11 pm: a bar stays, and a bar open until 2 am reports 180 minutes", async () => {
+test("unknown hours at 10:15 pm: a bar stays, and a bar open until 2 am reports 225 minutes; at 11 pm both are unverified", async () => {
   const h = harness("nyc-late-drinks.json", { now: NYC_2255 });
-  const { body } = await h.ask(`${NYC}&kind=drinks&daypart=late&start=23:00&${NY_TZ}`);
+  const { body } = await h.ask(`${NYC}&kind=drinks&daypart=late&start=22:15&${NY_TZ}`);
   assert.deepEqual(names(body), ["The Late Pour", "Quiet Glass"]);
-  assert.equal(item(body, "The Late Pour")?.openUntil, 180);
+  assert.equal(item(body, "The Late Pour")?.openUntil, 225);
   assert.equal(item(body, "Quiet Glass")?.hoursUnknown, true);
+  const late = (await h.ask(`${NYC}&kind=drinks&daypart=late&start=23:00&${NY_TZ}`)).body;
+  assert.deepEqual(names(late), [], "build 21: verified hours only from 10:30 pm");
 });
 
 test("Osteria Marco: closed at 10:45 pm Sunday (9 pm close), closing within the hour at 9:30 pm Monday, kept at 9:30 pm Friday", async () => {
@@ -162,7 +176,7 @@ test("Osteria Marco: closed at 10:45 pm Sunday (9 pm close), closing within the 
   const monday = harness("denver-osteria-marco.json", { now: DEN_MON_2100 });
   assert.deepEqual(names((await monday.ask(`${DEN}&daypart=evening&start=21:30&${DEN_TZ}`)).body), []);
   const served = monday.logs.map((l) => JSON.parse(l)).filter((l) => l.event === "served");
-  assert.deepEqual(served[0].dropped, { closed: 0, closing_soon: 1, unknown_late: 0, weak_late: 0 });
+  assert.deepEqual(served[0].dropped, { closed: 0, closing_soon: 1, unknown_late: 0, weak_late: 0, unverified_late: 0 });
   const friday = (await harness("denver-osteria-marco.json", { now: DEN_FRI_2100 }).ask(`${DEN}&daypart=evening&start=21:30&${DEN_TZ}`)).body;
   assert.equal(item(friday, "Osteria Marco")?.openUntil, 90);
 });
@@ -217,7 +231,7 @@ test("v8: the name rule covers breakfast club, pancake, waffle, brunch, bagel an
 
 test("cost guard: morning and afternoon never request hours, even with a late start; no daypart doesn't either", async () => {
   const h = harness("denver-osteria-marco.json", { now: DEN_2220 });
-  for (const qs of [`${DEN}&daypart=morning`, `${DEN}&daypart=afternoon&start=22:30&${DEN_TZ}`, DEN]) {
+  for (const qs of [`${DEN}&daypart=morning`, `${DEN}&daypart=afternoon&start=21:45&${DEN_TZ}`, DEN]) {
     const { body } = await h.ask(qs);
     assert.equal(body.items[0]?.hours, null, qs);
     assert.equal(body.items[0]?.hoursUnknown, true, qs);
@@ -260,7 +274,7 @@ test("a failed Premium search falls back to the Pro search and serves the pool w
     return calls.length === 1 ? new Response("{}", { status: 500 }) : new Response(read("nyc-late-drinks.json"), { status: 200 });
   };
   const logs: string[] = [];
-  const response = await handleLeadsRequest(new Request(`https://koinophobialabs.com/api/its-a-date/leads?${NYC}&kind=drinks&daypart=late&start=23:00&${NY_TZ}`, { headers: ip }), {
+  const response = await handleLeadsRequest(new Request(`https://koinophobialabs.com/api/its-a-date/leads?${NYC}&kind=drinks&daypart=late&start=22:15&${NY_TZ}`, { headers: ip }), {
     fetch, env: { FOURSQUARE_API_KEY: KEY }, now: () => NYC_2255, cache: new SupplyCache<LeadsResponse>(), limiter: new RateLimiter(), log: (l) => logs.push(l),
   });
   const body = (await response.json()) as LeadsResponse;
@@ -290,7 +304,7 @@ test("no Foursquare field is cached: /leads, hours, /verify, supply and photo ke
   for (const [file, qs, now] of [
     ["denver-osteria-marco.json", `${DEN}&daypart=evening`, DEN_1900],
     ["denver-osteria-marco.json", `${DEN}&daypart=evening&start=21:30&${DEN_TZ}`, DEN_FRI_2100],
-    ["nyc-late-drinks.json", `${NYC}&kind=drinks&daypart=late&start=23:00&${NY_TZ}`, NYC_2255],
+    ["nyc-late-drinks.json", `${NYC}&kind=drinks&daypart=late&start=22:15&${NY_TZ}`, NYC_2255],
   ] as const) {
     const fetch: FetchLike = async () => new Response(read(file), { status: 200 });
     const response = await handleLeadsRequest(new Request(`https://koinophobialabs.com/api/its-a-date/leads?${qs}`, { headers: ip }), {

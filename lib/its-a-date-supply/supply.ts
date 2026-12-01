@@ -3,7 +3,9 @@ import { DEGRADED_MS, FRESH_MS, RateLimiter, SupplyCache } from "./cache";
 import type { PhotoQuery, PhotoResult } from "./commons";
 import { dedupeEvents } from "./dedupe";
 import { fetchFoursquare } from "./foursquare";
+import { sharedHoursOverrides, type HoursOverrides } from "./hours-overrides";
 import { parseSupplyQuery } from "./input";
+import { lastCallFor, lateStartOf, lateVerdict, parseLateParams, stateFor } from "./last-call";
 import { fetchSeatgeek } from "./seatgeek";
 import type { FoursquareSpend } from "./spend";
 import { fetchTicketmaster } from "./ticketmaster";
@@ -47,6 +49,40 @@ export interface SupplyDeps {
   defer?: (task: () => Promise<unknown>) => void;
   /** The monthly Foursquare cap (WO-0367). Defaults to the instance-wide gate. */
   spend?: FoursquareSpend;
+  /** Build 21: researched hours and flags (defaults to ./hours-overrides.json). */
+  overrides?: HoursOverrides;
+}
+
+/**
+ * Build 21 (FIXES-BUILD-21 item 3, WO-0370): the late pools on the shelf. Food (dinner, dessert),
+ * drinks, games (play) and arts (culture) venues are the kinds a late plan can lead with.
+ */
+export const LATE_VENUE_KINDS: ReadonlySet<SupplyItem["kind"]> = new Set(["food", "drinks", "games", "arts"]);
+
+/**
+ * Build 21 on /supply: a Foursquare venue whose override says permanently closed or members-only drops
+ * at every hour. With a `start` and `tz` from 22:30 to 5 am, a venue of a late kind stays only with
+ * researched hours that keep it open long enough (the /leads rules); events, which have their own
+ * start times, and the other kinds are untouched. Without a start, only the flags apply (build 20).
+ */
+export function applyLateRules(
+  items: SupplyItem[], late: { start: string | null; tz: string | null }, nowMs: number, overrides: HoursOverrides,
+): { items: SupplyItem[]; blocked: number; unverified: number } {
+  const at = lateStartOf(late, nowMs);
+  let blocked = 0;
+  let unverified = 0;
+  const kept = items.filter((item) => {
+    if (item.type !== "venue" || item.src !== "foursquare") return true;
+    const override = overrides.find(item.name, item.lat, item.lng);
+    const start = LATE_VENUE_KINDS.has(item.kind) ? at : null;
+    const point = item.lat !== null && item.lng !== null ? { lat: item.lat, lng: item.lng } : null;
+    const lastCall = lastCallFor(stateFor(null, point, late.tz));
+    const verdict = lateVerdict(override, start, item.kind === "food" ? "dinner" : "drinks", lastCall);
+    if (verdict === "blocked") blocked += 1;
+    if (verdict === "unverified") unverified += 1;
+    return verdict === null;
+  });
+  return { items: kept, blocked, unverified };
 }
 
 export function cacheKey(query: SupplyQuery): string {
@@ -138,10 +174,13 @@ export async function handleSupplyRequest(request: Request, deps: SupplyDeps): P
     return json({ v: 1, error: "Too many requests." }, 429, { "cache-control": "no-store", "retry-after": String(retryAfter) });
   }
 
-  const parsed = parseSupplyQuery(new URL(request.url).searchParams);
-  if (!parsed.ok) {
+  const params = new URL(request.url).searchParams;
+  const parsed = parseSupplyQuery(params);
+  // Build 21: optional start and tz (local), as on /leads.
+  const late = parseLateParams(params);
+  if (!parsed.ok || !late.ok) {
     deps.log(JSON.stringify({ scope: "its-a-date-supply", event: "bad_input" }));
-    return json({ v: 1, error: parsed.error }, 400, { "cache-control": "no-store" });
+    return json({ v: 1, error: !parsed.ok ? parsed.error : !late.ok ? late.error : "" }, 400, { "cache-control": "no-store" });
   }
 
   // Only the Ticketmaster and SeatGeek part is cached; Foursquare runs alongside it, uncached.
@@ -155,9 +194,10 @@ export async function handleSupplyRequest(request: Request, deps: SupplyDeps): P
     withFoursquare({ v: 1, cell: parsed.query.cell, fetched: "", items: [], sources: { ticketmaster: "ok", seatgeek: "ok", foursquare: "no_key" } }, parsed.query, deps,
       (error) => { foursquareError = error; }, () => { foursquareBudget = true; }),
   ]);
+  const lateRules = applyLateRules(fresh.items, late, deps.now(), deps.overrides ?? sharedHoursOverrides);
   const value: SupplyResponse = {
     ...events,
-    items: [...events.items, ...fresh.items].slice(0, MAX_ITEMS),
+    items: [...events.items, ...lateRules.items].slice(0, MAX_ITEMS),
     sources: { ...events.sources, foursquare: fresh.sources.foursquare },
   };
   let body = value;
@@ -175,6 +215,7 @@ export async function handleSupplyRequest(request: Request, deps: SupplyDeps): P
   }
   deps.log(JSON.stringify({
     scope: "its-a-date-supply", event: "served", cache, sources: value.sources, items: value.items.length, photosPending: pending,
+    ...(lateRules.blocked || lateRules.unverified ? { dropped: { blocked: lateRules.blocked, unverified_late: lateRules.unverified } } : {}),
     ...(foursquareError ? { foursquareError } : {}),
     ...(foursquareBudget ? { foursquareBudget } : {}),
   }));

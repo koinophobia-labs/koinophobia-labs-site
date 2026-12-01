@@ -3,10 +3,13 @@ import { DEGRADED_MS, RateLimiter, SupplyCache } from "./cache";
 import { distinctiveWords, words } from "./commons";
 import {
   CHAIN_DROP_CATEGORY_IDS, DROP_CATEGORY_IDS, FSQ, UNSURE_CATEGORY_IDS, categoryRefs, hardDropReason, hasCounterName, hasDiningCategory,
-  isBlockedChain, isChainDropCategory, isDropCategory, isFastFoodCategory, isSecondTierChain, isUnsureCategory, matchesNamePattern,
-  normalizeName, pinDropReasons, streetAddressOf,
+  hasOnlySocialUrls, isBlockedChain, isChainDropCategory, isDropCategory, isFastFoodCategory, isSecondTierChain, isUnsureCategory,
+  matchesNamePattern, normalizeName, pinDropReasons, streetAddressOf,
 } from "./date-worthy";
 import { FOURSQUARE_API_VERSION, FOURSQUARE_ENDPOINT } from "./foursquare";
+import type { StartPoint } from "./hours";
+import { sharedHoursOverrides, verifiedOn, type HoursOverrides } from "./hours-overrides";
+import { isVerifiedOnlyStart, lastCallFor, lateStartOf, lateVerdict, nightOf, parseLateParams, stateFor } from "./last-call";
 import { arr, errorDetail, getJson, num, obj, statusOf, str, type Json } from "./http";
 import { cleanName, round4 } from "./photo";
 import { sharedFoursquareSpend, underBudget, type FoursquareSpend } from "./spend";
@@ -19,6 +22,14 @@ import type { Env, FetchLike } from "./types";
  * (a MapKit or OSM place: its name and its own public point, rounded to 4 decimals). The proxy
  * looks it up on Foursquare and judges it with the shared date-worthy rules
  * (shared/DATE-WORTHY.md, shared/not-date-worthy.json). Nothing about the user is sent or logged.
+ *
+ * Build 21 (FIXES-BUILD-21 items 3 and 11, WO-0370), all optional, so build 20's calls answer as before:
+ * - A match whose researched override says permanently closed or members-only is `drop` (not_a_venue)
+ *   at every hour.
+ * - `url` (the map place's website): a match with no dining or drinks category (a culture venue) whose
+ *   only URL is a social page (not-date-worthy v10 socialOnlyHosts: "Mediatainment") is `drop`.
+ * - `start` and `tz` (local, as on /leads): the answer adds `hoursVerified`, and from 22:30 to 5 am a
+ *   match without researched hours that keep it open long enough is `drop` (reason unverified_late).
  */
 export const VERIFY_RADIUS_METERS = 150;
 export const VERIFY_LIMIT = 5;
@@ -196,7 +207,9 @@ export type TableService = "yes" | "no" | "unknown";
 export type VerifyReason =
   | "sit_down" | "date_worthy" | "second_tier_chain" | "chain_unconfirmed" | "unsure_not_lead" | "no_category"
   | "adult" | "chain_counter" | "fast_food" | "takeout_only" | "not_a_venue"
-  | "no_match" | "no_key" | "timeout" | "error";
+  | "no_match" | "no_key" | "timeout" | "error"
+  /** Build 21: only when the request sends `start` and `tz` (a late start without verified hours). */
+  | "unverified_late";
 
 export interface VerifyResult {
   v: 1;
@@ -208,6 +221,15 @@ export interface VerifyResult {
   tableService: TableService;
   dateWorthy: DateWorthy;
   reason: VerifyReason;
+  /** Build 21: only when the request sends `start` and `tz`: researched hours cover that night. */
+  hoursVerified?: boolean;
+}
+
+/** Build 21: the optional parts of a /verify request (see the header). */
+export interface VerifyExtras {
+  at: StartPoint | null;
+  tz: string | null;
+  url: string | null;
 }
 
 export function noMatch(reason: VerifyReason): VerifyResult {
@@ -271,8 +293,35 @@ export interface VerifyOutcome {
   budget?: boolean;
 }
 
+/**
+ * Build 21 on a match: override flags (any hour), a culture venue with only a social URL, and with a
+ * start, `hoursVerified` and the late verified-only rule. A `drop` stays a `drop`.
+ */
+export function applyVerifyExtras(
+  result: VerifyResult, place: Json, extras: VerifyExtras, overrides: HoursOverrides, asked: { lat: number; lng: number },
+): VerifyResult {
+  // /verify asks for no coordinates: the asked point is within 150 m of the match, like an override's.
+  const lat = num(place.latitude) ?? asked.lat;
+  const lng = num(place.longitude) ?? asked.lng;
+  const override = result.name ? overrides.find(result.name, lat, lng) : null;
+  let out = result;
+  if (extras.at) {
+    out = { ...out, hoursVerified: verifiedOn(override, nightOf(extras.at)) };
+  }
+  if (out.dateWorthy === "drop") return out;
+  const drop = (reason: VerifyReason): VerifyResult => ({ ...out, dateWorthy: "drop", reason, tableService: "unknown" });
+  if (extras.url && !hasDiningCategory(categoryRefs(place)) && hasOnlySocialUrls([extras.url])) return drop("not_a_venue");
+  const point = lat !== null && lng !== null ? { lat, lng } : null;
+  const kind = result.tableService === "yes" ? "dinner" : "drinks";
+  const verdict = lateVerdict(override, extras.at, kind, lastCallFor(stateFor(str(obj(place.location)?.region), point, extras.tz)));
+  if (verdict === "blocked") return drop("not_a_venue");
+  if (verdict === "unverified" && extras.at && isVerifiedOnlyStart(extras.at.dayMinute)) return drop("unverified_late");
+  return out;
+}
+
 export async function lookupPlace(
-  query: VerifyQuery, deps: { fetch: FetchLike; env: Env; timeoutMs?: number; spend?: FoursquareSpend },
+  query: VerifyQuery, deps: { fetch: FetchLike; env: Env; timeoutMs?: number; spend?: FoursquareSpend; overrides?: HoursOverrides },
+  extras: VerifyExtras = { at: null, tz: null, url: null },
 ): Promise<VerifyOutcome> {
   const apiKey = deps.env.FOURSQUARE_API_KEY?.trim();
   if (!apiKey) return { result: noMatch("no_key"), status: "no_key" };
@@ -288,7 +337,7 @@ export async function lookupPlace(
     const results = arr(body?.results);
     const place = pickMatch(query.name, results);
     if (!place) return { result: noMatch("no_match"), status: "ok" };
-    const result = classifyPlace(place);
+    const result = applyVerifyExtras(classifyPlace(place), place, extras, deps.overrides ?? sharedHoursOverrides, query);
     // v9: a match sharing a pin with an adult venue or a government building in the same answer drops.
     const pinned = pinDropReasons(results.map(obj)).get(results.indexOf(place));
     if (pinned && result.dateWorthy !== "drop") return { result: { ...result, dateWorthy: "drop", reason: pinned, tableService: "unknown" }, status: "ok" };
@@ -308,6 +357,10 @@ export interface VerifyDeps {
   timeoutMs?: number;
   /** The monthly Foursquare cap (WO-0367). Defaults to the instance-wide gate. */
   spend?: FoursquareSpend;
+  /** Build 21: researched hours and flags (defaults to ./hours-overrides.json). */
+  overrides?: HoursOverrides;
+  /** For the late rule's clock (defaults to Date.now). */
+  now?: () => number;
 }
 
 function json(body: unknown, status: number, headers: Record<string, string>): Response {
@@ -324,11 +377,16 @@ export async function handleVerifyRequest(request: Request, deps: VerifyDeps): P
     deps.log(JSON.stringify({ scope: "its-a-date-verify", event: "rate_limited" }));
     return json({ v: 1, error: "Too many requests." }, 429, { "cache-control": "no-store", "retry-after": String(retryAfter) });
   }
-  const parsed = parseVerifyQuery(new URL(request.url).searchParams);
-  if (!parsed.ok) {
+  const params = new URL(request.url).searchParams;
+  const parsed = parseVerifyQuery(params);
+  // Build 21: optional start and tz (as on /leads) and the place's own website.
+  const late = parseLateParams(params);
+  const url = params.get("url")?.trim().slice(0, 500) || null;
+  if (!parsed.ok || !late.ok) {
     deps.log(JSON.stringify({ scope: "its-a-date-verify", event: "bad_input" }));
-    return json({ v: 1, error: parsed.error }, 400, { "cache-control": "no-store" });
+    return json({ v: 1, error: !parsed.ok ? parsed.error : !late.ok ? late.error : "" }, 400, { "cache-control": "no-store" });
   }
+  const extras: VerifyExtras = { at: lateStartOf(late, (deps.now ?? Date.now)()), tz: late.tz, url };
   // No key: answer at once, never cached, so the endpoint works as soon as Blake adds the key.
   if (!deps.env.FOURSQUARE_API_KEY?.trim()) {
     deps.log(JSON.stringify({ scope: "its-a-date-verify", event: "served", status: "no_key" }));
@@ -343,7 +401,7 @@ export async function handleVerifyRequest(request: Request, deps: VerifyDeps): P
     value = hit.value;
     cache = "hit";
   } else {
-    value = await lookupPlace(parsed.query, deps);
+    value = await lookupPlace(parsed.query, deps, extras);
     cache = "miss";
     if (!value.result.match) deps.cache.set(key, value, value.status === "ok" ? VERIFY_TTL_MS : DEGRADED_MS);
   }

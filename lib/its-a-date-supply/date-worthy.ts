@@ -12,7 +12,9 @@
  * the two when the shared folder is on this machine. v9 (FIXES-BUILD-17 items 6 and 7): adult names
  * ("Magic City") and addresses (adultAddresses), junk names (junkNamePatterns: a URL or domain, "Happy
  * Hour", "Mezzanine 2"), government buildings whatever else they list, and places sharing a pin with
- * an adult venue or a government building (pinDropReasons).
+ * an adult venue or a government building (pinDropReasons). v10 (FIXES-BUILD-21 item 11, WO-0370):
+ * junk names with a letter repeated 4+ times ("Savanssssss Hood") or an event-rental room ("Event Loft at
+ * Underground"), and culture venues whose only URL is a social page (socialOnlyHosts: "Mediatainment").
  */
 import { DINING_AND_DRINKING_IDS, FSQ_V5_CATEGORY_IDS } from "./fsq-categories";
 import rules from "./not-date-worthy.json";
@@ -197,6 +199,27 @@ export const PIN_RADIUS_METERS: number = rules.adultPinRadiusMeters;
 /** Never a venue: a URL or domain, "Happy Hour", or a room or floor with a number at the end. */
 export const JUNK_NAME_PATTERNS = rules.junkNamePatterns.map((p) => new RegExp(p, "i"));
 export const matchesJunkName = (name: string) => JUNK_NAME_PATTERNS.some((re) => re.test(name));
+
+/** v10: hosts of social pages (facebook.com, instagram.com…); a culture venue with only these isn't a venue. */
+export const SOCIAL_ONLY_HOSTS: readonly string[] = rules.socialOnlyHosts.map((h) => h.toLowerCase());
+
+/** True when the URL's host (without www. or m.) is a social page's, or a subdomain of one. */
+export function isSocialUrl(url: string): boolean {
+  let host: string;
+  try {
+    host = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(url.trim()) ? url.trim() : `https://${url.trim()}`).hostname.toLowerCase();
+  } catch {
+    return false;
+  }
+  host = host.replace(/^(www|m|mobile|web)\./, "");
+  return SOCIAL_ONLY_HOSTS.some((h) => host === h || host.endsWith(`.${h}`));
+}
+
+/** v10: at least one URL, and every one of them a social page ("Mediatainment": a Facebook page only). */
+export function hasOnlySocialUrls(urls: (string | null | undefined)[]): boolean {
+  const list = urls.map((u) => (u ?? "").trim()).filter(Boolean);
+  return list.length > 0 && list.every(isSocialUrl);
+}
 
 export interface CategoryRef { id: string | null; name: string | null }
 

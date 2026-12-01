@@ -1,6 +1,8 @@
 // Build 17 (date-planner playtest/FIXES-BUILD-17.md items 1, 2, 5, 6 and 7; PLAYTEST-BUILD16-SIM.md H1–H10
 // and new issues #1–#3): distrust bad hours, researched hours overrides, the adult filter and the junk filter
 // on /leads, /supply and /verify. Fixtures are live-shaped Foursquare results for the playtest's places.
+// Build 21 (WO-0370): from a 22:30 start only verified (override) hours stay, so the Foursquare-hours
+// rules here are checked at 10:15 pm; tests/its-a-date-build21.test.ts covers the late rules.
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -102,7 +104,7 @@ const refs = (cats: { fsq_category_id: string | null; name: string }[]): Categor
 // ---------------------------------------------------------------------------------------------
 // Contracts
 
-test("the last-call copy matches shared planner-vectors v8 lastCall and lateRules when it is on this machine", (t) => {
+test("the last-call copy matches shared planner-vectors lastCall and lateRules when it is on this machine", (t) => {
   const copy = JSON.parse(fs.readFileSync(path.join(LIB, "last-call.json"), "utf8"));
   assert.ok(copy.plannerVectorsVersion >= 8);
   assert.equal(copy.lastCall.states.IL, 120);
@@ -138,14 +140,16 @@ test("Lolita 'open 24 hours' on a bar and restaurant is unknown hours (H1)", asy
   assert.equal(saneHours(hours, "Lolita Cocina & Tequila Bar", refs([MEXICAN, COCKTAIL]), 120).hours, null);
   const lolita = place("Lolita Cocina & Tequila Bar", [MEXICAN, COCKTAIL], { lat: 42.3514, lng: -71.0493, region: "MA", hours: every("0000", "+0000"), popularity: 0.95 });
   const h = leadsHarness([lolita], BOS_MON_2347);
-  const body = await h.ask("lat=42.35&lng=-71.06&kind=drinks&daypart=late&start=02:00&tz=America%2FNew_York");
+  const body = await h.ask("lat=42.35&lng=-71.06&kind=drinks&daypart=late&start=22:15&tz=America%2FNew_York");
   assert.equal(h.calls[0].searchParams.get("fields"), LEADS_HOURS_FIELDS);
   const item = byName(body, "Lolita Cocina & Tequila Bar");
-  assert.ok(item, "a bar with unknown hours stays (the apps say call ahead)");
+  assert.ok(item, "a bar with unknown hours stays before 10:30 pm (the apps say call ahead)");
   assert.equal(item.hoursUnknown, true);
   assert.equal(item.openUntil, null);
   assert.equal(item.closeTonight, null);
   assert.equal(item.hours, null);
+  const late = await h.ask("lat=42.35&lng=-71.06&kind=drinks&daypart=late&start=02:00&tz=America%2FNew_York");
+  assert.equal(byName(late, "Lolita Cocina & Tequila Bar"), undefined, "build 21: unknown hours never lead after 10:30 pm");
 });
 
 test("24 hours is believed for a diner or a name that says 24 hours", () => {
@@ -163,10 +167,10 @@ test("Chicago Cut: a close past Illinois last call is capped at 2 am (IL 120), a
   assert.ok(capped.every((h) => h.close === "02:00" && h.nextDay));
   const cut = place("Chicago Cut Steakhouse", [STEAK], { lat: 41.8885, lng: -87.6297, region: "IL", hours: late, popularity: 0.9 });
   const h = leadsHarness([cut], CHI_MON_2305);
-  const body = await h.ask("lat=41.89&lng=-87.63&kind=dinner&daypart=late&start=23:30&tz=America%2FChicago");
+  const body = await h.ask("lat=41.89&lng=-87.63&kind=dinner&daypart=late&start=22:15&tz=America%2FChicago");
   const item = byName(body, "Chicago Cut Steakhouse");
   assert.ok(item);
-  assert.equal(item.openUntil, 150, "11:30 pm to 2:00 am, not 3:00 am");
+  assert.equal(item.openUntil, 225, "10:15 pm to 2:00 am, not 3:00 am");
   assert.equal(item.closeTonight, 1560, "2:00 am on the night's clock");
   assert.equal(item.hoursSource, "foursquare");
   assert.ok(item.hours?.every((row) => row.close === "02:00"));
@@ -184,8 +188,8 @@ test("Chicago Cut with no region: the state comes from the point (Chicago → IL
   assert.equal(stateCode("Ontario"), null);
   const late = { regular: [{ day: 1, open: "1700", close: "+0400" }] };
   const cut = place("Chicago Cut Steakhouse", [STEAK], { lat: 41.8885, lng: -87.6297, hours: late, popularity: 0.9 });
-  const body = await leadsHarness([cut], CHI_MON_2305).ask("lat=41.89&lng=-87.63&kind=dinner&daypart=late&start=23:30&tz=America%2FChicago");
-  assert.equal(byName(body, "Chicago Cut Steakhouse")?.openUntil, 150);
+  const body = await leadsHarness([cut], CHI_MON_2305).ask("lat=41.89&lng=-87.63&kind=dinner&daypart=late&start=22:15&tz=America%2FChicago");
+  assert.equal(byName(body, "Chicago Cut Steakhouse")?.openUntil, 225, "capped at 2 am, not 4 am");
 });
 
 test("the cap leaves the morning alone and trims a Monday-night tail after midnight", () => {
@@ -202,19 +206,20 @@ test("the cap leaves the morning alone and trims a Monday-night tail after midni
   assert.deepEqual(capHours(rows, 240), rows, "New York's 4 am leaves it");
 });
 
-test("Ophelia's: dinner open exactly 60 minutes after the start drops at the boundary (H8); drinks need more than 45", async () => {
+test("Ophelia's: dinner with exactly 60 minutes from the earliest stop drops at the boundary (H8); drinks need more than 45", async () => {
   assert.equal(minStayFor("dinner"), 60);
   assert.equal(minStayFor("drinks"), 45);
-  const hours = { regular: [1, 2, 3, 4, 5, 6, 7].map((day) => ({ day, open: "1700", close: "+0000" })) };
+  // A fixture close of 11:15 pm keeps the boundary before 10:30 pm (the build 21 strict boundary adds the 15-minute stop lag).
+  const hours = { regular: [1, 2, 3, 4, 5, 6, 7].map((day) => ({ day, open: "1700", close: "2315" })) };
   const ophelias = place("Ophelia's Electric Soapbox", [NEW_AMERICAN, BAR], { lat: 39.7527, lng: -104.9877, region: "CO", hours, popularity: 0.9 });
   const h = leadsHarness([ophelias], DEN_MON_2240);
-  const dinner = await h.ask("lat=39.75&lng=-104.99&kind=dinner&daypart=late&start=23:00&tz=America%2FDenver");
-  assert.equal(byName(dinner, "Ophelia's Electric Soapbox"), undefined, "openUntil 60 is the boundary: dropped");
+  const dinner = await h.ask("lat=39.75&lng=-104.99&kind=dinner&daypart=late&start=22:00&tz=America%2FDenver");
+  assert.equal(byName(dinner, "Ophelia's Electric Soapbox"), undefined, "75 open, 60 from a 10:15 pm stop: the boundary, dropped");
   assert.equal(h.dropped().closing_soon, 1);
-  const drinks = await h.ask("lat=39.75&lng=-104.99&kind=drinks&daypart=late&start=23:00&tz=America%2FDenver");
-  assert.equal(byName(drinks, "Ophelia's Electric Soapbox")?.openUntil, 60, "drinks need more than 45");
-  const boundary = await h.ask("lat=39.75&lng=-104.99&kind=drinks&daypart=late&start=23:15&tz=America%2FDenver");
-  assert.equal(byName(boundary, "Ophelia's Electric Soapbox"), undefined, "drinks at exactly 45 drop");
+  const drinks = await h.ask("lat=39.75&lng=-104.99&kind=drinks&daypart=late&start=22:00&tz=America%2FDenver");
+  assert.equal(byName(drinks, "Ophelia's Electric Soapbox")?.openUntil, 75, "drinks need more than 45 from the stop");
+  const boundary = await h.ask("lat=39.75&lng=-104.99&kind=drinks&daypart=late&start=22:15&tz=America%2FDenver");
+  assert.equal(byName(boundary, "Ophelia's Electric Soapbox"), undefined, "drinks at exactly 45 from a 10:30 pm stop drop");
 });
 
 // ---------------------------------------------------------------------------------------------
@@ -252,15 +257,16 @@ test("Yvonne's: dinner at 12:15 am with a researched 1 am close drops (H3), repl
   const yvonnes = place("Yvonne's", [NEW_AMERICAN, COCKTAIL], { lat: 42.3557, lng: -71.0617, region: "MA", hours: fsqHours, popularity: 0.9 });
   const qs = "lat=42.36&lng=-71.06&kind=dinner&daypart=late&start=00:15&tz=America%2FNew_York";
   const without = await leadsHarness([yvonnes], BOS_MON_2347).ask(qs);
-  assert.equal(byName(without, "Yvonne's")?.openUntil, 105, "Foursquare alone says 2 am");
+  assert.equal(byName(without, "Yvonne's"), undefined, "build 21: Foursquare's 2 am alone isn't verified after 10:30 pm");
   const h = leadsHarness([yvonnes], BOS_MON_2347, new HoursOverrides(loadOverrides(OVERRIDES_FIXTURE)));
   const body = await h.ask(qs);
   assert.equal(byName(body, "Yvonne's"), undefined, "45 minutes left of a 60-minute dinner");
   assert.equal(h.dropped().closing_soon, 1);
-  const early = await h.ask("lat=42.36&lng=-71.06&kind=dinner&daypart=late&start=23:50&tz=America%2FNew_York");
+  const early = await h.ask("lat=42.36&lng=-71.06&kind=dinner&daypart=late&start=23:30&tz=America%2FNew_York");
   const item = byName(early, "Yvonne's");
   assert.equal(item?.hoursSource, "override");
-  assert.equal(item?.openUntil, 70);
+  assert.equal(item?.hoursVerified, true);
+  assert.equal(item?.openUntil, 90);
   assert.equal(item?.closeTonight, 1500);
 });
 
@@ -330,7 +336,7 @@ test("Senate Mezzanine 2 and 'Happy Hour - the5iveto9ine.com' drop as junk (H6, 
   const promo = place("Happy Hour - the5iveto9ine.com", [LOUNGE], { lat: 33.7477, lng: -84.3881 });
   const real = place("Kimball House", [NEW_AMERICAN, COCKTAIL], { lat: 33.7745, lng: -84.2963, popularity: 0.95 });
   const h = leadsHarness([senate, promo, real], ATL_TUE_0015);
-  const body = await h.ask("lat=33.75&lng=-84.39&kind=drinks&daypart=late&start=00:45&tz=America%2FNew_York");
+  const body = await h.ask("lat=33.75&lng=-84.39&kind=drinks&daypart=late&start=22:15&tz=America%2FNew_York");
   assert.deepEqual(body.items.map((i) => i.name), ["Kimball House"]);
   const fetch: FetchLike = async () => new Response(JSON.stringify({ results: [senate] }), { status: 200 });
   const verify = await lookupPlace({ name: "Senate Mezzanine 2", lat: 33.7475, lng: -84.3879 }, { fetch, env: { FOURSQUARE_API_KEY: KEY } });
@@ -363,14 +369,19 @@ test("after 10:30 pm an unknown-hours lead needs popularity; without it a lounge
   const quiet = place("Pour Decisions", [BAR], { lat: 33.7602, lng: -84.3881, popularity: MIN_LATE_POPULARITY - 0.3 });
   const h = leadsHarness([popular, quiet], ATL_TUE_0015);
   const body = await h.ask("lat=33.75&lng=-84.39&kind=drinks&daypart=late&start=00:45&tz=America%2FNew_York");
-  assert.deepEqual(body.items.map((i) => i.name), ["Lobby Lounge"]);
+  // Build 21: both are unverified after 10:30 pm, so nothing stays; the weak one still counts as weak_late.
+  assert.deepEqual(body.items.map((i) => i.name), []);
   assert.equal(h.dropped().weak_late, 1);
-  // No popularity (the Pro search, when the Premium cap is reached): only generic lounge names drop.
+  assert.equal(h.dropped().unverified_late, 1, "Lobby Lounge: popular, but its hours aren't verified");
+  // No popularity (the Pro search, when the Premium cap is reached): only generic lounge names are weak.
   const lobby = place("Lobby Lounge", [LOUNGE], { lat: 33.7601, lng: -84.3880 });
   const named = place("Sound Table Lounge", [LOUNGE], { lat: 33.7603, lng: -84.3882 });
   const bar = place("Pour Decisions", [BAR], { lat: 33.7602, lng: -84.3881 });
-  const pro = await leadsHarness([lobby, named, bar], ATL_TUE_0015).ask("lat=33.75&lng=-84.39&kind=drinks&daypart=late&start=00:45&tz=America%2FNew_York");
-  assert.deepEqual(pro.items.map((i) => i.name).sort(), ["Pour Decisions", "Sound Table Lounge"]);
+  const proHarness = leadsHarness([lobby, named, bar], ATL_TUE_0015);
+  const pro = await proHarness.ask("lat=33.75&lng=-84.39&kind=drinks&daypart=late&start=00:45&tz=America%2FNew_York");
+  assert.deepEqual(pro.items.map((i) => i.name), []);
+  assert.equal(proHarness.dropped().weak_late, 1, "Lobby Lounge");
+  assert.equal(proHarness.dropped().unverified_late, 2, "Pour Decisions and Sound Table Lounge");
   // Before 10:30 pm nothing needs a signal.
   const early = await leadsHarness([lobby], Date.parse("2026-12-01T02:00:00Z")).ask("lat=33.75&lng=-84.39&kind=drinks&daypart=evening&start=21:45&tz=America%2FNew_York");
   assert.deepEqual(early.items.map((i) => i.name), ["Lobby Lounge"]);
@@ -431,14 +442,17 @@ test("real overrides: La Fe is closed Mondays", async () => {
 });
 
 test("real overrides: an unknownDays night (The Hideout, Sunday) falls back to Foursquare's hours, capped at WA last call", async () => {
-  const qs = "lat=47.61&lng=-122.33&kind=drinks&daypart=late&start=23:00&tz=America%2FLos_Angeles";
+  const qs = "lat=47.61&lng=-122.33&kind=drinks&daypart=late&start=22:15&tz=America%2FLos_Angeles";
   const withFsq = place("The Hideout", [COCKTAIL], { lat: 47.6094, lng: -122.3254, region: "WA", hours: late2("1600", "+0300"), popularity: 0.9 });
   const body = await real([withFsq], SEA_SUN_2230).ask(qs);
   const item = byName(body, "The Hideout");
   assert.ok(item, "Sunday isn't closed");
   assert.equal(item.hoursSource, "override");
-  assert.equal(item.openUntil, 180, "Foursquare's Sunday close, capped at 2 am");
+  assert.equal(item.hoursVerified, false, "Sunday's hours are Foursquare's, not researched");
+  assert.equal(item.openUntil, 225, "Foursquare's Sunday close, capped at 2 am");
   assert.ok(item.hours?.some((h) => h.day === 1 && h.close === "02:00"), "the researched Monday stays");
+  const late = await real([withFsq], SEA_SUN_2230).ask(qs.replace("22:15", "23:00"));
+  assert.equal(byName(late, "The Hideout"), undefined, "build 21: an unresearched night isn't verified after 10:30 pm");
   // No Foursquare hours either: unknown on Sunday, still a bar with a late signal.
   const noFsq = place("The Hideout", [COCKTAIL], { lat: 47.6094, lng: -122.3254, region: "WA", popularity: 0.9 });
   const unknown = byName(await real([noFsq], SEA_SUN_2230).ask(qs), "The Hideout");
@@ -458,10 +472,11 @@ test("real overrides: a permanently closed place (The Escondite) always drops", 
 
 test("real overrides: hours null (Satellite Bar) keeps Foursquare's hours, after the last-call cap", async () => {
   const sat = place("Satellite Bar", [BAR], { lat: 39.7399, lng: -104.9832, region: "CO", hours: late2("1600", "+0300"), popularity: 0.9 });
-  const body = await real([sat], DEN_MON_2240).ask("lat=39.74&lng=-104.98&kind=drinks&daypart=late&start=23:00&tz=America%2FDenver");
+  const body = await real([sat], DEN_MON_2240).ask("lat=39.74&lng=-104.98&kind=drinks&daypart=late&start=22:15&tz=America%2FDenver");
   const item = byName(body, "Satellite Bar");
   assert.equal(item?.hoursSource, "foursquare");
-  assert.equal(item?.openUntil, 180);
+  assert.equal(item?.hoursVerified, false);
+  assert.equal(item?.openUntil, 225);
 });
 
 test("real overrides: kitchenHours, unknownDays, permanentlyClosed and latestShow are read", () => {

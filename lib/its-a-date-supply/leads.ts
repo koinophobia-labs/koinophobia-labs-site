@@ -3,8 +3,10 @@ import { DEGRADED_MS, RateLimiter, SupplyCache } from "./cache";
 import { FSQ_V7, isBarCategory, isDaytimeOnly, isFoodCategory, isLateFriendly } from "./daypart";
 import { FSQ, KIND_CATEGORY_IDS, categoryRefs, judgeFoursquarePlace, normalizeName, pinDropReasons, type CategoryRef } from "./date-worthy";
 import { FOURSQUARE_API_VERSION, FOURSQUARE_ATTR, FOURSQUARE_ENDPOINT, mapFoursquarePlace, placeNameKey } from "./foursquare";
-import { sharedHoursOverrides, type HoursOverrides } from "./hours-overrides";
-import { eveningMinute, lastCallFor, minStayFor, saneHours, stateFor } from "./last-call";
+import { blockOf, sharedHoursOverrides, type HoursOverrides } from "./hours-overrides";
+import {
+  capHours, eveningMinute, isVerifiedOnlyStart, lastCallFor, saneHours, stateFor, tooCloseToClose, trustsLateHours, trustsOnlyAsHotel,
+} from "./last-call";
 import {
   HoursCache, PremiumMeter, hoursCacheEnabled, isHoursStart, isLateStart, isTimeZone, minutesOpenAfter,
   parseFoursquareHours, placeIdOf, premiumCap, resolveStart, type HoursInterval, type StartPoint,
@@ -43,6 +45,14 @@ import { classifyPlace, type DateWorthy, type TableService } from "./verify";
  * places sharing a pin with an adult venue or a government building drop; and from 10:30 pm an
  * unknown-hours lead needs Foursquare popularity (Premium, asked on the same hours search, so no
  * extra call) or, without it, a lounge needs a name that reads like a venue.
+ *
+ * Build 21 (FIXES-BUILD-21 items 3, 5 and 11, WO-0370): every item carries `hoursVerified` (true when
+ * a researched override supplied tonight's hours). From a 22:30 start to 5 am only verified places
+ * stay, whatever the kind or daypart (Foursquare closes and unknown hours are dropped). An override
+ * marked permanently closed or members-only drops its place at every hour. Override hours are capped
+ * at last call like Foursquare's (Sister Louisa's 3 am in Georgia is 2:30). A place drops when its
+ * close minus the earliest plausible stop start (start + 15) is at or below the minimum, and a hotel's
+ * 24-hour record is unknown hours for its bar. The response shape only gains `hoursVerified`.
  *
  * Nothing from Foursquare is cached (its Usage Guidelines allow only ids on a self-service
  * account): no pool cache, no hours cache, and `Cache-Control: no-store` on answers with places.
@@ -195,6 +205,11 @@ export interface Lead {
   closeTonight: number | null;
   /** Build 17: where `hours` came from: "foursquare", "override" (our researched hours) or null. */
   hoursSource: "foursquare" | "override" | null;
+  /**
+   * Build 21: true when a researched override supplied the hours (for the requested night, when there
+   * is a start: false on a night the research didn't cover). Foursquare and unknown hours are false.
+   */
+  hoursVerified: boolean;
   /** Build 17: nights (1 = Monday) a researched override says the place is closed; omitted when none. */
   closedDays?: number[];
   /**
@@ -263,6 +278,7 @@ export function judgeLead(place: Json, kind: LeadsKind, env: Env, daypart: Leads
       hoursUnknown: true,
       closeTonight: null,
       hoursSource: null,
+      hoursVerified: false,
       url: item.url,
       attr: FOURSQUARE_ATTR,
     },
@@ -306,8 +322,11 @@ export interface HoursDeps {
   log: (line: string) => void;
 }
 
-/** A pool lead before finishLeads: `weakLate` marks an unknown-hours lead with no late signal (never sent). */
-export type PoolLead = Lead & { weakLate?: boolean };
+/**
+ * A pool lead before finishLeads: `weakLate` marks an unknown-hours lead with no late signal, and
+ * `fsqDays` the nights an override's hours were filled from Foursquare (neither is sent).
+ */
+export type PoolLead = Lead & { weakLate?: boolean; fsqDays?: number[] };
 
 /** Words that alone don't make a venue name ("Lobby Lounge", "Mezzanine Bar 2", "VIP Room"). */
 const GENERIC_VENUE_WORDS = new Set([
@@ -406,25 +425,35 @@ export async function buildLeads(
   const point = { lat: query.lat, lng: query.lng };
   pool = pool.flatMap((lead): PoolLead[] => {
     const r = raw.get(rawId(lead));
+    // Build 21: the override decides first. Permanently closed or members-only never leads, at any hour.
+    const override = overrides.find(lead.name, lead.lat, lead.lng);
+    if (blockOf(override)) return [];
     let next: PoolLead = lead;
+    const cats = r?.cats ?? [];
+    const lastCall = lastCallFor(stateFor(r?.region, point, query.tz));
     if (premium) {
       // Build 17: "open 24 hours" on a bar or restaurant is unknown; closes are capped at last call.
-      const sane = saneHours(r?.hours ?? null, lead.name, r?.cats ?? [], lastCallFor(stateFor(r?.region, point, query.tz)));
+      const sane = saneHours(r?.hours ?? null, lead.name, cats, lastCall);
       next = { ...lead, hours: sane.hours, hoursUnknown: sane.hours === null, hoursSource: sane.hours ? "foursquare" : null };
     }
     // Build 17: our researched hours replace Foursquare's (and need no Premium call).
-    const override = overrides.find(lead.name, lead.lat, lead.lng);
-    if (override?.permanentlyClosed) return [];
     if (override) {
       // Dinner goes by the kitchen when the research has it (Yvonne's bar is open to 1 am, supper ends at 11).
-      const rows = query.kind === "dinner" && override.kitchenHours ? override.kitchenHours : override.hours;
+      const researched = query.kind === "dinner" && override.kitchenHours ? override.kitchenHours : override.hours;
+      // Build 21: last call caps researched closes too (Sister Louisa's: researched 3 am, Georgia 2:30 am).
+      const uncapped = trustsLateHours(lead.name, cats) && !trustsOnlyAsHotel(lead.name, cats);
+      const rows = researched && !uncapped ? capHours(researched, lastCall) : researched;
       if (rows) {
         // Days the research didn't cover fall back to Foursquare's (already capped and 24h-checked) hours.
         const unknown = override.unknownDays;
         const fill = (next.hours ?? []).filter((h) => unknown.includes(h.day));
+        const fsqDays = [...new Set(fill.map((h) => h.day))];
         const stillUnknown = unknown.filter((d) => !fill.some((h) => h.day === d));
         const hours = [...rows.filter((h) => !unknown.includes(h.day)), ...fill].sort((a, b) => a.day - b.day || a.open.localeCompare(b.open));
-        next = { ...next, hours, hoursUnknown: false, hoursSource: "override", ...(stillUnknown.length ? { unknownDays: stillUnknown } : {}) };
+        next = {
+          ...next, hours, hoursUnknown: false, hoursSource: "override", hoursVerified: true,
+          ...(stillUnknown.length ? { unknownDays: stillUnknown } : {}), ...(fsqDays.length ? { fsqDays } : {}),
+        };
       }
       // `hours: null` in the research: Foursquare's hours (after the sanity rules) stay.
       if (override.closedDays.length) next = { ...next, closedDays: override.closedDays };
@@ -443,7 +472,7 @@ export async function buildLeads(
 }
 
 /** Why a place left the pool for this start. */
-export type HoursDrop = "closed" | "closing_soon" | "unknown_late" | "weak_late";
+export type HoursDrop = "closed" | "closing_soon" | "unknown_late" | "weak_late" | "unverified_late";
 
 /**
  * Applies the start to a pool: openUntil for known hours, and the drops. A place closed at the start
@@ -455,27 +484,35 @@ export type HoursDrop = "closed" | "closing_soon" | "unknown_late" | "weak_late"
  * closed night drops; `closeTonight` is the close on the night's clock; and from 10:30 pm an
  * unknown-hours lead with no late signal (`weakLate`: low popularity, or a lounge with a name that
  * doesn't read like a venue) drops.
+ *
+ * Build 21: `hoursVerified` is settled for the night (a night filled from Foursquare or not covered by
+ * the research isn't verified); the strict boundary drops a place when its close minus the earliest
+ * plausible stop start (start + 15 minutes) is at or below the minimum; and from a 22:30 start to
+ * 5 am every unverified place drops (`unverified_late`), whatever the daypart.
  */
 export function finishLeads(pool: LeadsResponse, query: LeadsQuery, at: StartPoint | null): { response: LeadsResponse; dropped: Record<HoursDrop, number> } {
-  const dropped: Record<HoursDrop, number> = { closed: 0, closing_soon: 0, unknown_late: 0, weak_late: 0 };
+  const dropped: Record<HoursDrop, number> = { closed: 0, closing_soon: 0, unknown_late: 0, weak_late: 0, unverified_late: 0 };
+  // The night's weekday: a start before 5 am belongs to the evening before.
+  const night = at ? (at.dayMinute < 5 * 60 ? ((at.isoDay + 5) % 7) + 1 : at.isoDay) : null;
   let items: Lead[] = (pool.items as PoolLead[]).map((lead) => {
-    const { weakLate, ...rest } = lead;
+    const { weakLate, fsqDays, ...rest } = lead;
     void weakLate;
-    return rest;
+    // Build 21: tonight's hours are verified only when the research itself covers tonight.
+    const verified = rest.hoursSource === "override" && (night === null || (!fsqDays?.includes(night) && !rest.unknownDays?.includes(night)));
+    return { ...rest, hoursVerified: verified };
   });
   const weak = new Set((pool.items as PoolLead[]).filter((lead) => lead.weakLate).map((lead) => lead.id));
-  if (at && wantsHours(query.daypart)) {
-    // The night's weekday: a start before 5 am belongs to the evening before.
-    const night = at.dayMinute < 5 * 60 ? ((at.isoDay + 5) % 7) + 1 : at.isoDay;
-    const minStay = minStayFor(query.kind);
+  if (at && night !== null && wantsHours(query.daypart)) {
     items = items.flatMap((lead): Lead[] => {
       if (lead.closedDays?.includes(night)) { dropped.closed += 1; return []; }
       // A night the research didn't cover and Foursquare didn't know: unknown hours for this answer.
       if (lead.unknownDays?.includes(night)) lead = { ...lead, hours: null, hoursUnknown: true };
       if (lead.hours) {
         const open = minutesOpenAfter(lead.hours, at.weekMinute);
+        // Closed at the start, or closing at it.
         if (open === 0) { dropped.closed += 1; return []; }
-        if (open <= minStay) { dropped.closing_soon += 1; return []; }
+        // Build 21 strict boundary: closeTonight - (start + 15) must be more than the minimum.
+        if (tooCloseToClose(open, query.kind)) { dropped.closing_soon += 1; return []; }
         return [{ ...lead, openUntil: open, closeTonight: eveningMinute(at.dayMinute) + open }];
       }
       if (isLateStart(at.dayMinute)) {
@@ -484,6 +521,14 @@ export function finishLeads(pool: LeadsResponse, query: LeadsQuery, at: StartPoi
         if (weak.has(lead.id)) { dropped.weak_late += 1; return []; }
       }
       return [lead];
+    });
+  }
+  // Build 21: from a 22:30 start to 5 am, only verified hours lead (any kind, any daypart).
+  if (at && isVerifiedOnlyStart(at.dayMinute)) {
+    items = items.filter((lead) => {
+      if (lead.hoursVerified) return true;
+      dropped.unverified_late += 1;
+      return false;
     });
   }
   const { v, cell, kind, daypart, fetched, source } = pool;

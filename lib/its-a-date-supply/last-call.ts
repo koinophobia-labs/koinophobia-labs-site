@@ -13,10 +13,22 @@
  *   playtest metros to the request's point, else the time zone when it names one state.
  * - A place open exactly the minimum after the start (60 for dinner, `lateRules.minStayDinnerMinutes`;
  *   45 otherwise, `lateRules.minStayMinutes`) drops, like one open less (Ophelia's at `openUntil` 60).
+ *
+ * Build 21 (FIXES-BUILD-21 items 3 and 5, planner-vectors v9, WO-0370):
+ * - From `lateRules.verifiedOnlyFrom` (22:30) to 5 am, only verified hours count (`isVerifiedOnlyStart`):
+ *   the site's verified source is a researched override (`verifiedSources` "override"; "curated" is
+ *   the apps' own spots).
+ * - Strict boundary (`lateRules.strictBoundary`): the apps put the first stop up to a quarter hour after
+ *   the start they send (Columbine Cafe: start 23:00, stop 23:15), so a place drops when its close minus
+ *   that earliest plausible stop start (start + STOP_START_LAG_MINUTES) is at or below the minimum.
+ * - Last call caps researched override hours too (Sister Louisa's: researched 3 am, Georgia 2:30 am).
+ * - A 24-hour record believed only because of a Hotel category is the hotel's, not its bar's: unknown
+ *   hours (Greenwich Hotel's Drawing Room).
  */
 import { normalizeName, type CategoryRef } from "./date-worthy";
 import { matchesLateName } from "./daypart";
-import { WEEK, weekRanges, type HoursInterval } from "./hours";
+import { WEEK, isTimeZone, minutesOpenAfter, resolveStart, weekRanges, type HoursInterval, type StartPoint } from "./hours";
+import { blockOf, verifiedOn, type HoursOverride } from "./hours-overrides";
 import vectors from "./last-call.json";
 
 const DAY = 24 * 60;
@@ -29,6 +41,26 @@ export const MIN_STAY_DINNER_MINUTES: number = vectors.lateRules.minStayDinnerMi
 const hhmm = (value: string) => Number(value.slice(0, 2)) * 60 + Number(value.slice(3, 5));
 /** 22:30: after this, a culture stop or an unknown-hours lead needs more than a guess. */
 export const LATE_CULTURE_FROM = hhmm(vectors.lateRules.lateCultureFrom);
+
+/** Build 21: 22:30. From here to 5 am a dinner, drinks, dessert, play or culture stop needs verified hours. */
+export const VERIFIED_ONLY_FROM = hhmm(vectors.lateRules.verifiedOnlyFrom);
+/** 5 am: the late night ends (the same edge as the other late rules). */
+export const VERIFIED_ONLY_UNTIL = 5 * 60;
+export const VERIFIED_SOURCES: readonly string[] = vectors.lateRules.verifiedSources;
+export const STRICT_BOUNDARY: boolean = vectors.lateRules.strictBoundary;
+/** True for a local start from 22:30 to 5 am (minutes after midnight). */
+export const isVerifiedOnlyStart = (dayMinute: number) => dayMinute >= VERIFIED_ONLY_FROM || dayMinute < VERIFIED_ONLY_UNTIL;
+/**
+ * Build 21: the apps put the first stop up to a quarter hour after the plan start they send (Columbine
+ * Cafe, PLAYTEST-BUILD20-LIVE H19: `openUntil` 60 at a 23:00 start, stop at 23:15).
+ */
+export const STOP_START_LAG_MINUTES = 15;
+/**
+ * Build 21 strict boundary: true when a place open `openUntil` minutes after the start leaves too
+ * little time from the earliest plausible stop start: closeTonight − (start + lag) ≤ the minimum.
+ */
+export const tooCloseToClose = (openUntil: number, kind: "dinner" | "drinks") =>
+  openUntil - (STRICT_BOUNDARY ? STOP_START_LAG_MINUTES : 0) <= minStayFor(kind);
 
 /** The minimum open time after the start; a place open this long or less drops. */
 export const minStayFor = (kind: "dinner" | "drinks") => (kind === "dinner" ? MIN_STAY_DINNER_MINUTES : MIN_STAY_MINUTES);
@@ -126,6 +158,19 @@ export function trustsLateHours(name: string, cats: CategoryRef[]): boolean {
   });
 }
 
+/**
+ * Build 21: true when the only reason to believe a place's late hours is a Hotel category (Hotel,
+ * Hotel Bar): a 24-hour record there is the front desk's, not the bar's (Greenwich Hotel).
+ */
+export function trustsOnlyAsHotel(name: string, cats: CategoryRef[]): boolean {
+  if (matchesLateName(name)) return false;
+  const hits = cats.flatMap((c) => {
+    const n = c.name ? normalizeName(c.name) : "";
+    return n ? TRUSTED.filter((t) => n === t || n.includes(t)) : [];
+  });
+  return hits.length > 0 && hits.every((t) => t === "hotel");
+}
+
 /** True when the intervals cover the whole week (every day 0–1440, or back-to-back runs). */
 export function isAllWeek(hours: HoursInterval[]): boolean {
   const ranges = weekRanges(hours);
@@ -171,8 +216,10 @@ export type HoursVerdict = { hours: HoursInterval[] | null; distrusted: boolean;
 export function saneHours(hours: HoursInterval[] | null, name: string, cats: CategoryRef[], lastCall: number): HoursVerdict {
   if (!hours) return { hours: null, distrusted: false, capped: false };
   const trusted = trustsLateHours(name, cats);
-  if (isAllWeek(hours)) return trusted ? { hours, distrusted: false, capped: false } : { hours: null, distrusted: true, capped: false };
-  if (trusted) return { hours, distrusted: false, capped: false };
+  // Build 21: a hotel's 24-hour record isn't its bar's hours (Greenwich Hotel).
+  if (isAllWeek(hours)) return trusted && !trustsOnlyAsHotel(name, cats) ? { hours, distrusted: false, capped: false } : { hours: null, distrusted: true, capped: false };
+  // A hotel bar still keeps last call; only a diner, a 24-hour place and the like are left alone.
+  if (trusted && !trustsOnlyAsHotel(name, cats)) return { hours, distrusted: false, capped: false };
   const capped = capHours(hours, lastCall);
   const changed = JSON.stringify(capped) !== JSON.stringify(hours);
   return { hours: capped, distrusted: false, capped: changed };
@@ -180,3 +227,46 @@ export function saneHours(hours: HoursInterval[] | null, name: string, cats: Cat
 
 /** The night's clock: a start before 5 am belongs to the evening before (12:30 am is 1470). */
 export const eveningMinute = (dayMinute: number) => (dayMinute < 5 * 60 ? dayMinute + DAY : dayMinute);
+
+/** The night's weekday (1 = Monday): a start before 5 am belongs to the evening before. */
+export const nightOf = (at: StartPoint) => (at.dayMinute < 5 * 60 ? ((at.isoDay + 5) % 7) + 1 : at.isoDay);
+
+// ---------------------------------------------------------------------------------------------
+// Build 21 on /supply and /verify (optional `start` and `tz`, as on /leads)
+
+const START_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+/**
+ * The optional `start` (local HH:MM) and `tz` of /supply and /verify. Both absent is fine (no late
+ * rule; build 20 sends neither); a bad value or a `start` without `tz` is an error.
+ */
+export function parseLateParams(params: URLSearchParams): { ok: true; start: string | null; tz: string | null } | { ok: false; error: string } {
+  const start = params.get("start")?.trim() || null;
+  const tz = params.get("tz")?.trim() || null;
+  if (!start) return { ok: true, start: null, tz: null };
+  if (!START_RE.test(start)) return { ok: false, error: "start must be a local time (HH:MM, 24-hour)." };
+  if (!tz) return { ok: false, error: "start needs tz." };
+  if (tz.length > 64 || !isTimeZone(tz)) return { ok: false, error: "tz must be an IANA time zone, such as America/Chicago." };
+  return { ok: true, start, tz };
+}
+
+/** The start as a point in the local week, or null without one. */
+export const lateStartOf = (late: { start: string | null; tz: string | null }, nowMs: number): StartPoint | null =>
+  late.start && late.tz ? resolveStart(late.start, late.tz, nowMs) : null;
+
+/**
+ * Build 21 for one place outside /leads: "blocked" (an override says permanently closed or members-only:
+ * at every hour), "unverified" (from a 22:30 start to 5 am without researched hours for the night, or
+ * researched hours that are closed or too close to closing then), or null (it may stay).
+ */
+export function lateVerdict(
+  override: HoursOverride | null, at: StartPoint | null, kind: "dinner" | "drinks", lastCall: number,
+): "blocked" | "unverified" | null {
+  if (blockOf(override)) return "blocked";
+  if (!at || !isVerifiedOnlyStart(at.dayMinute)) return null;
+  const night = nightOf(at);
+  if (!override || !verifiedOn(override, night) || override.closedDays.includes(night)) return "unverified";
+  const rows = override.hours ? capHours(override.hours, lastCall) : null;
+  const open = rows ? minutesOpenAfter(rows, at.weekMinute) : 0;
+  return open === 0 || tooCloseToClose(open, kind) ? "unverified" : null;
+}
