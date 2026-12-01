@@ -20,7 +20,9 @@ export function assertTransaction(t: Transaction, app: AppConfig, env: Environme
 export function codeProof(t: Transaction, current: Transaction, app: AppConfig) {
   const product=app.products?.find(p=>p.id===current.productId);
   if(app.products&&!product)return false;
+  // One-off purchases carry their own offer; never borrow one from another transaction.
   if(product?.kind==='one_time'&&(t.transactionId!==current.transactionId||t.type!=='Non-Consumable'))return false;
+  if(product?.kind==='non_renewing'&&(t.transactionId!==current.transactionId||t.type!=='Non-Renewing Subscription'))return false;
   return t.productId===current.productId && t.offerType === 3 && !!t.offerIdentifier && app.offerIdentifiers.includes(t.offerIdentifier) && t.originalTransactionId === current.originalTransactionId && t.purchaseDate! <= current.purchaseDate! && t.inAppOwnershipType === 'PURCHASED';
 }
 export async function verifyEvent(signed: string, configured = apps(), make = services): Promise<VerifiedEvent> {
@@ -47,7 +49,7 @@ export async function verifyEvent(signed: string, configured = apps(), make = se
   if (t.transactionId !== embedded.transactionId || t.originalTransactionId !== embedded.originalTransactionId || t.productId !== embedded.productId) throw new InvalidNotification('TRANSACTION_MISMATCH');
   event.transaction = t;
   const product=app.products?.find(p=>p.id===t.productId);
-  if(product?.kind==='one_time'&&!['ONE_TIME_CHARGE','REFUND','REVOKE'].includes(event.type))return event;
+  if((product?.kind==='one_time'||product?.kind==='non_renewing')&&!['ONE_TIME_CHARGE','REFUND','REVOKE'].includes(event.type))return event;
   if (codeProof(t,t,app)) event.attribution = {offer:t.offerIdentifier!,transactionId:t.transactionId!};
   // Out-of-order renewal delivery must work even if the paid redemption webhook
   // never arrived. Only Apple-verified history in this subscription can attribute it.
