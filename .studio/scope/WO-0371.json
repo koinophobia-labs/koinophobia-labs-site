@@ -1,0 +1,9 @@
+{
+  "wo": "WO-0371",
+  "owned": [
+    ".studio/scope/WO-0371.json",
+    "lib/team/call-domain.ts",
+    "components/team/CallPanel.tsx",
+    "tests/team-call-block-reason.test.ts"
+  ]
+}

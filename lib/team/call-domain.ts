@@ -53,6 +53,26 @@ export function phoneNumber(value: string) {
     ? "+" + (digits.length === 10 ? "1" : "") + digits
     : null;
 }
+/** Why the Call button is hidden, in words a caller can act on. Null means the call is allowed. */
+export function callBlockReason(
+  phone: string | null | undefined,
+  tier: string | null | undefined,
+  checkedAt: string | null | undefined,
+  now = new Date(),
+  opts: { readonly?: boolean; stale?: boolean } = {},
+): string | null {
+  if (opts.readonly) return "Preview · calls disabled";
+  if (opts.stale) return "Reconnecting… calls pause until the screen is back in sync";
+  if (!phoneNumber(phone ?? "")) return "No business number on file for this lead. Ask Blake to add it.";
+  if (tier === "A" || tier === "B") return null;
+  if (tier === "recheck") {
+    const at = Date.parse(checkedAt ?? "");
+    const days = Number.isFinite(at) ? Math.floor((now.getTime() - at) / 86400_000) : NaN;
+    const ago = !Number.isFinite(days) ? "" : days < 1 ? " (last checked today)" : days === 1 ? " (last checked 1 day ago)" : ` (last checked ${days} days ago)`;
+    return `Recheck needed before calling${ago}. The website problem must be confirmed in the last 48 hours.`;
+  }
+  return "Not a call lead: nothing strong enough on the website to pitch.";
+}
 export function smsLink(cell: string, body: string, ios = true) {
   const phone = phoneNumber(cell);
   return cell.trim() && !phone
