@@ -30,6 +30,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/dreamcatcher/support", lastModified: "2026-10-11", priority: 0.3, changeFrequency: "yearly" as const },
     { path: "/old-dog/privacy", lastModified: "2026-09-20", priority: 0.3, changeFrequency: "yearly" as const },
     { path: "/old-dog/support", lastModified: "2026-09-20", priority: 0.3, changeFrequency: "yearly" as const },
+    { path: "/cash-cow/privacy", lastModified: "2026-12-02", priority: 0.3, changeFrequency: "yearly" as const },
+    { path: "/cash-cow/support", lastModified: "2026-12-02", priority: 0.3, changeFrequency: "yearly" as const },
     { path: "/preaching-to-the-choir/privacy", lastModified: "2026-09-16", priority: 0.3, changeFrequency: "yearly" as const },
     { path: "/preaching-to-the-choir/support", lastModified: "2026-09-16", priority: 0.3, changeFrequency: "yearly" as const },
     { path: "/way-in/privacy", lastModified: "2026-10-05", priority: 0.3, changeFrequency: "yearly" as const },
