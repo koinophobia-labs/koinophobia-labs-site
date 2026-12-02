@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/audit", lastModified: "2026-10-15", priority: 0.9, changeFrequency: "monthly" as const },
     { path: "", lastModified: STUDIO_HOME_LAST_MODIFIED, priority: 1, changeFrequency: "weekly" as const },
     { path: "/shipped", lastModified: "2026-09-13", priority: 0.9, changeFrequency: "monthly" as const },
+    { path: "/namaru-masakame", lastModified: "2026-12-02", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/lab", lastModified: "2026-09-13", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/log", lastModified: newestLogDate, priority: 0.7, changeFrequency: "weekly" as const },
     { path: "/blake", lastModified: "2026-09-13", priority: 0.8, changeFrequency: "monthly" as const },

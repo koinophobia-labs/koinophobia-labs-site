@@ -1,0 +1,11 @@
+{
+  "wo": "WO-0372",
+  "owned": [
+    ".studio/scope/WO-0372.json",
+    "app/namaru-masakame/**",
+    "components/namaru/**",
+    "lib/namaru.ts",
+    "public/namaru/**",
+    "app/sitemap.ts"
+  ]
+}
