@@ -27,7 +27,7 @@ export const NAMARU_PAGES: NamaruPage[] = NAMARU_FREE_CHAPTERS.flatMap(({ number
 export type NamaruStore = { name: string; format: string; url: string | null; status: string };
 
 export const NAMARU_STORES: NamaruStore[] = [
-  { name: "Amazon Kindle", format: "eBook · $4.99", url: null, status: "In review" },
+  { name: "Amazon Kindle", format: "eBook · $4.99", url: "https://www.amazon.com/dp/B0HTKBY9PG", status: "Available" },
   { name: "Amazon", format: "Paperback · $12.99", url: null, status: "Coming soon" },
   { name: "Google Play Books", format: "eBook · $4.99", url: null, status: "Coming soon" },
   { name: "Apple Books", format: "eBook", url: null, status: "Coming soon" },
