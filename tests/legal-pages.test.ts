@@ -92,3 +92,47 @@ test("Way In privacy explains consent, guest sessions, and separate retention pe
   assert.ok(!privacy.includes("The current public release has no configured account server"));
   assert.ok(!privacy.includes("Opening or reading a saved job link connects to that website"));
 });
+
+test("It's a Date privacy and support keep the accurate privacy wording and are discoverable", async () => {
+  const [privacySource, supportSource, sitemap, analytics] = await Promise.all([
+    readFile(new URL("../app/its-a-date/privacy/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/its-a-date/support/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/sitemap.ts", import.meta.url), "utf8"),
+    readFile(new URL("../components/team/PrivateAwareAnalytics.tsx", import.meta.url), "utf8"),
+  ]);
+  const privacy = privacySource.replace(/\s+/g, " ");
+  const support = supportSource.replace(/\s+/g, " ");
+
+  for (const page of [privacy, support]) {
+    // The production build dropped the plain space after </a> and </strong> here ("gmail.comwith"), so the
+    // space after an inline element is written as {" "}.
+    assert.ok(!page.match(/<\/(a|strong|Link)> [A-Za-z]/), 'write the space after an inline element as {" "}');
+    assert.ok(page.includes('const contactEmail = "koinophobia999@gmail.com"'));
+    assert.ok(!page.match(/placeholder|launch draft|do not publish/i));
+  }
+  assert.ok(privacy.includes('canonical: "/its-a-date/privacy"'));
+  assert.ok(support.includes('canonical: "/its-a-date/support"'));
+  assert.ok(support.includes('href="/its-a-date/privacy"'));
+
+  // Section 8.2 of the It's a Date talking points is binding for this page.
+  assert.ok(privacy.includes("The relay can’t read what it carries"));
+  assert.ok(privacy.includes("a random couple ID, your two devices’ public keys, the encrypted items, their sizes and the times"));
+  assert.ok(privacy.includes("except a rough budget tier, encrypted so only your partner’s phone can read it"));
+  assert.ok(privacy.includes("The link is not encrypted: anyone who has it can read the plan."));
+  assert.ok(privacy.includes("rounded to 2 decimal places"));
+  assert.ok(privacy.includes("no user ID, device ID, cookies or plan contents"));
+  assert.ok(privacy.includes("never synced to your partner or to us, and Delete everything erases it"));
+  assert.ok(privacy.includes("your partner will notice that the book stopped syncing"));
+  assert.ok(privacy.includes("is not an emergency service"));
+  for (const party of ["Apple", "Foursquare", "Supabase", "Vercel", "OpenTable", "Resy", "Ticketmaster", "SeatGeek", "Uber", "Lyft"]) {
+    assert.ok(privacy.includes(party), `${party} missing from the privacy policy`);
+  }
+  for (const overclaim of [/Data Not Collected/i, /nothing ever (touches|leaves)/i, /encrypted link/i, /keeps you safe/i, /safe spots/i]) {
+    assert.ok(!privacy.match(overclaim), `privacy policy overclaims: ${overclaim}`);
+  }
+
+  assert.ok(sitemap.includes('"/its-a-date/privacy"'));
+  assert.ok(sitemap.includes('"/its-a-date/support"'));
+  // The legal pages are ordinary public pages: analytics only drops the plan and reply links.
+  assert.ok(!analytics.includes("/its-a-date/privacy") && !analytics.includes("/its-a-date/support"));
+});
