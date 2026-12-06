@@ -39,6 +39,10 @@ export default function PrivacyPage() {
               <Link href="/forget-about-it/support">support</Link>
             </li>
             <li>
+              <Link href="/its-a-date/privacy">It’s a Date privacy policy</Link> ·{" "}
+              <Link href="/its-a-date/support">support</Link>
+            </li>
+            <li>
               <a href="https://careerforge.koinophobialabs.com/privacy">Way In privacy policy</a>
             </li>
             <li>
