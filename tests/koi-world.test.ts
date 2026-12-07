@@ -61,8 +61,9 @@ test("the koi world leads through six destinations and reads every fact from the
   // Exactly one clip can be visible at a time.
   assert.match(world, /if \(envelope <= 0\)/);
   assert.match(world, /mountedKey = desired/);
-  assert.equal((journey.match(/clip: "duo"/g) ?? []).length, 1);
-  assert.match(journey, /transitionClip: "separate"/);
+  // One koi, one continuous swim: every destination uses the matched-loop clip.
+  assert.equal((journey.match(/clip: "surface"/g) ?? []).length, 6);
+  assert.doesNotMatch(journey, /transitionClip:/);
 
   // Reduced motion and Save-Data get a designed still journey, not a stub.
   assert.match(world, /prefers-reduced-motion: reduce/);

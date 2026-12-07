@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Masthead from "@/components/site/Masthead";
 import SiteFooter from "@/components/site/SiteFooter";
 import MangaReader, { StoreList } from "@/components/namaru/MangaReader";
+import { MANGA_PATH } from "@/lib/manga";
 import { NAMARU_DESCRIPTION, NAMARU_PATH, NAMARU_STORES } from "@/lib/namaru";
 import { STUDIO_URL } from "@/lib/seo";
 import "./namaru.css";
@@ -25,14 +27,14 @@ export const metadata: Metadata = {
 export default function NamaruPage() {
   return (
     <div className="site namaru" data-motion-shell>
-      <Masthead />
+      <Masthead current={MANGA_PATH} />
       <main className="shell page">
         <header className="namaru-hero">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/namaru/cover.webp" alt="Namaru Masakame, Vol. 1 cover" width={900} height={1350} className="namaru-cover" />
           <div>
             <p className="k s">
-              <b>Manga</b> · Vol. 1 · by Blake Jihad Taylor
+              <Link href={MANGA_PATH}>Manga</Link> · Vol. 1 · by Blake Jihad Taylor
             </p>
             <h1 className="s">Namaru Masakame</h1>
             {NAMARU_DESCRIPTION.map((p) => (

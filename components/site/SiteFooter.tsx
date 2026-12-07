@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { LINKS } from "@/lib/links";
-import { NAV } from "@/lib/nav";
+import { MORE_NAV, NAV } from "@/lib/nav";
 
 export default function SiteFooter() {
   return (
     <footer className="foot">
       <nav aria-label="Footer">
-        {NAV.map((item) => (
+        {[...NAV, ...MORE_NAV].map((item) => (
           <Link key={item.href} href={item.href}>
             {item.label}
           </Link>

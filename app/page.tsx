@@ -156,17 +156,17 @@ export default async function Home() {
                 ))}
               </div>
               <div className="books-strip" role="group" aria-label="Also shipped: two manga on Kindle">
-                <p className="books-strip__label">Also shipped: two manga on Kindle</p>
+                <p className="books-strip__label"><Link href="/manga">Also shipped: two manga on Kindle</Link></p>
                 <Link className="book-card ai" href="/namaru-masakame" data-analytics="book_click" data-analytics-label="namaru">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src="/namaru/cover.webp" alt="Namaru Masakame, Vol. 1 cover" width={900} height={1350} loading="lazy" decoding="async" />
                   <span><b>Namaru Masakame, Vol. 1</b> Read chapters 1 to 3 free</span>
                 </Link>
-                <a className="book-card ai" href="https://www.amazon.com/dp/B0HTW1MRLN" target="_blank" rel="noopener noreferrer" data-analytics="book_click" data-analytics-label="shinka">
+                <Link className="book-card ai" href="/shinka" data-analytics="book_click" data-analytics-label="shinka">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src="/shinka/cover.webp" alt="SHINKA, Vol. 1 cover" width={900} height={1350} loading="lazy" decoding="async" />
-                  <span><b>SHINKA, Vol. 1</b> On Amazon Kindle</span>
-                </a>
+                  <span><b>SHINKA, Vol. 1</b> A school mystery</span>
+                </Link>
               </div>
               <div className="kw__actions">
                 <Link className="kw__btn kw__btn--ghost ai" href="/shipped">
@@ -323,11 +323,12 @@ export default async function Home() {
               <footer className="kw__footer">
                 <span>Koinophobia Labs · Chicago</span>
                 <nav aria-label="Footer">
-                  <Link href="/shipped">Shipped</Link>
+                  <Link href="/shipped">Apps</Link>
+                  <Link href="/manga">Manga</Link>
+                  <Link href="/work-with-me">Work with me</Link>
+                  <Link href="/blake">About</Link>
                   <Link href="/lab">Lab</Link>
                   <Link href="/log">Log</Link>
-                  <Link href="/blake">Blake</Link>
-                  <Link href="/work-with-me">Work with me</Link>
                   <Link href="/privacy">Privacy</Link>
                 </nav>
                 <span className="kw__footer-sign">Fear ordinary.</span>
