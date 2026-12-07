@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
+import StudioLink from "@/components/brand/StudioLink";
 
 const contactEmail = "koinophobia999@gmail.com";
 
@@ -19,6 +20,7 @@ export default function ItsADateSupportPage() {
   return (
     <div className="iad-legal">
       <main className="legal-page">
+    <StudioLink />
         <Link className="legal-back" href="/its-a-date">
           ← It’s a Date
         </Link>

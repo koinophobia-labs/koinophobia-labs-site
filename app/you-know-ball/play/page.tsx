@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
 import YouKnowBallGame from "@/components/YouKnowBallGame";
+import StudioLink from "@/components/brand/StudioLink";
 
 export const metadata: Metadata = {
   title: "Play You Know Ball",
@@ -13,7 +12,7 @@ export default function YouKnowBallPlayPage() {
   return (
     <main className="ykb-play-page">
       <div className="ykb-play-wrap">
-        <nav><Link href="/#work"><ArrowLeft size={16} /> Back to Koinophobia Labs</Link></nav>
+        <nav><StudioLink /></nav>
         <header className="ykb-play-head">
           <p className="ykb-overline">Limited web possession</p>
           <h1>You Know Ball</h1>

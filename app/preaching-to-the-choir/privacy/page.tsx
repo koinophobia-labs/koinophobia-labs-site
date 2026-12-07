@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import StudioLink from "@/components/brand/StudioLink";
 
 export const metadata: Metadata = {
   title: "Preaching to the Choir Privacy Policy",
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return <main className="legal-page">
+    <StudioLink />
     <Link className="legal-back" href="/preaching-to-the-choir/support">← Preaching to the Choir support</Link>
     <p className="kicker kicker-orange">Preaching to the Choir</p>
     <h1>Privacy Policy</h1>

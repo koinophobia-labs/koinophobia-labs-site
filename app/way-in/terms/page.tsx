@@ -1,9 +1,11 @@
 import { appPrices } from "@/lib/app-prices";
 import type { Metadata } from "next";
 import Link from "next/link";
+import StudioLink from "@/components/brand/StudioLink";
 export const metadata: Metadata = { title: "Way In Purchase and Use Information", description: "What Free, Resume Toolkit, and the 30-Day Career Pass include. Apple purchase confirmation, restoration, and support.", alternates: { canonical: "/way-in/terms" } };
 export default function TermsPage() {
-  return <main className="legal-page"><Link className="legal-back" href="/way-in">← Way In</Link><h1>Way In purchase and use information</h1><p className="legal-note">Updated October 5, 2026 · Native iPhone and iPad app</p>
+  return <main className="legal-page">
+    <StudioLink /><Link className="legal-back" href="/way-in">← Way In</Link><h1>Way In purchase and use information</h1><p className="legal-note">Updated October 5, 2026 · Native iPhone and iPad app</p>
     <section><h2>App license</h2><p>The app is licensed through Apple under Apple’s <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Standard Licensed Application End User License Agreement</a>. This page explains the app’s offer and purchase behavior; it does not replace that agreement or your statutory consumer rights.</p></section>
     <section><h2>Free access</h2><p>Free access lets you capture experience, start or import résumés, save jobs, and check job fit. Full review, editing, and export of saved résumés require an eligible purchase.</p></section>
     <section><h2>Resume Toolkit</h2><p>Resume Toolkit is a non-consumable, one-time purchase: currently US ${appPrices["way-in"][0].amount}. It unlocks full saved-résumé review, editing, and PDF/DOCX export without a time limit. It does not include job-specific tailoring, application drafts, interview preparation, or career planning.</p></section>

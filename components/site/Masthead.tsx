@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { NAV } from "@/lib/nav";
+import StudioMark from "@/components/brand/StudioMark";
 
 /**
  * Four words and one button. Becomes glass after 80px of scroll and never
@@ -39,7 +40,7 @@ export default function Masthead({ current }: { current?: string }) {
   return (
     <header className={`mast${glass ? " is-glass" : ""}`}>
       <Link className="mast__brand ai" href="/" aria-label="Koinophobia Labs, home">
-        <span className="kw__brand-ring" aria-hidden="true" />
+        <StudioMark size={44} className="studio-mark mast__mark" priority />
         Koinophobia Labs
       </Link>
       <nav className={`mast__nav${open ? " is-open" : ""}`} id="site-nav" aria-label="Primary">

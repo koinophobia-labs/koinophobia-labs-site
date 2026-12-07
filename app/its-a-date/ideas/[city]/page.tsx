@@ -5,6 +5,7 @@ import { ItsADateCtaBand } from "@/components/its-a-date/ItsADateCta";
 import { ITS_A_DATE_PATH, withUtm } from "@/lib/its-a-date";
 import { cities, cityBySlug, IDEAS_PATH } from "@/lib/its-a-date-ideas";
 import { STUDIO_URL } from "@/lib/seo";
+import StudioMark from "@/components/brand/StudioMark";
 
 // Every city is built from the spot JSON at build time; unknown cities 404.
 export const dynamicParams = false;
@@ -108,7 +109,7 @@ export default async function CityIdeasPage({ params }: Props) {
 
       <p className="iad-ideas__note">Picked by the It&rsquo;s a Date team and checked {city.checked}. Places change, so check hours before you go.</p>
       <ItsADateCtaBand page={page} title={`Plan your next ${city.name} date.`} />
-      <p className="iad-page__studio iad-land__studio">From <Link href="/">Koinophobia Labs</Link></p>
+      <p className="iad-page__studio iad-land__studio"><Link className="iad-studio-link" href="/" aria-label="From Koinophobia Labs, home"><StudioMark size={32} /><span>From Koinophobia Labs</span></Link></p>
     </main>
   </div>;
 }

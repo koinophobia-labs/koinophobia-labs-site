@@ -1,10 +1,15 @@
 import Link from "next/link";
 import { LINKS } from "@/lib/links";
+import StudioMark from "@/components/brand/StudioMark";
 import { MORE_NAV, NAV } from "@/lib/nav";
 
 export default function SiteFooter() {
   return (
     <footer className="foot">
+      <Link className="foot__brand" href="/" aria-label="Koinophobia Labs, home">
+        <StudioMark size={64} />
+        <span>Koinophobia Labs</span>
+      </Link>
       <nav aria-label="Footer">
         {[...NAV, ...MORE_NAV].map((item) => (
           <Link key={item.href} href={item.href}>

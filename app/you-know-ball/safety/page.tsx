@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import StudioLink from "@/components/brand/StudioLink";
 
 export const metadata: Metadata = {
   title: "You Know Ball Safety",
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
 export default function YouKnowBallSafetyPage() {
   return (
     <main className="legal-page">
+    <StudioLink />
       <Link className="legal-back" href="/">
         ← Koinophobia Labs
       </Link>
