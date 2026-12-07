@@ -1,0 +1,10 @@
+{
+  "wo": "WO-0374",
+  "owned": [
+    ".studio/scope/WO-0374.json",
+    "components/site/Cards.tsx",
+    "app/work-with-me/page.tsx",
+    "app/site.css",
+    "tests/**"
+  ]
+}

@@ -7,7 +7,7 @@ import Masthead from "@/components/site/Masthead";
 import PageView from "@/components/site/PageView";
 import SiteFooter from "@/components/site/SiteFooter";
 import StickyStart from "@/components/site/StickyStart";
-import { trendiRelease, forgetRelease, wayInRelease, oldDogRelease, preachingRelease, dreamcatcherRelease } from "@/lib/releases";
+import { trendiRelease, forgetRelease, wayInRelease, oldDogRelease, preachingRelease, dreamcatcherRelease, teachersPetRelease, cashCowRelease } from "@/lib/releases";
 import { getSiteProduct } from "@/lib/products";
 import { STUDIO_URL, socialCard } from "@/lib/seo";
 
@@ -31,7 +31,9 @@ const listings = [
   { slug: "forget-about-it", name: "ForgetAboutIt", platforms: "iOS + watchOS", url: "https://apps.apple.com/us/app/forgetaboutit/id6804360983", version: forgetRelease.version },
   { slug: "old-dog", name: "Old Dog", platforms: "macOS", url: "https://apps.apple.com/us/app/old-dog/id6813966822", version: oldDogRelease.version },
   { slug: "preaching-to-the-choir", name: "Preaching to the Choir", platforms: "iOS / iPadOS", url: "https://apps.apple.com/us/app/preaching-to-the-choir/id6808442357", version: preachingRelease.version },
-  { slug: "dreamcatcher", name: "Dreamcatcher: Night Journal", platforms: "iOS", url: dreamcatcherRelease.url, version: dreamcatcherRelease.version },
+  { slug: "dreamcatcher", name: "Dreamcatcher: Lucid Dreams", platforms: "iOS", url: dreamcatcherRelease.url, version: dreamcatcherRelease.version },
+  { slug: "teachers-pet", name: "Teacher's Pet Personal School", platforms: "iOS + macOS", url: teachersPetRelease.url, version: teachersPetRelease.version },
+  { slug: "cash-cow", name: "Cash Cow: Dairy Empire", platforms: "iOS / iPadOS", url: cashCowRelease.url, version: cashCowRelease.version },
 ];
 
 const steps = [
@@ -150,7 +152,7 @@ export default function WorkWithMePage() {
 
         <section className="sec" aria-labelledby="proof-title">
           <p className="k s">I built and shipped these</p>
-          <h2 id="proof-title" className="s">Six apps. Live on the App Store and Mac App Store.</h2>
+          <h2 id="proof-title" className="s">Eight apps. Live on the App Store and Mac App Store.</h2>
           <p className="lede s">100 downloads. Paying subscribers.</p>
           <p className="s">These are my own apps. I’ve fixed my own App Review rejections and shipped. I build with Claude and Codex, with independent review.</p>
           <div className="cards studio-proof">
