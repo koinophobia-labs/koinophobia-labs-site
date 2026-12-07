@@ -223,7 +223,7 @@ export default async function Home() {
                 </div>
                 <div>
                   <p className="kw__kicker">Blake Taylor · founder</p>
-                  <h2 id="blake-title">Laid off in July. {shippedProducts.length + 1} apps on the App Store now.</h2>
+                  <h2 id="blake-title">Laid off in July. {shippedProducts.length} apps on the App Store now.</h2>
                   <p className="voice">&ldquo;The simulator votes. The device decides.&rdquo;</p>
                   <p>
                     Blake Taylor spent three years inside sportsbook operations in the sports-betting market, where
@@ -302,7 +302,7 @@ export default async function Home() {
               <h2 id="start-title">Tell me the idea. I&apos;ll tell you what it takes.</h2>
               <p>
                 Two paragraphs are enough: what you want to exist, what exists today, and when you
-                need it. You&apos;ll hear back from Blake {replyPromise} with a real answer,
+                need it. You&apos;ll hear back from Blake {`${replyPromise} with`} a real answer,
                 including &ldquo;don&apos;t build this yet&rdquo; when that&apos;s the answer.
               </p>
               <div className="kw__actions">
