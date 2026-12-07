@@ -2061,3 +2061,51 @@ body:has(.kw) > .koi-companion {
   .kw .mast__nav a { padding: 0.4rem 0; }
   .kw .mast__nav .btn { padding: 0.9rem 1.25rem; }
 }
+
+/* Books strip in the shipped band (site catch-up 2026-12-07). Kept to one
+   short row so the shipped heading stays in view in the koi visual smoke. */
+.kw .books-strip {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+}
+.kw .books-strip__label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0;
+  max-width: none;
+}
+.kw .book-card {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  background: var(--glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  padding: 0.45rem 0.9rem 0.45rem 0.45rem;
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.25s;
+}
+.kw .book-card:hover,
+.kw .book-card:focus-visible {
+  border-color: var(--line);
+}
+.kw .book-card img {
+  width: 40px;
+  height: auto;
+  border-radius: 4px;
+}
+.kw .book-card span {
+  display: grid;
+  font-size: 0.82rem;
+  color: var(--dim);
+}
+.kw .book-card b {
+  color: var(--ink);
+  font-size: 0.92rem;
+}

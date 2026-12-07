@@ -27,6 +27,7 @@ export const ANALYTICS_EVENTS = [
   "demo_clip_complete",
   "master_link_click",
   "lab_card_click",
+  "book_click",
   "web_demo_click",
   "testflight_click",
   "log_entry_view",

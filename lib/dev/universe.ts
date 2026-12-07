@@ -1,5 +1,5 @@
 import { LINKS } from "@/lib/links";
-import { dreamcatcherRelease, trendiRelease, forgetRelease, wayInRelease } from "@/lib/releases";
+import { cashCowRelease, dreamcatcherRelease, trendiRelease, forgetRelease, wayInRelease } from "@/lib/releases";
 
 // Single source of truth for the koinophobia.dev product universe.
 //
@@ -631,6 +631,31 @@ export const products: Product[] = [
       "Current runtime health and model performance have not been reverified here.",
       "No public model download or daily-use certification is established by this check; HQ retains the failed September 2026 pressure-test results as history.",
     ],
+  },
+  {
+    slug: "cash-cow",
+    name: "Cash Cow: Dairy Empire",
+    tagline: "A warm farm game about collecting cows with personality.",
+    identity: { theme: "arena", register: "iPhone · iPad" },
+    reach: "public",
+    stage: "public",
+    status: `Cash Cow: Dairy Empire ${cashCowRelease.version} is public on the App Store, released ${cashCowRelease.releasedAt}`,
+    verifiedAt: cashCowRelease.verifiedAt,
+    evidence: [
+      {
+        claim: `Cash Cow: Dairy Empire is Free to download, version ${cashCowRelease.version}, released ${cashCowRelease.releasedAt}, rated 12+ by Apple`,
+        source: `${cashCowRelease.url} — public Apple lookup for app 6833694330 (developer 1896645191), currentVersionReleaseDate 2026-12-03T15:05:29Z, checked ${cashCowRelease.verifiedAt}. In-app purchase prices read from the public listing the same day.`,
+      },
+    ],
+    problem: "",
+    thesis: "",
+    state: [`Version ${cashCowRelease.version} is available on the App Store for iPhone and iPad.`],
+    decisions: [],
+    learned: "",
+    actions: [
+      { label: "View on the App Store", href: cashCowRelease.url, external: true, primary: true },
+    ],
+    notYet: ["Usage metrics have not been verified here.", "Purchase activity has not been verified here."],
   },
   {
     slug: "old-dog",
