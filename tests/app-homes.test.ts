@@ -123,14 +123,16 @@ test("app palettes meet WCAG AA for text, accents, and card copy", () => {
   }
 });
 
-test("seven worlds render distinct compositions with the correct listing provenance", () => {
-  const compositions = { trendi: ".greenroom-stage", "way-in": ".path-waypoints", "forget-about-it": ".diary-entry", "preaching-to-the-choir": ".choir-arc", "old-dog": ".reading-desk", "teachers-pet": ".school-stepper", dreamcatcher: ".dream-phase" };
+test("seven worlds render distinct compositions, logo-led with no screenshots", () => {
+  const compositions = { trendi: ".greenroom-stage", "way-in": ".path-waypoints", "forget-about-it": ".diary-entry", "preaching-to-the-choir": ".loft", "old-dog": ".reading-desk", "teachers-pet": ".school-stepper", dreamcatcher: ".dream-phase" };
   for (const app of Object.values(appHomes)) {
     const $ = load(renderToStaticMarkup(createElement(appWorlds[app.slug])));
     assert.ok($(compositions[app.slug]).length);
     assert.equal($("h1").length, 1);
     assert.equal($("#pricing").length, 1);
-    assert.match($.text(), app.prerelease ? /From the submitted listing/ : /From the App Store listing/);
+    // Logos only (Blake, 2026-12-07): the hero logo stands in for every screenshot.
+    assert.equal($(".world-shot").length, 0);
+    assert.equal($(".world-logo img").length, 1);
     assert.doesNotMatch($.text(), /A look inside\.|Made to be used\.|Start here\./);
     if (app.prerelease) {
       assert.equal($("a[href*='apps.apple.com']").length, 0);
@@ -143,20 +145,15 @@ test("rejected imagery and claims cannot reappear in world output", () => {
   const render = (slug: keyof typeof appWorlds) => load(renderToStaticMarkup(createElement(appWorlds[slug])));
   const old = render("old-dog");
   assert.doesNotMatch(old.html(), /iphone-shot|Business|Courses planned/);
-  assert.ok(old("img[src*='shot-5-crop']").length);
   assert.equal(old(".catalog-cards article").length, 10);
   const dream = render("dreamcatcher");
-  // Only the real 2.0 App Store screenshots (WO-0153) may appear.
-  dream(".world-shot img").each((_, el) => assert.match(dream(el).attr("src")!, /v2-shot-[1-6]\.webp/));
-  assert.equal(dream(".world-shot").length, 6);
+  assert.equal(dream(".world-shot").length, 0);
   assert.equal(dream(".dream-hoop path").length, 8);
   assert.equal(dream(".dream-hoop polygon").length, 2);
   assert.equal(dream(".morning").length, 1);
   assert.doesNotMatch(dream.text(), /sleep quality|better sleep|dream meaning|No analytics|Face ID/);
   const school = render("teachers-pet");
   assert.doesNotMatch(school.text(), /1,273|318 units|52 courses|13 grade levels/);
-  assert.ok(school("img[src*='shot-1-crop']").length);
-  assert.ok(school("img[src*='shot-2-crop']").length);
   assert.match(school.text(), /one supervised check—not a mastery grade or proof of learning/);
   assert.doesNotMatch(render("trendi").text(), /Take Two|viral|auto-post/);
   assert.doesNotMatch(render("preaching-to-the-choir").text(), /unlock|premium|trial|nothing leaves the phone/i);
