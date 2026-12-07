@@ -2062,30 +2062,31 @@ body:has(.kw) > .koi-companion {
   .kw .mast__nav .btn { padding: 0.9rem 1.25rem; }
 }
 
-/* Books strip in the shipped band (site catch-up 2026-12-07). */
+/* Books strip in the shipped band (site catch-up 2026-12-07). Kept to one
+   short row so the shipped heading stays in view in the koi visual smoke. */
 .kw .books-strip {
-  margin-top: 1.6rem;
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
 }
-.kw .books-strip h3 {
-  font-size: 1.1rem;
-  margin: 0 0 0.8rem;
-}
-.kw .books-strip__row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 300px));
-  gap: 1rem;
+.kw .books-strip__label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0;
+  max-width: none;
 }
 .kw .book-card {
-  display: grid;
-  grid-template-columns: 84px 1fr;
-  gap: 0.9rem;
+  display: flex;
+  gap: 0.7rem;
   align-items: center;
   background: var(--glass);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--line-soft);
-  border-radius: var(--radius);
-  padding: 0.8rem;
+  border-radius: 12px;
+  padding: 0.45rem 0.9rem 0.45rem 0.45rem;
   color: var(--ink);
   text-decoration: none;
   transition: border-color 0.25s;
@@ -2095,27 +2096,16 @@ body:has(.kw) > .koi-companion {
   border-color: var(--line);
 }
 .kw .book-card img {
-  width: 84px;
+  width: 40px;
   height: auto;
-  border-radius: 6px;
+  border-radius: 4px;
 }
 .kw .book-card span {
   display: grid;
-  gap: 0.2rem;
-  font-size: 0.9rem;
+  font-size: 0.82rem;
   color: var(--dim);
 }
 .kw .book-card b {
   color: var(--ink);
-  font-size: 1rem;
-}
-.kw .books-strip__note {
-  font-size: 0.85rem;
-  color: var(--dim);
-  margin-top: 0.7rem;
-}
-@media (max-width: 640px) {
-  .kw .books-strip__row {
-    grid-template-columns: 1fr;
-  }
+  font-size: 0.92rem;
 }

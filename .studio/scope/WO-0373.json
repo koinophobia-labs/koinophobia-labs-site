@@ -1,0 +1,22 @@
+{
+  "wo": "WO-0373",
+  "owned": [
+    ".studio/scope/WO-0373.json",
+    "app/cash-cow/**",
+    "app/page.tsx",
+    "app/koi-world.css",
+    "app/sitemap.ts",
+    "app/shipped/page.tsx",
+    "components/studio/AnalyticsBridge.tsx",
+    "lib/dev/universe.ts",
+    "lib/products.ts",
+    "lib/releases.ts",
+    "lib/koi/journey.ts",
+    "lib/seo.ts",
+    "public/apps/cash-cow/**",
+    "public/apps/icons/cash-cow.webp",
+    "public/shinka/**",
+    "tests/analytics.test.ts",
+    "tests/products.test.ts"
+  ]
+}

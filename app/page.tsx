@@ -155,21 +155,18 @@ export default async function Home() {
                   <ProductCard key={product.slug} product={product} index={index} placement="home" />
                 ))}
               </div>
-              <div className="books-strip" aria-labelledby="books-title">
-                <h3 id="books-title">Also shipped: two manga on Kindle</h3>
-                <div className="books-strip__row">
-                  <Link className="book-card ai" href="/namaru-masakame" data-analytics="book_click" data-analytics-label="namaru">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src="/namaru/cover.webp" alt="Namaru Masakame, Vol. 1 cover" width={900} height={1350} loading="lazy" decoding="async" />
-                    <span><b>Namaru Masakame, Vol. 1</b> Read chapters 1 to 3 free</span>
-                  </Link>
-                  <a className="book-card ai" href="https://www.amazon.com/dp/B0HTW1MRLN" target="_blank" rel="noopener noreferrer" data-analytics="book_click" data-analytics-label="shinka">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src="/shinka/cover.webp" alt="SHINKA, Vol. 1 cover" width={900} height={1350} loading="lazy" decoding="async" />
-                    <span><b>SHINKA, Vol. 1</b> On Amazon Kindle</span>
-                  </a>
-                </div>
-                <p className="books-strip__note">Written by Blake Jihad Taylor. Art made with AI image tools from his scripts.</p>
+              <div className="books-strip" role="group" aria-label="Also shipped: two manga on Kindle">
+                <p className="books-strip__label">Also shipped: two manga on Kindle</p>
+                <Link className="book-card ai" href="/namaru-masakame" data-analytics="book_click" data-analytics-label="namaru">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/namaru/cover.webp" alt="Namaru Masakame, Vol. 1 cover" width={900} height={1350} loading="lazy" decoding="async" />
+                  <span><b>Namaru Masakame, Vol. 1</b> Read chapters 1 to 3 free</span>
+                </Link>
+                <a className="book-card ai" href="https://www.amazon.com/dp/B0HTW1MRLN" target="_blank" rel="noopener noreferrer" data-analytics="book_click" data-analytics-label="shinka">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/shinka/cover.webp" alt="SHINKA, Vol. 1 cover" width={900} height={1350} loading="lazy" decoding="async" />
+                  <span><b>SHINKA, Vol. 1</b> On Amazon Kindle</span>
+                </a>
               </div>
               <div className="kw__actions">
                 <Link className="kw__btn kw__btn--ghost ai" href="/shipped">
