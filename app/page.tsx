@@ -100,9 +100,9 @@ export default async function Home() {
                 <h1 id="surface-title">Nothing here stayed an idea.</h1>
                 <p className="kw__lede">
                   Koinophobia Labs is Blake Taylor, building apps, websites, and AI tools
-                  from first prototype to release. Five of those apps are on the App Store,
-                  including Old Dog, a Mac learning app. In the lab: a language model trained
-                  from scratch. Have a project in mind? Blake
+                  from first prototype to release. He has {shippedProducts.length} apps of his own on the App Store,
+                  from Old Dog, a Mac learning app, to Cash Cow, a farm game, plus a companion
+                  app built for a client and two manga on Kindle. Have a project in mind? Blake
                   builds for other people too.
                 </p>
                 <div className="kw__actions">
@@ -154,6 +154,22 @@ export default async function Home() {
                 {shipped.map((product, index) => (
                   <ProductCard key={product.slug} product={product} index={index} placement="home" />
                 ))}
+              </div>
+              <div className="books-strip" aria-labelledby="books-title">
+                <h3 id="books-title">Also shipped: two manga on Kindle</h3>
+                <div className="books-strip__row">
+                  <Link className="book-card ai" href="/namaru-masakame" data-analytics="book_click" data-analytics-label="namaru">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src="/namaru/cover.webp" alt="Namaru Masakame, Vol. 1 cover" width={900} height={1350} loading="lazy" decoding="async" />
+                    <span><b>Namaru Masakame, Vol. 1</b> Read chapters 1 to 3 free</span>
+                  </Link>
+                  <a className="book-card ai" href="https://www.amazon.com/dp/B0HTW1MRLN" target="_blank" rel="noopener noreferrer" data-analytics="book_click" data-analytics-label="shinka">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src="/shinka/cover.webp" alt="SHINKA, Vol. 1 cover" width={900} height={1350} loading="lazy" decoding="async" />
+                    <span><b>SHINKA, Vol. 1</b> On Amazon Kindle</span>
+                  </a>
+                </div>
+                <p className="books-strip__note">Written by Blake Jihad Taylor. Art made with AI image tools from his scripts.</p>
               </div>
               <div className="kw__actions">
                 <Link className="kw__btn kw__btn--ghost ai" href="/shipped">
@@ -210,7 +226,7 @@ export default async function Home() {
                 </div>
                 <div>
                   <p className="kw__kicker">Blake Taylor · founder</p>
-                  <h2 id="blake-title">Laid off in July. Five apps on the App Store now.</h2>
+                  <h2 id="blake-title">Laid off in July. {shippedProducts.length + 1} apps on the App Store now.</h2>
                   <p className="voice">&ldquo;The simulator votes. The device decides.&rdquo;</p>
                   <p>
                     Blake Taylor spent three years inside sportsbook operations in the sports-betting market, where

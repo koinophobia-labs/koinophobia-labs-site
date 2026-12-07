@@ -1,6 +1,6 @@
 import { appHomes } from "@/lib/app-homes";
 import { priceLine } from "@/lib/app-prices";
-import { dreamcatcherRelease, forgetRelease, oldDogRelease, preachingRelease, trendiRelease, teachersPetRelease, wayInRelease } from "@/lib/releases";
+import { cashCowRelease, dreamcatcherRelease, forgetRelease, oldDogRelease, preachingRelease, trendiRelease, teachersPetRelease, wayInRelease } from "@/lib/releases";
 import {
   getProduct,
   products as universe,
@@ -75,6 +75,30 @@ export type SiteMeta = {
     secondaryAction?: { label: string; href: string; external?: boolean };
   };
 };
+
+// Cash Cow is shipped without an app-world page; its page is app/cash-cow/page.tsx.
+// Prices: public App Store listing, read 2026-12-07.
+export const cashCowPurchases = [
+  { name: "100 Cow Coins", amount: "1.99" },
+  { name: "300 Cow Coins", amount: "4.99" },
+  { name: "600 Cow Coins", amount: "7.99" },
+  { name: "1,200 Cow Coins", amount: "14.99" },
+  { name: "Cow Pack Ticket", amount: "1.99" },
+  { name: "5 Cow Pack Tickets", amount: "7.99" },
+  { name: "The Cow of all Cows", amount: "4.99" },
+  { name: "Clover Spring", amount: "3.99" },
+  { name: "Breezy Mill", amount: "3.99" },
+  { name: "Grand Clover Statue", amount: "4.99" },
+] as const;
+export const cashCowPriceLine = "Free to download · optional in-app purchases from $1.99";
+export const cashCowScreens: Screen[] = [
+  { src: "/apps/cash-cow/v1-shot-1.webp", alt: "Cash Cow: the ranch, with the herd and the dairy" },
+  { src: "/apps/cash-cow/v1-shot-2.webp", alt: "Cash Cow: the shop, with pack odds shown before you buy" },
+  { src: "/apps/cash-cow/v1-shot-3.webp", alt: "Cash Cow: three new cows from one pack" },
+  { src: "/apps/cash-cow/v1-shot-4.webp", alt: "Cash Cow: the Cow book of discovered cows" },
+  { src: "/apps/cash-cow/v1-shot-5.webp", alt: "Cash Cow: the Clover County Fair" },
+  { src: "/apps/cash-cow/v1-shot-6.webp", alt: "Cash Cow: moving to the next valley with Heritage" },
+];
 
 const site: Record<string, SiteMeta> = {
   dreamcatcher: {
@@ -233,6 +257,17 @@ const site: Record<string, SiteMeta> = {
       { src: "/proof/you-know-ball/mobile-play.png", alt: "You Know Ball web demo on a phone: a take, a counter, a score" },
     ],
   },
+  "cash-cow": {
+    section: "shipped",
+    href: "/cash-cow",
+    blurb:
+      "A warm farm game for iPhone and iPad. Collect 34 cows with personality, run a little dairy, and take your best cow to the county fair. No login.",
+    platforms: "iPhone · iPad",
+    chip: cashCowPriceLine,
+    notYetShort: "",
+    screens: cashCowScreens,
+    appStore: { ...cashCowRelease, priceLine: cashCowPriceLine },
+  },
   "old-dog": {
     section: "shipped",
     href: "/old-dog",
@@ -271,6 +306,7 @@ const ordered = [
   "old-dog",
   "preaching-to-the-choir",
   "dreamcatcher",
+  "cash-cow",
 ];
 
 export const siteProducts: SiteProduct[] = ordered.map((slug) => {

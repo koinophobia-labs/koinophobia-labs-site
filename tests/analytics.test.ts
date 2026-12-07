@@ -17,9 +17,9 @@ const walk = (dir: string): string[] =>
 
 const sources = [...walk("app"), ...walk("components"), ...walk("lib")].map((file) => [file, read(file)] as const);
 
-test("the bridge declares exactly sixteen events", () => {
-  assert.equal(ANALYTICS_EVENTS.length, 16);
-  assert.equal(new Set(ANALYTICS_EVENTS).size, 16);
+test("the bridge declares exactly seventeen events", () => {
+  assert.equal(ANALYTICS_EVENTS.length, 17);
+  assert.equal(new Set(ANALYTICS_EVENTS).size, 17);
 });
 
 test("every declared event is fired somewhere on the site", () => {

@@ -47,3 +47,11 @@ export const teachersPetRelease = {
   verifiedAt: "2026-11-10",
   releasedAt: "2026-11-06",
 } as const;
+
+// Site catch-up 2026-12-07: public Apple lookup for app 6833694330 (artist 1896645191) checked 2026-12-07.
+export const cashCowRelease = {
+  url: "https://apps.apple.com/us/app/cash-cow-dairy-empire/id6833694330",
+  version: "1.0",
+  verifiedAt: "2026-12-07",
+  releasedAt: "2026-12-03",
+} as const;

@@ -2061,3 +2061,61 @@ body:has(.kw) > .koi-companion {
   .kw .mast__nav a { padding: 0.4rem 0; }
   .kw .mast__nav .btn { padding: 0.9rem 1.25rem; }
 }
+
+/* Books strip in the shipped band (site catch-up 2026-12-07). */
+.kw .books-strip {
+  margin-top: 1.6rem;
+}
+.kw .books-strip h3 {
+  font-size: 1.1rem;
+  margin: 0 0 0.8rem;
+}
+.kw .books-strip__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 300px));
+  gap: 1rem;
+}
+.kw .book-card {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 0.9rem;
+  align-items: center;
+  background: var(--glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  padding: 0.8rem;
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.25s;
+}
+.kw .book-card:hover,
+.kw .book-card:focus-visible {
+  border-color: var(--line);
+}
+.kw .book-card img {
+  width: 84px;
+  height: auto;
+  border-radius: 6px;
+}
+.kw .book-card span {
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.9rem;
+  color: var(--dim);
+}
+.kw .book-card b {
+  color: var(--ink);
+  font-size: 1rem;
+}
+.kw .books-strip__note {
+  font-size: 0.85rem;
+  color: var(--dim);
+  margin-top: 0.7rem;
+}
+@media (max-width: 640px) {
+  .kw .books-strip__row {
+    grid-template-columns: 1fr;
+  }
+}

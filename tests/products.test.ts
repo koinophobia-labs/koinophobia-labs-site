@@ -22,7 +22,7 @@ const exists = (rel: string) => fs.existsSync(path.join(root, rel));
 const read = (rel: string) => fs.readFileSync(path.join(root, rel), "utf8");
 
 test("every shipped product is public in the registry, links to the App Store, and uses only authentic screens", () => {
-  assert.equal(shippedProducts.length, 7);
+  assert.equal(shippedProducts.length, 8);
   for (const product of shippedProducts) {
     assert.equal(product.stage, "public", `${product.name} is shipped but not stage public`);
     assert.equal(product.reach, "public");
@@ -35,7 +35,7 @@ test("every shipped product is public in the registry, links to the App Store, a
     }
     if (product.href.startsWith("/")) {
       assert.ok(product.screens.length >= 1, `${product.name} shows no authentic screenshot`);
-      assert.ok(product.page || Object.values(appHomes).some(app => `/${app.slug}` === product.href), `${product.name} has no page copy`);
+      assert.ok(product.page || Object.values(appHomes).some(app => `/${app.slug}` === product.href) || exists(`app${product.href}/page.tsx`), `${product.name} has no page copy`);
       assert.ok(exists(`app${product.href}/page.tsx`), `${product.href} has no route`);
     } else {
       assert.equal(product.href, product.appStore!.url, "listing-only cards open the verified store listing");
