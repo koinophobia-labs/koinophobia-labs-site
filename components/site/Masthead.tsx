@@ -6,8 +6,8 @@ import { useEffect, useRef, useState } from "react";
 import { NAV } from "@/lib/nav";
 
 /**
- * Five words and one button. Becomes glass after 80px of scroll and never
- * hides on scroll down. On phones the five collapse into a bottom sheet; the
+ * Four words and one button. Becomes glass after 80px of scroll and never
+ * hides on scroll down. On phones the four collapse into a bottom sheet; the
  * button moves into the sheet and the sticky bar.
  */
 export default function Masthead({ current }: { current?: string }) {

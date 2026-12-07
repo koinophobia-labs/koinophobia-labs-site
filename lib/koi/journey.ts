@@ -195,6 +195,10 @@ const pose = (
   blur: number,
 ): KoiPose => ({ x, y, scale, rotate, depth, opacity, blur });
 
+// One koi, one continuous swim (Blake, 2026-12-07: "no visible cuts").
+// Every destination plays the surface loop, whose first and last frames match,
+// so the fish never fades out to swap footage; each band only moves its pose.
+// The other clips stay in CLIPS for posters and the asset manifest.
 export const DESTINATIONS: Destination[] = [
   {
     id: "surface",
@@ -203,7 +207,6 @@ export const DESTINATIONS: Destination[] = [
     marker: "00",
     hint: "What Koinophobia Labs is and what it has shipped",
     clip: "surface",
-    transitionClip: "pass",
     band: { desktop: 2.4, mobile: 1.45 },
     pose: {
       arrive: pose(0.24, -0.1, 1.3, -2, 0.32, 0.94, 1.8),
@@ -223,8 +226,7 @@ export const DESTINATIONS: Destination[] = [
     label: "Shipped",
     marker: "01",
     hint: "Eight apps on the App Store, built by one person",
-    clip: "duo",
-    transitionClip: "separate",
+    clip: "surface",
     band: { desktop: 2.75, mobile: 1.3 },
     pose: {
       arrive: pose(-0.4, 0.2, 1.24, 2, 0.24, 0.9, 1.6),
@@ -244,7 +246,7 @@ export const DESTINATIONS: Destination[] = [
     label: "Lab",
     marker: "02",
     hint: "Experiments at their real stage, with receipts",
-    clip: "lattice",
+    clip: "surface",
     band: { desktop: 2.6, mobile: 1.3 },
     pose: {
       arrive: pose(0.42, -0.3, 1.3, -4, 0.3, 0.9, 1.8),
@@ -264,7 +266,7 @@ export const DESTINATIONS: Destination[] = [
     label: "Blake",
     marker: "03",
     hint: "The builder behind the studio",
-    clip: "still",
+    clip: "surface",
     band: { desktop: 2.3, mobile: 1.3 },
     pose: {
       arrive: pose(-0.46, -0.1, 1.18, 0, 0.2, 0.9, 1.6),
@@ -284,7 +286,7 @@ export const DESTINATIONS: Destination[] = [
     label: "Work with me",
     marker: "04",
     hint: "Three ways to hire the studio",
-    clip: "work",
+    clip: "surface",
     band: { desktop: 2.6, mobile: 1.3 },
     pose: {
       arrive: pose(0.3, 0.3, 1.26, 3, 0.36, 0.9, 1.8),
@@ -304,7 +306,7 @@ export const DESTINATIONS: Destination[] = [
     label: "Start",
     marker: "05",
     hint: "Start a project or email Blake",
-    clip: "open",
+    clip: "surface",
     band: { desktop: 2.4, mobile: 1.35 },
     pose: {
       arrive: pose(0.12, -0.34, 1.3, 0, 0.2, 0.92, 1.9),

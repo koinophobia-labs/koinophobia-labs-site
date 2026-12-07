@@ -582,7 +582,9 @@ export default function KoiWorld() {
           : CLIPS[mountedKey].duration;
         const time = video.currentTime;
         const edge = Math.min(time, duration - time);
-        loopFade = 0.45 + 0.55 * smooth(clamp(edge / LOOP_FADE));
+        // The surface loop's first and last frames match, so only a whisper
+        // of a dip is needed at the seam; a deep dip read as a cut.
+        loopFade = 0.9 + 0.1 * smooth(clamp(edge / LOOP_FADE));
       }
 
       // --- Publish the composition -----------------------------------------

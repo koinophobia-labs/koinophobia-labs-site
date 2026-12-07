@@ -1,0 +1,65 @@
+/**
+ * Blake's manga, one entry per book. The /manga hub lists them like the
+ * Shipped page lists apps, and each book has its own page. Store copy is the
+ * book's own published description; Claude never writes the books' prose.
+ */
+import { NAMARU_DESCRIPTION, NAMARU_PATH, NAMARU_STORES, type NamaruStore } from "@/lib/namaru";
+
+export const MANGA_PATH = "/manga";
+export const SHINKA_PATH = "/shinka";
+
+export type MangaStore = NamaruStore;
+
+export type Manga = {
+  slug: "namaru" | "shinka";
+  title: string;
+  volume: string;
+  href: string;
+  cover: string;
+  coverAlt: string;
+  genre: string;
+  hook: string;
+  extra: string | null;
+  stores: MangaStore[];
+};
+
+export const SHINKA_STORES: MangaStore[] = [
+  { name: "Amazon Kindle", format: "eBook · $4.99", url: "https://www.amazon.com/dp/B0HTW1MRLN", status: "Available" },
+  { name: "Amazon", format: "Paperback · $29.99", url: null, status: "Coming soon" },
+];
+
+/** SHINKA's Amazon description, as published. */
+export const SHINKA_DESCRIPTION = [
+  "At Shinka, the most expensive school in the world, one board ranks every student, and everyone steers by number one. For as long as anyone can remember, that's been Li Azaname: kind, brilliant, untouchable.",
+  "On the first day of the new year, Li is found dead.",
+  "Six names are left at the top of the board, and every one of them just moved up. Kim, the quiet Medicine genius who was always number two. Asahi, who found the body. Akira, who trusts no one. Yuna, Jun and Bo, who all swear they're only trying to help.",
+  "The school wants it kept quiet. A powerful alumnus wants it solved, and whoever names the killer gets the work-study everyone wants. On a campus where everyone was raised to be first, nobody is sure who would kill for it.",
+  "SHINKA: Number One Is Dead, Vol. 1 is a full-color manga mystery about ambition, friendship, and what people will do to finally be number one.",
+];
+
+export const MANGA: Manga[] = [
+  {
+    slug: "shinka",
+    title: "SHINKA: Number One Is Dead",
+    volume: "Vol. 1",
+    href: SHINKA_PATH,
+    cover: "/shinka/cover.webp",
+    coverAlt: "SHINKA: Number One Is Dead, Vol. 1 cover",
+    genre: "Full-color mystery",
+    hook: SHINKA_DESCRIPTION[1],
+    extra: null,
+    stores: SHINKA_STORES,
+  },
+  {
+    slug: "namaru",
+    title: "Namaru Masakame",
+    volume: "Vol. 1",
+    href: NAMARU_PATH,
+    cover: "/namaru/cover.webp",
+    coverAlt: "Namaru Masakame, Vol. 1 cover",
+    genre: "Action",
+    hook: NAMARU_DESCRIPTION[0],
+    extra: "Read chapters 1 to 3 free",
+    stores: NAMARU_STORES,
+  },
+];

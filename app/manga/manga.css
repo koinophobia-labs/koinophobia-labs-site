@@ -1,0 +1,50 @@
+.manga-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.mcard {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40% minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--glass);
+  transition: border-color 0.2s, background 0.2s;
+}
+.mcard:hover { border-color: var(--live-deep); background: var(--glass-strong); }
+.mcard__cover { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.mcard__cover:focus-visible { outline: 2px solid var(--live); outline-offset: 2px; }
+.mcard__art {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+.mcard__txt { display: flex; flex-direction: column; gap: 0.6rem; min-width: 0; }
+.mcard h2 { margin: 0; font-size: clamp(1.2rem, 2.2vw, 1.6rem); line-height: 1.15; }
+.mcard p { margin: 0; color: var(--dim); }
+.mcard__extra { color: var(--live); font-weight: 600; font-size: 0.9rem; }
+.mcard__buy {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+  width: fit-content;
+  padding: 8px 12px;
+  border: 1px solid var(--live-deep);
+  border-radius: 10px;
+  color: var(--ink);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+.mcard__buy:hover, .mcard__buy:focus-visible { background: var(--glass-strong); }
+
+@media (max-width: 860px) {
+  .manga-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .mcard { grid-template-columns: 1fr; }
+  .mcard__art { max-width: 220px; }
+}
