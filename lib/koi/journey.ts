@@ -207,7 +207,7 @@ export const DESTINATIONS: Destination[] = [
     marker: "00",
     hint: "What Koinophobia Labs is and what it has shipped",
     clip: "surface",
-    band: { desktop: 1.8, mobile: 1.45 },
+    band: { desktop: 2.4, mobile: 1.45 },
     pose: {
       arrive: pose(0.24, -0.1, 1.3, -2, 0.32, 0.94, 1.8),
       hold: pose(0.18, -0.04, 1.18, 0, 0.28, 1, 0.4),
@@ -247,7 +247,7 @@ export const DESTINATIONS: Destination[] = [
     marker: "02",
     hint: "Experiments at their real stage, with receipts",
     clip: "surface",
-    band: { desktop: 1.8, mobile: 1.3 },
+    band: { desktop: 2.2, mobile: 1.3 },
     pose: {
       arrive: pose(0.42, -0.3, 1.3, -4, 0.3, 0.9, 1.8),
       hold: pose(0.4, 0.02, 1.18, -3, 0.24, 1, 0.5),
