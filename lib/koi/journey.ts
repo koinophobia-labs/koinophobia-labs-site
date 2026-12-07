@@ -207,7 +207,7 @@ export const DESTINATIONS: Destination[] = [
     marker: "00",
     hint: "What Koinophobia Labs is and what it has shipped",
     clip: "surface",
-    band: { desktop: 2.4, mobile: 1.45 },
+    band: { desktop: 1.8, mobile: 1.45 },
     pose: {
       arrive: pose(0.24, -0.1, 1.3, -2, 0.32, 0.94, 1.8),
       hold: pose(0.18, -0.04, 1.18, 0, 0.28, 1, 0.4),
@@ -247,7 +247,7 @@ export const DESTINATIONS: Destination[] = [
     marker: "02",
     hint: "Experiments at their real stage, with receipts",
     clip: "surface",
-    band: { desktop: 2.6, mobile: 1.3 },
+    band: { desktop: 1.8, mobile: 1.3 },
     pose: {
       arrive: pose(0.42, -0.3, 1.3, -4, 0.3, 0.9, 1.8),
       hold: pose(0.4, 0.02, 1.18, -3, 0.24, 1, 0.5),
@@ -267,11 +267,11 @@ export const DESTINATIONS: Destination[] = [
     marker: "03",
     hint: "The builder behind the studio",
     clip: "surface",
-    band: { desktop: 2.3, mobile: 1.3 },
+    band: { desktop: 1.7, mobile: 1.3 },
     pose: {
-      arrive: pose(-0.46, -0.1, 1.18, 0, 0.2, 0.9, 1.6),
-      hold: pose(-0.44, -0.06, 1.1, 0, 0.16, 1, 0.5),
-      depart: pose(-0.4, 0.1, 1.16, 1, 0.3, 0.96, 0.7),
+      arrive: pose(0.46, -0.1, 1.18, 0, 0.2, 0.9, 1.6),
+      hold: pose(0.5, -0.06, 1.1, 0, 0.16, 1, 0.5),
+      depart: pose(0.42, 0.1, 1.16, 1, 0.3, 0.96, 0.7),
     },
     poseMobile: {
       arrive: pose(0, -0.58, 1.1, 0, 0.2, 0.9, 1.6),
@@ -287,7 +287,7 @@ export const DESTINATIONS: Destination[] = [
     marker: "04",
     hint: "Three ways to hire the studio",
     clip: "surface",
-    band: { desktop: 2.6, mobile: 1.3 },
+    band: { desktop: 1.8, mobile: 1.3 },
     pose: {
       arrive: pose(0.3, 0.3, 1.26, 3, 0.36, 0.9, 1.8),
       hold: pose(0.06, 0.22, 1.18, 0, 0.3, 1, 0.5),
@@ -307,7 +307,7 @@ export const DESTINATIONS: Destination[] = [
     marker: "05",
     hint: "Start a project or email Blake",
     clip: "surface",
-    band: { desktop: 2.4, mobile: 1.35 },
+    band: { desktop: 1.8, mobile: 1.35 },
     pose: {
       arrive: pose(0.12, -0.34, 1.3, 0, 0.2, 0.92, 1.9),
       hold: pose(0.08, -0.4, 1.2, 0, 0.16, 1, 0.5),
