@@ -19,7 +19,7 @@ import { getProduct, type Evidence } from "@/lib/dev/universe";
 // records — delivery logs, merged PRs, health endpoints, session reports. The
 // /log page says so. Newest first. Bump `logLastUpdated` by hand.
 
-export const logLastUpdated = "September 14, 2026";
+export const logLastUpdated = "December 7, 2026";
 
 export type LogKind = "release" | "defect" | "decision" | "milestone" | "lesson";
 
@@ -53,6 +53,34 @@ export type LogEntry = {
 };
 
 export const logEntries: LogEntry[] = [
+  {
+    slug: "manga-pages-and-eight-apps",
+    date: "2026-12-07",
+    title: "The manga get their own pages, and the site counts eight apps",
+    product: "site",
+    kind: "release",
+    what: "Five pull requests landed on main in one day. Cash Cow got its own page and both manga joined the home page (#121). Every app card and app page now shows the app's own logo instead of screenshots (#122, #123). /manga lists both books, SHINKA got its own page next to Namaru's, the navigation became Apps, Manga, Work with me and About, and the koi now swims one continuous clip with no cuts between sections (#124). A screen-by-screen look at the live site then fixed a typo, three app counts that disagreed, the koi swimming behind the builder's bio, and sections that held for two screens before moving (#125).",
+    why: "The site had fallen behind the work: it said five apps while eight were on the store, and the two manga had no home of their own.",
+    next: "Add SHINKA's paperback to its page when the listing goes live. Keep this log current instead of letting it sit at September.",
+    evidence: [
+      { claim: "All five changes merged to main", source: "https://github.com/koinophobia-labs/koinophobia-labs-site/pulls?q=is%3Apr+is%3Amerged: #121 (03fbd9d), #122 (f820074), #123 (77ad482), #124 (867b77b), #125 (19fb0f7), 2026-12-07" },
+      { claim: "The manga pages are live", source: "https://koinophobialabs.com/manga and https://koinophobialabs.com/shinka, checked 2026-12-07" },
+      { claim: "SHINKA is on Kindle", source: "https://www.amazon.com/dp/B0HTW1MRLN, live 2026-12-07" },
+    ],
+  },
+  {
+    slug: "cash-cow-released",
+    date: "2026-12-03",
+    title: "Cash Cow: Dairy Empire 1.0 released on the App Store",
+    product: "cash-cow",
+    kind: "release",
+    what: "Cash Cow: Dairy Empire, a farm and card-collecting game for iPhone and iPad, went public on the App Store at version 1.0, free to download with optional in-app purchases.",
+    why: "It is the eighth app of Blake's own on the store.",
+    next: "Watch the first weeks of downloads and purchases before planning 1.1.",
+    evidence: [
+      { claim: "Cash Cow is public on the App Store", source: "https://apps.apple.com/us/app/cash-cow-dairy-empire/id6833694330 — version 1.0, released 2026-12-03, checked 2026-12-07" },
+    ],
+  },
   {
     slug: "launch-day-corrections",
     date: "2026-09-14",
