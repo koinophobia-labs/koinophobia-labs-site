@@ -1,24 +1,14 @@
 .cc-hero {
   display: grid;
-  grid-template-columns: 140px 1fr;
+  grid-template-columns: 220px 1fr;
   gap: var(--s-6);
   align-items: center;
   padding-top: var(--s-6);
 }
-.cc-icon { width: 140px; height: auto; border-radius: 30px; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45); }
+.cc-icon { width: 220px; height: auto; border-radius: 30px; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45); }
 .cc-hero h1 { margin: var(--s-2) 0 var(--s-3); }
 .cc-hero .lede { margin: 0 0 var(--s-4); }
 .cc-store { width: fit-content; }
-.cc-shots {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(180px, 220px);
-  gap: var(--s-3);
-  overflow-x: auto;
-  padding: var(--s-6) 0 var(--s-3);
-  scroll-snap-type: x mandatory;
-}
-.cc-shots img { width: 100%; height: auto; border-radius: 22px; border: 1px solid var(--line); scroll-snap-align: start; }
 .cc-features, .cc-pricing { padding-top: var(--s-6); }
 .cc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--s-3); margin-top: var(--s-4); }
 .cc-grid article { border: 1px solid var(--line); border-radius: var(--radius); background: var(--glass); padding: var(--s-4); }

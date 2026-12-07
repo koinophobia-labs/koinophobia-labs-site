@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Masthead from "@/components/site/Masthead";
 import SiteFooter from "@/components/site/SiteFooter";
-import { cashCowPurchases, cashCowScreens } from "@/lib/products";
+import { cashCowPurchases } from "@/lib/products";
 import { cashCowRelease } from "@/lib/releases";
 import { STUDIO_URL } from "@/lib/seo";
 import "./cash-cow.css";
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     url: `${STUDIO_URL}/cash-cow`,
     title: `${title} · Koinophobia Labs`,
     description,
-    images: [{ url: "/apps/cash-cow/v1-shot-1.webp", width: 600, height: 1304, alt: cashCowScreens[0].alt }],
+    images: [{ url: "/apps/icons/cash-cow.webp", width: 512, height: 512, alt: "Cash Cow app icon" }],
   },
 };
 
@@ -37,7 +37,7 @@ export default function CashCowPage() {
       <main className="shell page">
         <header className="cc-hero">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/apps/icons/cash-cow.webp" alt="Cash Cow app icon" width={512} height={512} className="cc-icon" />
+          <img src="/apps/icons/cash-cow.webp" alt="Cash Cow app icon" width={512} height={512} className="cc-icon" fetchPriority="high" />
           <div>
             <p className="k s">
               <b>Game</b> · iPhone and iPad · Rated 13+
@@ -49,13 +49,6 @@ export default function CashCowPage() {
             </a>
           </div>
         </header>
-
-        <section aria-label="Screens from the app" className="cc-shots">
-          {cashCowScreens.map((shot) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={shot.src} src={shot.src} alt={shot.alt} width={600} height={1304} loading="lazy" decoding="async" />
-          ))}
-        </section>
 
         <section aria-labelledby="cc-features" className="cc-features">
           <h2 id="cc-features" className="s">Welcome to Clover County.</h2>

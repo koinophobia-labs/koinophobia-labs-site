@@ -1,0 +1,10 @@
+{
+  "wo": "WO-0375",
+  "owned": [
+    ".studio/scope/WO-0375.json",
+    "components/apps/**",
+    "app/cash-cow/**",
+    "lib/products.ts",
+    "tests/**"
+  ]
+}

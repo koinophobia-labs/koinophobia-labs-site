@@ -15,6 +15,10 @@ export const worldSources: Record<AppSlug, string> = {
 export function Icon({slug, size = 88}: {slug:AppSlug; size?:number}) {
   return <Image className="world-icon" src={`/apps/${slug}/icon.png`} alt={`${appHomes[slug].name} app icon`} width={size} height={size} sizes={`${size}px`} />;
 }
+/** Logos only on app pages (Blake, 2026-12-07): the big hero logo stands where the hero screenshot was. */
+export function HeroLogo({slug, size = 240}: {slug:AppSlug; size?:number}) {
+  return <div className="world-logo"><Image className="world-icon" src={`/apps/${slug}/icon.png`} alt={`${appHomes[slug].name} app icon`} width={size} height={size} sizes={`${size}px`} priority /></div>;
+}
 export function StoreAction({slug}: {slug:AppSlug}) {
   const app = appHomes[slug];
   return <div className="world-action">
