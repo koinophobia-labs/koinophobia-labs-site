@@ -5,6 +5,7 @@ import { createElement } from "react";
 import { liveListings, withLiveListing } from "@/lib/app-store";
 import { shippedProducts } from "@/lib/products";
 import { nowEntries } from "@/components/site/NowStrip";
+import { logEntries } from "@/lib/dev/log";
 import EvidenceDetails from "@/components/site/EvidenceDetails";
 
 test("separate product lookups do not reuse the first product's cached result", async () => {
@@ -29,9 +30,12 @@ test("separate product lookups do not reuse the first product's cached result", 
 });
 
 test("same-day log milestones preserve the recorded release order", () => {
-  assert.equal(nowEntries[0].slug, "launch-day-corrections");
-  assert.equal(nowEntries[1].slug, "one-studio-rebuild-live");
-  assert.equal(nowEntries[2].slug, "one-studio-rebuild-pull-request");
+  assert.equal(nowEntries[0].slug, "manga-pages-and-eight-apps");
+  assert.equal(nowEntries[1].slug, "cash-cow-released");
+  // Same-day entries keep their recorded order wherever they appear.
+  const order = logEntries.map((entry) => entry.slug);
+  assert.ok(order.indexOf("launch-day-corrections") < order.indexOf("one-studio-rebuild-live"));
+  assert.ok(order.indexOf("one-studio-rebuild-live") < order.indexOf("one-studio-rebuild-pull-request"));
 });
 
 test("evidence links explicit URLs without inventing links for local files", () => {
