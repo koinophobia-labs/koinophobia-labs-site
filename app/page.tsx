@@ -6,6 +6,7 @@ import KoiWorld from "@/components/koi/KoiWorld";
 import WaterText from "@/components/koi/WaterText";
 import { LabCard, ProductCard } from "@/components/site/Cards";
 import Masthead from "@/components/site/Masthead";
+import StudioMark from "@/components/brand/StudioMark";
 import NowStrip from "@/components/site/NowStrip";
 import StickyStart from "@/components/site/StickyStart";
 import { CLIPS, DESTINATIONS } from "@/lib/koi/journey";
@@ -321,7 +322,7 @@ export default async function Home() {
               </a>
 
               <footer className="kw__footer">
-                <span>Koinophobia Labs · Chicago</span>
+                <span className="kw__footer-brand"><StudioMark size={64} />Koinophobia Labs · Chicago</span>
                 <nav aria-label="Footer">
                   <Link href="/shipped">Apps</Link>
                   <Link href="/manga">Manga</Link>

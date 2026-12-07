@@ -3,6 +3,7 @@ import Link from "next/link";
 import SharedPlanView from "./SharedPlanView";
 import { ITS_A_DATE_OG_IMAGE } from "@/lib/its-a-date";
 import { ITS_A_DATE_PLAN_URL } from "@/lib/its-a-date-share";
+import StudioMark from "@/components/brand/StudioMark";
 
 const title = "A date plan for you";
 const description = "Heart the stops you love, add a word, and send it back. Planned with It's a Date.";
@@ -35,7 +36,7 @@ export default function ItsADatePlanPage() {
   return <div className="iad-page iad-page--plan">
     <main className="iad-plan">
       <SharedPlanView />
-      <p className="iad-page__studio">From <Link href="/">Koinophobia Labs</Link></p>
+      <p className="iad-page__studio"><Link className="iad-studio-link" href="/" aria-label="From Koinophobia Labs, home"><StudioMark size={32} /><span>From Koinophobia Labs</span></Link></p>
     </main>
   </div>;
 }

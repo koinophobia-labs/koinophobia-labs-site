@@ -8,6 +8,7 @@ import {
   ITS_A_DATE_URL,
 } from "@/lib/its-a-date";
 import { cities } from "@/lib/its-a-date-ideas";
+import StudioMark from "@/components/brand/StudioMark";
 
 const title = "It's a Date: your wingman for real dates";
 const description = "Find your vibe in a few pictures, slide to change tonight's plan, and go to spots we'd send a friend to. A date planner for two.";
@@ -74,7 +75,7 @@ export default function ItsADatePage() {
       </nav>
 
       <ItsADateCtaBand page={PAGE} title="Plan your next date." />
-      <p className="iad-page__studio iad-land__studio">From <Link href="/">Koinophobia Labs</Link></p>
+      <p className="iad-page__studio iad-land__studio"><Link className="iad-studio-link" href="/" aria-label="From Koinophobia Labs, home"><StudioMark size={32} /><span>From Koinophobia Labs</span></Link></p>
     </main>
   </div>;
 }

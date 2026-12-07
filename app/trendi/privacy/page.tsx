@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import StudioLink from "@/components/brand/StudioLink";
 
 const privacyEmail = "koinophobia999@gmail.com";
 
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
 export default function TrendiPrivacyPage() {
   return (
     <main className="legal-page">
+    <StudioLink />
       <Link className="legal-back" href="/trendi">
         ← Trendi
       </Link>

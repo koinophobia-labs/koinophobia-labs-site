@@ -4,6 +4,7 @@ import { ItsADateCtaBand } from "@/components/its-a-date/ItsADateCta";
 import { ITS_A_DATE_PATH } from "@/lib/its-a-date";
 import { cities, GROUPS, IDEAS_DESCRIPTION, IDEAS_PATH, IDEAS_TITLE } from "@/lib/its-a-date-ideas";
 import { STUDIO_URL } from "@/lib/seo";
+import StudioMark from "@/components/brand/StudioMark";
 
 const PAGE = "ideas";
 const url = `${STUDIO_URL}${IDEAS_PATH}`;
@@ -63,7 +64,7 @@ export default function IdeasIndexPage() {
       </ul>
 
       <ItsADateCtaBand page={PAGE} />
-      <p className="iad-page__studio iad-land__studio">From <Link href="/">Koinophobia Labs</Link></p>
+      <p className="iad-page__studio iad-land__studio"><Link className="iad-studio-link" href="/" aria-label="From Koinophobia Labs, home"><StudioMark size={32} /><span>From Koinophobia Labs</span></Link></p>
     </main>
   </div>;
 }
