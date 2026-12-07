@@ -12,7 +12,7 @@ export function DeviceFrame({ src, alt, priority }: { src: string; alt: string; 
 }
 
 /**
- * A shipped product, with its official icon on the homepage. The card links to the product
+ * A shipped product, with its official App Store icon. The card links to the product
  * page; the App Store badge is its own link and stops propagation.
  */
 export function ProductCard({
@@ -29,7 +29,9 @@ export function ProductCard({
   listingOnly?: boolean;
 }) {
   const screen = product.screens[0];
-  const showIcon = placement === "home";
+  // Every shipped app card shows its official App Store icon (Blake, 2026-12-07:
+  // "app logos instead of the app screenshot"); screens stay on product pages.
+  const showIcon = true;
   // A stretched link covers the card; the App Store badge sits above it as
   // its own anchor. Two links, never nested, both keyboard-reachable.
   return (
