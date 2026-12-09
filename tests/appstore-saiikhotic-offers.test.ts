@@ -16,6 +16,10 @@ const FAI_OLD='SAIIKHOTIC 10 percent first month';
 const FAI_LIVE='SAIIKHOTIC FAI monthly 3.99 first month';
 const YEAR='SAIIKHOTICYEAR 10 percent first year';
 const YEAR_ONE_TIME='SAIIKHOTICYEAR 10 percent one-time';
+// 2026-12-09: the 25/15 offers replaced the 10% ones; the codes moved to these.
+const MONTH25='SAIIKHOTIC 25 percent first month';
+const YEAR15='SAIIKHOTICYEAR 15 percent first year';
+const YEAR15_ONE_TIME='SAIIKHOTICYEAR 15 percent one-time';
 const purchase=Date.parse('2026-11-20T12:00:00Z');
 const appleType={subscription:'Auto-Renewable Subscription',one_time:'Non-Consumable',non_renewing:'Non-Renewing Subscription',consumable:'Consumable'} as const;
 
@@ -63,9 +67,15 @@ async function proceedsPaths(e:VerifiedEvent) {
 }
 
 test('FAI monthly sale on the live SAIIKHOTIC offer is attributed to Messiah at 25% and priced from that offer',async()=>{
-  const e=await assertMessiah25('forget-about-it','com.koinophobialabs.forgetaboutit.plus.monthly',FAI_LIVE);
+  const e=await assertMessiah25('forget-about-it','com.koinophobialabs.forgetaboutit.plus.monthly',MONTH25);
   const paths=await proceedsPaths(e);
-  assert.ok(paths.includes('/v1/subscriptionOfferCodes/5e2efde1-2888-4617-8a66-54e0a5837137/prices?include=subscriptionPricePoint,territory&limit=200'));
+  assert.ok(paths.includes('/v1/subscriptionOfferCodes/e6f9a628-c82f-4dae-a7d5-ea6f530e11ee/prices?include=subscriptionPricePoint,territory&limit=200'));
+});
+
+test('FAI keeps the previous live offer name so older sales still match',async()=>{
+  const app=configured('forget-about-it');
+  assert.ok(app.offerIdentifiers.includes(FAI_LIVE));
+  assert.equal((await verify(app,sale(app,'com.koinophobialabs.forgetaboutit.plus.monthly',FAI_LIVE))).attribution?.offer,FAI_LIVE);
 });
 
 test('FAI keeps its expired offer name so older sales still match',async()=>{
@@ -75,11 +85,11 @@ test('FAI keeps its expired offer name so older sales still match',async()=>{
 });
 
 const yearOffers=[
-  ['forget-about-it','com.koinophobialabs.forgetaboutit.plus.annual',YEAR,'/v1/subscriptionOfferCodes/a80cd363-eefe-40ef-a0c8-d7c32e00a85a/prices'],
-  ['trendi','app.aic.mobile.trendi.pro.annual',YEAR,'/v1/subscriptionOfferCodes/c3b84152-3756-4826-bfaa-8349c9c7dbd1/prices'],
-  ['teachers-pet','com.koinophobia.teacherspet.family.annual',YEAR,'/v1/subscriptionOfferCodes/44b00b33-f32f-4152-b7b0-cda00df03a40/prices'],
-  ['way-in','com.koinophobialabs.careerapp.career_pass_30',YEAR_ONE_TIME,'/v1/inAppPurchaseOfferCodes/b411d774-e6f7-4c58-a01c-c90fd90f411e/prices'],
-  ['preaching-to-the-choir','com.koinophobialabs.PreachingToTheChoir.keeper.lifetime',YEAR_ONE_TIME,'/v1/inAppPurchaseOfferCodes/5096196d-5001-4d06-8568-2d3314ce7482/prices'],
+  ['forget-about-it','com.koinophobialabs.forgetaboutit.plus.annual',YEAR15,'/v1/subscriptionOfferCodes/bb74055d-8d90-4c5a-a252-33039835a23d/prices'],
+  ['trendi','app.aic.mobile.trendi.pro.annual',YEAR15,'/v1/subscriptionOfferCodes/d43006d2-b1ea-48d0-9eed-e4f4fd1cc6f4/prices'],
+  ['teachers-pet','com.koinophobia.teacherspet.family.annual',YEAR15,'/v1/subscriptionOfferCodes/84bae4bc-b34b-49e1-a8a4-f6cace86aa7e/prices'],
+  ['way-in','com.koinophobialabs.careerapp.career_pass_30',YEAR15_ONE_TIME,'/v1/inAppPurchaseOfferCodes/f83e895b-9109-4e48-a580-19a5a3442af4/prices'],
+  ['preaching-to-the-choir','com.koinophobialabs.PreachingToTheChoir.keeper.lifetime',YEAR15_ONE_TIME,'/v1/inAppPurchaseOfferCodes/4a8be080-02fc-427e-87ff-2a4bbc9c7084/prices'],
 ] as const;
 for (const [key,productId,offer,pricePath] of yearOffers) {
   test(`SAIIKHOTICYEAR sale on ${key} ${productId} is attributed to Messiah at 25%`,async()=>{
@@ -91,6 +101,7 @@ for (const [key,productId,offer,pricePath] of yearOffers) {
 test('Preaching to the Choir annual has no redeemable SAIIKHOTICYEAR code and is not attributed',async()=>{
   const app=configured('preaching-to-the-choir');
   assert.ok(!app.offerIdentifiers.includes(YEAR));
+  assert.ok(!app.offerIdentifiers.includes(YEAR15));
   const e=await verify(app,sale(app,'com.koinophobialabs.PreachingToTheChoir.keeper.annual',YEAR));
   assert.equal(e.attribution,undefined);
   assert.equal(eligibility(e),'not_attributed');
@@ -99,7 +110,7 @@ test('Preaching to the Choir annual has no redeemable SAIIKHOTICYEAR code and is
 
 test('one-time offers must be on the matching Apple purchase type',async()=>{
   const app=configured('way-in');
-  const pass=sale(app,'com.koinophobialabs.careerapp.career_pass_30',YEAR_ONE_TIME);
+  const pass=sale(app,'com.koinophobialabs.careerapp.career_pass_30',YEAR15_ONE_TIME);
   assert.equal((await verify(app,{...pass,type:'Non-Consumable'})).attribution,undefined);
 });
 
@@ -115,7 +126,7 @@ test('a sale without an offer code is not attributed',async()=>{
 
 test('a SAIIKHOTICYEAR name is not accepted on an app it was not added to',async()=>{
   const app=configured('old-dog');
-  const e=await verify(app,sale(app,'com.koinophobia.olddog.unlock',YEAR_ONE_TIME));
+  const e=await verify(app,sale(app,'com.koinophobia.olddog.unlock',YEAR15_ONE_TIME));
   assert.equal(e.attribution,undefined);
   assert.equal(eligibility(e),'not_attributed');
 });
