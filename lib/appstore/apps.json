@@ -5,20 +5,22 @@
     "appAppleId": 6776299336,
     "offerIdentifiers": [
       "SAIIKHOTIC 10 percent first month",
-      "SAIIKHOTICYEAR 10 percent first year"
+      "SAIIKHOTICYEAR 10 percent first year",
+      "SAIIKHOTIC 25 percent first month",
+      "SAIIKHOTICYEAR 15 percent first year"
     ],
     "products": [
       {
         "id": "app.aic.mobile.trendi.pro.monthly",
         "resourceId": "6807233278",
         "kind": "subscription",
-        "offerId": "8a61fafc-38cd-4f0a-9ec4-90b630335ea1"
+        "offerId": "d25a2550-9f31-4d9b-9542-af0ad268e794"
       },
       {
         "id": "app.aic.mobile.trendi.pro.annual",
         "resourceId": "6834505375",
         "kind": "subscription",
-        "offerId": "c3b84152-3756-4826-bfaa-8349c9c7dbd1"
+        "offerId": "d43006d2-b1ea-48d0-9eed-e4f4fd1cc6f4"
       }
     ]
   },
@@ -28,7 +30,9 @@
     "appAppleId": 6808442357,
     "offerIdentifiers": [
       "SAIIKHOTIC 10 percent first month",
-      "SAIIKHOTICYEAR 10 percent one-time"
+      "SAIIKHOTICYEAR 10 percent one-time",
+      "SAIIKHOTIC 25 percent first month",
+      "SAIIKHOTICYEAR 15 percent one-time"
     ],
     "oneTimeProductIds": [
       "com.koinophobialabs.PreachingToTheChoir.keeper.lifetime"
@@ -38,13 +42,13 @@
         "id": "com.koinophobialabs.PreachingToTheChoir.keeper.monthly",
         "resourceId": "6812832865",
         "kind": "subscription",
-        "offerId": "d7b6aba0-3277-4bf6-ba16-8a5b94e64659"
+        "offerId": "1819c63e-d728-41fa-b2d0-9f5d86a5e563"
       },
       {
         "id": "com.koinophobialabs.PreachingToTheChoir.keeper.lifetime",
         "resourceId": "6812831253",
         "kind": "one_time",
-        "offerId": "5096196d-5001-4d06-8568-2d3314ce7482"
+        "offerId": "4a8be080-02fc-427e-87ff-2a4bbc9c7084"
       }
     ]
   },
@@ -55,20 +59,22 @@
     "offerIdentifiers": [
       "SAIIKHOTIC 10 percent first month",
       "SAIIKHOTIC FAI monthly 3.99 first month",
-      "SAIIKHOTICYEAR 10 percent first year"
+      "SAIIKHOTICYEAR 10 percent first year",
+      "SAIIKHOTIC 25 percent first month",
+      "SAIIKHOTICYEAR 15 percent first year"
     ],
     "products": [
       {
         "id": "com.koinophobialabs.forgetaboutit.plus.monthly",
         "resourceId": "6814286474",
         "kind": "subscription",
-        "offerId": "5e2efde1-2888-4617-8a66-54e0a5837137"
+        "offerId": "e6f9a628-c82f-4dae-a7d5-ea6f530e11ee"
       },
       {
         "id": "com.koinophobialabs.forgetaboutit.plus.annual",
         "resourceId": "6814281232",
         "kind": "subscription",
-        "offerId": "a80cd363-eefe-40ef-a0c8-d7c32e00a85a"
+        "offerId": "bb74055d-8d90-4c5a-a252-33039835a23d"
       }
     ]
   },
@@ -78,20 +84,22 @@
     "appAppleId": 6808981717,
     "offerIdentifiers": [
       "SAIIKHOTIC 10 percent first month",
-      "SAIIKHOTICYEAR 10 percent first year"
+      "SAIIKHOTICYEAR 10 percent first year",
+      "SAIIKHOTIC 25 percent first month",
+      "SAIIKHOTICYEAR 15 percent first year"
     ],
     "products": [
       {
         "id": "com.koinophobia.teacherspet.family.monthly",
         "resourceId": "6818310642",
         "kind": "subscription",
-        "offerId": "e7eccab9-219f-460a-a2d1-574e5bec470a"
+        "offerId": "eed26557-6572-48cc-a9f7-ebc35a5f2ee0"
       },
       {
         "id": "com.koinophobia.teacherspet.family.annual",
         "resourceId": "6818311052",
         "kind": "subscription",
-        "offerId": "44b00b33-f32f-4152-b7b0-cda00df03a40"
+        "offerId": "84bae4bc-b34b-49e1-a8a4-f6cace86aa7e"
       }
     ]
   },
@@ -101,7 +109,9 @@
     "appAppleId": 6807942376,
     "offerIdentifiers": [
       "SAIIKHOTIC 10 percent one-time unlock",
-      "SAIIKHOTICYEAR 10 percent one-time"
+      "SAIIKHOTICYEAR 10 percent one-time",
+      "SAIIKHOTIC 15 percent one-time unlock",
+      "SAIIKHOTICYEAR 15 percent one-time"
     ],
     "oneTimeProductIds": [
       "com.koinophobialabs.careerapp.resume_toolkit",
@@ -112,13 +122,13 @@
         "id": "com.koinophobialabs.careerapp.resume_toolkit",
         "resourceId": "6807945734",
         "kind": "one_time",
-        "offerId": "4d775531-51a4-42f3-b29c-fa069549719b"
+        "offerId": "52062e53-eba0-4fea-a80d-75ff34d42d6e"
       },
       {
         "id": "com.koinophobialabs.careerapp.career_pass_30",
         "resourceId": "6807949533",
         "kind": "non_renewing",
-        "offerId": "b411d774-e6f7-4c58-a01c-c90fd90f411e"
+        "offerId": "f83e895b-9109-4e48-a580-19a5a3442af4"
       }
     ]
   },
@@ -127,7 +137,8 @@
     "bundleId": "com.koinophobia.olddog",
     "appAppleId": 6813966822,
     "offerIdentifiers": [
-      "SAIIKHOTIC 10 percent one-time unlock"
+      "SAIIKHOTIC 10 percent one-time unlock",
+      "SAIIKHOTIC 15 percent one-time unlock"
     ],
     "oneTimeProductIds": [
       "com.koinophobia.olddog.unlock"
@@ -137,7 +148,7 @@
         "id": "com.koinophobia.olddog.unlock",
         "resourceId": "6822279113",
         "kind": "one_time",
-        "offerId": "6235780c-18e7-46a4-86cc-8cfed27a3cfb"
+        "offerId": "2f6fdfa7-f253-40ac-98a6-ac2371f7c88d"
       }
     ]
   },
@@ -146,7 +157,8 @@
     "bundleId": "com.koinophobialabs.dreamcatcher",
     "appAppleId": 6821750717,
     "offerIdentifiers": [
-      "SAIIKHOTIC 10 percent one-time unlock"
+      "SAIIKHOTIC 10 percent one-time unlock",
+      "SAIIKHOTIC 15 percent one-time unlock"
     ],
     "oneTimeProductIds": [
       "com.koinophobialabs.dreamcatcher.toolkit"
@@ -156,7 +168,7 @@
         "id": "com.koinophobialabs.dreamcatcher.toolkit",
         "resourceId": "6822924909",
         "kind": "one_time",
-        "offerId": "bed655fa-c8cc-4ea0-8baa-3cfd614649df"
+        "offerId": "92a31cd4-add1-42d8-95e7-b741ac1beb50"
       }
     ]
   },
