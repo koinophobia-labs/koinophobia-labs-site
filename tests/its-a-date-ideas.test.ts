@@ -97,7 +97,7 @@ test("the CTA joins the beta now and switches to the App Store when LIVE flips",
 test("the landing page and the ideas index render, are indexable and are in the sitemap", () => {
   const landing = load(renderToStaticMarkup(ItsADatePage()));
   assert.equal(landing("h1").text(), "Your wingman for real dates.");
-  assert.equal(landing("a.iad-cta").first().text(), "Join the beta");
+  assert.equal(landing("a.iad-cta").first().text(), "Get it on the App Store");
   assert.equal(landing(".iad-cities a").length, 10);
   assert.equal(landing(".iad-cities h2").text(), "Date ideas near you");
   // Calm and picture-led: one hero, three how-it-works tiles, city chips, one closing CTA; no demo slot.
