@@ -28,9 +28,9 @@ export type NamaruStore = { name: string; format: string; url: string | null; st
 
 export const NAMARU_STORES: NamaruStore[] = [
   { name: "Amazon Kindle", format: "eBook · $4.99", url: "https://www.amazon.com/dp/B0HTKBY9PG", status: "Available" },
-  { name: "Amazon", format: "Paperback · $12.99", url: null, status: "Coming soon" },
+  { name: "Amazon", format: "Paperback · $12.99", url: "https://www.amazon.com/dp/B0HVBQH1MN", status: "Available" },
   { name: "Google Play Books", format: "eBook · $4.99", url: null, status: "Coming soon" },
-  { name: "Apple Books", format: "eBook", url: null, status: "Coming soon" },
+  { name: "Apple Books", format: "eBook · $4.99", url: "https://books.apple.com/us/book/id6843218298", status: "Available" },
 ];
 
 export const NAMARU_DESCRIPTION = [
