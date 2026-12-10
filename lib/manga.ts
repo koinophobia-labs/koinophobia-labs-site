@@ -25,7 +25,8 @@ export type Manga = {
 
 export const SHINKA_STORES: MangaStore[] = [
   { name: "Amazon Kindle", format: "eBook · $4.99", url: "https://www.amazon.com/dp/B0HTW1MRLN", status: "Available" },
-  { name: "Amazon", format: "Paperback · $29.99", url: null, status: "Coming soon" },
+  { name: "Amazon", format: "Full-color paperback · $29.99", url: "https://www.amazon.com/dp/B0HV7PVMQL", status: "Available" },
+  { name: "Apple Books", format: "eBook · $4.99", url: "https://books.apple.com/us/book/shinka/id6843741866", status: "Available" },
 ];
 
 /** SHINKA's Amazon description, as published. */
