@@ -3,6 +3,7 @@ import { logEntries } from "@/lib/dev/log";
 import { cities, IDEAS_LAST_MODIFIED, IDEAS_PATH } from "@/lib/its-a-date-ideas";
 import { ITS_A_DATE_PATH } from "@/lib/its-a-date";
 import { siteProducts } from "@/lib/products";
+import { caseStudies, storeCheckedAt } from "@/lib/case-studies";
 import { STUDIO_HOME_LAST_MODIFIED, STUDIO_URL } from "@/lib/seo";
 
 const newestLogDate = [...logEntries].sort((a, b) => (a.date < b.date ? 1 : -1))[0]?.date ?? STUDIO_HOME_LAST_MODIFIED;
@@ -67,5 +68,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...cities.map((city) => ({ path: city.path, lastModified: city.checked, priority: 0.7, changeFrequency: "monthly" as const })),
   ];
 
-  return [...fixed, ...products, ...itsADate].map(({ path, ...rest }) => ({ url: `${STUDIO_URL}${path}`, ...rest }));
+  // Case studies: one page per App Store app, dated by the last App Store check.
+  const studies = [
+    { path: "/case-studies", lastModified: storeCheckedAt, priority: 0.9, changeFrequency: "monthly" as const },
+    ...caseStudies.map((study) => ({ path: `/case-studies/${study.slug}`, lastModified: storeCheckedAt, priority: 0.8, changeFrequency: "monthly" as const })),
+  ];
+
+  return [...fixed, ...products, ...itsADate, ...studies].map(({ path, ...rest }) => ({ url: `${STUDIO_URL}${path}`, ...rest }));
 }
