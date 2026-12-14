@@ -54,6 +54,9 @@ export default async function ShippedPage() {
             <Link className="btn btn--primary ai" href="/work-with-me">
               Work with me <ArrowRight size={15} aria-hidden="true" />
             </Link>
+            <Link className="btn" href="/case-studies">
+              Read the case studies <ArrowRight size={15} aria-hidden="true" />
+            </Link>
           </div>
         </section>
 
