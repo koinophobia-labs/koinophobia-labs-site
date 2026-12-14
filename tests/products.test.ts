@@ -64,9 +64,9 @@ test("Dreamcatcher is shipped with its verified free App Store release; Teacher'
   assert.equal(teachersPet.stage, "public");
   assert.deepEqual(teachersPet.appStore, {
     url: "https://apps.apple.com/us/app/teachers-pet-personal-school/id6808981717",
-    version: "1.0",
-    verifiedAt: "2026-11-10",
-    releasedAt: "2026-11-06",
+    version: "1.2.1",
+    verifiedAt: "2026-12-13",
+    releasedAt: "2026-11-19",
     priceLine: priceLine("teachers-pet"),
   });
   assert.ok(teachersPet.evidence.some(item => item.source.includes("6808981717")));
