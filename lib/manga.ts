@@ -54,7 +54,7 @@ export const MANGA: Manga[] = [
   {
     slug: "namaru",
     title: "Namaru Masakame",
-    volume: "Vol. 1",
+    volume: "Vols. 1-2",
     href: NAMARU_PATH,
     cover: "/namaru/cover.webp",
     coverAlt: "Namaru Masakame, Vol. 1 cover",
