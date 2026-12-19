@@ -33,6 +33,12 @@ export const NAMARU_STORES: NamaruStore[] = [
   { name: "Apple Books", format: "eBook · $4.99", url: "https://books.apple.com/us/book/id6843218298", status: "Available" },
 ];
 
+/** Vol. 2 (chapters 11-20). Kindle is live; the paperback is in KDP review. */
+export const NAMARU_VOL2_STORES: NamaruStore[] = [
+  { name: "Amazon Kindle", format: "eBook · $4.99", url: "https://www.amazon.com/dp/B0HVVX95CB", status: "Available" },
+  { name: "Amazon", format: "Full-color paperback · $16.99", url: null, status: "Coming soon" },
+];
+
 export const NAMARU_DESCRIPTION = [
   "He wakes up on a dirt path with bloody feet, no name he trusts, and no memory of how he got there.",
   "The only other person on that path is Toto: a small old painter in a straw hat whose face no one can see. Toto doesn't explain much. He hands Namaru a brush, then a flute, then a drum, and then he starts throwing things at him until he learns to move.",
