@@ -19,6 +19,7 @@ export const personalOffers = {
     cta: "Tell me your idea", ask: "What should it do for you?",
   },
 } as const;
+export const LESSON_REFUND = "Full refund up to 24 hours before your lesson, or if we can’t find a time.";
 export type PersonalOffer = keyof typeof personalOffers;
 export const isPersonalOffer = (value: string): value is PersonalOffer => Object.hasOwn(personalOffers, value);
 export const personalBudgets = ["Under $100", "$100–$300", "$300–$1,000", "Not sure yet"];

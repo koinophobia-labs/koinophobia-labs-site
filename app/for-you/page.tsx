@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import Masthead from "@/components/site/Masthead";
 import ServicePayButton from "@/components/site/ServicePayButton";
 import SiteFooter from "@/components/site/SiteFooter";
-import { personalOffers, type PersonalOffer } from "@/lib/acquisition/personal-offers";
+import { LESSON_REFUND, personalOffers, type PersonalOffer } from "@/lib/acquisition/personal-offers";
 import { MANGA } from "@/lib/manga";
 import { shippedProducts } from "@/lib/products";
 import { STUDIO_URL, socialCard } from "@/lib/seo";
@@ -56,6 +56,7 @@ export default function ForYouPage() {
                   <p className="fy-price"><strong>{offer.price}</strong> {offer.unit}</p>
                   <ul>{offer.gets.map((item) => <li key={item}>{item}</li>)}</ul>
                   {key === "lesson" ? <ServicePayButton source="for-you" path="/api/for-you/lesson/checkout" label="Pay $75 and pick a time" /> : null}
+                  {key === "lesson" ? <p className="fy-refund">{LESSON_REFUND}</p> : null}
                   <Link className={key === "lesson" ? "fy-ask" : "btn btn--primary ai"} href={`/start?offer=${key}&src=for-you`} data-analytics="inquiry_start" data-analytics-label={key}>
                     {offer.cta} <ArrowRight size={15} aria-hidden="true" />
                   </Link>
