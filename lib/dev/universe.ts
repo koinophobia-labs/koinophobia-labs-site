@@ -195,7 +195,7 @@ export const products: Product[] = [
     evidence: [
       {
         claim: `Dreamcatcher: Lucid Dreams is Free to download, version ${dreamcatcherRelease.version}, released ${dreamcatcherRelease.releasedAt}`,
-        source: `${dreamcatcherRelease.url} — public Apple lookup for app 6821750717, checked ${dreamcatcherRelease.verifiedAt}; docs/evidence/restore-team-pay-20261122-dreamcatcher.md`,
+        source: `${dreamcatcherRelease.url} — public Apple lookup for app 6821750717, checked ${dreamcatcherRelease.verifiedAt}; docs/evidence/dreamcatcher-recheck-2026-12-23.md`,
       },
     ],
     problem: "",

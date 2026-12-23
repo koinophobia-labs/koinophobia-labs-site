@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { track } from "@vercel/analytics";
 
 /**
- * Sixteen events that change a decision. See the rebuild document, section 12.
+ * Eighteen events that change a decision. See the rebuild document, section 12.
  *
  * Declarative markers:
  *   data-analytics="event_name"             fires on click, with {label}
@@ -38,6 +38,7 @@ export const ANALYTICS_EVENTS = [
   "inquiry_submit",
   "inquiry_fail",
   "journey_depth",
+  "potmg_beta_signup",
 ] as const;
 
 export type AnalyticsEvent = (typeof ANALYTICS_EVENTS)[number];

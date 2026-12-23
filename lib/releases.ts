@@ -31,12 +31,12 @@ export const preachingRelease = {
   "verifiedAt": "2026-12-13",
   "releasedAt": "2026-11-18"
 } as const;
-// Public Apple lookup rechecked 2026-11-22 during route-restore validation.
-// See docs/evidence/restore-team-pay-20261122-dreamcatcher.md.
+// Public Apple lookup and listing rechecked 2026-12-23: still 2.4.
+// See docs/evidence/dreamcatcher-recheck-2026-12-23.md.
 export const dreamcatcherRelease = {
   "url": "https://apps.apple.com/us/app/dreamcatcher-lucid-dreams/id6821750717",
   "version": "2.4",
-  "verifiedAt": "2026-11-22",
+  "verifiedAt": "2026-12-23",
   "releasedAt": "2026-11-19"
 } as const;
 

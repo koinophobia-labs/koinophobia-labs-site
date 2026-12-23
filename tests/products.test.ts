@@ -47,11 +47,11 @@ test("Dreamcatcher is shipped with its verified free App Store release; Teacher'
   const dreamcatcher = shippedProducts.find(product => product.slug === "dreamcatcher");
   assert.ok(dreamcatcher);
   assert.equal(dreamcatcher.stage, "public");
-  assert.equal(dreamcatcher.verifiedAt, "2026-11-22");
+  assert.equal(dreamcatcher.verifiedAt, "2026-12-23");
   assert.deepEqual(dreamcatcher.appStore, {
     url: "https://apps.apple.com/us/app/dreamcatcher-lucid-dreams/id6821750717",
     version: "2.4",
-    verifiedAt: "2026-11-22",
+    verifiedAt: "2026-12-23",
     releasedAt: "2026-11-19",
     priceLine: priceLine("dreamcatcher"),
   });
