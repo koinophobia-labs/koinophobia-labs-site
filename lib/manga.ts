@@ -34,6 +34,7 @@ export const SHINKA_VOL2_STORES: MangaStore[] = [
   { name: "Amazon Kindle", format: "eBook · $4.99", url: "https://www.amazon.com/dp/B0HX69RFWZ", status: "Available" },
   { name: "Amazon", format: "Full-color paperback · $29.99", url: "https://www.amazon.com/dp/B0HX8R91XV", status: "Available" },
   { name: "Apple Books", format: "eBook · $4.99", url: "https://books.apple.com/us/book/shinka/id6850401719", status: "Available" },
+  { name: "Google Play Books", format: "eBook · $4.99", url: "https://play.google.com/store/books/details?id=x3RDEgAAQBAJ", status: "Available" },
 ];
 
 /** Closing line of Vol. 2's Amazon description; the rest gives away Vol. 1. */
