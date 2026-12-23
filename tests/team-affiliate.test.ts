@@ -36,7 +36,7 @@ test('affiliate access denies sales capabilities and preserves owner/caller navi
     assert.doesNotThrow(() => requirePartnerAction(p, action));
   assert.throws(() => requirePartnerAction({...p, active:false}, 'connect-onboard'), /Not found/);
   assert.deepEqual(Object.values(AFFILIATE_STATUSES), ["Earned (awaiting Apple's payment)", 'Paid', 'Adjusted (monthly true-up)', 'Refunded']);
-  assert.equal(affiliateLinks('messiah').length, 7);
+  assert.equal(affiliateLinks('messiah').length, 8);
   assert.equal(affiliateLinks('unrelated').length, 0);
   const noReads={query:async()=>{throw Error('Sales query must not run for an affiliate');}} as unknown as Queryable;
   for(const read of [()=>snapshot(noReads,p),()=>scopedLead(noReads,p,'guessed'),()=>scopedDeal(noReads,p,'guessed'),()=>callState(noReads,p),()=>callInbox(noReads,p)])
@@ -86,7 +86,7 @@ test('affiliate real PostgreSQL isolation, balances, invite and own Connect onbo
       const a = await affiliateSnapshot(db, partner('fake-a'),now), b = await affiliateSnapshot(db,partner('fake-b'),now);
       assert.equal(a.earned,1000); assert.equal(a.thisMonth,1000); assert.equal(a.owed,1000);
       assert.equal(b.earned,99000); assert.equal(a.sales.length,1); assert.equal(a.sales[0].status,'earned');
-      assert.equal(b.links.length,0); assert.equal(a.links.length,7);
+      assert.equal(b.links.length,0); assert.equal(a.links.length,8);
       assert.doesNotMatch(JSON.stringify(a), /private-|99000|fake-b|original_id|transaction_id|stripe_account_id|email/);
       await assert.rejects(affiliateSnapshot(db, partner('fake-owner','owner')), /Not found/);
       await assert.rejects(affiliateSnapshot(db, partner('fake-b','partner')), /Not found/);
