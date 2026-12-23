@@ -173,6 +173,29 @@
     ]
   },
   {
+    "key": "its-a-date",
+    "bundleId": "com.koinophobialabs.itsadate",
+    "appAppleId": 6840362515,
+    "offerIdentifiers": [
+      "SAIIKHOTIC 25 percent first month",
+      "SAIIKHOTICYEAR 15 percent first year"
+    ],
+    "products": [
+      {
+        "id": "com.koinophobialabs.itsadate.plus.monthly",
+        "resourceId": "6840381227",
+        "kind": "subscription",
+        "offerId": "72de09d9-679d-4455-b7a7-ce8a83a80dd8"
+      },
+      {
+        "id": "com.koinophobialabs.itsadate.plus.yearly",
+        "resourceId": "6840381113",
+        "kind": "subscription",
+        "offerId": "65c76175-aaec-46e5-901e-5ea006561480"
+      }
+    ]
+  },
+  {
     "key": "saiikhotic-spades",
     "bundleId": "com.koinophobialabs.saiikhotic",
     "appAppleId": 6831629900,

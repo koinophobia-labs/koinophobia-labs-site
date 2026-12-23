@@ -8,6 +8,7 @@ export const affiliateApps = [
   { key: 'way-in', app: 'Way In: Resume & Job Search', id: '6807942376', product: 'Resume Toolkit' },
   { key: 'old-dog', app: 'Old Dog', id: '6813966822', product: 'All courses' },
   { key: 'dreamcatcher', app: 'Dreamcatcher: Lucid Dreams', id: '6821750717', product: 'Lucid Toolkit' },
+  { key: 'its-a-date', app: "It's a Date: Date Night Ideas", id: '6840362515', product: 'Plus monthly' },
 ] as const;
 // App Store Connect provider token: a public number that every App Store
 // campaign link carries (App Analytics > Campaigns > Generate a Campaign Link).

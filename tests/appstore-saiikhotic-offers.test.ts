@@ -72,6 +72,18 @@ test('FAI monthly sale on the live SAIIKHOTIC offer is attributed to Messiah at 
   assert.ok(paths.includes('/v1/subscriptionOfferCodes/e6f9a628-c82f-4dae-a7d5-ea6f530e11ee/prices?include=subscriptionPricePoint,territory&limit=200'));
 });
 
+test("It's a Date monthly sale on SAIIKHOTIC is attributed to Messiah at 25% and priced from its offer",async()=>{
+  const e=await assertMessiah25('its-a-date','com.koinophobialabs.itsadate.plus.monthly',MONTH25);
+  assert.ok((await proceedsPaths(e)).some(p=>p.startsWith('/v1/subscriptionOfferCodes/72de09d9-679d-4455-b7a7-ce8a83a80dd8/prices')));
+});
+
+test("Messiah's own free year of It's a Date earns nothing",async()=>{
+  const app=configured('its-a-date');
+  const e=await verify(app,sale(app,'com.koinophobialabs.itsadate.plus.yearly','Messiah creator access 2026-12',0));
+  assert.equal(e.attribution,undefined);
+  assert.equal(chooseRule(e,rules),undefined);
+});
+
 test('FAI keeps the previous live offer name so older sales still match',async()=>{
   const app=configured('forget-about-it');
   assert.ok(app.offerIdentifiers.includes(FAI_LIVE));
@@ -88,6 +100,7 @@ const yearOffers=[
   ['forget-about-it','com.koinophobialabs.forgetaboutit.plus.annual',YEAR15,'/v1/subscriptionOfferCodes/bb74055d-8d90-4c5a-a252-33039835a23d/prices'],
   ['trendi','app.aic.mobile.trendi.pro.annual',YEAR15,'/v1/subscriptionOfferCodes/d43006d2-b1ea-48d0-9eed-e4f4fd1cc6f4/prices'],
   ['teachers-pet','com.koinophobia.teacherspet.family.annual',YEAR15,'/v1/subscriptionOfferCodes/84bae4bc-b34b-49e1-a8a4-f6cace86aa7e/prices'],
+  ['its-a-date','com.koinophobialabs.itsadate.plus.yearly',YEAR15,'/v1/subscriptionOfferCodes/65c76175-aaec-46e5-901e-5ea006561480/prices'],
   ['way-in','com.koinophobialabs.careerapp.career_pass_30',YEAR15_ONE_TIME,'/v1/inAppPurchaseOfferCodes/f83e895b-9109-4e48-a580-19a5a3442af4/prices'],
   ['preaching-to-the-choir','com.koinophobialabs.PreachingToTheChoir.keeper.lifetime',YEAR15_ONE_TIME,'/v1/inAppPurchaseOfferCodes/4a8be080-02fc-427e-87ff-2a4bbc9c7084/prices'],
 ] as const;
