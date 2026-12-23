@@ -29,6 +29,15 @@ export const SHINKA_STORES: MangaStore[] = [
   { name: "Apple Books", format: "eBook · $4.99", url: "https://books.apple.com/us/book/shinka/id6843741866", status: "Available" },
 ];
 
+/** Vol. 2. The Kindle edition is live too; add it here once its listing link is known. */
+export const SHINKA_VOL2_STORES: MangaStore[] = [
+  { name: "Amazon", format: "Full-color paperback · $29.99", url: "https://www.amazon.com/dp/B0HX8R91XV", status: "Available" },
+];
+
+/** Closing line of Vol. 2's Amazon description; the rest gives away Vol. 1. */
+export const SHINKA_VOL2_DESCRIPTION =
+  "SHINKA, Vol. 2 continues the full-color manga mystery about ambition, loyalty, and what it costs to climb.";
+
 /** SHINKA's Amazon description, as published. */
 export const SHINKA_DESCRIPTION = [
   "At Shinka, the most expensive school in the world, one board ranks every student, and everyone steers by number one. For as long as anyone can remember, that's been Li Azaname: kind, brilliant, untouchable.",
@@ -42,7 +51,7 @@ export const MANGA: Manga[] = [
   {
     slug: "shinka",
     title: "SHINKA: Number One Is Dead",
-    volume: "Vol. 1",
+    volume: "Vols. 1-2",
     href: SHINKA_PATH,
     cover: "/shinka/cover.webp",
     coverAlt: "SHINKA: Number One Is Dead, Vol. 1 cover",

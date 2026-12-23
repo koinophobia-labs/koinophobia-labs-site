@@ -55,7 +55,7 @@ export default function NamaruPage() {
           <div>
             <p className="k s">Vol. 2 · Chapters 11 to 20 · Full color</p>
             <h2 className="s">Namaru Masakame, Vol. 2</h2>
-            <p className="lede s">Out now on Kindle. The paperback is on its way.</p>
+            <p className="lede s">Out now on Kindle and in paperback.</p>
             <StoreList stores={NAMARU_VOL2_STORES} />
           </div>
         </section>

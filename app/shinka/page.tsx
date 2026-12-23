@@ -3,7 +3,7 @@ import Link from "next/link";
 import Masthead from "@/components/site/Masthead";
 import SiteFooter from "@/components/site/SiteFooter";
 import { StoreList } from "@/components/namaru/MangaReader";
-import { MANGA_PATH, SHINKA_DESCRIPTION, SHINKA_PATH, SHINKA_STORES } from "@/lib/manga";
+import { MANGA_PATH, SHINKA_DESCRIPTION, SHINKA_PATH, SHINKA_STORES, SHINKA_VOL2_DESCRIPTION, SHINKA_VOL2_STORES } from "@/lib/manga";
 import { STUDIO_URL } from "@/lib/seo";
 import "../namaru-masakame/namaru.css";
 
@@ -44,6 +44,17 @@ export default function ShinkaPage() {
             <StoreList stores={SHINKA_STORES} />
           </div>
         </header>
+
+        <section id="vol-2" className="namaru-hero namaru-vol2">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/shinka/vol2-cover.webp" alt="SHINKA, Vol. 2 cover" width={900} height={1350} className="namaru-cover" loading="lazy" />
+          <div>
+            <p className="k s">Vol. 2 · Full color</p>
+            <h2 className="s">SHINKA, Vol. 2</h2>
+            <p className="lede s">{SHINKA_VOL2_DESCRIPTION}</p>
+            <StoreList stores={SHINKA_VOL2_STORES} />
+          </div>
+        </section>
 
         <p className="namaru-credit">
           Story and every word by Blake Jihad Taylor. Art made with AI image tools from his script.
