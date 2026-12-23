@@ -198,12 +198,16 @@ export function formatLeadEmailHtml(rawInput: LeadInput, leadId?: string) {
 }
 
 export function leadMailto(input: LeadInput) { return `mailto:${process.env.CONTACT_TO_EMAIL || "koinophobia999@gmail.com"}?subject=${encodeURIComponent(`Koinophobia Labs intake: ${input.businessName}`)}&body=${encodeURIComponent(formatLeadEmailText(input))}`; }
+/** People without a business are named by themselves and what they asked for. */
+export function leadSubjectName(input: LeadInput) {
+  return input.serviceInterest.startsWith("Personal: ") ? `${input.name}, ${input.serviceInterest.slice(10)}` : input.businessName;
+}
 export async function sendLeadEmail(input: LeadInput, leadId?: string) {
   const founderPacket = buildFounderSalesPacket(redactLeadFreeText(input));
   const subjectPrefix = founderPacket.disposition.label === "Spam or test"
     ? "Test / non-prospect intake"
     : input.concierge ? "New concierge lead" : "New website lead";
-  return sendInternalEmail({ subject: `${subjectPrefix}: ${input.businessName}`, text: formatLeadEmailText(input, leadId), html: formatLeadEmailHtml(input, leadId), reply_to: input.email });
+  return sendInternalEmail({ subject: `${subjectPrefix}: ${leadSubjectName(input)}`, text: formatLeadEmailText(input, leadId), html: formatLeadEmailHtml(input, leadId), reply_to: input.email });
 }
 
 export type PaidAuditNotice = { paymentId: string; leadId: string; bookingSubmitted: boolean; name: string; email: string; offer?: string; team?: {business:string;ownerEmail:string} };

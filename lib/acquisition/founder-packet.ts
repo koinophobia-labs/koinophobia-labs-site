@@ -6,6 +6,7 @@ import type {
   ServiceRecommendation,
   ServiceType,
 } from "@/lib/concierge/types";
+import { personalOffers } from "@/lib/acquisition/personal-offers";
 import { LINKS } from "@/lib/links";
 import type { LeadInput } from "@/lib/acquisition/leads";
 
@@ -375,7 +376,42 @@ function replyDraft(
   return `${greeting}\n\nI read the submission. ${understood} Based on that, I’d start with the ${offer.title}. ${scopeLine} ${priceLine}${questionLine}\n\nReply here if that direction fits and I’ll turn it into a written scope.${linkLine}\n\nBlake`;
 }
 
+/** Someone who asked for a lesson, page or small app already chose the offer; no business questions. */
+function personalPacket(input: LeadInput): FounderSalesPacket | null {
+  const offer = Object.values(personalOffers).find((item) => input.serviceInterest === `Personal: ${item.short}`);
+  if (!offer || isControlledTest(input)) return null;
+  const idea = clean(input.biggestProblem);
+  const questions = offer === personalOffers.lesson
+    ? ["What days and times work for a video call?", "Are you on a Mac or a Windows computer?"]
+    : ["Who will use it?", "Is there a date you need it by?"];
+  return {
+    schemaVersion: 1,
+    problemSummary: {
+      struggle: `${input.name} wants: ${idea}`,
+      desiredOutcome: clean(input.desiredOutcome) || "Not stated.",
+      currentBlocker: "Not stated.",
+      urgency: urgencySummary(input.timeline),
+    },
+    recommendedOffer: {
+      service: offer.name,
+      whyItFits: `${input.name} asked for it on the For you page.`,
+      suggestedScope: [...offer.gets],
+      estimatedTimeline: "Agree on this together",
+      price: `${offer.price}, ${offer.unit}`,
+      confidenceLevel: "High",
+      confidenceScore: 90,
+      readinessRisk: null,
+      offerPath: "/for-you",
+    },
+    missingInformation: questions,
+    founderReplyDraft: `Hi ${firstName(input.name)},\n\nThanks for reaching out about: “${inlineSnippet(idea)}”\n\nTwo quick questions:\n1) ${questions[0]}\n2) ${questions[1]}\n\nThen we can agree on what you’re getting before you pay anything.\n\nBlake`,
+    disposition: { label: "Needs clarification", reason: `Asked for: ${offer.short}. Two details to confirm first.` },
+  };
+}
+
 export function buildFounderSalesPacket(input: LeadInput): FounderSalesPacket {
+  const personal = personalPacket(input);
+  if (personal) return personal;
   const context = packetContext(input);
   const recommendation = recommendationFor(input, context);
   const offer = publishedOfferFor(recommendation, input);
