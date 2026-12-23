@@ -128,6 +128,12 @@ export default async function Home() {
                     <dd>with the builder</dd>
                   </div>
                 </dl>
+                <aside className="business-band" aria-label="For you">
+                  <p className="kw__kicker">For you</p>
+                  <h2>Got an idea? Let’s make it real.</h2>
+                  <p>Lessons, one-page websites and small apps. No business needed.</p>
+                  <Link className="kw__text-link" href="/for-you">See what you can get →</Link>
+                </aside>
                 <aside className="business-band" aria-label="Work With Us">
                   <p className="kw__kicker">For Chicago owners & operators</p>
                   <h2>Find what’s slowing the business down.</h2>

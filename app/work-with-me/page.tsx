@@ -7,7 +7,7 @@ import Masthead from "@/components/site/Masthead";
 import PageView from "@/components/site/PageView";
 import SiteFooter from "@/components/site/SiteFooter";
 import StickyStart from "@/components/site/StickyStart";
-import { trendiRelease, forgetRelease, wayInRelease, oldDogRelease, preachingRelease, dreamcatcherRelease, teachersPetRelease, cashCowRelease } from "@/lib/releases";
+import { trendiRelease, forgetRelease, wayInRelease, oldDogRelease, preachingRelease, dreamcatcherRelease, teachersPetRelease, cashCowRelease, itsADateRelease } from "@/lib/releases";
 import { getSiteProduct } from "@/lib/products";
 import { STUDIO_URL, socialCard } from "@/lib/seo";
 
@@ -34,6 +34,7 @@ const listings = [
   { slug: "dreamcatcher", name: "Dreamcatcher: Lucid Dreams", platforms: "iOS", url: dreamcatcherRelease.url, version: dreamcatcherRelease.version },
   { slug: "teachers-pet", name: "Teacher's Pet Personal School", platforms: "iOS + macOS", url: teachersPetRelease.url, version: teachersPetRelease.version },
   { slug: "cash-cow", name: "Cash Cow: Dairy Empire", platforms: "iOS / iPadOS", url: cashCowRelease.url, version: cashCowRelease.version },
+  { slug: "its-a-date", name: "It's a Date: Date Night Ideas", platforms: "iOS", url: itsADateRelease.url, version: itsADateRelease.version },
 ];
 
 const steps = [
@@ -124,7 +125,7 @@ export default function WorkWithMePage() {
           <p className="k s">Who it’s for</p>
           <h2 id="fit-title" className="s">You’ve defined it. Now you need it built.</h2>
           <p className="lede s">For founders with a PRD or spec, design or wireframes, a defined customer, and a need for implementation now.</p>
-          <p className="s">Just an idea? <Link className="studio-idea-link" href="/#work">Start with Prove the idea <span aria-hidden="true">→</span></Link></p>
+          <p className="s">Just an idea? <Link className="studio-idea-link" href="/for-you">Start here, no spec needed <span aria-hidden="true">→</span></Link></p>
         </section>
 
         <section className="sec glass" aria-labelledby="review-title">
@@ -152,7 +153,7 @@ export default function WorkWithMePage() {
 
         <section className="sec" aria-labelledby="proof-title">
           <p className="k s">I built and shipped these</p>
-          <h2 id="proof-title" className="s">Eight apps. Live on the App Store and Mac App Store.</h2>
+          <h2 id="proof-title" className="s">Nine apps. Live on the App Store and Mac App Store.</h2>
           <p className="lede s">100 downloads. Paying subscribers.</p>
           <p className="s">These are my own apps. I’ve fixed my own App Review rejections and shipped. I build with Claude and Codex, with independent review.</p>
           <div className="cards studio-proof">

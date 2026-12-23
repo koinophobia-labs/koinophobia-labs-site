@@ -1,6 +1,6 @@
 import { appHomes } from "@/lib/app-homes";
 import { priceLine } from "@/lib/app-prices";
-import { cashCowRelease, dreamcatcherRelease, forgetRelease, oldDogRelease, preachingRelease, trendiRelease, teachersPetRelease, wayInRelease } from "@/lib/releases";
+import { cashCowRelease, dreamcatcherRelease, forgetRelease, itsADateRelease, oldDogRelease, preachingRelease, trendiRelease, teachersPetRelease, wayInRelease } from "@/lib/releases";
 import {
   getProduct,
   products as universe,
@@ -268,6 +268,16 @@ const site: Record<string, SiteMeta> = {
     screens: cashCowScreens,
     appStore: { ...cashCowRelease, priceLine: cashCowPriceLine },
   },
+  "its-a-date": {
+    section: "shipped",
+    href: "/its-a-date",
+    blurb: "Your vibe, your city and tonight's clock, turned into a real date plan with places you can book.",
+    platforms: "iPhone",
+    chip: "Free to download",
+    notYetShort: "",
+    screens: [{ src: "/apps/its-a-date/store-1.webp", alt: "It's a Date: the first screenshot on its App Store listing" }],
+    appStore: { ...itsADateRelease, priceLine: "Free to download" },
+  },
   "old-dog": {
     section: "shipped",
     href: "/old-dog",
@@ -307,6 +317,7 @@ const ordered = [
   "preaching-to-the-choir",
   "dreamcatcher",
   "cash-cow",
+  "its-a-date",
 ];
 
 export const siteProducts: SiteProduct[] = ordered.map((slug) => {

@@ -225,7 +225,7 @@ export const DESTINATIONS: Destination[] = [
     index: 1,
     label: "Shipped",
     marker: "01",
-    hint: "Eight apps on the App Store, built by one person",
+    hint: "Nine apps on the App Store, built by one person",
     clip: "surface",
     band: { desktop: 2.75, mobile: 1.3 },
     pose: {

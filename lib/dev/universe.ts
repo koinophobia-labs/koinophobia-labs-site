@@ -1,5 +1,5 @@
 import { LINKS } from "@/lib/links";
-import { cashCowRelease, dreamcatcherRelease, trendiRelease, forgetRelease, wayInRelease } from "@/lib/releases";
+import { cashCowRelease, itsADateRelease, dreamcatcherRelease, trendiRelease, forgetRelease, wayInRelease } from "@/lib/releases";
 
 // Single source of truth for the koinophobia.dev product universe.
 //
@@ -654,6 +654,31 @@ export const products: Product[] = [
     learned: "",
     actions: [
       { label: "View on the App Store", href: cashCowRelease.url, external: true, primary: true },
+    ],
+    notYet: ["Usage metrics have not been verified here.", "Purchase activity has not been verified here."],
+  },
+  {
+    slug: "its-a-date",
+    name: "It's a Date",
+    tagline: "A real date plan for tonight, with places you can book.",
+    identity: { theme: "arena", register: "iPhone" },
+    reach: "public",
+    stage: "public",
+    status: `It's a Date ${itsADateRelease.version} is public on the App Store, current version released ${itsADateRelease.releasedAt}`,
+    verifiedAt: itsADateRelease.verifiedAt,
+    evidence: [
+      {
+        claim: `It's a Date: Date Night Ideas is free to download, version ${itsADateRelease.version}, current version released ${itsADateRelease.releasedAt}`,
+        source: `${itsADateRelease.url} — public Apple lookup for app 6840362515, releaseDate 2026-12-20T08:00:00Z, currentVersionReleaseDate 2026-12-21T02:35:16Z, checked ${itsADateRelease.verifiedAt}.`,
+      },
+    ],
+    problem: "",
+    thesis: "",
+    state: [`Version ${itsADateRelease.version} is available on the App Store for iPhone.`],
+    decisions: [],
+    learned: "",
+    actions: [
+      { label: "View on the App Store", href: itsADateRelease.url, external: true, primary: true },
     ],
     notYet: ["Usage metrics have not been verified here.", "Purchase activity has not been verified here."],
   },

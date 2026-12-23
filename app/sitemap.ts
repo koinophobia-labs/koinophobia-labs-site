@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import { logEntries } from "@/lib/dev/log";
 import { cities, IDEAS_LAST_MODIFIED, IDEAS_PATH } from "@/lib/its-a-date-ideas";
-import { ITS_A_DATE_PATH } from "@/lib/its-a-date";
 import { siteProducts } from "@/lib/products";
 import { caseStudies, storeCheckedAt } from "@/lib/case-studies";
 import { STUDIO_HOME_LAST_MODIFIED, STUDIO_URL } from "@/lib/seo";
@@ -20,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/audit", lastModified: "2026-10-15", priority: 0.9, changeFrequency: "monthly" as const },
     { path: "", lastModified: STUDIO_HOME_LAST_MODIFIED, priority: 1, changeFrequency: "weekly" as const },
     { path: "/shipped", lastModified: "2026-09-13", priority: 0.9, changeFrequency: "monthly" as const },
+    { path: "/for-you", lastModified: "2026-12-23", priority: 0.9, changeFrequency: "monthly" as const },
     { path: "/manga", lastModified: "2026-12-07", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/shinka", lastModified: "2026-12-23", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/namaru-masakame", lastModified: "2026-12-23", priority: 0.8, changeFrequency: "monthly" as const },
@@ -61,9 +61,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
     }));
 
-  // It's a Date: the landing page and the city date-idea guides, dated by when the spot lists were checked.
+  // It's a Date: the city date-idea guides (the app page comes from the registry), dated by when the spot lists were checked.
   const itsADate = [
-    { path: ITS_A_DATE_PATH, lastModified: IDEAS_LAST_MODIFIED, priority: 0.8, changeFrequency: "monthly" as const },
     { path: IDEAS_PATH, lastModified: IDEAS_LAST_MODIFIED, priority: 0.7, changeFrequency: "monthly" as const },
     ...cities.map((city) => ({ path: city.path, lastModified: city.checked, priority: 0.7, changeFrequency: "monthly" as const })),
   ];

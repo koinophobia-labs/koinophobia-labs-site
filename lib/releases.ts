@@ -55,3 +55,11 @@ export const cashCowRelease = {
   verifiedAt: "2026-12-07",
   releasedAt: "2026-12-03",
 } as const;
+
+// Public Apple lookup for app 6840362515 checked 2026-12-23.
+export const itsADateRelease = {
+  url: "https://apps.apple.com/us/app/its-a-date-date-night-ideas/id6840362515",
+  version: "1.0.1",
+  verifiedAt: "2026-12-23",
+  releasedAt: "2026-12-21",
+} as const;

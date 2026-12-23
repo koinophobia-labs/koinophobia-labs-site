@@ -22,7 +22,7 @@ const exists = (rel: string) => fs.existsSync(path.join(root, rel));
 const read = (rel: string) => fs.readFileSync(path.join(root, rel), "utf8");
 
 test("every shipped product is public in the registry, links to the App Store, and uses only authentic screens", () => {
-  assert.equal(shippedProducts.length, 8);
+  assert.equal(shippedProducts.length, 9);
   for (const product of shippedProducts) {
     assert.equal(product.stage, "public", `${product.name} is shipped but not stage public`);
     assert.equal(product.reach, "public");

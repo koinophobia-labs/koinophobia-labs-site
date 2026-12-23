@@ -2,6 +2,7 @@
 
 import { track } from "@vercel/analytics";
 import { FormEvent, useEffect, useRef, useState } from "react";
+import { isPersonalOffer, personalBudgets, personalOffers } from "@/lib/acquisition/personal-offers";
 import { appStoreBudgets, appStoreFields, validateAppStoreFields } from "@/lib/acquisition/app-store-intake";
 
 type State =
@@ -43,6 +44,7 @@ function replyWeekday() {
 export default function StartForm({ entry = "start", readiness = false, source = "", offer = "", business = false }: { entry?: string; readiness?: boolean; source?: string; offer?: string; business?: boolean }) {
   const audit = offer === "audit";
   const appStore = offer === "app-store";
+  const personal = !business && isPersonalOffer(offer) ? personalOffers[offer] : null;
   const draftKey = `${DRAFT_KEY}:${business ? "business" : "founder"}:${offer}`;
   const [state, setState] = useState<State>({ status: "idle" });
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -191,8 +193,8 @@ export default function StartForm({ entry = "start", readiness = false, source =
         <div className="field"><label htmlFor="start-phone">Phone (required for a call or text)</label><input id="start-phone" name="phone" type="tel" autoComplete="tel" maxLength={40}/>{errors.phone ? <span className="field__err">{errors.phone}</span> : null}</div>
       </> : null}
       <div className={`field${errors.idea ? " field--error" : ""}`}>
-        <label htmlFor="start-idea">{appStore ? "What does the app do? (one line)" : business ? "The problem in one line" : readiness ? "What are we building?" : "What do you want to exist?"}</label>
-        <textarea id="start-idea" name="idea" required maxLength={4000} placeholder={appStore ? "An app that helps people…" : business ? "For example: quotes go out, but nobody remembers to follow up." : readiness ? "Summarize the product, the customer and what you need implemented." : "An app for… a tool that… a thing nobody has built because…"} aria-describedby={errors.idea ? "start-idea-err" : undefined} />
+        <label htmlFor="start-idea">{personal ? personal.ask : appStore ? "What does the app do? (one line)" : business ? "The problem in one line" : readiness ? "What are we building?" : "What do you want to exist?"}</label>
+        <textarea id="start-idea" name="idea" required maxLength={4000} placeholder={personal ? "Say it like you’d tell a friend." : appStore ? "An app that helps people…" : business ? "For example: quotes go out, but nobody remembers to follow up." : readiness ? "Summarize the product, the customer and what you need implemented." : "An app for… a tool that… a thing nobody has built because…"} aria-describedby={errors.idea ? "start-idea-err" : undefined} />
         {errors.idea ? (
           <span className="field__err" id="start-idea-err">
             {errors.idea}
@@ -220,9 +222,9 @@ export default function StartForm({ entry = "start", readiness = false, source =
       <div className="field">
         <span className="field__label">{readiness ? "Build budget range" : "Budget range"}</span>
         <div className="chips" role="group" aria-label="Budget">
-          {(appStore ? appStoreBudgets.map((value) => ({ value, label: value })) : audit ? [{ value: "$250 audit", label: "$250 audit" }, { value: "Not sure yet", label: "Not sure yet" }] : business ? [{ value: "Not sure yet", label: "Not sure yet" }] : BUDGET).map((option) => (
+          {(personal ? personalBudgets.map((value) => ({ value, label: value })) : appStore ? appStoreBudgets.map((value) => ({ value, label: value })) : audit ? [{ value: "$250 audit", label: "$250 audit" }, { value: "Not sure yet", label: "Not sure yet" }] : business ? [{ value: "Not sure yet", label: "Not sure yet" }] : BUDGET).map((option) => (
             <label key={option.value}>
-              <input type="radio" name="budget" value={option.value} defaultChecked={option.value === (appStore ? "Not sure yet" : audit ? "$250 audit" : business ? "Not sure yet" : "Let's talk")} />
+              <input type="radio" name="budget" value={option.value} defaultChecked={option.value === (personal || appStore ? "Not sure yet" : audit ? "$250 audit" : business ? "Not sure yet" : "Let's talk")} />
               <span>{option.label}</span>
             </label>
           ))}
@@ -230,7 +232,7 @@ export default function StartForm({ entry = "start", readiness = false, source =
       </div>
       <div className={`field${errors.email ? " field--error" : ""}`}>
         <label htmlFor="start-email">Email</label>
-        <input id="start-email" type="email" name="email" required autoComplete="email" placeholder="you@company.com" aria-describedby={errors.email ? "start-email-err" : undefined} />
+        <input id="start-email" type="email" name="email" required autoComplete="email" placeholder={personal ? "you@email.com" : "you@company.com"} aria-describedby={errors.email ? "start-email-err" : undefined} />
         {errors.email ? (
           <span className="field__err" id="start-email-err">
             {errors.email}

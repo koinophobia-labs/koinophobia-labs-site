@@ -11,6 +11,7 @@ export const NAV = [
 
 /** Everything else stays one click away in the footer. */
 export const MORE_NAV = [
+  { href: "/for-you", label: "For you" },
   { href: "/services", label: "Services" },
   { href: "/work-with-us", label: "For businesses" },
   { href: "/audit", label: "Audit" },

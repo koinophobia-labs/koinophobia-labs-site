@@ -9,6 +9,7 @@ import { deterministicQualificationSummary, scoreConcierge, splitTools } from "@
 import { verifyConciergeEvaluation } from "@/lib/concierge/signing";
 import type { ConciergeAnswers, ConciergeLeadData } from "@/lib/concierge/types";
 import { normalizeWebsiteUrl, validSessionId, validateConciergeAnswers } from "@/lib/concierge/validation";
+import { isPersonalOffer, personalOffers } from "@/lib/acquisition/personal-offers";
 import { appStoreBudgets, appStoreFields, validateAppStoreFields } from "@/lib/acquisition/app-store-intake";
 
 const requiredFields = ["name", "businessName", "email", "websiteOrSocial", "industry", "serviceInterest", "timeline", "biggestProblem"] as const;
@@ -107,6 +108,7 @@ export function validateIntake(form: FormData): { input?: LeadInput; errors?: Re
     if (offer === "audit") input.serviceInterest = "Revenue Leak Audit";
     else if (offer === "readiness") input.serviceInterest = "Straight Answer";
     else if (appStore) input.serviceInterest = "App Store launch packages";
+    else if (isPersonalOffer(offer)) input.serviceInterest = `Personal: ${personalOffers[offer].short}`;
     else if (business) input.serviceInterest = "Business inquiry";
     input.notes = [offer ? `Offer: ${offer}` : "", business ? `Role: ${role}\nPreferred contact: ${preferredContact}` : "", input.notes].filter(Boolean).join("\n\n");
   }
