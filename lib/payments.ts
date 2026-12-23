@@ -327,7 +327,8 @@ export async function processStripeEvent(
           );
           if (updated.rows[0]) await attributeTeamPayment(q, payment.id, session.metadata);
           if (connectClient) await queueConnectPayment(q, payment.id, "checkout", session.id);
-          if (updated.rows[0]) await createPaidJob(q, payment.id, offer, session.customer_details?.email || session.customer_email || "", session.custom_fields?.find(field => field.key === "buyer_name")?.text?.value || session.customer_details?.name || "");
+          // A lesson is a call, not a website job: no job, and no "send us site access" email.
+          if (updated.rows[0] && offer !== "personal_lesson") await createPaidJob(q, payment.id, offer, session.customer_details?.email || session.customer_email || "", session.custom_fields?.find(field => field.key === "buyer_name")?.text?.value || session.customer_details?.name || "");
           if (updated.rows[0] && isPartnerOffer(offer) && session.metadata?.deal &&
               (await q.query("select to_regclass('public.team_owner_alerts') present")).rows[0]?.present) {
             const team = (await q.query(`select l.business,p.email from team_payment_attributions a join team_deals d on d.id=a.deal_id join team_leads l on l.id=d.lead_id cross join team_partners p where a.payment_id=$1 and p.role='owner' and p.active order by p.created_at limit 1`,[payment.id])).rows[0];
@@ -343,8 +344,8 @@ export async function processStripeEvent(
           if (updated.rows[0] && isPartnerOffer(offer) && session.mode !== "subscription") {
             await q.query("update crm_leads set name=case when name='' then $1 else name end,email=$2,updated_at=now() where id=$3", [session.custom_fields?.find(field => field.key === "buyer_name")?.text?.value || session.customer_details?.name || "", session.customer_details?.email || session.customer_email || "", payment.lead_id]);
           }
-          if (updated.rows[0] && ["revenue_leak_audit", "straight_answer", "monthly_support"].includes(session.metadata?.offer || "") &&
-              payment.amount === (session.metadata?.offer === "monthly_support" ? 50000 : 25000) && payment.currency === "usd" &&
+          if (updated.rows[0] && Object.hasOwn(offers, offer) &&
+              payment.amount === offers[offer as keyof typeof offers].amount && payment.currency === "usd" &&
               payment.stripe_checkout_session_id === session.id) {
             const lead = await q.query("select notes from crm_leads where id=$1 and service_interest=$2", [payment.lead_id, session.metadata!.offer]);
             if (lead.rows[0]) {

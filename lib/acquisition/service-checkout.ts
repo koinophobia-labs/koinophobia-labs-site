@@ -18,7 +18,7 @@ export async function createOfferCheckout(offer: CheckoutOffer, input: { source:
   return createCheckout(proposalId, { kind: "balance" }, origin, q, client, {
     productName: config.name, collectName: true, offer, mode: config.mode, attribution: input.attribution,
     successPath: isPartnerOffer(offer) ? `/pay/success?offer=${offer}&session_id={CHECKOUT_SESSION_ID}` : `${config.path}/paid?session_id={CHECKOUT_SESSION_ID}`,
-    cancelPath: isPartnerOffer(offer) ? `/pay/cancel?${new URLSearchParams({ offer, ...input.attribution })}` : `${offer === "revenue_leak_audit" ? "/audit" : "/services"}?${new URLSearchParams({ src: input.source })}`,
+    cancelPath: isPartnerOffer(offer) ? `/pay/cancel?${new URLSearchParams({ offer, ...input.attribution })}` : `${offer === "revenue_leak_audit" ? "/audit" : offer === "personal_lesson" ? "/for-you" : "/services"}?${new URLSearchParams({ src: input.source })}`,
   });
 }
 

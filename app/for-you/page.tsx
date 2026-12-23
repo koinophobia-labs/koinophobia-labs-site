@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Masthead from "@/components/site/Masthead";
+import ServicePayButton from "@/components/site/ServicePayButton";
 import SiteFooter from "@/components/site/SiteFooter";
 import { personalOffers, type PersonalOffer } from "@/lib/acquisition/personal-offers";
 import { MANGA } from "@/lib/manga";
@@ -54,7 +55,8 @@ export default function ForYouPage() {
                   <p>{offer.line}</p>
                   <p className="fy-price"><strong>{offer.price}</strong> {offer.unit}</p>
                   <ul>{offer.gets.map((item) => <li key={item}>{item}</li>)}</ul>
-                  <Link className="btn btn--primary ai" href={`/start?offer=${key}&src=for-you`} data-analytics="inquiry_start" data-analytics-label={key}>
+                  {key === "lesson" ? <ServicePayButton source="for-you" path="/api/for-you/lesson/checkout" label="Pay $75 and pick a time" /> : null}
+                  <Link className={key === "lesson" ? "fy-ask" : "btn btn--primary ai"} href={`/start?offer=${key}&src=for-you`} data-analytics="inquiry_start" data-analytics-label={key}>
                     {offer.cta} <ArrowRight size={15} aria-hidden="true" />
                   </Link>
                 </div>
@@ -62,7 +64,7 @@ export default function ForYouPage() {
             );
           })}
         </section>
-        <p className="fy-note">You pay only after we agree on what you’re getting. App Store apps are a <Link href="/work-with-me">bigger build</Link>.</p>
+        <p className="fy-note">For a page or an app, you pay only after we agree on what you’re getting. App Store apps are a <Link href="/work-with-me">bigger build</Link>.</p>
 
         <section className="sec" aria-labelledby="ready-title">
           <p className="k s">Ready now</p>

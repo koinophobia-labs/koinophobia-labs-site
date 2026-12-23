@@ -213,10 +213,16 @@ export async function sendLeadEmail(input: LeadInput, leadId?: string) {
 export type PaidAuditNotice = { paymentId: string; leadId: string; bookingSubmitted: boolean; name: string; email: string; offer?: string; team?: {business:string;ownerEmail:string} };
 export async function sendPaidAuditEmail(notice: PaidAuditNotice) {
   if (notice.team) return sendInternalEmail({subject:"New client — start the work",text:`New client — start the work\n\n${notice.team.business}\nPaid catalog offer: ${notice.offer}\nOpen the paid deal: https://koinophobialabs.com/team/pipeline`},`paid-team/${notice.paymentId}`,notice.team.ownerEmail);
-  const subject = notice.offer === "monthly_support" ? "Paid: Monthly support retainer $500/month" : notice.offer === "straight_answer" ? "Paid: Straight Answer $250" : "Paid: Revenue Leak Audit $250";
+  const subject = notice.offer === "monthly_support" ? "Paid: Monthly support retainer $500/month" : notice.offer === "straight_answer" ? "Paid: Straight Answer $250" : notice.offer === "personal_lesson" ? "Paid: 1:1 lesson $75" : "Paid: Revenue Leak Audit $250";
   const crmLink = `${(process.env.NEXT_PUBLIC_SITE_URL || "https://koinophobialabs.com").replace(/\/$/, "")}/crm/leads/${encodeURIComponent(notice.leadId)}`;
   const text = `${subject}\n\nCRM: ${crmLink}\nBooking form submitted: ${notice.bookingSubmitted ? "Yes" : "No"}\nName: ${notice.name || "Not provided"}\nEmail: ${notice.email || "Not provided"}`;
   return sendInternalEmail({ subject, text }, `paid-audit/${notice.paymentId}`);
+}
+
+/** A paid student sent their idea and times. */
+export async function sendLessonDetailsEmail(input: LeadInput, leadId?: string) {
+  const text = `${input.name || "Your student"} paid $75 and sent lesson details.\n\nWants to make:\n${input.biggestProblem}\n\nTimes that work:\n${input.timeline}\n\nReply to this email to confirm a time.${leadId ? `\n\nCRM: https://koinophobialabs.com/crm/leads/${encodeURIComponent(leadId)}` : ""}`;
+  return sendInternalEmail({ subject: `Lesson times: ${input.name || input.email}`, text, reply_to: input.email }, leadId ? `lesson-details/${leadId}` : undefined);
 }
 
 // SITE-01 sender and recipient shared by lead and paid-audit notifications.

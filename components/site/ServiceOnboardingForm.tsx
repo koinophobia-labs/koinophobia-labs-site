@@ -17,6 +17,12 @@ export default function ServiceOnboardingForm({ offer }: { offer: NewServiceOffe
     finally { setBusy(false); }
   }
   if (done) return <p role="status">{message}</p>;
+  if (offer === "personal_lesson") return <form className="audit-booking" onSubmit={submit}>
+    <input type="hidden" name="offer" value={offer}/><input type="hidden" name="paid" value="true"/>
+    <label>What do you want to make?<textarea name="details" maxLength={3000} rows={3} required/></label>
+    <label>2 or 3 times that work, with your time zone<textarea name="times" placeholder="Sat 10am, Sun after 2pm, Eastern" maxLength={500} rows={2} required/></label>
+    <button className="btn btn--primary" disabled={busy}>{busy ? "Sending…" : "Send my times"}</button>{message ? <p role="alert">{message}</p> : null}
+  </form>;
   return <form className="audit-booking" onSubmit={submit}>
     <input type="hidden" name="offer" value={offer}/><input type="hidden" name="paid" value="true"/>
     <label>{offer === "straight_answer" ? "Project or company name" : "Business name"}<input name="businessName" maxLength={160} required autoComplete="organization"/></label>

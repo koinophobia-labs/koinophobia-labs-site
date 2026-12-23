@@ -4,7 +4,7 @@ export const personalOffers = {
     name: "Learn to build it yourself", short: "1:1 lesson", price: "$75", unit: "one hour, on video",
     line: "Bring your idea. We start building it together with AI, on your computer.",
     gets: ["Your first working piece", "A plan for what to do next"],
-    cta: "Book a lesson", ask: "What do you want to make?",
+    cta: "Ask a question first", ask: "What do you want to make?",
   },
   "personal-site": {
     name: "A page of your own", short: "One-page website", price: "$249", unit: "one time",
