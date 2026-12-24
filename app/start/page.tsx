@@ -1,5 +1,6 @@
 import { freeStraightAnswerAvailable } from "@/lib/acquisition/services-config";
 import type { Metadata } from "next";
+import Dive from "@/components/dive/Dive";
 import Masthead from "@/components/site/Masthead";
 import SiteFooter from "@/components/site/SiteFooter";
 import StartForm from "@/components/site/StartForm";
@@ -22,10 +23,11 @@ export default async function StartPage({ searchParams }: { searchParams: Promis
   const appStore = offer === "app-store";
   const personal = !business && isPersonalOffer(offer) ? personalOffers[offer] : null;
   return (
-    <div className="site" data-motion-shell>
+    <div className="site dv dv--tab">
+      <Dive />
       <Masthead current={business ? "/work-with-us" : "/work-with-me"} />
       <main className="shell page">
-        <section className="two" aria-labelledby="start-title">
+        <section className="two two--form" data-stop="work" aria-labelledby="start-title">
           <div className="page-head">
             <p className="k s">
               <b>{personal ? `${personal.short} · ${personal.price}` : appStore ? "App Store launch packages" : business ? offer === "audit" ? "Revenue Leak Audit · $250" : "Work With Us" : readiness ? "Straight Answer" : "Start a project"}</b>

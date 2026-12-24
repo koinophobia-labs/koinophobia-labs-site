@@ -16,6 +16,7 @@ function koiFiles(): Promise<KoiFiles> {
 }
 
 /**
+ * Goes behind the homepage and every tab.
  * Decides whether this visitor gets the 3D world, loads it after the words are
  * on screen, and keeps the journey map current. Without it the page is
  * complete: every app, cover and link is ordinary HTML.
@@ -28,13 +29,17 @@ export default function Dive() {
     const root = canvas?.closest<HTMLElement>(".dv");
     if (!canvas || !root) return;
 
+    // On a tab every section is a stop, so the koi has somewhere to be.
+    const tab = root.classList.contains("dv--tab");
+    if (tab) root.querySelectorAll<HTMLElement>("main > :not([data-stop])").forEach((el, i) => { el.dataset.stop = i ? "work" : "surface"; });
+
     // ---- Where the visitor is ---------------------------------------------
     let current = "";
     const mark = (id: string) => {
       if (id === current) return;
       current = id;
       // The analytics bridge turns this into journey_depth, once per stop.
-      window.dispatchEvent(new CustomEvent("koinophobia:destination", { detail: { id, motion: root.dataset.world ?? "pending" } }));
+      if (!tab) window.dispatchEvent(new CustomEvent("koinophobia:destination", { detail: { id, motion: root.dataset.world ?? "pending" } }));
       for (const link of root.querySelectorAll<HTMLElement>("[data-stop-link]")) {
         if (link.dataset.stopLink === id) link.setAttribute("aria-current", "location");
         else link.removeAttribute("aria-current");

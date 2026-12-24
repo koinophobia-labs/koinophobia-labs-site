@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import Dive from "@/components/dive/Dive";
 import Masthead from "@/components/site/Masthead";
 import SiteFooter from "@/components/site/SiteFooter";
 import StickyStart from "@/components/site/StickyStart";
@@ -36,7 +37,8 @@ export default function LabPage({
 }) {
   const decision = product.decisions[0];
   return (
-    <div className="site" data-motion-shell>
+    <div className="site dv dv--tab">
+      <Dive />
       <Masthead current="/lab" />
       <main className="shell page">
         <header className="page-head">

@@ -6,7 +6,7 @@ import { createKoi, readKoi } from "./koi3d";
 import { createPhone, type Phone } from "./phone3d";
 
 /**
- * The homepage's one 3D scene, drawn on a fixed canvas behind ordinary HTML.
+ * The one 3D scene behind the homepage and every tab, drawn on a fixed canvas behind ordinary HTML.
  *
  * The page is the source of truth. Every object looks up the element it stands
  * in for (`data-hold="phone" | "book" | "covers"`) and is placed over it each
@@ -209,8 +209,16 @@ export async function startWorld(root: HTMLElement, canvas: HTMLCanvasElement, o
   const holds = (kind: string) => [...root.querySelectorAll<HTMLElement>(`[data-hold="${kind}"]`)];
   const phoneHolds = holds("phone"), bookHold = holds("book")[0], coverHold = holds("covers")[0];
   const stops = [...root.querySelectorAll<HTMLElement>("[data-stop]")];
-  const words = new Map(stops.map((el) => [el.dataset.stop!, [...el.querySelectorAll<HTMLElement>("h1, h2, h3, p, .dv__door, .lcard, .dv__terms")]]));
+  const panels = ".dv__door, .lcard, .dv__terms, .pblock, .pcard, .fy-card, .b2b-card, .cs-card, .log-item, .portrait, .b2b-ladder article, .namaru-reader, .foot, form";
+  const words = new Map<string, HTMLElement[]>();
+  for (const el of stops) {
+    // Words inside a panel are covered by the panel.
+    const found = [...el.querySelectorAll<HTMLElement>(`h1, h2, h3, p, ${panels}`)].filter((w) => !w.parentElement?.closest(panels));
+    words.set(el.dataset.stop!, [...(words.get(el.dataset.stop!) ?? []), ...found]);
+  }
   const button = root.querySelector<HTMLElement>("[data-koi-circle]");
+  /** An opening with a picture on the left and words on the right leaves no open water for the koi. */
+  const paired = !!stops[0]?.querySelector('[data-hold="covers"], .portrait');
   const shots = phoneHolds.map((el) => (el.dataset.shots ?? "").split("|"));
   const accents = phoneHolds.map((el) => new THREE.Color(el.dataset.accent ?? "#7fd8ea"));
 
@@ -545,6 +553,8 @@ export async function startWorld(root: HTMLElement, canvas: HTMLCanvasElement, o
     const w = wide(), small = narrow ? 0.62 : 1;
     switch (id) {
       case "surface":
+        // Swim behind the picture, clear of the words.
+        if (paired && !narrow) return { x: -w * 0.3, y: -tall * 0.06, z: -4.2, rx: w * 0.13, rz: 1, lift: 1.6, pace: 0.36, size: 0.72, glow: 1.9 };
         return narrow
           ? { x: 0.2, y: tall * 0.26, z: -0.5, rx: 0.7, rz: 2, lift: 0.4, pace: 0.4, size: 0.52, glow: 1.7 }
           : { x: w * 0.205, y: -0.1, z: 0.4, rx: 1.3, rz: 2.4, lift: 0.7, pace: 0.36, size: 1.02, glow: 1.75 };
@@ -566,6 +576,7 @@ export async function startWorld(root: HTMLElement, canvas: HTMLCanvasElement, o
   };
 
   Object.assign(now, (measure(), station("surface")));
+  if (paired && !narrow) swim.position.set(now.x, now.y, now.z);
   const target = new THREE.Vector3(), pull = new THREE.Vector3(), way = new THREE.Vector3();
   const moveKoi = (dt: number, time: number, id: string) => {
     const want = station(id), k = near(1.7, dt);
@@ -738,6 +749,8 @@ export async function startWorld(root: HTMLElement, canvas: HTMLCanvasElement, o
       for (const t of loaded.values()) t.dispose();
       for (const x of bin) x.dispose();
       renderer.dispose();
+      // Browsers keep few 3D contexts: hand this one back once the page has really gone.
+      setTimeout(() => { if (!canvas.isConnected) renderer.forceContextLoss(); });
     },
   };
 }

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ProductCard } from "@/components/site/Cards";
+import Dive from "@/components/dive/Dive";
 import Masthead from "@/components/site/Masthead";
 import PageView from "@/components/site/PageView";
 import SiteFooter from "@/components/site/SiteFooter";
@@ -78,7 +79,8 @@ const launchFaq = [
 
 export default function WorkWithMePage() {
   return (
-    <div className="site studio-offer" data-motion-shell>
+    <div className="site dv dv--tab studio-offer">
+      <Dive />
       <PageView event="work_with_me_view" />
       <Masthead />
       <main className="shell page">
@@ -107,8 +109,7 @@ export default function WorkWithMePage() {
                 <h3>{pkg.name}</h3>
                 <p><strong>{pkg.price}</strong></p>
                 <p>{pkg.terms}</p>
-                <p>{pkg.body}</p>
-                <p>{pkg.timing}</p>
+                <details className="dv__details"><summary>What&apos;s included</summary><p>{pkg.body}</p><p>{pkg.timing}</p></details>
               </article>
             ))}
           </div>
@@ -187,7 +188,7 @@ export default function WorkWithMePage() {
           <p className="k s">App Store questions</p>
           <h2 id="launch-faq-title" className="s">Before we start.</h2>
           <div className="pblocks">
-            {launchFaq.map((item) => <div className="pblock s" key={item.question}><h3>{item.question}</h3><p>{item.answer}</p></div>)}
+            {launchFaq.map((item) => <details className="pblock dv__details" key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}
           </div>
         </section>
 

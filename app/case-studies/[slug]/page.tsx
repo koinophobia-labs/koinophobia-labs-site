@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import Dive from "@/components/dive/Dive";
 import Masthead from "@/components/site/Masthead";
 import SiteFooter from "@/components/site/SiteFooter";
 import { CASE_STUDY_VIDEO_URL, caseStudies, formatDate, getCaseStudy, storeCheckedAt, teaserOf } from "@/lib/case-studies";
@@ -37,7 +38,8 @@ export default async function CaseStudyPage({ params }: Props) {
   const next = caseStudies[(index + 1) % caseStudies.length];
 
   return (
-    <div className="site" data-motion-shell>
+    <div className="site dv dv--tab">
+      <Dive />
       <Masthead />
       <main className="shell page">
         <p className="cs-back s">

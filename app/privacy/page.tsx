@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Dive from "@/components/dive/Dive";
 import Masthead from "@/components/site/Masthead";
 import SiteFooter from "@/components/site/SiteFooter";
 import { STUDIO_URL } from "@/lib/seo";
@@ -12,7 +13,8 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <div className="site" data-motion-shell>
+    <div className="site dv dv--tab">
+      <Dive />
       <Masthead />
       <main className="shell page">
         <header className="page-head">

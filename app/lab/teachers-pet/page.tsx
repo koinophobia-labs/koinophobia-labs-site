@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Dive from "@/components/dive/Dive";
 import Masthead from "@/components/site/Masthead";
 import SiteFooter from "@/components/site/SiteFooter";
 import EvidenceDetails from "@/components/site/EvidenceDetails";
@@ -17,7 +18,8 @@ export const metadata: Metadata = {
 export default function TeachersPetPage() {
   const product = getSiteProduct("teachers-pet")!;
   return (
-    <div className="site" data-motion-shell>
+    <div className="site dv dv--tab">
+      <Dive />
       <Masthead current="/teachers-pet" />
       <main className="shell page">
         <header className="page-head">

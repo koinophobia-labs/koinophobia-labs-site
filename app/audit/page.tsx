@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Dive from "@/components/dive/Dive";
 import Masthead from "@/components/site/Masthead";
 import SiteFooter from "@/components/site/SiteFooter";
 import { auditCheckoutAvailable } from "@/lib/acquisition/audit-checkout";
@@ -19,7 +20,7 @@ const faq = [
 export default async function Audit({ searchParams }: { searchParams: Promise<EntryQuery> }) {
  const checkoutAvailable = auditCheckoutAvailable();
  const source = entryValue((await searchParams).src) || "audit";
- return <div className="site" data-motion-shell><Masthead current="/work-with-us"/><main className="shell page b2b">
+ return <div className="site dv dv--tab"><Dive /><Masthead current="/work-with-us"/><main className="shell page b2b">
   <section className="b2b-hero"><p className="k"><b>Revenue Leak Audit</b> · Chicago businesses</p><h1>Find the gaps.<br/>Leave with a plan.</h1><p className="lede">Find where leads, follow-ups, scheduling, quoting, invoicing, and admin are slipping. Get a written plan with the quick wins first.</p><p className="b2b-price">$250 <span>paid upfront · one location or service line</span></p><div className="actions">{checkoutAvailable ? <AuditPayButton source={source}/> : <Link className="btn btn--primary" href={intakeHref(source, "audit")}>Request a Revenue Leak Audit</Link>}<Link className="btn" href={intakeHref(source)}>Ask a question</Link></div><p className="b2b-note">{checkoutAvailable ? "Pay securely through Stripe, then send your preferred call times. Blake will email you to confirm a call time." : "Request an audit through the form. Blake will confirm fit, arrange payment, and agree a call time with you."}</p></section>
   <section className="b2b-section"><p className="k">Who it helps</p><h2>Busy, but something’s slipping.</h2><p className="lede">For owners and operators of Chicago service businesses, shops, and studios with leads to answer, appointments to book, quotes to send, or data to re-type.</p><p>Start with one business location or one service line. A new product idea? <Link href="/work-with-me">Use the founder path →</Link></p></section>
   <section className="b2b-section"><p className="k">How it works</p><h2>A conversation. Evidence. Priorities.</h2><div className="b2b-grid">

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Dive from "@/components/dive/Dive";
 import Masthead from "@/components/site/Masthead";
 import EvidenceDetails from "@/components/site/EvidenceDetails";
 import SiteFooter from "@/components/site/SiteFooter";
@@ -20,7 +21,8 @@ const surfaceName = (slug: string) =>
 export default function LogPage() {
   const entries = [...logEntries].sort((a, b) => b.date.localeCompare(a.date));
   return (
-    <div className="site" data-motion-shell>
+    <div className="site dv dv--tab">
+      <Dive />
       <Masthead />
       <main className="shell page">
         <header className="page-head">

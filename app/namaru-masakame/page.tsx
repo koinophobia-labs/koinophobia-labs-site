@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CoverHold } from "@/components/dive/Holds";
+import Dive from "@/components/dive/Dive";
 import Masthead from "@/components/site/Masthead";
 import SiteFooter from "@/components/site/SiteFooter";
 import MangaReader, { StoreList } from "@/components/namaru/MangaReader";
-import { MANGA_PATH } from "@/lib/manga";
+import { MANGA_PATH, NAMARU_BOOKS } from "@/lib/manga";
 import { NAMARU_DESCRIPTION, NAMARU_PATH, NAMARU_STORES, NAMARU_VOL2_STORES } from "@/lib/namaru";
 import { STUDIO_URL } from "@/lib/seo";
 import "./namaru.css";
@@ -26,12 +28,12 @@ export const metadata: Metadata = {
 
 export default function NamaruPage() {
   return (
-    <div className="site namaru" data-motion-shell>
+    <div className="site dv dv--tab namaru">
+      <Dive />
       <Masthead current={MANGA_PATH} />
       <main className="shell page">
-        <header className="namaru-hero">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/namaru/cover.webp" alt="Namaru Masakame, Vol. 1 cover" width={900} height={1350} className="namaru-cover" />
+        <header className="namaru-hero" data-stop="manga">
+          <CoverHold title="Namaru Masakame" covers={NAMARU_BOOKS} />
           <div>
             <p className="k s">
               <Link href={MANGA_PATH}>Manga</Link> · Vol. 1 · by Blake Jihad Taylor

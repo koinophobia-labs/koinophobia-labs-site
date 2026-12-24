@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import Dive from "@/components/dive/Dive";
 import Masthead from "@/components/site/Masthead";
 import SiteFooter from "@/components/site/SiteFooter";
 import StickyStart from "@/components/site/StickyStart";
@@ -11,7 +12,7 @@ import { STUDIO_URL, socialCard } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Blake Taylor",
   description:
-    "Laid off in July, five apps on the App Store now. The person who designs, builds, tests, and ships everything at Koinophobia Labs.",
+    `Laid off in July, ${shippedProducts.length} apps on the App Store now. The person who designs, builds, tests, and ships everything at Koinophobia Labs.`,
   alternates: { canonical: `${STUDIO_URL}/blake` },
   openGraph: { type: "profile", url: `${STUDIO_URL}/blake`, title: "Blake Taylor · Koinophobia Labs", images: [socialCard("The fear of an ordinary life, and what I did about it.", "Blake Taylor · founder")] },
 };
@@ -37,10 +38,11 @@ const method = [
 
 export default function BlakePage() {
   return (
-    <div className="site" data-motion-shell>
+    <div className="site dv dv--tab">
+      <Dive />
       <Masthead />
       <main className="shell page">
-        <section className="two" aria-labelledby="blake-title">
+        <section className="two" data-stop="blake" aria-labelledby="blake-title">
           <div className="portrait s">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/blake/portrait-2026-09-14.jpg" alt="Blake Taylor on a bridge over the Chicago River" width={736} height={920} />

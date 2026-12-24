@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import Dive from "@/components/dive/Dive";
 import Masthead from "@/components/site/Masthead";
 import ServicePayButton from "@/components/site/ServicePayButton";
 import SiteFooter from "@/components/site/SiteFooter";
@@ -31,7 +32,8 @@ const art: Record<PersonalOffer, { src: string; alt: string }[]> = {
 
 export default function ForYouPage() {
   return (
-    <div className="site" data-motion-shell>
+    <div className="site dv dv--tab">
+      <Dive />
       <Masthead />
       <main className="shell page">
         <header className="page-head">

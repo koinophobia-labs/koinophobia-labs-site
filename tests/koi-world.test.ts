@@ -106,3 +106,17 @@ test("scripts and workflows check the page that exists", () => {
     assert.doesNotMatch(read(file), /\.kw__|koi-world\.css|koiReady|components\/koi/, file);
   }
 });
+
+test("every tab stands in the same water as the homepage", () => {
+  for (const page of ["shipped", "manga", "work-with-me", "blake", "start", "lab", "log", "for-you", "work-with-us", "services", "audit", "case-studies", "shinka", "namaru-masakame", "privacy"]) {
+    const source = read(`app/${page}/page.tsx`);
+    assert.match(source, /className="site dv dv--tab/, page);
+    assert.match(source, /<Dive \/>/, page);
+  }
+  // Tabs must not count as homepage journey stops in analytics.
+  assert.match(read("components/dive/Dive.tsx"), /if \(!tab\) window\.dispatchEvent/);
+  assert.match(read("app/shipped/page.tsx"), /<PhoneHold/);
+  const manga = read("app/manga/page.tsx");
+  assert.match(manga, /<BookHold/);
+  assert.match(manga, /<CoverHold/);
+});

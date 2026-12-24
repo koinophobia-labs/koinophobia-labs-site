@@ -158,3 +158,75 @@ body:has(.dv) { background: var(--void); overflow-x: clip; }
   .dv p, .dv__door { color: var(--ink); }
   .dv__world { opacity: 0.5; }
 }
+
+/* ---- Tabs ----
+   Every other page stands in the same water. They keep their own sections and
+   components (site.css); this gives them the homepage's type, room and glass. */
+.dv--tab .dv__poster { opacity: 0.4; }
+.dv--tab .shell.page { max-width: none; grid-template-columns: minmax(0, 1fr); gap: clamp(5rem, 14svh, 9rem); padding: 0 var(--pad) 3rem; }
+.dv--tab .page > * { width: 100%; max-width: 74rem; margin-inline: auto; }
+.dv--tab .page > section[data-stop="shipped"], .dv--tab .page > section[data-stop="manga"], .dv--tab .page > .page-head, .dv--tab .page > .b2b-hero { max-width: none; }
+.dv--tab .page > .page-head, .dv--tab .page > .b2b-hero { min-height: 92svh; padding-block: 7rem 3rem; display: grid; align-content: center; justify-items: start; gap: 1.35rem; }
+.dv--tab .page-head > *, .dv--tab .b2b-hero > * { max-width: min(46rem, 58vw); margin: 0; }
+.dv--tab .b2b-hero h1 { font-size: clamp(2.3rem, 4.4vw, 4.2rem); line-height: 1.04; margin: 0; }
+.dv--tab .page-head, .dv--tab .b2b-hero, .dv--tab .sec, .dv--tab .b2b-section, .dv--tab .namaru-hero { text-shadow: 0 0 22px rgba(4, 6, 10, 0.85), 0 0 4px rgba(4, 6, 10, 0.7); }
+.dv--tab .lede { font-size: clamp(1.1rem, 1.45vw, 1.4rem); max-width: 46ch; }
+.dv--tab .sec { gap: 1.6rem; }
+.dv--tab .sec h2, .dv--tab .b2b-section h2 { max-width: 15em; font-size: clamp(2.1rem, 4.3vw, 4.1rem); }
+.dv--tab .b2b-section { border: 0; padding: 0; display: grid; gap: 1.4rem; }
+.dv--tab .b2b-section :is(.b2b-grid, .b2b-proof) { margin-top: 0.6rem; }
+.dv--tab .b2b-card h2 { font-size: clamp(1.5rem, 2.1vw, 2rem); letter-spacing: -0.035em; margin-block: 0.6rem; }
+.dv--tab .b2b-proof a { display: grid; grid-template-columns: 3.2rem 1fr; align-items: center; column-gap: 1rem; }
+.dv--tab .b2b-proof img { width: 3.2rem; height: auto; border-radius: 22%; grid-row: span 2; }
+.dv--tab .b2b-proof span { margin-top: 0.2rem; }
+.dv--tab .page > .namaru-reader { max-width: 760px; }
+.dv--tab .namaru-hero > div:last-child { display: grid; gap: 0.9rem; justify-items: start; }
+.dv--tab .namaru-hero > div:last-child > * { margin: 0 !important; }
+.dv--tab .k, .dv--tab .dv__kicker { font-family: var(--font-studio); font-size: 0.95rem; letter-spacing: 0; text-transform: none; color: #c3d1da; }
+.dv--tab .k b, .dv--tab .k--lab b { color: var(--ink); }
+.dv--tab .voice { border: 0; padding: 0; max-width: 34ch; }
+.dv--tab :is(.pblock, .fy-card, .b2b-card, .cs-card, .cs-features li, .b2b-proof a, .namaru-store, .glass) { background: rgba(7, 12, 19, 0.8); border-radius: 10px; }
+.dv--tab .glass { padding: clamp(1.4rem, 2.6vw, 2.3rem); }
+.dv--tab .pblock { padding: 1.5rem; gap: 0.7rem; align-content: start; }
+.dv--tab .pblocks { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr)); }
+.dv--tab .foot { border-color: var(--line); padding-top: 1.6rem; color: var(--dim); }
+.dv--tab .foot nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.dv--tab :is(.receipt, .rail, .now, .log-item time, .cs-card__meta) { color: var(--dim); }
+
+.dv--tab .two { min-height: 100svh; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: clamp(1.8rem, 5vw, 5rem); align-items: center; padding-block: 7rem 3rem; }
+.dv--tab .two .page-head > * { max-width: none; }
+.dv--tab .two h1 { font-size: clamp(2.5rem, 4.6vw, 4.4rem); }
+.dv--tab .portrait { max-width: none; border: 0; border-radius: 6px; box-shadow: 0 50px 120px -40px #000; }
+.dv--tab .two--form { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); }
+.dv--tab .namaru-hero { min-height: 100svh; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(1.8rem, 4vw, 4rem); align-items: center; padding-block: 7rem 3rem; }
+.dv--tab .namaru-hero h1 { font-size: clamp(2.4rem, 3.9vw, 3.8rem); }
+.dv--tab .namaru-hero .lede { font-size: 1rem; line-height: 1.5; max-width: 60ch; }
+.dv--tab .namaru-vol2 { min-height: 0; margin-top: 0; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); padding-block: 0; }
+
+.dv--tab .dv__app h2 { font-size: clamp(2.3rem, 4.6vw, 4.4rem); line-height: 1; letter-spacing: -0.05em; }
+.dv--tab .dv__app .dv__copy > p { max-width: 32ch; }
+.dv__app--flat { align-items: center; min-height: 82svh; }
+.dv__window { width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(173, 214, 235, 0.18); box-shadow: 0 50px 120px -40px #000; }
+.dv__window--tall { width: auto; max-width: 100%; max-height: 74svh; justify-self: center; border-radius: 2rem; }
+.dv__details summary { min-height: 44px; display: flex; align-items: center; gap: 0.5rem; cursor: pointer; color: var(--ink); font-size: 0.95rem; font-weight: 500; list-style: none; }
+.dv__details summary::-webkit-details-marker { display: none; }
+.dv__details summary::after { content: "+"; margin-left: auto; font-weight: 400; color: #c3d1da; }
+.dv__details[open] > summary::after { content: "–"; }
+.dv__copy .dv__details summary::after { margin-left: 0; }
+.dv--tab .dv__details p { font-size: 0.95rem; }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 901px) {
+    .dv--tab :is(.sec:not(.glass) > *, .b2b-section > *, .fy-card, .cs-card) { animation: dv-rise linear both; animation-timeline: view(); animation-range: entry 0% cover 24%; }
+  }
+}
+@media (max-width: 900px) {
+  .dv--tab .page > .page-head, .dv--tab .page > .b2b-hero { min-height: 88svh; align-content: end; padding-block: 34svh 6svh; }
+  .dv--tab .page-head > *, .dv--tab .b2b-hero > * { max-width: none; }
+  .dv--tab :is(.two, .two--form, .namaru-hero, .namaru-vol2) { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-block: 6.5rem 0; }
+  .dv--tab .namaru-vol2 { padding-block: 0; }
+  .dv--tab .two .page-head { padding: 0; }
+  .dv__app--flat { min-height: 0; }
+  .dv__app--flat .dv__window { order: -1; }
+  .dv__window--tall { max-height: 60svh; }
+}

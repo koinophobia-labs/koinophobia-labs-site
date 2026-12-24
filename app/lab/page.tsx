@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LabCard } from "@/components/site/Cards";
+import Dive from "@/components/dive/Dive";
 import Masthead from "@/components/site/Masthead";
 import SiteFooter from "@/components/site/SiteFooter";
 import StickyStart from "@/components/site/StickyStart";
@@ -27,7 +28,8 @@ const machineNames: Record<string, string> = {
 
 export default function LabPage() {
   return (
-    <div className="site" data-motion-shell>
+    <div className="site dv dv--tab">
+      <Dive />
       <Masthead />
       <main className="shell page">
         <header className="page-head">

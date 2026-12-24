@@ -41,6 +41,16 @@ export const SHINKA_VOL2_STORES: MangaStore[] = [
 export const SHINKA_VOL2_DESCRIPTION =
   "SHINKA, Vol. 2 continues the full-color manga mystery about ambition, loyalty, and what it costs to climb.";
 
+/** Both volumes as the printed paperbacks: front, back and spine. */
+export const SHINKA_BOOKS = [
+  { name: "Vol. 1", front: "/shinka/cover.webp", back: "/shinka/back.webp", spine: "/shinka/spine.webp" },
+  { name: "Vol. 2", front: "/shinka/vol2-cover.webp", back: "/shinka/vol2-back.webp", spine: "/shinka/vol2-spine.webp" },
+];
+export const NAMARU_BOOKS = [
+  { name: "Vol. 1", front: "/namaru/cover.webp", back: "/namaru/back.webp", spine: "/namaru/spine.webp" },
+  { name: "Vol. 2", front: "/namaru/vol2-cover.webp", back: "/namaru/vol2-back.webp", spine: "/namaru/vol2-spine.webp" },
+];
+
 /** SHINKA's Amazon description, as published. */
 export const SHINKA_DESCRIPTION = [
   "At Shinka, the most expensive school in the world, one board ranks every student, and everyone steers by number one. For as long as anyone can remember, that's been Li Azaname: kind, brilliant, untouchable.",

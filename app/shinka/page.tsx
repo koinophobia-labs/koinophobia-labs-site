@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CoverHold } from "@/components/dive/Holds";
+import Dive from "@/components/dive/Dive";
 import Masthead from "@/components/site/Masthead";
 import SiteFooter from "@/components/site/SiteFooter";
 import { StoreList } from "@/components/namaru/MangaReader";
-import { MANGA_PATH, SHINKA_DESCRIPTION, SHINKA_PATH, SHINKA_STORES, SHINKA_VOL2_DESCRIPTION, SHINKA_VOL2_STORES } from "@/lib/manga";
+import { MANGA_PATH, SHINKA_DESCRIPTION, SHINKA_PATH, SHINKA_STORES, SHINKA_VOL2_DESCRIPTION, SHINKA_VOL2_STORES, SHINKA_BOOKS } from "@/lib/manga";
 import { STUDIO_URL } from "@/lib/seo";
 import "../namaru-masakame/namaru.css";
 
@@ -25,12 +27,12 @@ export const metadata: Metadata = {
 
 export default function ShinkaPage() {
   return (
-    <div className="site namaru" data-motion-shell>
+    <div className="site dv dv--tab namaru">
+      <Dive />
       <Masthead current={MANGA_PATH} />
       <main className="shell page">
-        <header className="namaru-hero">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/shinka/cover.webp" alt="SHINKA: Number One Is Dead, Vol. 1 cover" width={900} height={1350} className="namaru-cover" fetchPriority="high" />
+        <header className="namaru-hero" data-stop="manga">
+          <CoverHold title="SHINKA" covers={SHINKA_BOOKS} />
           <div>
             <p className="k s">
               <Link href={MANGA_PATH}>Manga</Link> · Vol. 1 · by Blake Jihad Taylor
