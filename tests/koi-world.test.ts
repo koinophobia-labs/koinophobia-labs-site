@@ -81,7 +81,17 @@ test("without 3D the book still shows every page, two at a time", () => {
   // Leaf n shows page 2n on the right and 2n + 1 on the left, so none is skipped.
   assert.match(holds, /src: pages\[leaf \* 2 - 1\]/);
   assert.match(holds, /src: pages\[leaf \* 2\]/);
-  assert.match(holds, /\[left, right\]\.map/);
+  assert.match(holds, /spread\.map/);
+  // Left to right, like the printed paperbacks: the right side of the book goes forward.
+  assert.match(holds, /r\.width \/ 2 \? -1 : 1/);
+});
+
+test("every book has its real back cover and spine", () => {
+  const page = read("app/page.tsx");
+  for (const file of ["/namaru/back.webp", "/namaru/spine.webp", "/shinka/back.webp", "/shinka/spine.webp", "/shinka/vol2-back.webp", "/shinka/vol2-spine.webp"]) {
+    assert.ok(page.includes(file), `${file} is not on the page`);
+    assert.ok(onDisk(file), `${file} is missing`);
+  }
 });
 
 test("prices, the builder's tools and the still page survive the 3D design", () => {

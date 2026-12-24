@@ -22,12 +22,17 @@ export function PhoneHold({ name, shots, accent, priority }: { name: string; sho
   );
 }
 
-/** The opening of the manga. Reads right to left, so forward is the left arrow. */
-export function BookHold({ title, cover, pages }: { title: string; cover: string; pages: string[] }) {
+/** The opening of the manga, bound like the paperback: page 1 on the right, forward is the right arrow. */
+export function BookHold({ title, cover, back, spine, pages }: { title: string; cover: string; back: string; spine: string; pages: string[] }) {
   const leaves = pages.length / 2;
-  const [leaf, setLeaf] = useState(0);
+  const [{ leaf, over }, setPlace] = useState({ leaf: 0, over: false });
   const ref = useRef<HTMLDivElement>(null);
-  const go = useCallback((by: number) => setLeaf((n) => Math.min(leaves, Math.max(0, n + by))), [leaves]);
+  // After the last page comes the back cover; any move from there turns the book round again.
+  const go = useCallback((by: number) => setPlace((p) => {
+    if (p.over) return { ...p, over: false };
+    if (p.leaf + by > leaves) return { ...p, over: true };
+    return { leaf: Math.max(0, p.leaf + by), over: false };
+  }), [leaves]);
 
   useEffect(() => {
     const el = ref.current;
@@ -36,35 +41,54 @@ export function BookHold({ title, cover, pages }: { title: string; cover: string
     return () => el?.removeEventListener("dive:turn", onTurn);
   }, [go]);
 
-  // Right to left: the earlier page sits on the right, the next one on the left.
-  const right = leaf === 0 ? { src: cover, alt: `${title} cover` } : { src: pages[leaf * 2 - 1], alt: `${title}, page ${leaf * 2}` };
-  const left = pages[leaf * 2] ? { src: pages[leaf * 2], alt: `${title}, page ${leaf * 2 + 1}` } : null;
+  const front = { src: cover, alt: `${title} cover` };
+  const spread = over
+    ? [{ src: back, alt: `${title} back cover` }, front]
+    : [
+        leaf === 0 ? front : { src: pages[leaf * 2 - 1], alt: `${title}, page ${leaf * 2}` },
+        pages[leaf * 2] ? { src: pages[leaf * 2], alt: `${title}, page ${leaf * 2 + 1}` } : null,
+      ];
+  const place = over ? "Back cover" : leaf === 0 ? "Turn the page" : leaf < leaves ? `Pages ${leaf * 2}–${leaf * 2 + 1}` : `Page ${leaf * 2}`;
   return (
     <div className="dv__reader" role="group" aria-label={`Read the opening of ${title}`}>
-      <div ref={ref} className="dv__hold dv__hold--book" data-hold="book" data-leaf={leaf} data-cover={cover} data-pages={pages.join("|")}
-        onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); go(e.clientX < r.left + r.width / 2 ? 1 : -1); }}>
-        {[left, right].map((p, i) => p ? (
+      <div ref={ref} className="dv__hold dv__hold--book" data-hold="book" data-leaf={leaf} data-side={over ? 1 : 0} data-cover={cover} data-back={back} data-spine={spine} data-pages={pages.join("|")}
+        onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); go(e.clientX < r.left + r.width / 2 ? -1 : 1); }}>
+        {spread.map((p, i) => p ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img key={i} className="dv__flat dv__flat--book" src={p.src} alt={p.alt} width={900} height={1350} loading="lazy" decoding="async" />
         ) : null)}
       </div>
       <div className="dv__pager">
-        <button type="button" onClick={() => go(1)} aria-disabled={leaf >= leaves} aria-label="Next pages"><ChevronLeft size={20} aria-hidden="true" /></button>
-        <span aria-live="polite">{leaf === 0 ? "Turn the page" : left ? `Pages ${leaf * 2}–${leaf * 2 + 1}` : `Page ${leaf * 2}`}</span>
-        <button type="button" onClick={() => go(-1)} aria-disabled={leaf === 0} aria-label="Previous pages"><ChevronRight size={20} aria-hidden="true" /></button>
+        <button type="button" onClick={() => go(-1)} aria-disabled={leaf === 0 && !over} aria-label="Previous pages"><ChevronLeft size={20} aria-hidden="true" /></button>
+        <span aria-live="polite">{place}</span>
+        <button type="button" onClick={() => { if (!over) go(1); }} aria-disabled={over} aria-label="Next pages"><ChevronRight size={20} aria-hidden="true" /></button>
+        <button type="button" className="dv__turn" onClick={() => setPlace((p) => ({ ...p, over: !p.over }))}>{over ? "Back to the pages" : "See the back"}</button>
       </div>
     </div>
   );
 }
 
-/** Closed books standing side by side. A drag spins them. */
-export function CoverHold({ covers }: { covers: { src: string; alt: string }[] }) {
+/** Closed books standing side by side. A tap or the button turns them over; a drag spins them. */
+export function CoverHold({ title, covers }: { title: string; covers: { name: string; front: string; back: string; spine: string }[] }) {
+  const [over, setOver] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    const onSide = (e: Event) => setOver((e as CustomEvent<number>).detail === 1);
+    el?.addEventListener("dive:side", onSide);
+    return () => el?.removeEventListener("dive:side", onSide);
+  }, []);
   return (
-    <div className="dv__hold dv__hold--covers" data-hold="covers" data-covers={covers.map((c) => c.src).join("|")}>
-      {covers.map((c) => (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img key={c.src} className="dv__flat dv__flat--cover" src={c.src} alt={c.alt} width={900} height={1350} loading="lazy" decoding="async" />
-      ))}
+    <div className="dv__reader" role="group" aria-label={`${title} covers`}>
+      <div ref={ref} className="dv__hold dv__hold--covers" data-hold="covers" data-side={over ? 1 : 0} data-covers={covers.map((c) => [c.front, c.back, c.spine].join(",")).join("|")} onClick={() => setOver((v) => !v)}>
+        {covers.map((c) => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img key={c.name} className="dv__flat dv__flat--cover" src={over ? c.back : c.front} alt={`${title}, ${c.name} ${over ? "back cover" : "cover"}`} width={900} height={1350} loading="lazy" decoding="async" />
+        ))}
+      </div>
+      <div className="dv__pager">
+        <button type="button" className="dv__turn" onClick={() => setOver((v) => !v)}>{over ? "See the fronts" : "See the backs"}</button>
+      </div>
     </div>
   );
 }

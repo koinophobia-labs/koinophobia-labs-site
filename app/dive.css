@@ -74,9 +74,10 @@ body:has(.dv) { background: var(--void); overflow-x: clip; }
 .dv__reader { display: grid; gap: 0.4rem; }
 .dv__hold--book { height: min(78svh, 56vw); }
 .dv__hold--covers { display: flex; justify-content: center; align-items: center; gap: 4%; height: 74svh; }
-.dv__pager { display: flex; justify-content: center; align-items: center; gap: 1rem; color: var(--ink); font-size: 0.95rem; }
+.dv__pager { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem; color: var(--ink); font-size: 0.95rem; }
 .dv__pager span { min-width: 8.5rem; text-align: center; font-variant-numeric: tabular-nums; }
 .dv__pager button { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(173, 214, 235, 0.32); background: rgba(6, 10, 16, 0.6); color: var(--ink); cursor: pointer; }
+.dv__pager .dv__turn { width: auto; padding-inline: 1.2rem; border-radius: 999px; font: inherit; }
 .dv__pager button:hover:not([aria-disabled="true"]) { background: var(--ink); color: var(--void); }
 .dv__pager button[aria-disabled="true"] { opacity: 0.35; cursor: default; }
 
@@ -139,7 +140,7 @@ body:has(.dv) { background: var(--void); overflow-x: clip; }
   .dv .dv__icon { width: 3.4rem; height: 3.4rem; border-radius: 0.8rem; }
   .dv__flat--phone { width: auto; height: 56svh; }
   .dv__book, .dv__book--flip { grid-template-columns: 1fr; min-height: 0; padding-block: 9svh; gap: 2rem; }
-  .dv__book--flip .dv__hold { order: -1; }
+  .dv__book--flip .dv__reader { order: -1; }
   .dv__hold--book { height: 74vw; }
   .dv__hold--covers { height: 82vw; }
   .dv__wide { padding-block: 11svh; }

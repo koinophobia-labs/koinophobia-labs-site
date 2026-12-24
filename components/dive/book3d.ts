@@ -9,8 +9,7 @@ import * as THREE from "three";
  * Leaf n carries pages 2n (its front, seen on the right) and 2n + 1 (its back,
  * seen on the left once turned).
  *
- * `rtl` binds it on the right like printed manga: the whole book is mirrored and
- * every printed face is mirrored back, so the art still reads the right way round.
+ * Bound on the left like the printed paperbacks, so page 1 is the first thing on the right.
  */
 
 const W = 1;
@@ -23,16 +22,16 @@ const smooth = (v: number) => { const b = clamp(v); return b * b * (3 - 2 * b); 
 
 export type BookOptions = {
   front: THREE.Texture;
-  back?: THREE.Texture | null;
-  spineColor: number;
+  back: THREE.Texture;
+  spine: THREE.Texture;
+  /** Colour of the cover's cut edges. */
+  edgeColor: number;
   /** Colour inside the covers. */
   endpaper?: number;
   /** How many pages can be read here. */
   pages: number;
   thickness?: number;
   anisotropy?: number;
-  /** Manga: opens from the other side. */
-  rtl?: boolean;
 };
 
 export type Book = {
@@ -123,26 +122,20 @@ export function createBook(options: BookOptions): Book {
   const print = (texture: THREE.Texture) => {
     texture.colorSpace = THREE.SRGBColorSpace;
     texture.anisotropy = options.anisotropy ?? 4;
-    if (options.rtl) {
-      texture.wrapS = THREE.RepeatWrapping;
-      texture.repeat.x = -1;
-      texture.offset.x = 1;
-    }
     return texture;
   };
   const body = new THREE.Group();
-  if (options.rtl) body.scale.x = -1;
   group.add(body);
 
   const coverMaterial = (map: THREE.Texture | null, color = 0xffffff) =>
-    keep(new THREE.MeshPhysicalMaterial({ map, color, roughness: 0.46, clearcoat: 0.55, clearcoatRoughness: 0.28 }));
+    keep(new THREE.MeshPhysicalMaterial({ map, color, roughness: 0.6, clearcoat: 0.22, clearcoatRoughness: 0.4, envMapIntensity: 0.7 }));
   const inside = keep(new THREE.MeshStandardMaterial({ color: options.endpaper ?? 0x050608, roughness: 0.95, envMapIntensity: 0.25 }));
-  const wrap = coverMaterial(null, options.spineColor);
+  const wrap = coverMaterial(null, options.edgeColor);
   const board = keep(new THREE.BoxGeometry(W + 0.018, H + 0.022, 0.012));
   // Box faces: +x -x +y -y +z -z
   const frontCover = new THREE.Mesh(board, [wrap, wrap, wrap, wrap, coverMaterial(print(options.front)), inside]);
-  const backCover = new THREE.Mesh(board, [wrap, wrap, wrap, wrap, inside, options.back ? coverMaterial(print(options.back)) : wrap]);
-  const spine = new THREE.Mesh(keep(new THREE.BoxGeometry(T, H + 0.022, 0.012)), wrap);
+  const backCover = new THREE.Mesh(board, [wrap, wrap, wrap, wrap, inside, coverMaterial(print(options.back))]);
+  const spine = new THREE.Mesh(keep(new THREE.BoxGeometry(T, H + 0.022, 0.012)), [wrap, wrap, wrap, wrap, inside, coverMaterial(print(options.spine))]);
   const frontHinge = new THREE.Group(), backHinge = new THREE.Group(), spineHinge = new THREE.Group();
   frontCover.position.x = backCover.position.x = (W + 0.018) / 2;
   spine.position.x = -T / 2;
@@ -260,6 +253,6 @@ export function createBook(options: BookOptions): Book {
     setPage(index, texture) {
       pages[index] = print(texture);
     },
-    dispose: () => { made.forEach((x) => x.dispose()); options.front.dispose(); options.back?.dispose(); pages.forEach((x) => x?.dispose()); },
+    dispose: () => { made.forEach((x) => x.dispose()); options.front.dispose(); options.back.dispose(); options.spine.dispose(); pages.forEach((x) => x?.dispose()); },
   };
 }

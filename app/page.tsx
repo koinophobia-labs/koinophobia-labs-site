@@ -132,11 +132,11 @@ export default async function Home() {
         {/* ------------------------------------------------------ Manga */}
         <section className="dest dest--manga" id="manga" data-stop="manga" aria-labelledby="manga-title">
           <div className="dv__book">
-            <BookHold title="Namaru Masakame, Vol. 1" cover="/namaru/cover.webp" pages={NAMARU_PAGES.slice(0, BOOK_PAGES).map((p) => p.src)} />
+            <BookHold title="Namaru Masakame, Vol. 1" cover="/namaru/cover.webp" back="/namaru/back.webp" spine="/namaru/spine.webp" pages={NAMARU_PAGES.slice(0, BOOK_PAGES).map((p) => p.src)} />
             <div className="dv__copy">
               <p className="dv__kicker"><Link href={MANGA_PATH}>Two manga, on Kindle</Link></p>
               <h2 id="manga-title">Namaru Masakame</h2>
-              <p>Open it. It reads right to left.</p>
+              <p>Open it and turn the pages.</p>
               <div className="dv__actions">
                 <Link className="btn btn--primary ai" href={NAMARU_PATH} data-analytics="book_click" data-analytics-label="namaru">Read chapters 1 to 3 free</Link>
               </div>
@@ -150,7 +150,10 @@ export default async function Home() {
                 <Link className="btn btn--primary ai" href={SHINKA_PATH} data-analytics="book_click" data-analytics-label="shinka">See SHINKA</Link>
               </div>
             </div>
-            <CoverHold covers={[{ src: "/shinka/cover.webp", alt: "SHINKA, Vol. 1 cover" }, { src: "/shinka/vol2-cover.webp", alt: "SHINKA, Vol. 2 cover" }]} />
+            <CoverHold title="SHINKA" covers={[
+              { name: "Vol. 1", front: "/shinka/cover.webp", back: "/shinka/back.webp", spine: "/shinka/spine.webp" },
+              { name: "Vol. 2", front: "/shinka/vol2-cover.webp", back: "/shinka/vol2-back.webp", spine: "/shinka/vol2-spine.webp" },
+            ]} />
           </div>
         </section>
 

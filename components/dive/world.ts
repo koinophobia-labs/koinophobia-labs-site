@@ -10,7 +10,8 @@ import { createPhone, type Phone } from "./phone3d";
  * The page is the source of truth. Every object looks up the element it stands
  * in for (`data-hold="phone" | "book" | "covers"`) and is placed over it each
  * frame, so scrolling, links, keyboard and layout all stay the browser's job.
- * Which screenshot or page is showing is read from `data-shot` / `data-leaf`.
+ * Which screenshot or page is showing is read from `data-shot` / `data-leaf`,
+ * and which side of a book faces you from `data-side`.
  */
 
 const CAMERA_Z = 12;
@@ -203,7 +204,7 @@ export async function startWorld(root: HTMLElement, canvas: HTMLCanvasElement, o
   let book: Book | null = null;
   let bookWait = false;
   const pageList = (bookHold?.dataset.pages ?? "").split("|").filter(Boolean);
-  const leafShown = { value: 0, open: 0 };
+  const leafShown = { value: 0, open: 0, over: 0 };
   const covers: { book: Book; yaw: number }[] = [];
   let coverWait = false;
 
@@ -235,14 +236,27 @@ export async function startWorld(root: HTMLElement, canvas: HTMLCanvasElement, o
   const grip = { el: null as HTMLElement | null, id: 0, x: 0, y: 0, dx: 0, moved: false };
   type Turn = { spin: number; speed: number; nod: number };
   const turned: Record<string, Turn> = { phone: { spin: 0, speed: 0, nod: 0 }, covers: { spin: 0, speed: 0, nod: 0 } };
-  /** Coast, then come to rest on the nearest full turn, facing you again. */
+  /** Books rest on either cover; `home` is the half turn they are heading for. */
+  const flip = { side: 0, home: 0 };
+  const flipCovers = (s: Turn) => {
+    if (!coverHold) return;
+    const showing = () => Math.abs(Math.round(flip.home / Math.PI)) % 2;
+    if ((grip.el === coverHold && grip.moved) || Math.abs(s.speed) >= 0.6) { flip.home = Math.round(s.spin / Math.PI) * Math.PI; return; }
+    const side = Number(coverHold.dataset.side ?? 0);
+    if (side !== flip.side) {
+      flip.side = side;
+      if (showing() !== side) flip.home += Math.PI;
+    } else if (showing() !== side) coverHold.dispatchEvent(new CustomEvent("dive:side", { detail: showing() }));
+  };
+  /** Coast, then come to rest: a phone on its screen, the books on the nearest cover. */
   const settle = (dt: number) => {
     for (const [kind, s] of Object.entries(turned)) {
+      if (kind === "covers") flipCovers(s);
       if (grip.el?.dataset.hold === kind) { s.speed *= Math.exp(-3.2 * dt); continue; }
       s.spin += s.speed * dt;
       s.speed *= Math.exp(-3.2 * dt);
-      const home = Math.round(s.spin / (Math.PI * 2)) * Math.PI * 2;
-      if (Math.abs(s.speed) < 0.6) s.spin += (home - s.spin) * near(2.4, dt);
+      const home = kind === "covers" ? flip.home : Math.round(s.spin / (Math.PI * 2)) * Math.PI * 2;
+      if (Math.abs(s.speed) < 0.6) s.spin += (home - s.spin) * near(kind === "covers" ? 4 : 2.4, dt);
       s.nod *= Math.exp(-2 * dt);
     }
   };
@@ -277,10 +291,10 @@ export async function startWorld(root: HTMLElement, canvas: HTMLCanvasElement, o
   };
   const onUp = (e: PointerEvent) => {
     if (!grip.el || e.pointerId !== grip.id) return;
-    // Manga: pulling a page to the right turns to the next one.
+    // Pulling a page to the left turns to the next one.
     const real = e.type === "pointerup";
     if (real && grip.el.dataset.hold === "book" && Math.abs(grip.dx) > 36) {
-      grip.el.dispatchEvent(new CustomEvent("dive:turn", { detail: grip.dx > 0 ? 1 : -1 }));
+      grip.el.dispatchEvent(new CustomEvent("dive:turn", { detail: grip.dx < 0 ? 1 : -1 }));
     }
     if (real && !grip.moved && grip.el.dataset.hold === "phone") {
       spot.set((e.clientX / width) * 2 - 1, 1 - (e.clientY / height) * 2);
@@ -391,9 +405,9 @@ export async function startWorld(root: HTMLElement, canvas: HTMLCanvasElement, o
     if (r.top > height * 2 || r.bottom < -height * 0.4) { if (book) book.group.visible = false; return 0; }
     if (!bookWait) {
       bookWait = true;
-      void picture(bookHold.dataset.cover!).then((cover) => {
+      void Promise.all([bookHold.dataset.cover!, bookHold.dataset.back!, bookHold.dataset.spine!].map(picture)).then(([front, back, spine]) => {
         if (stopped) return;
-        book = createBook({ front: cover.clone(), spineColor: 0x14100f, endpaper: 0x3f0d13, pages: pageList.length, anisotropy: 8, rtl: true });
+        book = createBook({ front: front.clone(), back: back.clone(), spine: spine.clone(), edgeColor: 0xe9dfcf, endpaper: 0x3f0d13, pages: pageList.length, anisotropy: 8 });
         scene.add(book.group);
         bookHold.dataset.ready = "true";
       }, () => {});
@@ -407,21 +421,24 @@ export async function startWorld(root: HTMLElement, canvas: HTMLCanvasElement, o
       if (texture) book.setPage(i, texture.clone());
       else void picture(pageList[i]);
     }
-    const drag = grip.el === bookHold ? clamp((grip.dx / Math.max(200, r.w)) * 0.9, -0.45, 0.45) : 0;
+    const over = bookHold.dataset.side === "1";
+    const drag = grip.el === bookHold && !over ? clamp((-grip.dx / Math.max(200, r.w)) * 0.9, -0.45, 0.45) : 0;
     const goal = clamp(want + drag, 0, leaves);
     // One leaf takes the same time however many are waiting to turn.
     leafShown.value += clamp(goal - leafShown.value, -dt * 1.9, dt * 1.9) * (Math.abs(goal - leafShown.value) < 0.12 ? near(9, dt) * 4 : 1);
     if (Math.abs(goal - leafShown.value) < 0.002) leafShown.value = goal;
     const arrive = ease((height * 0.98 - r.y) / (height * 0.42));
     leafShown.open += (arrive - leafShown.open) * near(7, dt);
+    leafShown.over += ((over ? 1 : 0) - leafShown.over) * near(4.5, dt);
     const o = leafShown.open;
     book.pose(o, leafShown.value);
     const g = book.group;
     g.visible = r.top < height * 1.3;
     const fit = Math.min((r.w / 2.08 / height) * tall, ((r.h * 0.92) / 1.5 / height) * tall);
     g.scale.setScalar(fit * (0.86 + 0.14 * o));
-    g.position.set(worldX(r.x) + fit * 0.5 * (1 - o), worldY(r.y) + Math.sin(time * 0.7) * 0.03, 0);
-    g.rotation.set(-0.26 * o + 0.05 * (1 - o) - pointer.sy * 0.05, 0.6 * (1 - o) + pointer.sx * 0.08, 0.05 * (1 - o));
+    g.position.set(worldX(r.x) - fit * 0.5 * (1 - o), worldY(r.y) + Math.sin(time * 0.7) * 0.03, 0);
+    // Pages lie back like a book on a table; the cover stands up, out of the glare.
+    g.rotation.set((-0.26 + leafShown.over * 0.34) * o + 0.05 * (1 - o) - pointer.sy * 0.05, 0.6 * (1 - o) + pointer.sx * 0.08 + leafShown.over * Math.PI, -0.05 * (1 - o));
     return ease(1.5 - Math.abs(r.y - height / 2) / (height * 0.5));
   };
 
@@ -433,11 +450,11 @@ export async function startWorld(root: HTMLElement, canvas: HTMLCanvasElement, o
     if (r.top > height * 2 || r.bottom < -height) return;
     if (!coverWait) {
       coverWait = true;
-      const list = (coverHold.dataset.covers ?? "").split("|");
-      void Promise.all(list.map(picture)).then((fronts) => {
+      const list = (coverHold.dataset.covers ?? "").split("|").map((c) => c.split(","));
+      void Promise.all(list.map((faces) => Promise.all(faces.map(picture)))).then((books) => {
         if (stopped) return;
-        for (const front of fronts) {
-          const b = createBook({ front: front.clone(), spineColor: 0x101319, pages: 0, thickness: 0.13, anisotropy: 8, rtl: true });
+        for (const [front, back, spine] of books) {
+          const b = createBook({ front: front.clone(), back: back.clone(), spine: spine.clone(), edgeColor: 0xe9e4da, pages: 0, thickness: 0.13, anisotropy: 8 });
           b.pose(0, 0);
           scene.add(b.group);
           covers.push({ book: b, yaw: 0 });
@@ -455,9 +472,9 @@ export async function startWorld(root: HTMLElement, canvas: HTMLCanvasElement, o
       // The book is bound on x = 0; turn it about the middle of its cover.
       g.rotation.set(-0.04 - pointer.sy * 0.06, yaw, -side * 0.03);
       g.position.set(
-        worldX(r.x) + side * fit * 0.57 + Math.cos(yaw) * fit * 0.5,
+        worldX(r.x) + side * fit * 0.57 - Math.cos(yaw) * fit * 0.5,
         worldY(r.y) + Math.sin(time * 0.7 + i * 1.7) * 0.05 - i * 0.08 * fit,
-        -Math.sin(yaw) * fit * 0.5 - i * 0.2,
+        Math.sin(yaw) * fit * 0.5 - i * 0.2,
       );
     });
   };
