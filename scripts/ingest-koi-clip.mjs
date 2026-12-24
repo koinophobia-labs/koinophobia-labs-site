@@ -6,7 +6,7 @@
 // poster-hero timestamp source. Updates public/brand/koi-scroll-assets.sha256.
 //
 // Usage: node scripts/ingest-koi-clip.mjs <input.mp4> <clip-id> [--poster-at 3.2] [--vertical]
-//   clip-id is the basename used in lib/koi/journey.ts, e.g. koi-lead.
+//   clip-id is the basename under public/koi, e.g. koi-lead.
 
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";

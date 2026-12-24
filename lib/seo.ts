@@ -17,7 +17,7 @@ export const STUDIO_SOCIAL_IMAGE = {
 // Update this only when the studio homepage materially changes. A stable,
 // truthful date is a better recrawl signal than a build-time timestamp that
 // changes on every deployment.
-export const STUDIO_HOME_LAST_MODIFIED = "2026-10-15";
+export const STUDIO_HOME_LAST_MODIFIED = "2026-12-24";
 
 export const PERSON_ID = `${STUDIO_URL}/blake#person`;
 

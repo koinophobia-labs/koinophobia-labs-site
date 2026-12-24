@@ -5,10 +5,10 @@ on:
     paths:
       - app/page.tsx
       - app/layout.tsx
-      - app/koi-world.css
-      - components/koi/KoiWorld.tsx
-      - components/koi/water.ts
-      - lib/koi/journey.ts
+      - app/dive.css
+      - components/dive/**
+      - lib/dive.ts
+      - public/dive/**
       - public/koi/**
       - scripts/capture-koi-world.mjs
       - .github/workflows/koi-visual-smoke.yml
@@ -73,7 +73,7 @@ jobs:
             > /tmp/koi-chrome.log 2>&1 &
           echo $! > /tmp/koi-chrome.pid
           node scripts/capture-koi-world.mjs
-          test "$(find artifacts/koi-visuals -name '*.png' | wc -l)" -eq 6
+          test "$(find artifacts/koi-visuals -name '*.png' | wc -l)" -eq 7
 
       - name: Upload visual evidence
         uses: actions/upload-artifact@v4

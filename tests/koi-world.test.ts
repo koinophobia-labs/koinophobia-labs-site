@@ -2,110 +2,97 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
+import { BOOK_PAGES, PHONE_APPS, STOPS } from "../lib/dive";
+import { NAMARU_PAGES } from "../lib/namaru";
+import { shippedProducts } from "../lib/products";
 
 const root = path.resolve(import.meta.dirname, "..");
 const read = (rel: string) => fs.readFileSync(path.join(root, rel), "utf8");
+const onDisk = (src: string) => fs.existsSync(path.join(root, "public", src));
 
-test("the koi world leads through six destinations and reads every fact from the registry", () => {
+test("the dive makes every stop, in order, as a real section", () => {
   const page = read("app/page.tsx");
-  const layout = read("app/layout.tsx");
-  const world = read("components/koi/KoiWorld.tsx");
-  const water = read("components/koi/water.ts");
-  const journey = read("lib/koi/journey.ts");
-  const styles = read("app/koi-world.css");
-
-  // Six destinations, wired in one place and rendered as real sections.
-  const ids = ["surface", "shipped", "lab", "blake", "work", "start"];
-  for (const id of ids) {
-    assert.match(journey, new RegExp(`id: "${id}"`));
-    assert.match(page, new RegExp(`id="${id}"`));
-    assert.match(styles, new RegExp(`data-koi-destination="${id}"`));
+  let last = -1;
+  for (const { id } of STOPS) {
+    const at = page.indexOf(`id="${id}" data-stop="${id}"`);
+    assert.ok(at > last, `${id} is missing or out of order`);
+    last = at;
   }
-  assert.equal((page.match(/className="dest dest--/g) ?? []).length, 6);
-  assert.match(page, /<KoiWorld \/>/);
-  assert.match(layout, /import "\.\/koi-world\.css"/);
-
-  // The overlays and the agency layer are gone, not merely unused.
-  assert.doesNotMatch(layout, /KoiDepthPass|BrandIntro|KoiCompanion/);
-  for (const retired of [
-    "components/brand/BrandIntro.tsx",
-    "components/companion/KoiCompanion.tsx",
-    "components/concierge/ConciergeFlow.tsx",
-    "lib/commercial.ts",
-    "app/concierge/page.tsx",
-    "app/work/page.tsx",
-    "app/demos/[slug]/page.tsx",
-    "app/dev/products/page.tsx",
-    "app/home/page.tsx",
-  ]) {
-    assert.equal(fs.existsSync(path.join(root, retired)), false, `${retired} should have been removed`);
-  }
-
-  // Product truth comes from lib/products, never from hardcoded copy.
+  assert.equal((page.match(/className="dest dest--/g) ?? []).length, STOPS.length);
+  assert.match(page, /<Dive \/>/);
+  assert.match(read("app/layout.tsx"), /import "\.\/dive\.css"/);
   assert.match(page, /from "@\/lib\/products"/);
   assert.doesNotMatch(page, /Quick Fix|Koi Cave/);
-
-  // The koi is composited into the page, not parked behind it.
-  assert.match(styles, /mix-blend-mode: screen/);
-  assert.match(styles, /mask-image: radial-gradient/);
-  assert.match(styles, /\.koi-world__veil/);
-  assert.match(styles, /mix-blend-mode: multiply/);
-  assert.match(styles, /backdrop-filter/);
-
-  // Scroll grammar: arrive, hold, depart, and never a seek.
-  assert.match(journey, /export const ARRIVE_END/);
-  assert.match(journey, /export const DEPART_START/);
-  assert.match(world, /playbackRate/);
-  assert.doesNotMatch(world, /\.currentTime\s*=/);
-
-  // Exactly one clip can be visible at a time.
-  assert.match(world, /if \(envelope <= 0\)/);
-  assert.match(world, /mountedKey = desired/);
-  // One koi, one continuous swim: every destination uses the matched-loop clip.
-  assert.equal((journey.match(/clip: "surface"/g) ?? []).length, 6);
-  assert.doesNotMatch(journey, /transitionClip:/);
-
-  // Reduced motion and Save-Data get a designed still journey, not a stub.
-  assert.match(world, /prefers-reduced-motion: reduce/);
-  assert.match(world, /saveData/);
-  assert.match(world, /effectiveType/);
-  assert.match(world, /koi-world__still/);
-  assert.match(styles, /\[data-motion="still"\]/);
-
-  // Performance and resilience.
-  assert.match(world, /visibilitychange/);
-  assert.match(world, /const hasMoved =/);
-  assert.match(world, /ensureVideo\(next\.clip, t > 0\.56 \? "auto" : "metadata"\)/);
-  assert.doesNotMatch(world, /pool\.delete/);
-  assert.match(world, /koiFallback/);
-  assert.match(world, /854/);
-  assert.match(water, /webgl2/);
-
-  // The page must still read as HTML with no JavaScript at all.
-  assert.match(styles, /\.kw\[data-koi-ready="true"\] \.dest__inner/);
 });
 
-test("every koi clip referenced by the journey ships both renditions and a poster", () => {
-  const journey = read("lib/koi/journey.ts");
-  const ids = [...journey.matchAll(/id: "(koi-[a-z]+)"/g)].map((m) => m[1]);
-  assert.ok(ids.length >= 8, "expected the full clip set");
-  for (const id of ids) {
-    for (const file of [`${id}-1280.mp4`, `${id}-854.mp4`]) {
-      assert.ok(fs.existsSync(path.join(root, "public/koi", file)), `missing public/koi/${file}`);
-    }
-  }
-  const posters = [...journey.matchAll(/poster: "\/koi\/([a-z-]+\.webp)"/g)].map((m) => m[1]);
-  for (const poster of posters) {
-    assert.ok(fs.existsSync(path.join(root, "public/koi", poster)), `missing public/koi/${poster}`);
-  }
+test("every way forward from the old homepage is still there", () => {
+  const page = read("app/page.tsx");
+  for (const href of [
+    "/start", "/for-you", "/work-with-us?src=home", "/work-with-me", "/work-with-me#app-store-packages",
+    "/shipped", "/lab", "/blake", "/log", "/privacy", "/manga", "#shipped", "#work", "#surface",
+  ]) assert.ok(page.includes(`href="${href}"`), `the homepage no longer links to ${href}`);
+  for (const path of ["NAMARU_PATH", "SHINKA_PATH", "MANGA_PATH"]) assert.ok(page.includes(`href={${path}}`), path);
+  for (const label of ["home_work", "home_start", "namaru", "shinka", "email"]) assert.ok(page.includes(`data-analytics-label="${label}"`), label);
 });
 
-test("the layout loads three font families and four site stylesheets, nothing from the agency era", () => {
+test("the phone shows shipped apps with real screens that exist", () => {
+  for (const app of PHONE_APPS) {
+    const product = shippedProducts.find((p) => p.slug === app.slug);
+    assert.ok(product?.appStore, `${app.slug} is not a shipped App Store app`);
+    assert.ok(app.shots.length > 0);
+    for (const shot of app.shots) assert.ok(onDisk(shot), `missing public${shot}`);
+  }
+  // Every other shipped app still gets its card.
+  assert.match(read("app/page.tsx"), /shipped\.filter\(\(p\) => !onPhone\.some/);
+});
+
+test("the 3D book only opens pages that are already free", () => {
+  assert.equal(BOOK_PAGES % 2, 0, "a leaf has two sides");
+  assert.ok(BOOK_PAGES <= NAMARU_PAGES.length);
+  for (const { src } of NAMARU_PAGES.slice(0, BOOK_PAGES)) assert.ok(onDisk(src), `missing public${src}`);
+});
+
+test("the page is complete without the 3D world", () => {
+  const dive = read("components/dive/Dive.tsx"), holds = read("components/dive/Holds.tsx"), css = read("app/dive.css");
+  assert.match(dive, /prefers-reduced-motion: reduce/);
+  assert.match(dive, /saveData/);
+  assert.match(dive, /effectiveType/);
+  assert.match(dive, /await import\("\.\/world"\)/, "three.js must not be in the first load");
+  assert.equal((holds.match(/className="dv__flat /g) ?? []).length, 3, "phone, book and covers each need an ordinary picture");
+  // A picture hides only once its own 3D object is ready to replace it.
+  assert.match(css, /\[data-world="3d"\] \.dv__hold\[data-ready="true"\] \.dv__flat/);
+  assert.match(read("components/dive/world.ts"), /webglcontextlost/);
+  assert.match(read("components/dive/world.ts"), /document\.hidden/);
+  for (const file of ["/dive/koi.bin", "/dive/koi-detail.webp", "/dive/koi-detail-small.webp", "/koi/poster-surface.webp"]) assert.ok(onDisk(file), file);
+});
+
+test("the layout loads three font families and the site stylesheets, nothing from the agency era", () => {
   const layout = read("app/layout.tsx");
   for (const family of ["Sora", "Newsreader", "JetBrains_Mono"]) assert.match(layout, new RegExp(family));
   for (const gone of ["Inter", "Archivo", "IBM_Plex_Mono"]) assert.doesNotMatch(layout, new RegExp(`\\b${gone}\\b`));
-  for (const css of ["tokens.css", "site.css", "motion.css", "koi-world.css"]) assert.match(layout, new RegExp(css));
-  for (const gone of ["commercial.css", "front-office.css", "dev-home.css", "home.css", "brand-intro.css"]) {
+  for (const css of ["tokens.css", "site.css", "motion.css", "dive.css"]) assert.match(layout, new RegExp(css));
+  for (const gone of ["commercial.css", "front-office.css", "dev-home.css", "home.css", "brand-intro.css", "koi-world.css"]) {
     assert.doesNotMatch(layout, new RegExp(`"\\./${gone}"`), `${gone} is still imported`);
+  }
+});
+
+test("without 3D the book still shows every page, two at a time", () => {
+  const holds = read("components/dive/Holds.tsx");
+  // Leaf n shows page 2n on the right and 2n + 1 on the left, so none is skipped.
+  assert.match(holds, /src: pages\[leaf \* 2 - 1\]/);
+  assert.match(holds, /src: pages\[leaf \* 2\]/);
+  assert.match(holds, /\[left, right\]\.map/);
+});
+
+test("prices, the builder's tools and the still page survive the 3D design", () => {
+  const page = read("app/page.tsx"), css = read("app/dive.css");
+  assert.match(page, /\{product\.platforms\} · \{product\.chip\}/, "each app on the phone must say what it costs");
+  assert.match(page, /using AI coding agents/);
+  assert.match(css, /\.dv \.cards \{[^}]*grid-auto-flow: row/, "the other apps must stack, not hide off-screen");
+});
+
+test("scripts and workflows check the page that exists", () => {
+  for (const file of ["scripts/capture-koi-world.mjs", "scripts/verify-koi-world.mjs", "scripts/qa-rebuild.mjs", "scripts/blake-release-qa.mjs", "scripts/audit-koi-contrast.mjs", ".github/workflows/koi-visual-smoke.yml"]) {
+    assert.doesNotMatch(read(file), /\.kw__|koi-world\.css|koiReady|components\/koi/, file);
   }
 });

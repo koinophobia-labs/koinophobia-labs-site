@@ -8,16 +8,14 @@
  *  1. Six widths × eleven routes: console errors, failed requests, horizontal
  *     overflow, a visible h1, a reachable "Start a project" link. Screenshots
  *     at 390 and 1440 for every route.
- *  2. Reduced motion at 1440 and 390: the koi world reports still mode and
+ *  2. Reduced motion at 1440 and 390: the homepage reports still mode and
  *     every surfacing element is fully visible without JavaScript help.
  *  3. Performance budgets from the rebuild document, section 13, measured in
  *     the browser (LCP, CLS, long tasks) on a throttled connection, plus
  *     transfer totals from the CDP network log. Not Lighthouse; the same
  *     numbers Lighthouse reads, measured here so CI needs no extra dependency.
  *
- * Note: Playwright's headless shell has no H.264 decoder, so the koi clips
- * fall back to posters here. Video bytes are therefore measured separately by
- * fetching the first clip the engine would request.
+ * Note: the homepage has no video; its 3D files are part of the page totals.
  */
 import { chromium } from "playwright";
 import fs from "node:fs/promises";
@@ -52,7 +50,7 @@ const fail = (scope, message) => {
   console.log(`  ✖ ${scope}: ${message}`);
 };
 
-const browser = await chromium.launch({ args: ["--use-gl=swiftshader", "--enable-unsafe-swiftshader"] });
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ["--use-gl=swiftshader", "--enable-unsafe-swiftshader"] });
 
 /* ---------- 1. layout at six widths ---------- */
 for (const [width, height] of WIDTHS) {
@@ -108,14 +106,13 @@ for (const [width, height] of [
   await page.goto(`${BASE}/`, { waitUntil: "networkidle", timeout: 60_000 });
   await page.waitForTimeout(800);
   const facts = await page.evaluate(() => {
-    const world = document.querySelector(".koi-world");
+    const world = document.querySelector(".dv");
     const shell = document.querySelector("[data-motion-shell]");
     const hidden = [...document.querySelectorAll(".s")].filter((el) => Number(getComputedStyle(el).opacity) < 0.9).length;
-    const words = [...document.querySelectorAll(".kw-word")].filter((el) => Number(getComputedStyle(el).opacity) < 0.9).length;
-    return { worldMotion: world?.getAttribute("data-motion"), shellMotion: shell?.getAttribute("data-motion"), hiddenSurfacing: hidden, hiddenWords: words, videos: document.querySelectorAll("video").length };
+    return { worldMotion: world?.getAttribute("data-world"), shellMotion: shell?.getAttribute("data-motion"), hiddenSurfacing: hidden, videos: document.querySelectorAll("video").length };
   });
   report.reducedMotion.push({ width, ...facts });
-  if (facts.worldMotion !== "still") fail(`reduced-motion @${width}`, `koi world mode is ${facts.worldMotion}, expected still`);
+  if (facts.worldMotion !== "still") fail(`reduced-motion @${width}`, `homepage mode is ${facts.worldMotion}, expected still`);
   if (facts.hiddenSurfacing > 0) fail(`reduced-motion @${width}`, `${facts.hiddenSurfacing} surfacing elements are not visible`);
   await page.screenshot({ path: path.join(OUT, `home-reduced-motion-${width}.png`) });
   await context.close();
@@ -168,16 +165,12 @@ async function measure({ width, height, route, throttle, scrollThrough }) {
   return { route, width, throttle, scrollThrough, lcpMs: Math.round(vitals.lcp), cls: Number(vitals.cls.toFixed(4)), tbtMs: Math.round(vitals.longTasks), bytes, byType };
 }
 
-const firstClip = await fetch(`${BASE}/koi/koi-surface-854.mp4`).then((r) => r.arrayBuffer());
-const mobileVideoBytes = firstClip.byteLength;
-
 const mobileHome = await measure({ width: 390, height: 844, route: "/", throttle: true });
-mobileHome.bytesWithFirstClip = mobileHome.bytes + mobileVideoBytes;
 report.perf.push(mobileHome);
 if (mobileHome.lcpMs > BUDGET.mobileLcpMs) fail("perf mobile /", `LCP ${mobileHome.lcpMs}ms > ${BUDGET.mobileLcpMs}ms`);
 if (mobileHome.cls > BUDGET.cls) fail("perf mobile /", `CLS ${mobileHome.cls} > ${BUDGET.cls}`);
 if (mobileHome.tbtMs > BUDGET.tbtMs) fail("perf mobile /", `TBT ${mobileHome.tbtMs}ms > ${BUDGET.tbtMs}ms`);
-if (mobileHome.bytesWithFirstClip > BUDGET.mobileHomeBytes) fail("perf mobile /", `transfer ${mobileHome.bytesWithFirstClip} B (incl. first clip) > ${BUDGET.mobileHomeBytes} B`);
+if (mobileHome.bytes > BUDGET.mobileHomeBytes) fail("perf mobile /", `transfer ${mobileHome.bytes} B > ${BUDGET.mobileHomeBytes} B`);
 
 const desktopInitial = await measure({ width: 1440, height: 900, route: "/", throttle: false });
 report.perf.push(desktopInitial);
@@ -201,7 +194,7 @@ await fs.writeFile(path.join(OUT, "report.json"), JSON.stringify(report, null, 2
 
 console.log("\nPerformance");
 for (const p of report.perf) {
-  console.log(`  ${p.route} @${p.width}${p.throttle ? " (4G, 4× CPU)" : ""}${p.scrollThrough ? " full journey" : ""}: LCP ${p.lcpMs}ms · CLS ${p.cls} · TBT ${p.tbtMs}ms · ${(p.bytes / 1024).toFixed(0)} KB${p.bytesWithFirstClip ? ` · ${(p.bytesWithFirstClip / 1024).toFixed(0)} KB with first clip` : ""}`);
+  console.log(`  ${p.route} @${p.width}${p.throttle ? " (4G, 4× CPU)" : ""}${p.scrollThrough ? " full journey" : ""}: LCP ${p.lcpMs}ms · CLS ${p.cls} · TBT ${p.tbtMs}ms · ${(p.bytes / 1024).toFixed(0)} KB`);
 }
 console.log(`\n${report.failures.length === 0 ? "✔ all budgets and layout checks passed" : `✖ ${report.failures.length} failure(s)`} — report at ${path.relative(process.cwd(), OUT)}/report.json`);
 process.exit(report.failures.length ? 1 : 0);

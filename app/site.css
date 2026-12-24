@@ -1,6 +1,6 @@
 /* Site shell, type, and components for the one-studio rebuild.
    Tokens live in tokens.css; motion in motion.css; the homepage koi world in
-   koi-world.css. Everything here is scoped to .site or to a component class
+   dive.css. Everything here is scoped to .site or to a component class
    so it never fights the legacy stylesheets that remain until phase 6. */
 
 .site {

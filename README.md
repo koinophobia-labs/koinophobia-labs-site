@@ -11,7 +11,7 @@ The shared idea is simple: ship software, then say exactly what is true about it
 ## What this repository demonstrates
 
 - one registry for product truth, with freshness budgets enforced by tests
-- a scroll-driven koi world built from real footage, with designed still fallbacks
+- a scroll-driven 3D homepage (three.js koi, phone and books), with a complete still page behind it
 - structured intake, concierge routing, CRM persistence, and proposal workflows
 - Stripe Checkout with signed webhooks, idempotent event handling, and payment-state persistence
 - staged Google authentication with an exact administrator allowlist

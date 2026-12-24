@@ -8,7 +8,7 @@ import "./site.css";
 import "./business.css";
 import "./motion.css";
 import "./brand.css";
-import "./koi-world.css";
+import "./dive.css";
 import "./resume-dev.css";
 import AnalyticsBridge from "@/components/studio/AnalyticsBridge";
 import Motion from "@/components/motion/Motion";

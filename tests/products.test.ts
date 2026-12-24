@@ -124,7 +124,8 @@ test("the homepage reads verified products and adds the approved B2B path", () =
   const page = read("app/page.tsx");
   assert.match(page, /from "@\/lib\/products"/);
   assert.match(page, /withLiveListings\(shippedProducts\)/);
-  assert.match(page, /shipped\.map/);
+  assert.match(page, /onPhone\.map/);
+  assert.match(page, /alsoShipped\.map/);
   assert.match(page, /labProducts\.map/);
   assert.match(page, /Revenue Leak Audit/);
   assert.match(page, /work-with-us\?src=home/);

@@ -1,5 +1,7 @@
 # Koi journey — scroll-state map
 
+> Retired 2026-12-24. This describes the video koi homepage; the 3D one lives in `components/dive`.
+
 Source of truth: `lib/koi/journey.ts`. This explains it.
 
 ## Grammar

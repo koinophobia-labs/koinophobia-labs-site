@@ -10,7 +10,7 @@ import { chromium, devices } from 'playwright';
 
 const BASE = process.env.KOI_VERIFY_BASE ?? 'http://127.0.0.1:3000';
 const OUT = process.env.KOI_VERIFY_OUT ?? 'koi-verification';
-const DESTS = ['surface','shipped','lab','blake','work','start'];
+const DESTS = ['surface','shipped','manga','lab','blake','work','start'];
 
 const VIEWPORTS = [
   { name: 'desktop-xl', viewport: { width: 1920, height: 1080 }, dpr: 1 },
@@ -58,7 +58,7 @@ async function shootJourney(browser, spec, opts = {}) {
       const out = { id: sectionId, overflowX: document.documentElement.scrollWidth > window.innerWidth + 1, offscreen: [], tiny: [] };
       const scope = document.getElementById(sectionId);
       if (!scope) return out;
-      const active = document.querySelector('.kw')?.dataset.koiDestination;
+      const active = document.querySelector('.dv__map [aria-current]')?.dataset.stopLink;
       out.active = active;
       if (active !== sectionId) return out;
       for (const el of scope.querySelectorAll('a, button, h1, h2, h3, p, li, dd, dt, strong, small')) {
@@ -68,11 +68,6 @@ async function shootJourney(browser, spec, opts = {}) {
         // below the fold is how scrolling works.
         if (r.right < -2 || r.left > window.innerWidth + 2) {
           out.offscreen.push(`${el.tagName}.${el.className}`.slice(0, 70));
-        }
-        // On desktop the reading stage is sticky, so anything that spills out
-        // of the viewport vertically genuinely cannot be read.
-        if (window.innerWidth > 860 && (r.bottom < -2 || r.top > window.innerHeight + 2)) {
-          out.offscreen.push(`CLIPPED ${el.tagName}.${el.className}`.slice(0, 70));
         }
         if (el.matches('a, button')) {
           const style = getComputedStyle(el);
@@ -100,9 +95,8 @@ async function shootJourney(browser, spec, opts = {}) {
   });
   await page.waitForTimeout(700);
   const afterReverse = await page.evaluate(() => ({
-    dest: document.querySelector('.kw')?.dataset.koiDestination,
-    ready: document.querySelector('.kw')?.dataset.koiReady,
-    opacity: getComputedStyle(document.querySelector('#surface .dest__inner')).opacity,
+    dest: document.querySelector('.dv__map [aria-current]')?.dataset.stopLink,
+    opacity: getComputedStyle(document.querySelector('#surface .dv__copy')).opacity,
   }));
   if (afterReverse.dest !== 'surface') problems.push(`[${tag}] reverse scroll ended on "${afterReverse.dest}"`);
   if (Number(afterReverse.opacity) < 0.9) problems.push(`[${tag}] hero copy dim after reverse scroll (${afterReverse.opacity})`);

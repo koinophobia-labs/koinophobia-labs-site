@@ -48,8 +48,8 @@ test("nothing fires an event that is not declared", () => {
   }
 });
 
-test("the koi world reports journey depth with the motion mode", () => {
-  const world = read("components/koi/KoiWorld.tsx");
+test("the dive reports journey depth with the motion mode", () => {
+  const world = read("components/dive/Dive.tsx");
   assert.match(world, /koinophobia:destination/);
   assert.match(world, /motion/);
 });

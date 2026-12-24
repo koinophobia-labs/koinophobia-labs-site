@@ -1,5 +1,5 @@
 /* Motion system. Four ideas in priority order: surfacing, the koi journey
-   (koi-world.css), the electric after-image, refraction. Everything has one
+   (dive.css), the electric after-image, refraction. Everything has one
    off switch: [data-motion="still"] on the shell, or prefers-reduced-motion. */
 
 /* 1 · Surfacing — content arrives from depth. The resting state is fully
