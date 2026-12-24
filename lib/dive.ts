@@ -17,6 +17,7 @@ const many = (base: string, numbers: number[], ext: string) => numbers.map((n) =
 
 /** Apps shown on the 3D phone, in order. Every image is an unedited app screen. */
 export const PHONE_APPS: { slug: string; accent: string; line?: string; shots: string[] }[] = [
+  { slug: "trendi", accent: "#ff5f8f", shots: ["01-say-it-messy", "03-pick-your-hook", "04-own-the-script", "05-press-record"].map((shot) => `/trendi/store/${shot}.jpg`) },
   { slug: "cash-cow", accent: "#7cc65a", line: "Collect cows with personality and run a little dairy.", shots: many("/apps/cash-cow/v1-shot-", [1, 3, 4, 5], "webp") },
   { slug: "its-a-date", accent: "#d8455c", shots: ["/apps/its-a-date/store-1.webp"] },
   { slug: "dreamcatcher", accent: "#8a7dff", shots: many("/apps/dreamcatcher/v2-shot-", [1, 3, 4], "webp") },

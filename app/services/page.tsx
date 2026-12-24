@@ -6,12 +6,13 @@ import SiteFooter from "@/components/site/SiteFooter";
 import ServicePayButton from "@/components/site/ServicePayButton";
 import ServiceContact from "@/components/site/ServiceContact";
 import { freeStraightAnswerAvailable } from "@/lib/acquisition/services-config";
-import { shippedProducts } from "@/lib/products";
+import { heroOffer, shippedProducts } from "@/lib/products";
 import { STUDIO_URL } from "@/lib/seo";
 export const metadata: Metadata = { title: "Services", description: "A review, an audit, ongoing support, or a scoped project. Work directly with Blake.", alternates: { canonical: `${STUDIO_URL}/services` } };
 export default function Services() {
   return <div className="site dv dv--tab"><Dive /><Masthead current="/services"/><main className="shell page b2b services-menu">
     <section className="b2b-hero"><p className="k">Koinophobia Labs · Services</p><h1>Start with what you need.</h1><p className="lede">A review before you build. A look at what’s slipping. Help keeping things running. Work directly with Blake.</p><ServiceContact/></section>
+    <section className="b2b-section"><p className="k">Main offer</p><h2>{heroOffer.title}</h2><p className="service-price">{heroOffer.price}</p><p>{heroOffer.body}</p><div className="actions"><Link className="btn btn--primary" href={heroOffer.href}>See how it works</Link></div></section>
     <section className="b2b-grid service-offers" aria-label="Services menu">
       <article className="b2b-card" id="audit"><span className="b2b-number">01 · Find the gaps</span><h2>Revenue Leak Audit</h2><p className="service-price">$250 <span>paid upfront</span></p><p>A 45-minute call, a written plan within 7 days of the call, and a results walkthrough.</p><p>Pay upfront, then send your business details and preferred call times.</p><Link className="btn btn--primary" href="/audit?src=services">See the audit &amp; pay $250</Link></article>
       <article className="b2b-card" id="straight-answer"><span className="b2b-number">02 · Before you build</span><h2>Straight Answer</h2><p>Build Readiness Review · For founders with a PRD or spec.</p><p className="service-price">$250 <span>paid upfront</span></p><p>A written review of what’s buildable, what’s missing, the risks, and what it takes to ship. Pay, then send your PRD or spec link.</p>{freeStraightAnswerAvailable() ? <p>Free for the first 5 founders. <Link href="/start?offer=readiness&src=services">Request a free review</Link>.</p> : null}<ServicePayButton source="services" path="/api/services/straight-answer/checkout" label="Pay $250"/></article>

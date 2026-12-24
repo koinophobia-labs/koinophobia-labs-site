@@ -33,6 +33,8 @@ export type AppStoreListing = {
   releasedAt?: string;
   /** One line under the badge. Prices come from the listing, never guessed. */
   priceLine: string;
+  /** Live USA rating, only once enough people have left one. */
+  rating?: string;
 };
 
 export type SiteMeta = {
@@ -99,6 +101,9 @@ export const cashCowScreens: Screen[] = [
   { src: "/apps/cash-cow/v1-shot-5.webp", alt: "Cash Cow: the Clover County Fair" },
   { src: "/apps/cash-cow/v1-shot-6.webp", alt: "Cash Cow: moving to the next valley with Heritage" },
 ];
+
+// App Store Connect, USA, read 2026-12-24.
+const itsADatePriceLine = "Free to download · Plus $3.99 monthly · Plus $29.99 yearly · Plus $59.99 one-time";
 
 const site: Record<string, SiteMeta> = {
   dreamcatcher: {
@@ -273,10 +278,10 @@ const site: Record<string, SiteMeta> = {
     href: "/its-a-date",
     blurb: "Your vibe, your city and tonight's clock, turned into a real date plan with places you can book.",
     platforms: "iPhone",
-    chip: "Free to download",
+    chip: itsADatePriceLine,
     notYetShort: "",
     screens: [{ src: "/apps/its-a-date/store-1.webp", alt: "It's a Date: the first screenshot on its App Store listing" }],
-    appStore: { ...itsADateRelease, priceLine: "Free to download" },
+    appStore: { ...itsADateRelease, priceLine: itsADatePriceLine },
   },
   "old-dog": {
     section: "shipped",
@@ -345,6 +350,14 @@ export const unlistedSlugs = universe
  * The three engagement shapes the studio sells. Each one names the shipped
  * work that proves it; a shape without proof does not get listed.
  */
+/** The one main offer: an app built and taken through App Store review. */
+export const heroOffer = {
+  title: "Let’s get your app on the App Store.",
+  body: "Built, tested and submitted for you. A fixed price in writing before I start.",
+  price: "Builds from $2,500",
+  href: "/work-with-me#app-store-packages",
+} as const;
+
 export const engagementShapes = [
   {
     slug: "app",

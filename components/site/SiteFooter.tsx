@@ -22,6 +22,9 @@ export default function SiteFooter() {
         <a href={LINKS.github} rel="noreferrer" target="_blank" data-analytics="founder_link_click" data-analytics-label="github">
           GitHub
         </a>
+        <a href={LINKS.tiktok} rel="noreferrer" target="_blank" data-analytics="founder_link_click" data-analytics-label="tiktok">
+          TikTok
+        </a>
         <a href="https://www.instagram.com/koinophobia_labs/" rel="noreferrer" target="_blank" data-analytics="founder_link_click" data-analytics-label="instagram">
           Instagram
         </a>

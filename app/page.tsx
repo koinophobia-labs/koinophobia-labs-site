@@ -14,12 +14,13 @@ import { BOOK_PAGES, PHONE_APPS, STOPS } from "@/lib/dive";
 import { NAMARU_PAGES, NAMARU_PATH } from "@/lib/namaru";
 import { MANGA_PATH, SHINKA_DESCRIPTION, SHINKA_PATH } from "@/lib/manga";
 import {
-  engagementShapes,
   engagementTerms,
+  heroOffer,
   labProducts,
   replyPromise,
   shippedProducts,
 } from "@/lib/products";
+import { LINKS } from "@/lib/links";
 import { withLiveListings } from "@/lib/app-store";
 import {
   STUDIO_DESCRIPTION,
@@ -113,6 +114,7 @@ export default async function Home() {
                   {product.appStore ? <AppStoreBadge product={product.slug} url={product.appStore.url} placement="home" /> : null}
                   <Link className="dv__more" href={product.href}>See {product.name} <ArrowUpRight size={15} aria-hidden="true" /></Link>
                 </div>
+                {product.appStore?.rating ? <p className="dv__rating">{product.appStore.rating}</p> : null}
                 <p className="dv__fine">{product.platforms} · {product.chip}</p>
               </div>
               <PhoneHold name={product.name} shots={shots} accent={accent} />
@@ -193,6 +195,12 @@ export default async function Home() {
         <section className="dest dest--work" id="work" data-stop="work" aria-labelledby="work-title">
           <div className="dv__wide">
             <h2 id="work-title">Have an idea that deserves to exist? Bring it.</h2>
+            <Link className="dv__door dv__door--hero ai" href={heroOffer.href} data-analytics="inquiry_start" data-analytics-label="home_hero_offer">
+              <b>{heroOffer.title}</b>
+              <span>I&apos;ve shipped {shippedProducts.length} of my own. {heroOffer.body}</span>
+              <span className="dv__price">{heroOffer.price}</span>
+              <span className="dv__more">See how it works <ArrowUpRight size={15} aria-hidden="true" /></span>
+            </Link>
             <div className="dv__doors">
               <Link className="dv__door ai" href="/for-you">
                 <span className="dv__kicker">For you</span>
@@ -206,15 +214,6 @@ export default async function Home() {
                 <span>Software, AI systems, and a $250 Revenue Leak Audit with a written plan.</span>
                 <span className="dv__more">Work With Us <ArrowUpRight size={15} aria-hidden="true" /></span>
               </Link>
-            </div>
-            <div className="dv__shapes">
-              {engagementShapes.map((shape) => (
-                <div key={shape.slug}>
-                  <h3>{shape.title}</h3>
-                  <p>{shape.body}</p>
-                  <span>{shape.timeline}</span>
-                </div>
-              ))}
             </div>
             <dl className="dv__terms" aria-label="Terms">
               {engagementTerms.map((term) => (
@@ -252,6 +251,7 @@ export default async function Home() {
                 <Link href="/log">Log</Link>
                 <Link href="/privacy">Privacy</Link>
               </nav>
+              <a href={LINKS.tiktok} target="_blank" rel="noreferrer" data-analytics="founder_link_click" data-analytics-label="tiktok">TikTok</a>
               <a href="#surface">Return to the surface</a>
               <span className="dv__sign">Fear ordinary.</span>
             </footer>

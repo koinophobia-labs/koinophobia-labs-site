@@ -49,6 +49,11 @@ const steps = [
 
 const launchPackages = [
   {
+    name: "Build to Launch", price: "$2,500–$5,000", terms: "Fixed milestones. 50% to start.",
+    body: "Take a spec or prototype through milestone builds on TestFlight, QA, store listing, submission and launch support.",
+    timing: "Typical work window: 4–10 weeks, with Apple’s review timing outside my control.",
+  },
+  {
     name: "Launch Review", price: "$250", terms: "A written go/no-go before you commit.",
     body: "A review of your existing app and App Store Connect setup: a ranked fix list plus metadata, privacy and in-app-purchase checks.",
     timing: "Typical work window: 3–5 business days.",
@@ -62,11 +67,6 @@ const launchPackages = [
     name: "AI-built App Launch Pack", price: "$750–$1,500", terms: "For an existing app built with AI that needs a path to launch.",
     body: "Readiness review, agreed release fixes, QA, listing preparation and submission support. The written scope sets the fixes and resubmission cap; new features or a rebuild need a new quote.",
     timing: "Schedule confirmed after reviewing the build.",
-  },
-  {
-    name: "Build to Launch", price: "$2,500–$5,000", terms: "Fixed milestones. 50% to start.",
-    body: "Take a spec or prototype through milestone builds on TestFlight, QA, store listing, submission and launch support.",
-    timing: "Typical work window: 4–10 weeks, with Apple’s review timing outside my control.",
   },
 ];
 
@@ -100,7 +100,7 @@ export default function WorkWithMePage() {
         <section className="sec" id="app-store-packages" aria-labelledby="launch-title">
           <p className="k s">App Store launch packages</p>
           <h2 id="launch-title" className="s">Get your app on the App Store.</h2>
-          <p className="lede s">You built it with AI. I’ll help you get it ready for review. I ship my own apps the same way.</p>
+          <p className="lede s">Bring a spec and I’ll build it. Already built it with AI? I’ll get it ready for review. I ship my own apps the same way.</p>
           <p className="s"><strong>App Store approval is not guaranteed. Apple makes the final decision.</strong></p>
           <div className="pblocks">
             {launchPackages.map((pkg, index) => (

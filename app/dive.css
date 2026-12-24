@@ -91,10 +91,10 @@ body:has(.dv) { background: var(--void); overflow-x: clip; }
 .dv__door { display: grid; gap: 0.7rem; align-content: start; padding: clamp(1.4rem, 2.6vw, 2.3rem); border-radius: 10px; border: 1px solid var(--line); color: #b9c8d2; line-height: 1.55; transition: border-color 0.25s, background 0.25s; }
 .dv__door b { font-size: clamp(1.4rem, 2.1vw, 2rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.12; color: var(--ink); }
 .dv__door:hover { border-color: rgba(173, 214, 235, 0.4); background: rgba(10, 17, 26, 0.88); }
-.dv__shapes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem); }
-.dv__shapes > div { display: grid; gap: 0.7rem; align-content: start; text-shadow: 0 0 18px var(--void), 0 0 4px var(--void); }
-.dv__shapes p { font-size: 1rem; }
-.dv__shapes span { color: var(--live); font-size: 0.95rem; }
+.dv__door--hero { padding: clamp(1.8rem, 3.6vw, 3.2rem); border-color: rgba(173, 214, 235, 0.4); }
+.dv__door--hero b { font-size: clamp(1.9rem, 3.6vw, 3.3rem); }
+.dv__price { color: var(--ink); font-size: clamp(1.25rem, 1.8vw, 1.6rem); font-weight: 600; }
+.dv__rating { color: var(--ink); font-weight: 600; }
 .dv__terms { display: flex; flex-wrap: wrap; gap: 1rem 3rem; margin: 0; padding-top: 1.4rem; border-top: 1px solid var(--line); }
 .dv__terms dt { font-weight: 600; }
 .dv__terms dd { margin: 0; color: var(--dim); }
@@ -144,7 +144,7 @@ body:has(.dv) { background: var(--void); overflow-x: clip; }
   .dv__hold--book { height: 74vw; }
   .dv__hold--covers { height: 82vw; }
   .dv__wide { padding-block: 11svh; }
-  .dv__blake, .dv__doors, .dv__shapes { grid-template-columns: 1fr; }
+  .dv__blake, .dv__doors { grid-template-columns: 1fr; }
   .dv__blake { padding-block: 8svh; }
   .dv__terms { display: grid; }
   .dv__footer { padding-bottom: 3rem; }

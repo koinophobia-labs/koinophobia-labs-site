@@ -5,7 +5,7 @@ export const LINKS = {
   site: "https://koinophobia-labs.vercel.app",
   labs: "https://koinophobialabs.com",
   instagram: "https://instagram.com/b.la.ke7",
-  tiktok: "https://www.tiktok.com/@.koinophobia",
+  tiktok: "https://www.tiktok.com/@lazyboikoi",
   linkedin: "https://linkedin.com/in/bt77",
   github: "https://github.com/koinophobia-labs",
   careerForge: "https://career-forge-lite.vercel.app",

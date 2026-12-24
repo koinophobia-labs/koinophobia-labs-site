@@ -12,6 +12,7 @@ export type Listing = {
   id: string;
   version: string;
   price: string;
+  rating?: string;
   releasedAt?: string;
   minimumOs?: string;
 };
@@ -20,12 +21,19 @@ type LookupResult = {
   trackId: number;
   version: string;
   formattedPrice?: string;
+  averageUserRating?: number;
+  userRatingCount?: number;
   currentVersionReleaseDate?: string;
   minimumOsVersion?: string;
 };
 
 export function appStoreId(url: string): string | undefined {
   return url.match(/\/id(\d+)/)?.[1];
+}
+
+/** "5.0 ★ · 6 ratings", or nothing until five people have rated it. */
+export function ratingLine(average?: number, count?: number): string | undefined {
+  return average && count && count >= 5 ? `${average.toFixed(1)} ★ · ${count} ratings on the App Store` : undefined;
 }
 
 async function lookup(ids: string[]): Promise<Map<string, Listing>> {
@@ -45,6 +53,7 @@ async function lookup(ids: string[]): Promise<Map<string, Listing>> {
         id: String(result.trackId),
         version: result.version,
         price: result.formattedPrice ?? "",
+        rating: ratingLine(result.averageUserRating, result.userRatingCount),
         releasedAt: result.currentVersionReleaseDate,
         minimumOs: result.minimumOsVersion,
       });
@@ -70,8 +79,8 @@ export async function withLiveListings<T extends SiteProduct>(products: T[]): Pr
     if (!product.appStore) return product;
     const id = appStoreId(product.appStore.url);
     const live = id ? listings.get(id) : undefined;
-    if (!live?.version || live.version === product.appStore.version) return product;
-    return { ...product, appStore: { ...product.appStore, version: live.version } };
+    if (!live?.version) return product;
+    return { ...product, appStore: { ...product.appStore, version: live.version, rating: live.rating } };
   });
 }
 
