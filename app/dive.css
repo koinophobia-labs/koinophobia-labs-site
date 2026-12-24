@@ -95,6 +95,11 @@ body:has(.dv) { background: var(--void); overflow-x: clip; }
 .dv__door--hero b { font-size: clamp(1.9rem, 3.6vw, 3.3rem); }
 .dv__price { color: var(--ink); font-size: clamp(1.25rem, 1.8vw, 1.6rem); font-weight: 600; }
 .dv__rating { color: var(--ink); font-weight: 600; }
+.proof { display: grid; gap: 1.1rem; margin-block: 1.6rem 2rem; }
+.proof dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1.6rem 2rem; margin: 0; }
+.proof dl > div { display: flex; flex-direction: column-reverse; gap: 0.3rem; }
+.proof dd { margin: 0; color: var(--ink); font-size: clamp(2.3rem, 4.4vw, 3.9rem); font-weight: 600; line-height: 1; letter-spacing: -0.045em; }
+.proof dt, .proof p { color: var(--dim); font-size: 0.98rem; }
 .dv__terms { display: flex; flex-wrap: wrap; gap: 1rem 3rem; margin: 0; padding-top: 1.4rem; border-top: 1px solid var(--line); }
 .dv__terms dt { font-weight: 600; }
 .dv__terms dd { margin: 0; color: var(--dim); }

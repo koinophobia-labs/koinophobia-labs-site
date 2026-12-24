@@ -6,6 +6,7 @@ import SiteFooter from "@/components/site/SiteFooter";
 import ServicePayButton from "@/components/site/ServicePayButton";
 import ServiceContact from "@/components/site/ServiceContact";
 import { freeStraightAnswerAvailable } from "@/lib/acquisition/services-config";
+import ProofBlock from "@/components/site/ProofBlock";
 import { heroOffer, shippedProducts } from "@/lib/products";
 import { STUDIO_URL } from "@/lib/seo";
 export const metadata: Metadata = { title: "Services", description: "A review, an audit, ongoing support, or a scoped project. Work directly with Blake.", alternates: { canonical: `${STUDIO_URL}/services` } };
@@ -19,6 +20,6 @@ export default function Services() {
       <article className="b2b-card" id="retainer"><span className="b2b-number">03 · Keep it running</span><h2>Monthly support retainer</h2><p className="service-price">$500<span>/month · 5 hours</span></p><p>Monitoring, small fixes and a monthly check-in. Up to 5 hours each month. Unused hours don’t roll over.</p><p>Subscribe, then tell Blake what we’re supporting and who handles access. Cancel anytime.</p><ServiceContact cancellation/><ServicePayButton source="services" path="/api/services/retainer/checkout" label="Subscribe for $500/month"/></article>
       <article className="b2b-card" id="project"><span className="b2b-number">04 · Build the agreed scope</span><h2>Small project deposit</h2><p className="service-price">50% <span>upfront · price per quote</span></p><p>A small project with a written fixed-price quote. Agree on the scope first; pay 50% upfront and the balance on delivery.</p><p>Pay the deposit from the proposal link Blake sends.</p><Link className="btn" href="/start?entry=business&src=services">Request a written quote</Link></article>
     </section>
-    <section className="b2b-section"><p className="k">Proof you can open</p><h2>{shippedProducts.length} live apps. One builder.</h2><p><Link href="/shipped">See the studio’s apps →</Link></p><p><Link href="/work-with-us">Business owners &amp; operators →</Link> · <Link href="/work-with-me">Founders with a spec →</Link></p></section><SiteFooter/>
+    <section className="b2b-section"><p className="k">Proof you can open</p><h2>{shippedProducts.length} live apps. One builder.</h2><ProofBlock/><p><Link href="/shipped">See the studio’s apps →</Link></p><p><Link href="/work-with-us">Business owners &amp; operators →</Link> · <Link href="/work-with-me">Founders with a spec →</Link></p></section><SiteFooter/>
   </main></div>;
 }

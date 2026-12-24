@@ -6,6 +6,7 @@ import { ProductCard } from "@/components/site/Cards";
 import Dive from "@/components/dive/Dive";
 import Masthead from "@/components/site/Masthead";
 import PageView from "@/components/site/PageView";
+import ProofBlock from "@/components/site/ProofBlock";
 import SiteFooter from "@/components/site/SiteFooter";
 import StickyStart from "@/components/site/StickyStart";
 import { trendiRelease, forgetRelease, wayInRelease, oldDogRelease, preachingRelease, dreamcatcherRelease, teachersPetRelease, cashCowRelease, itsADateRelease } from "@/lib/releases";
@@ -155,7 +156,7 @@ export default function WorkWithMePage() {
         <section className="sec" aria-labelledby="proof-title">
           <p className="k s">I built and shipped these</p>
           <h2 id="proof-title" className="s">Nine apps. Live on the App Store and Mac App Store.</h2>
-          <p className="lede s">100 downloads. Paying subscribers.</p>
+          <ProofBlock />
           <p className="s">These are my own apps. I’ve fixed my own App Review rejections and shipped. I build with Claude and Codex, with independent review.</p>
           <div className="cards studio-proof">
             {listings.map((listing, index) => {

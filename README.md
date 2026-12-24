@@ -4,7 +4,7 @@
 
 One Next.js codebase, one public domain:
 
-- [koinophobialabs.com](https://koinophobialabs.com) — the studio. Three App Store apps (Trendi, Forget About It, Way In) lead; the lab reports experiments at their real stage; the build log is the raw feed; Blake is the builder; Work with me and Start are the door. koinophobia.dev redirects here, permanently.
+- [koinophobialabs.com](https://koinophobialabs.com) — the studio. Nine App Store apps, led by Trendi; the lab reports experiments at their real stage; the build log is the raw feed; Blake is the builder; Work with me and Start are the door. koinophobia.dev redirects here, permanently.
 
 The shared idea is simple: ship software, then say exactly what is true about it. Every product claim reads from one registry (`lib/dev/universe.ts` for evidence, `lib/products.ts` for presentation) and a test fails the build when a status goes stale.
 
@@ -24,11 +24,11 @@ The shared idea is simple: ship software, then say exactly what is true about it
 
 | Surface | Purpose | Representative routes |
 | --- | --- | --- |
-| Home | The narrative: six scroll destinations on the koi engine | `/` |
-| Shipped | The App Store apps, with what each can't do yet | `/shipped`, `/trendi`, `/forget-about-it`, `/way-in` |
+| Home | The narrative: seven scroll destinations on the koi engine | `/` |
+| Shipped | Nine App Store apps, led by Trendi | `/shipped`, `/trendi`, `/cash-cow`, `/its-a-date` and one page per app |
 | Lab | Experiments at their real stage, with receipts | `/lab`, `/lab/teachers-pet`, `/lab/koi`, `/lab/do-you-know-ball` |
 | Builder | The founder, the log, the résumé | `/blake`, `/log`, `/resume` |
-| Hire | Three engagement shapes and a two-paragraph inquiry | `/work-with-me`, `/start` |
+| Hire | One main offer (an app built and submitted), smaller offers, and a two-paragraph inquiry | `/work-with-me`, `/services`, `/for-you`, `/start` |
 | Private operations | Manage leads, proposals, audits, and payment state | `/crm/*`, protected API routes |
 
 ## Architecture
