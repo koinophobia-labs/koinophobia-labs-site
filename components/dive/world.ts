@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { createBook, type Book } from "./book3d";
+import { createFlow } from "./flow";
 import { createKoi, readKoi } from "./koi3d";
 import { createPhone, type Phone } from "./phone3d";
 
@@ -25,7 +26,8 @@ const near = (rate: number, dt: number) => 1 - Math.exp(-rate * dt);
 const waterFragment = /* glsl */ `
   uniform float uTime, uDepth, uAspect, uDrift;
   uniform vec2 uGlowAt;
-  uniform vec3 uGlow;
+  uniform vec3 uGlow, uTap;
+  uniform sampler2D uFlow;
   varying vec2 vUv;
   float hash(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); }
   float noise(vec2 p) {
@@ -39,7 +41,12 @@ const waterFragment = /* glsl */ `
     return pow(1.0 - clamp(a + b, 0.0, 1.0), 14.0);
   }
   void main() {
-    vec2 p = vec2((vUv.x - 0.5) * uAspect, vUv.y);
+    // Look at the water where it came from, so light is carried by the current.
+    vec4 flow = texture2D(uFlow, vUv);
+    vec2 away = (vUv - uTap.xy) * vec2(uAspect, 1.0);
+    float far = length(away), ring = exp(-pow((far - uTap.z * 0.42) * 16.0, 2.0)) * exp(-uTap.z * 2.2) * step(0.001, uTap.z);
+    vec2 moved = flow.zw + away / max(far, 0.001) * ring * 0.12;
+    vec2 p = vec2((vUv.x - 0.5) * uAspect, vUv.y) - moved;
     float shallow = 1.0 - smoothstep(0.0, 0.34, uDepth);
     vec3 c = mix(vec3(0.006, 0.010, 0.016), vec3(0.014, 0.026, 0.038), vUv.y * (0.45 + 0.55 * shallow));
     // Shafts fall from one place above the page and thin out on the way down.
@@ -53,6 +60,14 @@ const waterFragment = /* glsl */ `
     c += vec3(0.30, 0.44, 0.54) * web(plane * 1.3) * smoothstep(0.42, 1.0, vUv.y) * shallow * 0.34;
     // Slow silt, moving with the scroll.
     c += vec3(0.010, 0.016, 0.022) * noise(vec2(p.x * 1.6, p.y * 1.6 - uDrift * 0.35) + uTime * 0.02);
+    // Stirred water catches light: fine lines, brightest where it moved most.
+    float stir = smoothstep(0.015, 0.26, length(moved) + length(flow.xy) * 0.12);
+    float lines = web(p * 3.1) + 0.55 * web(p * 5.3 + 11.0);
+    vec3 lit = (vec3(0.20, 0.36, 0.46) + uGlow * 0.30) * stir * (lines * 1.15 + 0.13);
+    lit += vec3(0.16, 0.26, 0.32) * ring * (0.35 + lines);
+    // Never so bright that words over it are hard to read.
+    const vec3 most = vec3(0.18, 0.30, 0.40);
+    c += most * (1.0 - exp(-lit / most));
     vec2 g = (vUv - uGlowAt) * vec2(uAspect, 1.0);
     c += uGlow * (0.17 * exp(-dot(g, g) * 5.0) + 0.05 * exp(-dot(g, g) * 1.4));
     c += (hash(gl_FragCoord.xy + fract(uTime)) - 0.5) / 200.0;
@@ -62,6 +77,7 @@ const waterFragment = /* glsl */ `
 
 const siltVertex = /* glsl */ `
   uniform float uTime, uDrift, uPixels;
+  uniform sampler2D uFlow;
   attribute float aSeed;
   varying float vA;
   void main() {
@@ -70,8 +86,10 @@ const siltVertex = /* glsl */ `
     p.y = mod(p.y + uDrift + uTime * 0.05 * (0.4 + aSeed), 11.0) - 5.5;
     vec4 v = viewMatrix * vec4(p, 1.0);
     gl_Position = projectionMatrix * v;
+    vec4 flow = texture2D(uFlow, clamp(gl_Position.xy / gl_Position.w * 0.5 + 0.5, 0.0, 1.0));
+    gl_Position.xy += flow.zw * vec2(projectionMatrix[0][0] / projectionMatrix[1][1], 1.0) * 1.6 * gl_Position.w;
     gl_PointSize = uPixels * (0.012 + 0.03 * aSeed * aSeed) / -v.z;
-    vA = (0.12 + 0.5 * aSeed * aSeed) * (0.65 + 0.35 * sin(uTime * 0.7 + aSeed * 90.0));
+    vA = (0.12 + 0.5 * aSeed * aSeed) * (0.65 + 0.35 * sin(uTime * 0.7 + aSeed * 90.0)) * (1.0 + 0.9 * min(1.0, length(flow.zw) * 4.0));
   }
 `;
 const siltFragment = /* glsl */ `
@@ -121,7 +139,13 @@ export async function startWorld(root: HTMLElement, canvas: HTMLCanvasElement, o
   const water = {
     uTime: { value: 0 }, uDepth: { value: 0 }, uAspect: { value: 1 }, uDrift: { value: 0 },
     uGlowAt: { value: new THREE.Vector2(0.7, 0.5) }, uGlow: { value: new THREE.Color(0, 0, 0) },
+    uTap: { value: new THREE.Vector3() }, uFlow: { value: null as THREE.Texture | null },
   };
+  // Still water, for devices that cannot run the current.
+  const calm = keep(new THREE.DataTexture(new Uint8Array(4), 1, 1));
+  calm.needsUpdate = true;
+  water.uFlow.value = calm;
+  let flow = createFlow(renderer, narrow ? 96 : 144, narrow ? 8 : 14);
   const back = new THREE.Mesh(
     keep(new THREE.PlaneGeometry(2, 2)),
     keep(new THREE.ShaderMaterial({
@@ -144,7 +168,7 @@ export async function startWorld(root: HTMLElement, canvas: HTMLCanvasElement, o
   const siltG = keep(new THREE.BufferGeometry());
   siltG.setAttribute("position", new THREE.BufferAttribute(at, 3));
   siltG.setAttribute("aSeed", new THREE.BufferAttribute(seed, 1));
-  const silt = { uTime: water.uTime, uDrift: { value: 0 }, uPixels: { value: 1000 } };
+  const silt = { uTime: water.uTime, uFlow: water.uFlow, uDrift: { value: 0 }, uPixels: { value: 1000 } };
   const motes = new THREE.Points(siltG, keep(new THREE.ShaderMaterial({
     uniforms: silt, vertexShader: siltVertex, fragmentShader: siltFragment,
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
@@ -221,6 +245,7 @@ export async function startWorld(root: HTMLElement, canvas: HTMLCanvasElement, o
     camera.updateProjectionMatrix();
     tall = 2 * CAMERA_Z * Math.tan((FOV * Math.PI) / 360);
     water.uAspect.value = width / height;
+    flow?.size(width / height);
     silt.uPixels.value = (height * ratio) / Math.tan((FOV * Math.PI) / 360);
   };
   let quality = 1;
@@ -260,9 +285,43 @@ export async function startWorld(root: HTMLElement, canvas: HTMLCanvasElement, o
       s.nod *= Math.exp(-2 * dt);
     }
   };
+  // Every hand on the page moves the water under it, a scrolling thumb included.
+  const hand = { x: 0, y: 0, fromX: 0, fromY: 0, at: -1e4, fresh: false };
+  const stroke = (x: number, y: number) => {
+    const at = performance.now(), u = x / width, v = 1 - y / height;
+    // A cursor that left and came back starts a new stroke instead of slashing across.
+    if (at - hand.at > 250) { hand.fromX = u; hand.fromY = v; }
+    hand.x = u; hand.y = v; hand.at = at; hand.fresh = true;
+  };
+  const onTouch = (e: TouchEvent) => { const t = e.touches[0]; if (t) stroke(t.clientX, t.clientY); };
+  const wake = new THREE.Vector3(), wakeWas = new THREE.Vector2(9, 9);
+  const stirWater = (dt: number) => {
+    if (water.uTap.value.z > 0) water.uTap.value.z = water.uTap.value.z > 3 ? 0 : water.uTap.value.z + dt;
+    if (!flow) return;
+    const aspect = width / height;
+    const push = (x0: number, y0: number, x1: number, y1: number, gain: number, cap: number, size: number) => {
+      let vx = ((x1 - x0) * aspect * gain) / dt, vy = ((y1 - y0) * gain) / dt;
+      const speed = Math.hypot(vx, vy);
+      if (speed < 0.02) return;
+      if (speed > cap) { vx *= cap / speed; vy *= cap / speed; }
+      flow!.push(x0, y0, x1, y1, vx, vy, size);
+    };
+    if (hand.fresh) {
+      push(hand.fromX, hand.fromY, hand.x, hand.y, 0.75, 2.0, narrow ? 0.07 : 0.1);
+      hand.fromX = hand.x; hand.fromY = hand.y; hand.fresh = false;
+    }
+    // The koi leaves a wake of its own.
+    wake.copy(swim.position).project(camera);
+    const x = wake.x * 0.5 + 0.5, y = wake.y * 0.5 + 0.5;
+    if (wakeWas.x < 5 && Math.abs(wake.x) < 1.2 && Math.abs(wake.y) < 1.2) push(wakeWas.x, wakeWas.y, x, y, 0.8, 0.5, 0.05 + now.size * 0.05);
+    wakeWas.set(x, y);
+    flow.step(dt);
+    water.uFlow.value = flow.texture;
+  };
   const ray = new THREE.Raycaster(), spot = new THREE.Vector2();
   const onMove = (e: PointerEvent) => {
     if (e.pointerType !== "touch") {
+      stroke(e.clientX, e.clientY);
       pointer.x = (e.clientX / width) * 2 - 1;
       pointer.y = 1 - (e.clientY / height) * 2;
     }
@@ -283,6 +342,7 @@ export async function startWorld(root: HTMLElement, canvas: HTMLCanvasElement, o
     grip.y = e.clientY;
   };
   const onDown = (e: PointerEvent) => {
+    if (e.button === 0) water.uTap.value.set(e.clientX / width, 1 - e.clientY / height, 0.002);
     const el = (e.target as Element).closest?.<HTMLElement>("[data-hold]");
     if (!el || e.button !== 0) return;
     Object.assign(grip, { el, id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, moved: false });
@@ -591,7 +651,12 @@ export async function startWorld(root: HTMLElement, canvas: HTMLCanvasElement, o
         if (each > 0.026 && !settled) {
           before ||= each;
           if (quality > 0.6) quality *= 0.82;
-          else {
+          else if (flow) {
+            // Still behind: give up the current before giving up the world.
+            flow.dispose();
+            flow = null;
+            water.uFlow.value = calm;
+          } else {
             settled = true;
             // Capped by the device (a phone saving power), not by pixels: take the sharpness back.
             if (each > before * 0.85) quality = 1;
@@ -632,6 +697,7 @@ export async function startWorld(root: HTMLElement, canvas: HTMLCanvasElement, o
     silt.uDrift.value = drift * 0.55;
     camera.position.set(pointer.sx * 0.22, pointer.sy * 0.14, CAMERA_Z);
     camera.lookAt(0, 0, 0);
+    stirWater(dt);
     renderer.clear();
     renderer.render(scene, camera);
   };
@@ -640,6 +706,7 @@ export async function startWorld(root: HTMLElement, canvas: HTMLCanvasElement, o
   measure();
   window.addEventListener("resize", measure);
   window.addEventListener("pointermove", onMove, { passive: true });
+  window.addEventListener("touchmove", onTouch, { passive: true });
   window.addEventListener("pointerup", onUp);
   window.addEventListener("pointercancel", onUp);
   root.addEventListener("pointerdown", onDown);
@@ -656,6 +723,7 @@ export async function startWorld(root: HTMLElement, canvas: HTMLCanvasElement, o
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", measure);
       window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("touchmove", onTouch);
       window.removeEventListener("pointerup", onUp);
       window.removeEventListener("pointercancel", onUp);
       root.removeEventListener("pointerdown", onDown);
@@ -665,6 +733,7 @@ export async function startWorld(root: HTMLElement, canvas: HTMLCanvasElement, o
       for (const s of seats) s?.phone.dispose();
       for (const c of covers) c.book.dispose();
       book?.dispose();
+      flow?.dispose();
       koi.dispose();
       for (const t of loaded.values()) t.dispose();
       for (const x of bin) x.dispose();

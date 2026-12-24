@@ -30,7 +30,7 @@ body:has(.dv) { background: var(--void); overflow-x: clip; }
 .dv h3 { font-size: clamp(1.3rem, 2vw, 1.7rem); line-height: 1.15; }
 .dv p { margin: 0; color: #b9c8d2; font-size: clamp(1rem, 1.15vw, 1.15rem); line-height: 1.6; text-wrap: pretty; }
 .dv .voice { font-family: var(--font-voice); font-style: italic; font-size: clamp(1.25rem, 1.7vw, 1.6rem); color: var(--ink); }
-.dv .dv__kicker { font-size: 0.95rem; color: var(--dim); }
+.dv .dv__kicker { font-size: 0.95rem; color: #c3d1da; }
 .dv__kicker a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-color: rgba(173, 214, 235, 0.35); text-underline-offset: 0.3em; }
 .dv .dv__lede { max-width: 32ch; font-size: clamp(1.1rem, 1.45vw, 1.4rem); }
 .dv__copy { display: grid; gap: 1.35rem; justify-items: start; align-content: center; max-width: 34rem; text-shadow: 0 0 22px rgba(4, 6, 10, 0.85), 0 0 4px rgba(4, 6, 10, 0.7); }
@@ -51,7 +51,7 @@ body:has(.dv) { background: var(--void); overflow-x: clip; }
 .dv__app h3 { font-size: clamp(2.3rem, 4.6vw, 4.4rem); line-height: 1; letter-spacing: -0.05em; }
 .dv__app .dv__copy > p { font-size: clamp(1.1rem, 1.4vw, 1.35rem); max-width: 26ch; }
 .dv .dv__icon { width: 4.6rem; height: 4.6rem; border-radius: 1.05rem; box-shadow: 0 10px 40px -8px var(--accent); }
-.dv .dv__fine { font-size: 0.9rem; color: var(--dim); }
+.dv .dv__fine { font-size: 0.9rem; color: #c3d1da; }
 .dv__app .store__badge { text-shadow: none; }
 
 /* What a hand can pick up. pan-y keeps page scrolling on touch. */
