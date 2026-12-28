@@ -20,6 +20,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "", lastModified: STUDIO_HOME_LAST_MODIFIED, priority: 1, changeFrequency: "weekly" as const },
     { path: "/shipped", lastModified: "2026-09-13", priority: 0.9, changeFrequency: "monthly" as const },
     { path: "/for-you", lastModified: "2026-12-23", priority: 0.9, changeFrequency: "monthly" as const },
+    { path: "/learn", lastModified: "2026-12-27", priority: 0.8, changeFrequency: "monthly" as const },
+    { path: "/learn/manga", lastModified: "2026-12-27", priority: 0.7, changeFrequency: "monthly" as const },
     { path: "/manga", lastModified: "2026-12-07", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/shinka", lastModified: "2026-12-23", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/namaru-masakame", lastModified: "2026-12-23", priority: 0.8, changeFrequency: "monthly" as const },

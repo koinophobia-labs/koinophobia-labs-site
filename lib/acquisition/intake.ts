@@ -1,3 +1,4 @@
+import { COURSE_OFFER } from "@/lib/courses";
 import { type LeadInput, redactLeadFreeText } from "@/lib/acquisition/leads";
 import {
   buildFounderSalesPacket,
@@ -109,6 +110,7 @@ export function validateIntake(form: FormData): { input?: LeadInput; errors?: Re
     else if (offer === "readiness") input.serviceInterest = "Straight Answer";
     else if (appStore) input.serviceInterest = "App Store launch packages";
     else if (isPersonalOffer(offer)) input.serviceInterest = `Personal: ${personalOffers[offer].short}`;
+    else if (offer === COURSE_OFFER) input.serviceInterest = "Course list";
     else if (business) input.serviceInterest = "Business inquiry";
     input.notes = [offer ? `Offer: ${offer}` : "", business ? `Role: ${role}\nPreferred contact: ${preferredContact}` : "", input.notes].filter(Boolean).join("\n\n");
   }
