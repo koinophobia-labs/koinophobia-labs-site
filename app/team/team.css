@@ -1423,3 +1423,12 @@
 .call-row-time{font-size:.85rem;display:flex;align-items:center;gap:8px}.call-time{margin:12px 0;line-height:1.7}
 .call-queue .team-tag{white-space:nowrap}.call-group-digital{opacity:.8}.call-companion .call-queue{margin:16px 0 28px}
 .call-companion .call-queue-row{min-height:100px}.call-companion .call-now-header{padding:16px}
+
+.team-section-title + .team-fine { margin: -4px 0 16px; }
+.way-in-list { display: grid; gap: 16px; margin-bottom: 40px; }
+.way-in-intro dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 20px; margin: 16px 0; }
+.way-in-intro dd { margin: 0; overflow-wrap: anywhere; }
+.way-in-intro > p { overflow-wrap: anywhere; }
+.way-in-intro .team-actions { flex-wrap: wrap; align-items: end; }
+.way-in-jobs { display: grid; gap: 12px; margin-bottom: 40px; }
+.way-in-jobs > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; }

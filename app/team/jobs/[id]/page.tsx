@@ -53,6 +53,7 @@ export default async function JobPage({
         Invitation expires {new Date(j.code_expires_at).toLocaleDateString()}.
       </p>
       <h2>Paid problem & proof</h2>
+      {j.data.via && <p>Sold through {j.data.via}. {j.data.reported ? `The seller reported: ${j.data.reported}. Check it before starting.` : "The seller didn't say which problem. Ask the client."}</p>}
       {j.data.findings.map((f, i) => (
         <section key={i} className="job-card">
           <p>{f.measurement}</p>

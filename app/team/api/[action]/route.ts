@@ -41,6 +41,9 @@ import {
   updateDeal,
   recordPayout,
 } from "@/lib/team/store";
+import { boardDeskAction } from "@/lib/work/board";
+import { workAction } from "@/lib/work/store";
+import { sendNotices, workEnabled } from "@/lib/work/web";
 import { checkSite } from "@/lib/team/checker";
 import {importRecheck} from '@/lib/team/recheck-import';
 import type {Audit} from '@koinophobia/site-auditor/model';
@@ -202,6 +205,12 @@ export async function POST(
       ));
       return ok({ ok: true });
     }
+    if (action === "way-in" && ["job-open", "job-remove", "report-done"].includes(String(body.action))) {
+      if (!workEnabled()) throw new Fault("Not found.", 404);
+      const done = await transaction(q => boardDeskAction(q, p, body));
+      await sendNotices(done.notices);
+      return ok(done.reply);
+    }
     const result = await transaction(async (q) => {
       switch (action) {
         case "recheck-import":
@@ -212,6 +221,9 @@ export async function POST(
         case "call-cell": return saveCell(q,p,textInput(body.id,"Lead",true,80),body.cell);
         case "call-outcome": return recordOutcome(q,p,textInput(body.id,"Lead",true,80),body.outcome);
         case "deal-page": return publishDeal(q,p,textInput(body.id,"Deal",true,80),body.proofReviewed===true);
+        case "way-in":
+          if (!workEnabled()) throw new Fault("Not found.", 404);
+          return workAction(q, p, body);
         case "invite":
           return invite(q, p, body);
         case "import":

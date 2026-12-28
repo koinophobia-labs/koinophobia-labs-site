@@ -1,0 +1,95 @@
+.earn { --gold: #FFC240; font-size: 17px; }
+.earn h1 { font-size: clamp(44px, 6vw, 80px); }
+.earn h2 { font-size: clamp(26px, 2.6vw, 34px); margin: 0 0 16px; }
+.earn h3 { font-size: 22px; margin: 0; }
+.earn a { color: inherit; }
+.earn-bar, .earn-foot { display: flex; align-items: center; gap: 24px; padding: 14px max(20px, calc((100% - 1184px) / 2)); font-size: 15px; }
+.earn-bar { justify-content: space-between; border-bottom: 1px solid var(--app-line); }
+.earn-bar a, .earn-foot a, .earn-link { display: inline-flex; align-items: center; min-height: 44px; }
+.earn-bar a { text-decoration: none; gap: 10px; }
+.earn-foot { flex-wrap: wrap; border-top: 1px solid var(--app-line); color: var(--app-muted); }
+.earn-hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; padding: 96px max(20px, calc((100% - 1184px) / 2)); }
+.earn-hero p:not(.eyebrow) { margin: 24px 0 32px; font-size: 20px; max-width: 34ch; }
+.earn-tickets { display: grid; gap: 20px; }
+.earn .earn-ticket { background: var(--app-surface); border: 1px dashed var(--app-accent); border-left: 4px solid var(--gold); padding: 24px 28px; }
+.earn-ticket strong { display: block; font: 400 clamp(48px, 5vw, 68px)/1.1 var(--world-display), serif; color: var(--gold); font-variant-numeric: tabular-nums; }
+.earn .earn-ticket p { margin: 12px 0 0; font-size: 16px; color: var(--app-muted); }
+.earn-band { padding: 72px max(20px, calc((100% - 1184px) / 2)); border-top: 1px solid var(--app-line); }
+.earn-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; counter-reset: s; }
+.earn-steps li { counter-increment: s; border-top: 3px solid var(--app-accent); padding-top: 16px; }
+.earn-steps b { display: block; font: 400 30px/1.2 var(--world-display), serif; margin-bottom: 6px; }
+.earn-steps span { color: var(--app-muted); }
+.earn-two { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+.earn .studio-brand span { position: static !important; display: inline !important; width: auto !important; height: auto !important; clip: auto !important; clip-path: none !important; font-size: 15px !important; overflow: visible !important; }
+.earn :is(.earn-plain, .earn-rules ul) { list-style: disc; }
+.earn .earn-script { list-style: decimal; }
+.earn li::marker { color: var(--app-accent); }
+.earn-plain { padding-left: 20px; margin: 0; display: grid; gap: 12px; font-size: 19px; }
+.earn .earn-card { background: var(--app-surface); border: 1px solid var(--app-line); border-radius: 12px; padding: 24px; margin: 0 0 20px; }
+.earn-form { display: grid; gap: 16px; }
+.earn-form label:not(.earn-check) { display: grid; gap: 6px; font-size: 15px; }
+.earn :is(input:not([type=checkbox], [type=radio]), textarea, select) { width: 100%; min-height: 48px; padding: 11px 14px; font: inherit; font-size: 17px; color: var(--app-ink); background: var(--app-paper); border: 1px solid color-mix(in srgb, var(--app-ink) 55%, var(--app-paper)); border-radius: 8px; }
+.earn-check { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; padding: 8px 0; }
+.earn-check input { width: 22px; height: 22px; margin: 2px 0 0; flex: none; accent-color: var(--gold); }
+.earn-trap { position: absolute !important; left: -9999px; }
+.earn .earn-button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border: 1px solid var(--gold); border-radius: 999px; background: var(--gold); color: #051419; font: 600 17px/1 var(--world-body), sans-serif; text-decoration: none; cursor: pointer; }
+.earn .earn-button.earn-quiet { background: transparent; color: var(--app-ink); border-color: var(--app-accent); }
+.earn button:disabled { opacity: .5; cursor: default; }
+.earn-link { background: none; border: 0; padding: 0; color: inherit; font: inherit; font-size: 16px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.earn .earn-error { color: #FFB9A8; border-left: 4px solid #FF8A6B; padding: 8px 14px; margin: 0 0 16px; }
+.earn .earn-note { font-size: 15px; color: var(--app-muted); }
+.earn .earn-banner { max-width: none; margin-bottom: 24px; padding: 10px 16px; border: 1px dashed var(--gold); font-size: 15px; }
+.earn-narrow { max-width: 720px; margin: auto; padding: 64px 20px 96px; }
+.earn-narrow h1 { margin-bottom: 32px; }
+.earn-pay h1 { margin: 8px 0 24px; }
+.earn-pay h2 { margin: 28px 0 8px; color: var(--gold); }
+.earn-pay .earn-button { margin: 24px 0; }
+.earn-pay .earn-note { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--app-line); }
+.earn-rules h2 { margin: 40px 0 12px; }
+.earn-rules ul { padding-left: 20px; margin: 0; display: grid; gap: 8px; }
+.earn-desk { max-width: 1224px; margin: auto; padding: 40px 20px 96px; }
+.earn-desk h1 { font-size: clamp(40px, 4.5vw, 60px); margin-bottom: 28px; }
+.earn-desk fieldset { border: 0; border-top: 1px solid var(--app-line); margin: 20px 0 0; padding: 16px 0 0; }
+.earn-desk legend { float: left; width: 100%; font-weight: 600; margin-bottom: 6px; }
+.earn-desk legend + * { clear: both; }
+.earn-desk fieldset + .earn-button { margin-top: 20px; }
+.earn-money { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0 0 40px; border: 1px dashed var(--app-accent); background: var(--app-surface); }
+.earn-money div { padding: 20px 24px; border-left: 1px solid var(--app-line); }
+.earn-money div:first-child { border-left: 4px solid var(--gold); }
+.earn-money dt { font-size: 15px; color: var(--app-muted); }
+.earn-money dd { margin: 4px 0 0; font: 400 clamp(28px, 3.4vw, 44px)/1.1 var(--world-display), serif; font-variant-numeric: tabular-nums; }
+.earn-cols { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px; }
+.earn-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.earn-head h2 { margin: 0; }
+.earn-biz header { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; margin-bottom: 8px; }
+.earn-biz.is-closed { opacity: .8; }
+.earn-biz .earn-note { overflow-wrap: anywhere; }
+.earn-tag { flex: none; font-size: 14px; padding: 3px 12px; border: 1px solid var(--app-accent); border-radius: 999px; }
+.earn-tag.is-sold { background: var(--gold); border-color: var(--gold); color: #051419; }
+.earn-row { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; margin-top: 14px; }
+.earn-ask { border-left: 3px solid var(--gold); padding-left: 16px; margin: 12px 0; }
+.earn-stop { color: #FFB9A8; }
+.earn-script { padding-left: 20px; margin: 0 0 12px; display: grid; gap: 12px; }
+.earn-linkrow { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--app-line); }
+.earn-linkrow small { display: block; font-size: 14px; color: var(--app-muted); }
+.earn-sales { list-style: none; margin: 0; padding: 0; }
+.earn-sales li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--app-line); }
+.earn-sales small { display: block; font-size: 14px; color: var(--app-muted); }
+.earn-sales .is-refunded { text-decoration: line-through; color: var(--app-muted); }
+.earn-resume { border-left: 4px solid var(--gold) !important; }
+.earn-resume p:not(.eyebrow) { margin: 8px 0 16px; }
+@media (max-width: 820px) {
+  .earn-hero, .earn-two, .earn-cols { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .earn-hero { padding-block: 48px; } .earn-band { padding-block: 48px; }
+  .earn-steps { grid-template-columns: 1fr 1fr; }
+  .earn-money { grid-template-columns: 1fr; }
+  .earn-money div { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 18px; border-left: 4px solid transparent; border-top: 1px solid var(--app-line); }
+}
+.earn .earn-lead { font-size: 20px; margin: 16px 0 28px; }
+.earn-hello h1 { margin: 8px 0 0; }
+.earn-hello .earn-row { margin-top: 4px; }
+.earn-jobs { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.earn-jobs .earn-go { margin: 16px 0 0; }
+.earn-prices { list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 12px; }
+.earn-jobs h3 { margin: 0 0 6px; }
+.earn-jobs p { margin: 0 0 6px; }

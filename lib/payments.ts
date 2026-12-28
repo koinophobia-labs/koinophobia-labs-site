@@ -2,6 +2,7 @@ import { createPaidJob } from "./team/jobs-store";
 import { connectEnabled, connectStripe, testEvent } from "./team/connect-client";
 import { queueConnectPayment, queueConnectLoss, updateAccount, drainConnect } from "./team/connect";
 import { attributeTeamPayment } from "./team/commissions";
+import { creditEarnSale } from "./earn/store";
 import { isPartnerOffer, partnerOffers, type PartnerAttribution } from "./acquisition/partner-offers";
 import { offers } from "./acquisition/services-config";
 import Stripe from "stripe";
@@ -138,7 +139,7 @@ export async function createCheckout(
   origin: string,
   q: Queryable = db(),
   client = stripe(),
-  options: { productName?: string; successPath?: string; cancelPath?: string; collectName?: boolean; offer?: string; attribution?: PartnerAttribution; mode?: "payment" | "subscription" } = {},
+  options: { productName?: string; productDescription?: string; submitNote?: string; statementSuffix?: string; successPath?: string; cancelPath?: string; collectName?: boolean; offer?: string; attribution?: PartnerAttribution; mode?: "payment" | "subscription" } = {},
 ) {
   const context = await getPaymentContext(proposalId, q);
   if (!context) throw Error("PROPOSAL_NOT_FOUND");
@@ -159,6 +160,7 @@ export async function createCheckout(
         mode: options.mode ?? "payment",
         customer_email: context.email || undefined,
         ...(options.collectName ? { custom_fields: [{ key: "buyer_name", label: { type: "custom" as const, custom: "Name" }, type: "text" as const }] } : {}),
+        ...(options.submitNote ? { custom_text: { submit: { message: options.submitNote } } } : {}),
         client_reference_id: proposalId,
         line_items: [
           {
@@ -168,6 +170,7 @@ export async function createCheckout(
               ...(options.mode === "subscription" ? { recurring: { interval: "month" as const } } : {}),
               product_data: {
                 name: options.productName ?? `${input.kind === "deposit" ? "Deposit" : "Remaining balance"}: ${context.proposalTitle}`,
+                ...(options.productDescription ? { description: options.productDescription } : {}),
               },
             },
             quantity: 1,
@@ -182,6 +185,7 @@ export async function createCheckout(
           kind: input.kind,
         },
         ...(options.mode === "subscription" ? { subscription_data: { metadata: { ...options.attribution, offer: options.offer ?? "", paymentId: id, proposalId, leadId: context.leadId, kind: input.kind } } } : { payment_intent_data: {
+          ...(options.statementSuffix ? { statement_descriptor_suffix: options.statementSuffix } : {}),
           metadata: {
             ...options.attribution,
             ...(options.offer ? { offer: options.offer } : {}),
@@ -326,6 +330,7 @@ export async function processStripeEvent(
             ],
           );
           if (updated.rows[0]) await attributeTeamPayment(q, payment.id, session.metadata);
+          if (updated.rows[0]) await creditEarnSale(q, payment.id, session.metadata, session.customer_details?.email || session.customer_email || "");
           if (connectClient) await queueConnectPayment(q, payment.id, "checkout", session.id);
           // A lesson is a call, not a website job: no job, and no "send us site access" email.
           if (updated.rows[0] && offer !== "personal_lesson") await createPaidJob(q, payment.id, offer, session.customer_details?.email || session.customer_email || "", session.custom_fields?.find(field => field.key === "buyer_name")?.text?.value || session.customer_details?.name || "");

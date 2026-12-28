@@ -81,7 +81,7 @@ export async function JobBoard({ partner }: { partner: Partner }) {
           <Countdown deadline={j.deadline} />
           <p className="job-alert">{jobAlerts(j).map(a=>alertLabels[a]).join(" · ")}</p>
           <p>
-            {j.data.findings?.[0]?.measurement ||
+            {j.data.findings?.[0]?.measurement || j.data.reported ||
               "Confirmed scope and auditor proof needed"}
           </p>
         </article>

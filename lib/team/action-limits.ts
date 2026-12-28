@@ -6,7 +6,7 @@ const actions = new Set([
   "time-zone", "password", "password-prompt-dismiss", "connect-onboard", "connect-dashboard",
   "connect-retry", "connect-refresh", "check", "recheck-import", "prepare-call",
   "call-offer", "active-lead", "call-cell", "call-outcome", "deal-page", "invite",
-  "import", "optout", "quote", "deal", "payout", "settings", "deactivate",
+  "import", "optout", "quote", "deal", "payout", "settings", "deactivate", "way-in",
 ]);
 
 export function actionBucket(action: string) {

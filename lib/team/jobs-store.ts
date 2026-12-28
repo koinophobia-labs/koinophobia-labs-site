@@ -34,7 +34,7 @@ export async function createPaidJob(
   }
   const r = (
     await q.query(
-      `select p.*,l.name buyer_name,l.business_name,l.website_or_social,a.deal_id,d.partner_id,t.business,t.website,t.data lead_data,d.services,d.scope from crm_payments p join crm_leads l on l.id=p.lead_id left join team_payment_attributions a on a.payment_id=p.id left join team_deals d on d.id=a.deal_id left join team_leads t on t.id=d.lead_id where p.id=$1 and p.status='paid'`,
+      `select p.*,l.name buyer_name,l.business_name,l.website_or_social,l.biggest_problem,l.internal_notes,a.deal_id,d.partner_id,t.business,t.website,t.data lead_data,d.services,d.scope from crm_payments p join crm_leads l on l.id=p.lead_id left join team_payment_attributions a on a.payment_id=p.id left join team_deals d on d.id=a.deal_id left join team_leads t on t.id=d.lead_id where p.id=$1 and p.status='paid'`,
       [paymentId],
     )
   ).rows[0];
@@ -82,6 +82,7 @@ export async function createPaidJob(
           .slice(0, 1)
       : findings.slice(0, 1);
   }
+  const wayIn = !r.deal_id && /^Partner attribution: \{"partner":"wi-/.test(r.internal_notes || "");
   const paidAt = r.paid_at || new Date(),
     id = randomUUID();
   const inserted = await q.query(
@@ -105,6 +106,7 @@ export async function createPaidJob(
         platform: knownPlatform(r.lead_data?.platform),
         findings,
         scope: r.scope || "",
+        ...(wayIn ? { via: "Way In", reported: r.biggest_problem || "" } : {}),
       }),
     ],
   );

@@ -34,12 +34,13 @@ const headings: Record<AffiliateScreen, [string, string]> = {
 
 const href = (screen: AffiliateScreen) => (screen === 'overview' ? '/team/affiliate' : '/team/affiliate/' + screen);
 
-export function AffiliatePortal({ screen, data, account, accountOpen = false, filter = {}, now = new Date() }: {
+export function AffiliatePortal({ screen, data, account, accountOpen = false, filter = {}, wayIn, now = new Date() }: {
   screen: AffiliateScreen;
   data: AffiliateDashboardData;
   account?: React.ReactNode;
   accountOpen?: boolean;
   filter?: AffiliateFilter;
+  wayIn?: { joined: number; yes: number };
   now?: Date;
 }) {
   const index = AFFILIATE_SCREENS.indexOf(screen);
@@ -83,7 +84,7 @@ export function AffiliatePortal({ screen, data, account, accountOpen = false, fi
         {screen === 'overview' && <Overview data={data} now={now} />}
         {screen === 'sales' && <Sales data={data} filter={filter} />}
         {screen === 'apps' && <Apps data={data} />}
-        {screen === 'links' && <Links data={data} />}
+        {screen === 'links' && <><Links data={data} />{wayIn && <WayInInvite {...wayIn} />}</>}
         {screen === 'payouts' && <Payouts data={data} />}
         {screen === 'account' && <section className="affiliate-section">{account}</section>}
       </main>
@@ -237,6 +238,16 @@ function Links({ data }: { data: AffiliateDashboardData }) {
       </ul>
     </section>
   </>;
+}
+
+function WayInInvite({ joined, yes }: { joined: number; yes: number }) {
+  return <section className="affiliate-section"><div className="team-card affiliate-code-card">
+    <p className="team-eyebrow">WAY IN · EARN</p>
+    <div className="affiliate-code-row"><strong className="affiliate-code">messiah</strong><CopyText value="messiah" label="Copy your Way In invite code" button="Copy code" /></div>
+    <p>People type this when they join Earn in Way In, or you send them your link.</p>
+    <CopyText value="https://koinophobialabs.com/way-in/work?from=messiah" label="Copy your Way In invite link" button="Copy link" />
+    <p><strong>{joined}</strong> joined with your code · <strong>{yes}</strong> of their customers said yes</p>
+  </div></section>;
 }
 
 function NextPayout({ data }: { data: AffiliateDashboardData }) {

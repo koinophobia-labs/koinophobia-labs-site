@@ -1,6 +1,8 @@
 "use client";
 import {plainFinding} from "@/lib/team/plain-findings";
 import { CallPanel } from "./CallPanel";
+import { WayInDesk } from "./WayInDesk";
+import type { WorkDesk } from "@/lib/work/store";
 import { displayCallQueue } from "@/lib/team/call-schedule";
 import { callNow } from "@/lib/team/call-domain";
 import { CallQueue, TimeZoneSettings, useCallClock } from "./CallQueue";
@@ -14,6 +16,7 @@ import {
   ArrowUpRight,
   ArrowRight,
   Users,
+  Handshake,
   ScanLine,
   FileText,
   Layers3,
@@ -28,6 +31,7 @@ import {
   Upload,
   ShieldCheck,
 } from "lucide-react";
+import type { BoardDesk } from "@/lib/work/board";
 import type { TeamSnapshot } from "@/lib/team/store";
 import { SERVICES, money, servicePrice } from "@/lib/team/config";
 import { STAGES, type Deal } from "@/lib/team/types";
@@ -39,6 +43,7 @@ import {checkItYourself} from "@/lib/team/plain-findings";
 import { SCRIPTS, renderScript } from "@/lib/team/scripts";
 const navigation = [
   ["leads", "Leads", Users],
+  ["way-in", "Way In", Handshake],
   ["call", "Phone companion", MessageSquare],
   ["check", "Site check", ScanLine],
   ["quote", "Quote builder", FileText],
@@ -53,6 +58,10 @@ const headings: Record<string, [string, string]> = {
   leads: [
     "Your next good conversation.",
     "A real problem is the beginning of useful work.",
+  ],
+  "way-in": [
+    "People who asked for help.",
+    "They came through the Way In app and asked for this work.",
   ],
   check: [
     "Show them what you found.",
@@ -84,10 +93,16 @@ export function Portal({
   initial: data,
   account,
   jobs,
+  wayIn = false,
+  work,
+  board,
 }: {
   screen: string;
   initial: TeamSnapshot;
   jobs?: React.ReactNode;
+  wayIn?: boolean;
+  work?: WorkDesk;
+  board?: BoardDesk;
   account?: { hasPassword: boolean; canReset: boolean; prompt: boolean };
 }) {
   const router = useRouter(),
@@ -194,7 +209,7 @@ export function Portal({
         <p className="team-eyebrow">WORKSPACE</p>
         <nav aria-label="Team workspace">
           {navigation
-            .filter(([id]) => id !== "admin" || owner)
+            .filter(([id]) => (id !== "admin" || owner) && (id !== "way-in" || wayIn))
             .map(([id, label, Icon]) => (
               <Link
                 key={id}
@@ -262,6 +277,7 @@ export function Portal({
             </div>
           )}
           {screen === "account" && <><TimeZoneSettings data={data}/>{account && <AccountPassword state={account} readonly={data.readonly} />}</>}
+          {screen === "way-in" && work && <WayInDesk desk={work} board={board} act={act} copy={copy} disabled={disabled} />}
           {screen === "leads" && (
             <>
               <div className="team-stats">

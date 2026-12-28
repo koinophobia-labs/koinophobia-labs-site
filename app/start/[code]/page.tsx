@@ -30,7 +30,7 @@ export default async function Start({
     );
   return (
     <main className="job-shell">
-      <p className="kicker">KOINOPHOBIA LABS · NEXT STEP</p>
+      <p className="kicker">{j.data.via ? "WAY IN, BY KOINOPHOBIA LABS" : "KOINOPHOBIA LABS"} · NEXT STEP</p>
       <h1>{onboardingTitle(j)}</h1>
       <p>{onboardingDate(j.deadline) ? `Done by ${onboardingDate(j.deadline)}` : "Timing: as agreed in your quote."}</p>
       <p>

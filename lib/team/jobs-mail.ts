@@ -1,17 +1,19 @@
 import { sendInternalEmail } from "../acquisition/intake";
 import type { Queryable } from "../payments";
 import { jobAlerts, type Job } from "./jobs-domain";
+import { WORK_BY } from "../earn/brand";
 const base = "https://koinophobialabs.com";
 export function jobMessage(j: Job, kind: string) {
   const client = kind === "next" || kind === "fixed";
   const to = client ? j.data.buyer_email : "blake@koinophobialabs.com";
   if (!to || !/^\S+@\S+\.\S+$/.test(to))
     throw Error("missing_purchase_recipient");
+  const intro = j.data.via ? `You bought this through ${j.data.via}. ${WORK_BY}\n\n` : "";
   if (kind === "next")
     return {
       to,
       subject: "Next step: access for your website job",
-      text: `Thank you for your purchase. Your ${j.offer} job is tracked.\n\nComplete your secure onboarding: ${base}/start/${j.code}\n${j.deadline ? `Deadline: ${new Date(j.deadline).toISOString()}` : "Your deadline will be confirmed from your quote."}\nInvite blake@koinophobialabs.com as a contributor. Never send passwords. This link expires ${new Date(j.code_expires_at).toISOString()}.`,
+      text: `${intro}Thank you for your purchase. Your ${j.offer} job is tracked.\n\nComplete your secure onboarding: ${base}/start/${j.code}\n${j.deadline ? `Deadline: ${new Date(j.deadline).toISOString()}` : "Your deadline will be confirmed from your quote."}\nInvite blake@koinophobialabs.com as a contributor. Never send passwords. This link expires ${new Date(j.code_expires_at).toISOString()}.`,
     };
   if (kind === "fixed") {
     const after = j.verification[1]?.proofs || [];
@@ -39,7 +41,7 @@ export function jobMessage(j: Job, kind: string) {
     return {
       to,
       subject: "It's fixed — your website job",
-      text: `Your agreed website fix is complete and passed two auditor checks.\n\n${j.data.findings.map((f) => f.measurement).join("\n")}\n\nBefore and after screenshots are attached.\nOptional ongoing care: ${base}/pay/care`,
+      text: `${intro}Your agreed website fix is complete and passed two auditor checks.\n\n${j.data.findings.map((f) => f.measurement).join("\n")}\n\nBefore and after screenshots are attached.\nOptional ongoing care: ${base}/pay/care`,
       attachments,
     };
   }

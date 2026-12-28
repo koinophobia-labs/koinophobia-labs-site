@@ -43,13 +43,15 @@
     "test:ptc-invite": "tsx --test tests/ptc-invite.test.ts",
     "test:its-a-date": "tsx --test tests/its-a-date-share.test.ts",
     "test:its-a-date-ideas": "tsx --test tests/its-a-date-ideas.test.ts",
+    "test:earn": "tsx --test tests/way-in-earn.test.ts tests/way-in-earn-postgres.test.ts tests/way-in-work.test.ts tests/way-in-work-postgres.test.ts tests/way-in-board-postgres.test.ts tests/way-in-leads-postgres.test.ts",
     "test:team": "tsx --test tests/team-*.test.ts",
     "db:migrate-team": "node scripts/migrate-team.mjs",
     "test:connect": "tsx --test tests/team-connect*.test.ts",
     "db:migrate-connect": "node scripts/migrate-connect.mjs",
     "verify:auditor-trace": "node scripts/verify-auditor-trace.mjs",
     "test:fulfillment": "tsx --test tests/team-jobs.test.ts tests/team-jobs-postgres.test.ts",
-    "db:migrate-fulfillment": "node scripts/migrate-team-fulfillment.mjs"
+    "db:migrate-fulfillment": "node scripts/migrate-team-fulfillment.mjs",
+    "db:migrate-way-in": "node scripts/migrate-way-in.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.13.0",

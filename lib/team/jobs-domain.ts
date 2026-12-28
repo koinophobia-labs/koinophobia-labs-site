@@ -94,6 +94,8 @@ export type Job = {
   verification_due_at: string | null;
   data: {
     buyer_email?: string;
+    via?: "Way In";
+    reported?: string;
     findings: JobFinding[];
     platform?: Platform;
     contact?: string;

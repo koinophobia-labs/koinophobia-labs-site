@@ -1,5 +1,6 @@
 import { isPartnerOffer, type PartnerAttribution } from "./partner-offers";
 import type Stripe from "stripe";
+import { STATEMENT_SUFFIX, WORK_BY, isWayInSale } from "@/lib/earn/brand";
 import { createCheckout, paymentDatabase, stripe, type Queryable } from "@/lib/payments";
 import { checkoutOffers, type CheckoutOffer } from "./services-config";
 
@@ -16,7 +17,7 @@ export async function createOfferCheckout(offer: CheckoutOffer, input: { source:
     select $6,id,'accepted',1,$7,$7,$7,$8,$9,$9,$10,'',$11 from lead`,
   [leadId, `${offer === "revenue_leak_audit" ? "audit" : offer}-checkout:${leadId}`, input.source, input.email, offer, proposalId, config.name, config.timeline, config.amount, config.terms, config.next, input.attribution ? `Partner attribution: ${JSON.stringify(input.attribution)}` : ""]);
   return createCheckout(proposalId, { kind: "balance" }, origin, q, client, {
-    productName: config.name, collectName: true, offer, mode: config.mode, attribution: input.attribution,
+    ...(isWayInSale(input.attribution) ? { productName: `Way In: ${config.name}`, productDescription: WORK_BY, submitNote: WORK_BY, statementSuffix: STATEMENT_SUFFIX } : { productName: config.name }), collectName: true, offer, mode: config.mode, attribution: input.attribution,
     successPath: isPartnerOffer(offer) ? `/pay/success?offer=${offer}&session_id={CHECKOUT_SESSION_ID}` : `${config.path}/paid?session_id={CHECKOUT_SESSION_ID}`,
     cancelPath: isPartnerOffer(offer) ? `/pay/cancel?${new URLSearchParams({ offer, ...input.attribution })}` : `${offer === "revenue_leak_audit" ? "/audit" : offer === "personal_lesson" ? "/for-you" : "/services"}?${new URLSearchParams({ src: input.source })}`,
   });
