@@ -36,6 +36,7 @@ export const ANALYTICS_EVENTS = [
   "engagement_shape_view",
   "inquiry_start",
   "inquiry_submit",
+  "course_list_join",
   "inquiry_fail",
   "journey_depth",
   "potmg_beta_signup",
