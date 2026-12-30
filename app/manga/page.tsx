@@ -6,6 +6,7 @@ import Masthead from "@/components/site/Masthead";
 import SiteFooter from "@/components/site/SiteFooter";
 import { MANGA, MANGA_PATH, SHINKA_BOOKS } from "@/lib/manga";
 import { STUDIO_URL, socialCard } from "@/lib/seo";
+import VolTwo from "@/components/namaru/VolTwo";
 import { BookHold, CoverHold } from "@/components/dive/Holds";
 import { BOOK_PAGES } from "@/lib/dive";
 import { NAMARU_PAGES } from "@/lib/namaru";
@@ -58,6 +59,7 @@ export default function MangaPage() {
                       </a>
                     ) : null}
                   </div>
+                  {book.slug === "namaru" ? <VolTwo /> : null}
                 </div>
                 {index % 2 ? null : <Books slug={book.slug} />}
               </article>

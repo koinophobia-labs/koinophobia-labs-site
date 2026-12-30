@@ -5,6 +5,7 @@ import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import Dive from "@/components/dive/Dive";
 import { BookHold, CoverHold, PhoneHold } from "@/components/dive/Holds";
 import { LabCard, ProductCard } from "@/components/site/Cards";
+import VolTwo from "@/components/namaru/VolTwo";
 import AppStoreBadge from "@/components/site/AppStoreBadge";
 import Masthead from "@/components/site/Masthead";
 import StudioMark from "@/components/brand/StudioMark";
@@ -142,6 +143,7 @@ export default async function Home() {
               <div className="dv__actions">
                 <Link className="btn btn--primary ai" href={NAMARU_PATH} data-analytics="book_click" data-analytics-label="namaru">Read chapters 1 to 3 free</Link>
               </div>
+              <VolTwo />
             </div>
           </div>
           <div className="dv__book dv__book--flip">
