@@ -79,6 +79,15 @@ export default function Dive() {
         if (mine === turn) still();
       }
     };
+    // A phone can take the 3D away while the visitor is in another app, or be busy for a while. Try again, a few times.
+    let retries = 0;
+    const again = () => {
+      if (document.hidden || root.dataset.world !== "still" || retries >= 3) return;
+      retries++;
+      void decide();
+    };
+    canvas.addEventListener("webglcontextrestored", again);
+    document.addEventListener("visibilitychange", again);
     // In-page links glide only once the visitor is using the page, so a direct
     // link to a section lands there instead of travelling.
     const glide = () => { root.dataset.glide = ""; };
@@ -98,6 +107,8 @@ export default function Dive() {
       window.clearTimeout(timer);
       window.removeEventListener("load", begin);
       calm.removeEventListener("change", decide);
+      canvas.removeEventListener("webglcontextrestored", again);
+      document.removeEventListener("visibilitychange", again);
       watch.disconnect();
       world?.stop();
       delete root.dataset.world;

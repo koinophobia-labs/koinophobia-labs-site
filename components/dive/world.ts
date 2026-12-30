@@ -640,7 +640,8 @@ export async function startWorld(root: HTMLElement, canvas: HTMLCanvasElement, o
 
   // ---- Frame -------------------------------------------------------------
   let frame = 0, last = performance.now(), time = 0, slow = 0, frames = 0;
-  let awake = 0, crawl = 0, before = 0, settled = false;
+  let awake = 0, crawl = 0, before = 0, settled = false, light = false, sharpened = false;
+  const dropFlow = () => { flow?.dispose(); flow = null; water.uFlow.value = calm; };
   const violet = new THREE.Color(0.34, 0.28, 0.62), tint = koi.uniforms.uTint.value as THREE.Color;
   const draw = (stamp: number) => {
     frame = requestAnimationFrame(draw);
@@ -651,22 +652,32 @@ export async function startWorld(root: HTMLElement, canvas: HTMLCanvasElement, o
     time += dt;
     // Drop resolution, not motion, on a device that cannot keep up.
     awake += gap;
-    if (awake > 2) {
+    // The first seconds are busy with loading, so they are not judged.
+    if (awake > 4) {
       slow += Math.min(gap, 0.5);
       if (++frames === 45 || slow > 3) {
         const each = slow / frames;
         slow = frames = 0;
-        // Under about nine frames a second the still page is the better page.
-        crawl = each > 0.11 ? crawl + 1 : 0;
-        if (crawl > 1) { onLost(); return; }
-        if (each > 0.026 && !settled) {
+        // Still nearly frozen, for about twelve seconds, with everything already light: the still page is better.
+        crawl = light && each > 0.25 ? crawl + 1 : 0;
+        if (crawl > 3) { onLost(); return; }
+        if (each > 0.11 && !light) {
+          // Very slow: go light all at once and keep the world, instead of giving it up.
+          light = settled = true;
+          quality = 0.55;
+          dropFlow();
+          measure();
+        } else if (light && !sharpened && each < 0.02) {
+          // It was only a busy moment.
+          sharpened = true;
+          quality = 0.82;
+          measure();
+        } else if (each > 0.026 && !settled) {
           before ||= each;
           if (quality > 0.6) quality *= 0.82;
           else if (flow) {
             // Still behind: give up the current before giving up the world.
-            flow.dispose();
-            flow = null;
-            water.uFlow.value = calm;
+            dropFlow();
           } else {
             settled = true;
             // Capped by the device (a phone saving power), not by pixels: take the sharpness back.
