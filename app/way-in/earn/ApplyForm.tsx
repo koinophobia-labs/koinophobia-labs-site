@@ -11,7 +11,7 @@ export function ApplyForm({ from }: { from: string }) {
     catch (x) { set({ busy: false, done: false, error: problem(x) }); }
   }}>
     <label>Name<input name="name" autoComplete="name" maxLength={120} required /></label>
-    <label>Email<input name="email" type="email" autoComplete="email" maxLength={254} required /></label>
+    <label>Company email<input name="email" type="email" autoComplete="email" maxLength={254} required /></label>
     <label>City and state<input name="city" maxLength={120} required /></label>
     <label>Why do you want to sell?<textarea name="why" rows={3} maxLength={600} required /></label>
     <label className="earn-trap" aria-hidden="true">Company<input name="company" tabIndex={-1} autoComplete="off" /></label>

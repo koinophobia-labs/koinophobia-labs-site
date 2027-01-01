@@ -30,7 +30,7 @@ test("seller journey on real PostgreSQL: apply, sell, get paid, refund", { skip:
     await db.query("insert into team_partners(id,name,email,role) values('boss','Fictional Owner','owner@example.test','owner')");
     const boss = { id: "boss", role: "owner", active: true } as Partner;
 
-    const form = { name: "Fictional Seller", email: "Seller@example.test", city: "Chicago", why: "Test", adult: true, terms: true, from: "messiah" };
+    const form = { name: "Fictional Seller", email: "Seller@koinophobialabs.com", city: "Chicago", why: "Test", adult: true, terms: true, from: "messiah" };
     await apply(db, form); await apply(db, form);
     assert.equal(await count("earn_members"), 1);
     assert.equal(await requestLink(db, form.email), null); // Not approved yet.
@@ -77,7 +77,7 @@ test("seller journey on real PostgreSQL: apply, sell, get paid, refund", { skip:
     assert.equal(job.business, "Fictional Cafe"); assert.equal(job.website, "https://cafe.example.com"); assert.equal(job.data.reported, shop.problem); assert.equal(job.data.via, "Way In");
     assert.match(jobMessage(job, "next").text, /^You bought this through Way In\. Way In is run by Koinophobia Labs/);
     await buy("tune-up", { partner: me.code }, "second@example.test"); assert.equal((await desk(db, me)).earned, 31470);
-    await buy("fix", { partner: me.code }, "seller@example.test"); // Own purchase: paid, no credit.
+    await buy("fix", { partner: me.code }, "seller@koinophobialabs.com"); // Own purchase: paid, no credit.
     await buy("fix", { partner: "jayvon" }, "third@example.test"); // Someone else's code: paid, no credit.
     assert.equal(await count("earn_sales"), 2); assert.equal((await desk(db, other)).earned, 0);
     const jays = (await db.query("select j.* from team_jobs j join crm_leads l on l.internal_notes like '%jayvon%' join crm_payments p on p.id=j.payment_id and p.lead_id=l.id")).rows[0] as Job;

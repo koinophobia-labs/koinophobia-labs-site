@@ -20,8 +20,10 @@ const me: Member = { id: "m1", code: "wi-abcdefgh", name: "Fictional Seller", em
 const biz = { name: "Fictional Cafe", website: "cafe.example.com", phone: "(312) 555-0142", email: "", zone: "America/Chicago", problem: "The menu link is broken" };
 
 test("the split adds up to the sale and matches what Blake approved", () => {
-  assert.deepEqual(split(29900, true), { member: 8970, coach: 2990, referrer: 2990, studio: 14950 });
-  assert.deepEqual(split(75000, false), { member: 22500, coach: 7500, referrer: 0, studio: 45000 });
+  assert.deepEqual(split(29900, true, "blake.friend@koinophobialabs.com"), { member: 8970, coach: 2990, referrer: 2990, studio: 14950 });
+  assert.deepEqual(split(75000, false, "Sam@KoinophobiaLabs.com "), { member: 22500, coach: 7500, referrer: 0, studio: 45000 });
+  assert.deepEqual(split(29900, false, "seller@example.test"), { member: 5980, coach: 2990, referrer: 0, studio: 20930 });
+  assert.equal(split(29900, false, "sam@koinophobialabs.com.example.test").member, 5980); // A lookalike address gets the public rate.
   for (const id of ["fix", "tune-up"] as const) assert.equal(OFFERS[id].cents, partnerOffers[id].amount);
 });
 test("calling hours follow the business, not the seller", () => {
@@ -98,7 +100,7 @@ test("sales: credits a confirmed payment and ignores everything else", async () 
   const paid = { amount: 29900, currency: "usd", status: "paid" }, meta = { partner: me.code, offer: "fix", lead: "b1" };
   const world = (pay: unknown = paid, referred: string | null = "messiah"): [RegExp, unknown[]][] => [[/to_regclass/, [{ present: "earn_sales" }]], [/from earn_members where code/, [{ id: "m1", email: me.email, referred_by: referred }]], [/from crm_payments/, [pay]], [/from earn_businesses/, [{ id: "b1" }]]];
   const run = async (answers: [RegExp, unknown[]][], m: Record<string, string>, buyer = "client@example.test") => { const f = fake(answers); await creditEarnSale(f.q, "p1", m, buyer); return f.wrote("earn_sales"); };
-  assert.deepEqual((await run(world(), meta))[0].values, ["p1", "m1", "b1", "fix", 8970, 2990, 2990]);
+  assert.deepEqual((await run(world(), meta))[0].values, ["p1", "m1", "b1", "fix", 5980, 2990, 2990]);
   assert.equal((await run(world(paid, null), meta))[0].values[6], 0);
   assert.equal((await run(world(), meta, " Seller@Example.test ")).length, 0);
   assert.equal((await run(world({ ...paid, amount: 100 }), meta)).length, 0);

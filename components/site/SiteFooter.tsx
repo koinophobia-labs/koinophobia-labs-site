@@ -17,6 +17,7 @@ export default function SiteFooter() {
           </Link>
         ))}
         <Link href="/privacy">Privacy</Link>
+        <Link href="/terms">Terms</Link>
       </nav>
       <nav aria-label="Social">
         <a href={LINKS.github} rel="noreferrer" target="_blank" data-analytics="founder_link_click" data-analytics-label="github">

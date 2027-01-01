@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { trustedClientKey } from "@/lib/acquisition/intake-abuse";
 import { addBusiness, apply, finishPractice, requestLink, sessionMember, signIn, signOut, updateBusiness } from "@/lib/earn/store";
+import { isTeamEmail } from "@/lib/earn/rules";
 import { cookieName, cookieOptions, earnEnabled, sendSignIn } from "@/lib/earn/web";
 import { isTrustedMutationRequest } from "@/lib/security/origin";
 import { rateLimit } from "@/lib/team/auth";
@@ -23,6 +24,7 @@ export async function POST(request: NextRequest, context: { params: Promise<{ ac
     if (action === "apply") {
       if (body.company) return Response.json({ ok: true }, { headers }); // Hidden field: only bots fill it in.
       await rateLimit(db, "earn-apply:" + ip, 5);
+      must(isTeamEmail(String(body.email)), "This page is for the team. Everyone else can sell in the Way In app.", 403);
       return Response.json(await apply(db, body), { headers });
     }
     if (action === "link") {

@@ -6,7 +6,7 @@ import { must } from "./must";
 import { isWayInSale } from "./brand";
 import { contactKeys, isOptedOut } from "../team/store";
 import type { Lead, Partner } from "../team/types";
-import { DAILY_ADDS, OFFERS, TERMS_VERSION, isEarnOffer, isZone, phoneDigits, practicePassed, split, type Business, type DeskData, type EarnOffer, type Status } from "./rules";
+import { DAILY_ADDS, OFFERS, SHARE, TERMS_VERSION, isEarnOffer, isTeamEmail, isZone, phoneDigits, practicePassed, split, type Business, type DeskData, type EarnOffer, type Status } from "./rules";
 
 export type Member = { id: string; code: string; name: string; email: string; status: string; trained: boolean; approved?: boolean };
 const token = () => randomBytes(32).toString("base64url");
@@ -134,7 +134,7 @@ async function credit(q: Queryable, paymentId: string, metadata: Record<string, 
   const pay = (await q.query("select amount,currency,status from crm_payments where id=$1", [paymentId])).rows[0];
   if (!pay || pay.status !== "paid" || pay.currency !== "usd" || pay.amount !== OFFERS[offer].cents) return;
   const b = metadata.lead ? (await q.query("select id,name,website,problem from earn_businesses where id=$1 and member_id=$2", [metadata.lead, m.id])).rows[0] : null;
-  const s = split(pay.amount, m.referred_by === "messiah");
+  const s = split(pay.amount, m.referred_by === "messiah", m.email);
   await q.query(`insert into earn_sales(payment_id,member_id,business_id,offer,member_cents,coach_cents,referrer_cents) values($1,$2,$3,$4,$5,$6,$7) on conflict(payment_id) do nothing`,
     [paymentId, m.id, b?.id ?? null, offer, s.member, s.coach, s.referrer]);
   if (!b) return;
@@ -157,7 +157,7 @@ export async function desk(q: Queryable, m: Member): Promise<DeskData> {
   ]);
   const { earned, paid } = money.rows[0];
   return {
-    name: m.name, code: m.code, trained: m.trained, paused: m.status !== "active", earned, paid, owed: Math.max(0, earned - paid), owedBack: Math.max(0, paid - earned),
+    name: m.name, code: m.code, pct: Math.round((isTeamEmail(m.email) ? SHARE.team : SHARE.member) * 100), trained: m.trained, paused: m.status !== "active", earned, paid, owed: Math.max(0, earned - paid), owedBack: Math.max(0, paid - earned),
     sales: sales.rows.map(r => ({ date: new Date(r.created_at).toISOString(), offer: r.offer, business: r.business, cents: r.amount, refunded: r.status !== "paid" })),
     businesses: businesses.rows.map((r): Business => ({ id: r.id, name: r.name, website: r.website, phone: r.phone, email: r.email, zone: r.time_zone, problem: r.problem, mayText: r.may_text, mayEmail: r.may_email, status: r.status as Status })),
     mailingAddress: address.rows[0]?.value ?? "", demo: false,

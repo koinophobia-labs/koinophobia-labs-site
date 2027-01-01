@@ -1,7 +1,7 @@
 "use client";
 import { useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
-import { OFFERS, PRACTICE, STATUS, ZONES, canCallNow, emailMessage, payLink, resumeLine, split, textMessage, usd, type Business, type DeskData, type EarnOffer } from "@/lib/earn/rules";
+import { OFFERS, PRACTICE, STATUS, ZONES, canCallNow, emailMessage, payLink, resumeLine, textMessage, usd, type Business, type DeskData, type EarnOffer } from "@/lib/earn/rules";
 import { post, problem } from "../post";
 
 const minute = (f: () => void) => { const t = setInterval(f, 30000); return () => clearInterval(t); };
@@ -60,8 +60,8 @@ export function Desk({ data }: { data: DeskData }) {
         {!data.businesses.length && !adding && <p className="earn-card">Nobody here yet. Find one business with something really broken.</p>}
         {data.businesses.map(b => <Card key={b.id} b={b} data={data} send={send} busy={busy} now={now} />)}</section>
       <aside><section className="earn-card"><h2>What to say</h2><ol className="earn-script"><li>Hi, is this the owner? I&apos;m {data.name.split(" ")[0]}, I help businesses fix their websites, through Way In. This is a cold call, about one thing on yours.</li><li>Say what&apos;s broken. Ask them to open it while you&apos;re on the phone.</li><li>We can fix that one thing for a flat {usd(OFFERS.fix.cents).replace(".00", "")}. The scope is confirmed with you first.</li><li>Can I text or email you the link?</li></ol><p className="earn-note">If they ask who does the work, say Koinophobia Labs, the company that runs Way In. If they say stop, say okay and mark Do not contact.</p></section>
-        <section className="earn-card"><h2>Your links</h2>{(Object.keys(OFFERS) as EarnOffer[]).map(id => <div className="earn-linkrow" key={id}><p><b>{OFFERS[id].name}</b><small>{usd(OFFERS[id].cents).replace(".00", "")} · you earn {usd(split(OFFERS[id].cents, false).member)}</small></p><Copy text={payLink(data.code, id)} label="Copy link" /></div>)}</section>
-        <section className="earn-card"><h2>Sales</h2>{data.sales.length ? <ul className="earn-sales">{data.sales.map((s, i) => <li key={i}><span>{s.business}<small>{OFFERS[s.offer].name}{s.refunded ? " · refunded" : ""}</small></span><b className={s.refunded ? "is-refunded" : ""}>{usd(split(s.cents, false).member)}</b></li>)}</ul> : <p>None yet.</p>}</section>
+        <section className="earn-card"><h2>Your links</h2><p>You get {data.pct}% of each sale.</p>{(Object.keys(OFFERS) as EarnOffer[]).map(id => <div className="earn-linkrow" key={id}><p><b>{OFFERS[id].name}</b><small>{usd(OFFERS[id].cents).replace(".00", "")} · you earn {usd(Math.round(OFFERS[id].cents * data.pct / 100))}</small></p><Copy text={payLink(data.code, id)} label="Copy link" /></div>)}</section>
+        <section className="earn-card"><h2>Sales</h2>{data.sales.length ? <ul className="earn-sales">{data.sales.map((s, i) => <li key={i}><span>{s.business}<small>{OFFERS[s.offer].name}{s.refunded ? " · refunded" : ""}</small></span><b className={s.refunded ? "is-refunded" : ""}>{usd(Math.round(s.cents * data.pct / 100))}</b></li>)}</ul> : <p>None yet.</p>}</section>
         {line && <section className="earn-card earn-resume"><p className="eyebrow">For your resume</p><p>{line}</p><Copy text={line} label="Copy for Way In" /></section>}</aside></div></>}
   </div>;
 }

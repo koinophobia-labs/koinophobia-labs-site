@@ -1,7 +1,9 @@
 // Money, calling hours and wording for the public Way In sellers. Pure, so the browser can use it too.
-// Split approved by Blake 2026-12-26. Jayvon's own closes (40%) and Messiah's app sales are separate systems.
-export const TERMS_VERSION = "2026-12-26-draft";
-export const SHARE = { member: 0.3, coach: 0.1, referrer: 0.1 } as const;
+// Split approved by Blake 2026-12-26. Since 2027-01-01 the 30% is private: only people he gave a company email get it.
+// Everyone else gets 20%, and no public page shows the 30%. Jayvon's own closes (40%) and Messiah's app sales are separate systems.
+export const TERMS_VERSION = "2027-01-01";
+export const SHARE = { team: 0.3, member: 0.2, coach: 0.1, referrer: 0.1 } as const;
+export const isTeamEmail = (email: string) => email.trim().toLowerCase().endsWith("@koinophobialabs.com");
 export const DAILY_ADDS = 10;
 export const OFFERS = {
   fix: { name: "The Fix", cents: 29900, line: "One broken thing on a business website, fixed." },
@@ -11,8 +13,8 @@ export type EarnOffer = keyof typeof OFFERS;
 export const isEarnOffer = (v: unknown): v is EarnOffer => typeof v === "string" && Object.hasOwn(OFFERS, v);
 export const usd = (cents: number) => (cents / 100).toLocaleString("en-US", { style: "currency", currency: "USD" });
 
-export function split(cents: number, referred: boolean) {
-  const member = Math.round(cents * SHARE.member), coach = Math.round(cents * SHARE.coach);
+export function split(cents: number, referred: boolean, email: string) {
+  const member = Math.round(cents * (isTeamEmail(email) ? SHARE.team : SHARE.member)), coach = Math.round(cents * SHARE.coach);
   const referrer = referred ? Math.round(cents * SHARE.referrer) : 0;
   return { member, coach, referrer, studio: cents - member - coach - referrer };
 }
@@ -40,7 +42,7 @@ export type Business = {
 export type Sale = { date: string; offer: EarnOffer; business: string; cents: number; refunded: boolean };
 export type DeskData = {
   name: string; code: string; trained: boolean; paused: boolean; earned: number; paid: number; owed: number; owedBack: number;
-  sales: Sale[]; businesses: Business[]; mailingAddress: string; demo: boolean;
+  pct: number; sales: Sale[]; businesses: Business[]; mailingAddress: string; demo: boolean;
 };
 
 const SITE = "https://koinophobialabs.com";
