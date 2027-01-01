@@ -8,7 +8,7 @@ import { Fault } from "@/lib/team/domain";
 import { boardAction, browse, mine, people, thread } from "@/lib/work/board";
 import { markLead, myLeads, practice, takeLead } from "@/lib/work/leads";
 import { agreeIntro, closeMember, createIntro, endSession, join, jobList, newCode, overview, publicJobs, verify, workMember } from "@/lib/work/store";
-import { sendCode, sendNotices, workEnabled } from "@/lib/work/web";
+import { sendCode, sendNotices, tellBlakeWaiting, workEnabled } from "@/lib/work/web";
 
 export const runtime = "nodejs";
 const headers = { "Cache-Control": "no-store" };
@@ -65,7 +65,7 @@ export async function POST(request: NextRequest, context: Context) {
     if (action.startsWith("board-")) {
       const me = await workMember(db, session); await rateLimit(db, "board-write:" + me.id, 200);
       const done = await transaction(q => boardAction(q, me, action.slice(6), body));
-      must(done, "Not found.", 404); await sendNotices(done.notices);
+      must(done, "Not found.", 404); await Promise.all([sendNotices(done.notices), tellBlakeWaiting(done.waiting)]);
       return Response.json(done.reply, { headers });
     }
     return Response.json(await transaction(async q => {

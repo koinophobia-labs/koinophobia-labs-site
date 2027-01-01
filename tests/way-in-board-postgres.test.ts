@@ -49,7 +49,8 @@ test("a business posts, a person applies, they talk and share contacts, on real 
     // Posting: pay is required, contact details aren't allowed, Blake opens it.
     const job = { id: randomUUID(), business: "Bea's Bakery", title: "Menu photos", need: "Twenty photos for the new menu.", kind: "one-time", payMin: 40000, payMax: 60000, payUnit: "project", remote: false, place: "Chicago, IL", skills: ["Photography", "Food styling", "photography"], deadline: "2099-01-15" };
     for (const [bad, why] of [[{ payMin: 0 }, /what it pays/], [{ payMax: 100 }, /what it pays/], [{ need: "Text 312-555-0142" }, /Leave phone numbers/], [{ kind: "free" }, /kind of work/], [{ place: "" }, /Place/], [{ deadline: "2020-01-01" }, /deadline/], [{ skills: [] }, /at least one skill/], [{ title: "Send nudes" }, /don't allow/]] as const) await assert.rejects(act(biz, "post", { ...job, id: randomUUID(), ...bad }), why);
-    await act(biz, "post", job); await act(biz, "post", job); // A retry doesn't post twice.
+    // Blake hears about it once. A retry doesn't post twice or email twice.
+    assert.deepEqual((await act(biz, "post", job))!.waiting, { id: job.id, title: "Menu photos", business: "Bea's Bakery", reported: false }); assert.equal((await act(biz, "post", job))!.waiting, undefined);
     assert.equal((await mine(pool, biz)).jobs.length, 1); assert.equal((await mine(pool, biz)).jobs[0].status, "review"); assert.equal((await mine(pool, biz)).jobs[0].deadline, "2099-01-15");
     assert.equal((await browse(pool, ann, {})).jobs.length, 0);
     await assert.rejects(boardDesk(pool, jay), /Only Blake/); await assert.rejects(tx(q => boardDeskAction(q, jay, { action: "job-open", id: job.id })), /Only Blake/);
@@ -102,7 +103,7 @@ test("a business posts, a person applies, they talk and share contacts, on real 
     await tx(q => boardDeskAction(q, boss, { action: "report-done", id: desk.reports[0].id })); assert.equal((await boardDesk(pool, boss)).reports.length, 0);
     await act(ann, "block", { application: id }); assert.equal((await browse(pool, ann, {})).jobs.length, 0); assert.equal((await mine(pool, biz)).applications.length, 0); await assert.rejects(say(biz, "Hello?"), /Not found/); assert.equal((await people(pool, biz, other.id)).people.length, 0);
     // Three people reporting a job hides it until Blake looks. One person can't do it alone.
-    for (const n of ["One A", "Two B", "Three C"]) { const p = await enter(n); await act(p, "report", { job: other.id, reason: "Scam or fake" }); await act(p, "report", { job: other.id, reason: "Scam or fake" }); assert.equal((await titles({})).includes("Weekend driver"), n !== "Three C"); }
+    for (const n of ["One A", "Two B", "Three C"]) { const p = await enter(n); const first = (await act(p, "report", { job: other.id, reason: "Scam or fake" }))!; assert.equal(first.waiting?.reported, n === "Three C" ? true : undefined); assert.equal((await act(p, "report", { job: other.id, reason: "Scam or fake" }))!.waiting, undefined); assert.equal((await titles({})).includes("Weekend driver"), n !== "Three C"); }
     await tx(q => boardDeskAction(q, boss, { action: "job-open", id: other.id })); assert.equal((await titles({})).length, 2);
 
     // Withdrawing, closing, pausing, old jobs.

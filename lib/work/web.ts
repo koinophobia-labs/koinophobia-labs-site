@@ -1,8 +1,8 @@
-import { sendLeadEmail } from "../acquisition/intake";
+import { sendInternalEmail, sendLeadEmail } from "../acquisition/intake";
 import type { LeadInput } from "../acquisition/leads";
 import { hostedPreview } from "../team/db";
 import { mailConfigured } from "../team/auth";
-import type { Notice } from "./board";
+import type { Notice, Waiting } from "./board";
 
 // Off in production until Blake turns it on. Separate from the selling desk's switch.
 export const workEnabled = () => process.env.WAY_IN_WORK_ENABLED === "true" || hostedPreview() || process.env.NODE_ENV !== "production";
@@ -27,6 +27,16 @@ export async function sendCode(email: string, code: string) {
 export async function sendNotices(notices: Notice[] = []) {
   if (process.env.VERCEL_ENV !== "production") return;
   await Promise.all(notices.map(n => send(n.email, n.subject.replace(/\s+/g, " "), n.text).catch(() => console.error("way-in: board email failed"))));
+}
+export const waitingEmail = (w: Waiting) => ({
+  subject: `${w.reported ? "Job hidden after reports" : "New job to check"}: ${w.title}`.replace(/\s+/g, " "),
+  text: `${w.reported ? "Three people reported this job, so it's hidden until you look." : "Someone posted a job on Way In. Nobody can see it until you open it."}\n\nJob: ${w.title}\nBusiness: ${w.business}\n\nCheck it here: https://koinophobialabs.com/team/way-in`,
+});
+// The job is already saved and waiting on the dashboard, so a failed email never loses it.
+export async function tellBlakeWaiting(w?: Waiting) {
+  if (!w || process.env.VERCEL_ENV !== "production") return;
+  const sent = await sendInternalEmail(waitingEmail(w));
+  if (!sent.ok) console.error("way-in: waiting job email failed");
 }
 // The sale is already saved. A failed email never loses it: Blake still sees it on the dashboard.
 export async function tellBlake(lead: LeadInput & { id: string }) {

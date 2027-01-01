@@ -14,7 +14,9 @@ type Input = Record<string, unknown>;
 type Row = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 /** Who to email once the transaction has committed. Never carries message text. */
 export type Notice = { email: string; subject: string; text: string };
-export type Result = { reply: object; notices?: Notice[] };
+// A job Blake has to look at before (or after) people can see it.
+export type Waiting = { id: string; title: string; business: string; reported: boolean };
+export type Result = { reply: object; notices?: Notice[]; waiting?: Waiting };
 
 // ---- Contact details stay hidden until both sides agree.
 const EMAIL = /[\w.+-]+\s*(?:@|\(at\)|\[at\])\s*[\w-]+\s*(?:\.|\(dot\)|\[dot\])\s*[a-z]{2,}/i;
@@ -146,9 +148,9 @@ export async function boardAction(q: Queryable, m: WorkMember, action: string, i
     const remote = input.remote === true, place = open(input.place, "Place", !remote, 80), deadline = String(input.deadline ?? "").trim() || null;
     must(!deadline || (/^\d{4}-\d{2}-\d{2}$/.test(deadline) && !Number.isNaN(Date.parse(deadline)) && Date.parse(deadline) > Date.now() - 86400000), "Pick a deadline that hasn't passed.");
     const skills = list(input.skills, 10, 40); must(skills.length, "Add at least one skill."); must(!skills.some(hasContact), "Leave phone numbers and emails out of the skills."); decent(skills.join(" , "));
-    await q.query("insert into board_jobs(id,member_id,business,title,need,kind,pay_min,pay_max,pay_unit,remote,place,skills,deadline) values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)",
+    const made = await q.query("insert into board_jobs(id,member_id,business,title,need,kind,pay_min,pay_max,pay_unit,remote,place,skills,deadline) values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) returning id,title,business",
       [id, m.id, open(input.business, "Business name", true, 80), open(input.title, "Title", true, 80), open(input.need, "What you need", true, 3000), pick(input.kind, KINDS, "Pick the kind of work."), min, max, pick(input.payUnit, UNITS, "Pick how it pays."), remote, place, skills, deadline]);
-    return ok;
+    return { ...ok, waiting: { ...made.rows[0], reported: false } as Waiting };
   }
   if (action === "close") {
     const r = await q.query("update board_jobs set status='closed',updated_at=now() where id=$1 and member_id=$2 and status in ('review','open') returning id", [uuid(input.id), m.id]);
@@ -186,8 +188,8 @@ export async function boardAction(q: Queryable, m: WorkMember, action: string, i
     await q.query("insert into board_reports(id,reporter_id,about_id,job_id,application_id,reason,note) values($1,$2,$3,$4,$5,$6,$7) on conflict do nothing",
       [randomUUID(), m.id, about, j?.id ?? null, a?.id ?? null, pick(input.reason, REASONS, "Pick a reason."), textInput(input.note, "Note", false, 1000)]);
     // Three different people reporting one job hides it until Blake looks.
-    if (j) await q.query("update board_jobs set status='review',updated_at=now() where id=$1 and status='open' and (select count(distinct reporter_id) from board_reports where job_id=$1 and status='open')>=3", [j.id]);
-    return ok;
+    const hidden = j ? (await q.query("update board_jobs set status='review',updated_at=now() where id=$1 and status='open' and (select count(distinct reporter_id) from board_reports where job_id=$1 and status='open')>=3 returning id,title,business", [j.id])).rows[0] : null;
+    return hidden ? { ...ok, waiting: { ...hidden, reported: true } as Waiting } : ok;
   }
   const a = await application(q, m, input.application, true), person = a.member_id === m.id, other = person ? { id: a.owner_id, email: a.owner_email } : { id: a.member_id, email: a.person_email };
   must(!(await isBlocked(q, a.member_id, a.owner_id)), "Not found.", 404);
